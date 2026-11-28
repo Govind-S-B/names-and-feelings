@@ -1,0 +1,937 @@
+[
+  {
+    "id": "soft",
+    "display": "Nunito Sans",
+    "body": "Inter",
+    "weight": 700,
+    "character": "Rounded and welcoming. A clear everyday body keeps it grounded.",
+    "matches": {
+      "round": 1,
+      "playful": 0.9,
+      "calm": 0.8,
+      "airy": 0.6
+    },
+    "tags": ["Rounded sans", "welcoming"]
+  },
+  {
+    "id": "organic",
+    "display": "Fraunces",
+    "body": "Manrope",
+    "weight": 600,
+    "character": "Expressive, soft serifs with a clean, open supporting voice.",
+    "matches": {
+      "grounded": 0.9,
+      "lyrical": 0.9,
+      "round": 0.75,
+      "mystic": 0.5
+    },
+    "tags": ["Expressive serif", "crafted"]
+  },
+  {
+    "id": "precise",
+    "display": "Space Grotesk",
+    "body": "Inter",
+    "weight": 600,
+    "character": "Geometric, compact and slightly technical; quiet body text balances it.",
+    "matches": {
+      "crisp": 1,
+      "future": 1,
+      "bold": 0.85,
+      "playful": 0.3
+    },
+    "tags": ["Geometric sans", "technical"]
+  },
+  {
+    "id": "editorial",
+    "display": "DM Serif Display",
+    "body": "Inter",
+    "weight": 400,
+    "character": "High-contrast, literary display type. Use the simpler body for small text.",
+    "matches": {
+      "lyrical": 1,
+      "mystic": 0.95,
+      "grounded": 0.65,
+      "bold": 0.5
+    },
+    "tags": ["Expressive serif", "editorial"]
+  },
+  {
+    "id": "curious",
+    "display": "Funnel",
+    "body": "Inter",
+    "weight": 500,
+    "character": "Distinctive curved forms and a little eccentricity, with familiar body type.",
+    "matches": {
+      "playful": 0.95,
+      "round": 0.85,
+      "future": 0.6,
+      "airy": 0.7
+    },
+    "tags": ["Geometric sans", "curious"]
+  },
+  {
+    "id": "open",
+    "display": "Manrope",
+    "body": "Inter",
+    "weight": 600,
+    "character": "Open, restrained and contemporary. Clarity without much ornament.",
+    "matches": {
+      "airy": 1,
+      "calm": 0.95,
+      "crisp": 0.85,
+      "grounded": 0.45
+    },
+    "tags": ["Geometric sans", "restrained"]
+  },
+  {
+    "id": "sora",
+    "display": "Sora",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Wide geometric counters and a slightly technical rhythm.",
+    "matches": {
+      "crisp": 0.85,
+      "future": 0.9,
+      "bold": 0.65,
+      "airy": 0.7,
+      "calm": 0.55,
+      "round": 0.6
+    },
+    "tags": ["Geometric sans", "future", "crisp", "airy"]
+  },
+  {
+    "id": "outfit",
+    "display": "Outfit",
+    "body": "DM Sans",
+    "weight": 600,
+    "character": "Circular, broad letterforms with a contemporary sign-like presence.",
+    "matches": {
+      "crisp": 0.85,
+      "future": 0.7,
+      "bold": 0.65,
+      "airy": 0.7,
+      "calm": 0.55,
+      "round": 0.8,
+      "playful": 0.65
+    },
+    "tags": ["Geometric sans", "crisp", "round", "future"]
+  },
+  {
+    "id": "plus-jakarta-sans",
+    "display": "Plus Jakarta Sans",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Open geometric forms with clear, restrained proportions.",
+    "matches": {
+      "crisp": 0.85,
+      "future": 0.7,
+      "bold": 0.65,
+      "airy": 0.85,
+      "calm": 0.75,
+      "round": 0.55
+    },
+    "tags": ["Geometric sans", "crisp", "airy", "calm"]
+  },
+  {
+    "id": "urbanist",
+    "display": "Urbanist",
+    "body": "Lato",
+    "weight": 600,
+    "character": "Clean, circular geometry with a smooth, light touch.",
+    "matches": {
+      "crisp": 0.85,
+      "future": 0.7,
+      "bold": 0.65,
+      "airy": 0.9,
+      "calm": 0.55,
+      "round": 0.8
+    },
+    "tags": ["Geometric sans", "airy", "crisp", "round"]
+  },
+  {
+    "id": "montserrat",
+    "display": "Montserrat",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Broad urban lettering with a sturdy, familiar silhouette.",
+    "matches": {
+      "crisp": 0.85,
+      "future": 0.7,
+      "bold": 0.8,
+      "airy": 0.7,
+      "calm": 0.55,
+      "round": 0.55,
+      "grounded": 0.8
+    },
+    "tags": ["Geometric sans", "crisp", "bold", "grounded"]
+  },
+  {
+    "id": "poppins",
+    "display": "Poppins",
+    "body": "Lato",
+    "weight": 600,
+    "character": "Even circular forms; friendly geometry can also feel generic.",
+    "matches": {
+      "crisp": 0.85,
+      "future": 0.7,
+      "bold": 0.65,
+      "airy": 0.7,
+      "calm": 0.55,
+      "round": 0.9,
+      "playful": 0.65
+    },
+    "tags": ["Geometric sans", "round", "crisp", "future"]
+  },
+  {
+    "id": "raleway",
+    "display": "Raleway",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Slender proportions and distinctive W details give a dressed-up voice.",
+    "matches": {
+      "crisp": 0.85,
+      "future": 0.7,
+      "bold": 0.65,
+      "airy": 0.9,
+      "calm": 0.55,
+      "round": 0.55,
+      "lyrical": 0.7
+    },
+    "tags": ["Geometric sans", "airy", "crisp", "future"]
+  },
+  {
+    "id": "league-spartan",
+    "display": "League Spartan",
+    "body": "Work Sans",
+    "weight": 600,
+    "character": "Strong geometric shapes and a dense, direct rhythm.",
+    "matches": {
+      "crisp": 0.85,
+      "future": 0.7,
+      "bold": 0.95,
+      "airy": 0.7,
+      "calm": 0.55,
+      "round": 0.55,
+      "grounded": 0.85
+    },
+    "tags": ["Geometric sans", "bold", "crisp", "grounded"]
+  },
+  {
+    "id": "dm-sans",
+    "display": "DM Sans",
+    "body": "Literata",
+    "weight": 600,
+    "character": "Low-contrast, open sans forms with an unshowy everyday voice.",
+    "matches": {
+      "calm": 0.85,
+      "airy": 0.75,
+      "grounded": 0.65,
+      "crisp": 0.75,
+      "round": 0.5,
+      "lyrical": 0.4
+    },
+    "tags": ["Grotesque", "calm", "airy", "crisp"]
+  },
+  {
+    "id": "work-sans",
+    "display": "Work Sans",
+    "body": "Lora",
+    "weight": 600,
+    "character": "Practical grotesque with a slightly irregular, workmanlike rhythm.",
+    "matches": {
+      "calm": 0.8,
+      "airy": 0.75,
+      "grounded": 0.85,
+      "crisp": 0.8,
+      "round": 0.5,
+      "lyrical": 0.4
+    },
+    "tags": ["Grotesque", "grounded", "calm", "crisp"]
+  },
+  {
+    "id": "source-sans-3",
+    "display": "Source Sans 3",
+    "body": "Lora",
+    "weight": 600,
+    "character": "Open apertures and clear proportions prioritize reading.",
+    "matches": {
+      "calm": 0.8,
+      "airy": 0.85,
+      "grounded": 0.65,
+      "crisp": 0.85,
+      "round": 0.5,
+      "lyrical": 0.4
+    },
+    "tags": ["Humanist sans", "airy", "crisp", "calm"]
+  },
+  {
+    "id": "lato",
+    "display": "Lato",
+    "body": "Source Sans 3",
+    "weight": 700,
+    "character": "Warm curves and firm upright structure balance ease and clarity.",
+    "matches": {
+      "calm": 0.9,
+      "airy": 0.75,
+      "grounded": 0.65,
+      "crisp": 0.7,
+      "round": 0.7,
+      "lyrical": 0.4
+    },
+    "tags": ["Humanist sans", "calm", "airy", "crisp"]
+  },
+  {
+    "id": "open-sans",
+    "display": "Open Sans",
+    "body": "Literata",
+    "weight": 600,
+    "character": "Open, familiar humanist shapes; readable but intentionally quiet.",
+    "matches": {
+      "calm": 0.9,
+      "airy": 0.85,
+      "grounded": 0.65,
+      "crisp": 0.7,
+      "round": 0.5,
+      "lyrical": 0.4
+    },
+    "tags": ["Humanist sans", "calm", "airy", "crisp"]
+  },
+  {
+    "id": "figtree",
+    "display": "Figtree",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Soft geometric curves with a brisk contemporary rhythm.",
+    "matches": {
+      "calm": 0.8,
+      "airy": 0.75,
+      "grounded": 0.65,
+      "crisp": 0.7,
+      "round": 0.75,
+      "lyrical": 0.4,
+      "playful": 0.65
+    },
+    "tags": ["Grotesque", "calm", "airy", "round"]
+  },
+  {
+    "id": "karla",
+    "display": "Karla",
+    "body": "Lora",
+    "weight": 600,
+    "character": "Broad, quirky grotesque forms bring a little informality.",
+    "matches": {
+      "calm": 0.8,
+      "airy": 0.5,
+      "grounded": 0.65,
+      "crisp": 0.7,
+      "round": 0.65,
+      "lyrical": 0.4,
+      "playful": 0.7
+    },
+    "tags": ["Grotesque", "calm", "crisp", "playful"]
+  },
+  {
+    "id": "cabin",
+    "display": "Cabin",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Rounded terminals and compact forms feel friendly and practical.",
+    "matches": {
+      "calm": 0.8,
+      "airy": 0.75,
+      "grounded": 0.8,
+      "crisp": 0.7,
+      "round": 0.75,
+      "lyrical": 0.4
+    },
+    "tags": ["Humanist sans", "calm", "grounded", "airy"]
+  },
+  {
+    "id": "quicksand",
+    "display": "Quicksand",
+    "body": "Work Sans",
+    "weight": 600,
+    "character": "Rounded terminals and airy geometric shapes soften the name. Check delicate strokes at the smallest intended size.",
+    "matches": {
+      "round": 1.0,
+      "playful": 0.8,
+      "calm": 0.7,
+      "airy": 0.9,
+      "lyrical": 0.55
+    },
+    "tags": ["Rounded sans", "round", "airy", "playful"]
+  },
+  {
+    "id": "comfortaa",
+    "display": "Comfortaa",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Rounded geometric loops with a recognizably soft, playful voice. Check delicate strokes at the smallest intended size.",
+    "matches": {
+      "round": 1.0,
+      "playful": 0.95,
+      "calm": 0.7,
+      "airy": 0.7,
+      "lyrical": 0.55
+    },
+    "tags": ["Rounded sans", "round", "playful", "calm"]
+  },
+  {
+    "id": "dosis",
+    "display": "Dosis",
+    "body": "DM Sans",
+    "weight": 600,
+    "character": "Narrow rounded forms feel gentle while keeping a compact footprint.",
+    "matches": {
+      "round": 0.95,
+      "playful": 0.8,
+      "calm": 0.7,
+      "airy": 0.5,
+      "lyrical": 0.55,
+      "crisp": 0.5
+    },
+    "tags": ["Soft condensed", "round", "playful", "calm", "compact"]
+  },
+  {
+    "id": "bricolage-grotesque",
+    "display": "Bricolage Grotesque",
+    "body": "DM Sans",
+    "weight": 600,
+    "character": "Broad, uneven grotesque forms add warmth and deliberate oddness.",
+    "matches": {
+      "round": 0.6,
+      "playful": 0.95,
+      "calm": 0.7,
+      "airy": 0.7,
+      "lyrical": 0.55,
+      "bold": 0.8,
+      "future": 0.55
+    },
+    "tags": ["Grotesque", "playful", "bold", "calm"]
+  },
+  {
+    "id": "fredoka",
+    "display": "Fredoka",
+    "body": "Work Sans",
+    "weight": 600,
+    "character": "Full, inflated curves make an overtly playful display voice.",
+    "matches": {
+      "round": 1.0,
+      "playful": 1.0,
+      "calm": 0.7,
+      "airy": 0.7,
+      "lyrical": 0.55,
+      "bold": 0.75
+    },
+    "tags": ["Rounded sans", "round", "playful", "bold"]
+  },
+  {
+    "id": "lora",
+    "display": "Lora",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Brushed curves and moderate contrast mix literary warmth with clarity.",
+    "matches": {
+      "lyrical": 0.9,
+      "grounded": 0.8,
+      "calm": 0.75,
+      "round": 0.65,
+      "mystic": 0.45
+    },
+    "tags": ["Reading serif", "lyrical", "grounded", "calm"]
+  },
+  {
+    "id": "literata",
+    "display": "Literata",
+    "body": "DM Sans",
+    "weight": 600,
+    "character": "Robust reading serifs with open forms and calm rhythm.",
+    "matches": {
+      "lyrical": 0.8,
+      "grounded": 0.9,
+      "calm": 0.9,
+      "round": 0.5,
+      "mystic": 0.45
+    },
+    "tags": ["Reading serif", "grounded", "calm", "lyrical"]
+  },
+  {
+    "id": "libre-baskerville",
+    "display": "Libre Baskerville",
+    "body": "Work Sans",
+    "weight": 700,
+    "character": "Broad, traditional serifs with a sober, established presence.",
+    "matches": {
+      "lyrical": 0.8,
+      "grounded": 0.95,
+      "calm": 0.85,
+      "round": 0.5,
+      "mystic": 0.45
+    },
+    "tags": ["Reading serif", "grounded", "calm", "lyrical"]
+  },
+  {
+    "id": "cormorant-garamond",
+    "display": "Cormorant Garamond",
+    "body": "Lato",
+    "weight": 600,
+    "character": "Fine hairlines and tall, delicate forms need generous display size. Check delicate strokes at the smallest intended size.",
+    "matches": {
+      "lyrical": 1.0,
+      "mystic": 0.9,
+      "grounded": 0.65,
+      "bold": 0.6,
+      "round": 0.45,
+      "airy": 0.85
+    },
+    "tags": ["Expressive serif", "lyrical", "mystic", "airy"]
+  },
+  {
+    "id": "playfair-display",
+    "display": "Playfair Display",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "High contrast and large, shaped serifs create an editorial voice.",
+    "matches": {
+      "lyrical": 0.95,
+      "mystic": 0.4,
+      "grounded": 0.65,
+      "bold": 0.8,
+      "round": 0.45
+    },
+    "tags": ["Expressive serif", "lyrical", "bold", "grounded", "editorial"]
+  },
+  {
+    "id": "bodoni-moda",
+    "display": "Bodoni Moda",
+    "body": "Work Sans",
+    "weight": 600,
+    "character": "Very high contrast and crisp verticals feel formal; avoid tiny wordmarks.",
+    "matches": {
+      "lyrical": 0.95,
+      "mystic": 0.4,
+      "grounded": 0.65,
+      "bold": 0.7,
+      "round": 0.45,
+      "crisp": 0.9,
+      "airy": 0.7
+    },
+    "tags": ["Expressive serif", "lyrical", "crisp", "bold", "editorial"]
+  },
+  {
+    "id": "eb-garamond",
+    "display": "EB Garamond",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+    "matches": {
+      "lyrical": 0.95,
+      "grounded": 0.8,
+      "calm": 0.85,
+      "round": 0.5,
+      "mystic": 0.45
+    },
+    "tags": ["Reading serif", "lyrical", "calm", "grounded"]
+  },
+  {
+    "id": "crimson-pro",
+    "display": "Crimson Pro",
+    "body": "DM Sans",
+    "weight": 600,
+    "character": "Compact old-style forms pair a bookish voice with quiet warmth.",
+    "matches": {
+      "lyrical": 0.9,
+      "grounded": 0.8,
+      "calm": 0.9,
+      "round": 0.5,
+      "mystic": 0.45
+    },
+    "tags": ["Reading serif", "lyrical", "calm", "grounded"]
+  },
+  {
+    "id": "spectral",
+    "display": "Spectral",
+    "body": "Work Sans",
+    "weight": 600,
+    "character": "Angular serifs and open counters balance literary detail with precision.",
+    "matches": {
+      "lyrical": 0.85,
+      "grounded": 0.8,
+      "calm": 0.75,
+      "round": 0.5,
+      "mystic": 0.45,
+      "crisp": 0.8
+    },
+    "tags": ["Reading serif", "lyrical", "grounded", "crisp"]
+  },
+  {
+    "id": "newsreader",
+    "display": "Newsreader",
+    "body": "DM Sans",
+    "weight": 600,
+    "character": "Soft editorial curves and a readable rhythm feel conversational.",
+    "matches": {
+      "lyrical": 0.9,
+      "grounded": 0.8,
+      "calm": 0.9,
+      "round": 0.65,
+      "mystic": 0.45
+    },
+    "tags": ["Reading serif", "lyrical", "calm", "grounded"]
+  },
+  {
+    "id": "roboto-slab",
+    "display": "Roboto Slab",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Sturdy slabs meet geometric forms; practical and structured.",
+    "matches": {
+      "grounded": 0.95,
+      "bold": 0.8,
+      "round": 0.55,
+      "crisp": 0.8,
+      "calm": 0.5,
+      "future": 0.6
+    },
+    "tags": ["Slab serif", "grounded", "bold", "crisp"]
+  },
+  {
+    "id": "bitter",
+    "display": "Bitter",
+    "body": "Work Sans",
+    "weight": 600,
+    "character": "Strong serifs and generous counters feel substantial and readable.",
+    "matches": {
+      "grounded": 1.0,
+      "bold": 0.8,
+      "round": 0.55,
+      "crisp": 0.6,
+      "calm": 0.65
+    },
+    "tags": ["Slab serif", "grounded", "bold", "calm"]
+  },
+  {
+    "id": "zilla-slab",
+    "display": "Zilla Slab",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Smooth curves lighten a sturdy slab structure.",
+    "matches": {
+      "grounded": 0.95,
+      "bold": 0.8,
+      "round": 0.75,
+      "crisp": 0.6,
+      "calm": 0.5,
+      "playful": 0.6
+    },
+    "tags": ["Slab serif", "grounded", "bold", "round"]
+  },
+  {
+    "id": "arvo",
+    "display": "Arvo",
+    "body": "Lato",
+    "weight": 700,
+    "character": "Blocky slabs and a firm rhythm make a compact, emphatic name.",
+    "matches": {
+      "grounded": 0.95,
+      "bold": 0.95,
+      "round": 0.55,
+      "crisp": 0.8,
+      "calm": 0.5
+    },
+    "tags": ["Slab serif", "grounded", "bold", "crisp"]
+  },
+  {
+    "id": "ibm-plex-mono",
+    "display": "IBM Plex Mono",
+    "body": "IBM Plex Sans",
+    "weight": 600,
+    "character": "Technical fixed-width rhythm with distinctive humanist details.",
+    "matches": {
+      "crisp": 1.0,
+      "future": 0.9,
+      "grounded": 0.65,
+      "bold": 0.5,
+      "playful": 0.4
+    },
+    "tags": ["Monospace", "crisp", "future", "grounded"]
+  },
+  {
+    "id": "space-mono",
+    "display": "Space Mono",
+    "body": "DM Sans",
+    "weight": 700,
+    "character": "Retro fixed-width forms and unusual curves suggest playful machinery.",
+    "matches": {
+      "crisp": 0.95,
+      "future": 0.95,
+      "grounded": 0.65,
+      "bold": 0.5,
+      "playful": 0.8,
+      "round": 0.65
+    },
+    "tags": ["Monospace", "crisp", "future", "playful"]
+  },
+  {
+    "id": "jetbrains-mono",
+    "display": "JetBrains Mono",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Precise, open code-oriented forms make a plainly technical wordmark.",
+    "matches": {
+      "crisp": 1.0,
+      "future": 0.95,
+      "grounded": 0.65,
+      "bold": 0.5,
+      "playful": 0.4
+    },
+    "tags": ["Monospace", "crisp", "future", "grounded"]
+  },
+  {
+    "id": "oswald",
+    "display": "Oswald",
+    "body": "Lato",
+    "weight": 600,
+    "character": "Tall narrow strokes and strong vertical rhythm make a firm display.",
+    "matches": {
+      "bold": 1.0,
+      "grounded": 0.85,
+      "crisp": 0.85,
+      "future": 0.5,
+      "airy": 0.2
+    },
+    "tags": ["Condensed", "bold", "grounded", "crisp"]
+  },
+  {
+    "id": "barlow-condensed",
+    "display": "Barlow Condensed",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+    "matches": {
+      "bold": 0.85,
+      "grounded": 0.65,
+      "crisp": 0.85,
+      "future": 0.5,
+      "airy": 0.2,
+      "round": 0.6
+    },
+    "tags": ["Condensed", "bold", "crisp", "grounded"]
+  },
+  {
+    "id": "archivo-narrow",
+    "display": "Archivo Narrow",
+    "body": "Lora",
+    "weight": 600,
+    "character": "Compact straightforward grotesque for a disciplined, practical voice.",
+    "matches": {
+      "bold": 0.65,
+      "grounded": 0.85,
+      "crisp": 0.85,
+      "future": 0.5,
+      "airy": 0.2,
+      "calm": 0.65
+    },
+    "tags": ["Condensed", "grounded", "crisp", "bold", "compact"]
+  },
+  {
+    "id": "bebas-neue",
+    "display": "Bebas Neue",
+    "body": "Source Sans 3",
+    "weight": 400,
+    "character": "Tall all-capital forms deliver force; lowercase also appears as capitals.",
+    "matches": {
+      "bold": 1.0,
+      "grounded": 0.65,
+      "crisp": 0.95,
+      "future": 0.5,
+      "airy": 0.2
+    },
+    "tags": ["Condensed", "bold", "crisp", "grounded", "all caps"]
+  },
+  {
+    "id": "anton",
+    "display": "Anton",
+    "body": "Work Sans",
+    "weight": 400,
+    "character": "Very heavy condensed strokes have a loud, poster-like presence.",
+    "matches": {
+      "bold": 1.0,
+      "grounded": 0.95,
+      "crisp": 0.85,
+      "future": 0.5,
+      "airy": 0.1
+    },
+    "tags": ["Condensed", "bold", "grounded", "crisp"]
+  },
+  {
+    "id": "syne",
+    "display": "Syne",
+    "body": "DM Sans",
+    "weight": 600,
+    "character": "Wide, unusual geometric forms give a deliberately offbeat silhouette.",
+    "matches": {
+      "future": 0.9,
+      "bold": 0.55,
+      "playful": 0.85,
+      "crisp": 0.7,
+      "mystic": 0.55,
+      "airy": 0.7
+    },
+    "tags": ["Expressive display", "future", "playful", "crisp"]
+  },
+  {
+    "id": "unbounded",
+    "display": "Unbounded",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Wide, heavy geometric shapes feel futuristic; give long names room.",
+    "matches": {
+      "future": 1.0,
+      "bold": 0.95,
+      "playful": 0.8,
+      "crisp": 0.7,
+      "mystic": 0.55
+    },
+    "tags": ["Expressive display", "future", "bold", "playful"]
+  },
+  {
+    "id": "righteous",
+    "display": "Righteous",
+    "body": "Work Sans",
+    "weight": 400,
+    "character": "Rounded retro geometry with clipped details suggests playful motion.",
+    "matches": {
+      "future": 0.75,
+      "bold": 0.85,
+      "playful": 0.95,
+      "crisp": 0.7,
+      "mystic": 0.55,
+      "round": 0.85
+    },
+    "tags": ["Expressive display", "playful", "bold", "round"]
+  },
+  {
+    "id": "audiowide",
+    "display": "Audiowide",
+    "body": "Source Sans 3",
+    "weight": 400,
+    "character": "Squared, extended forms strongly suggest electronics and retro futurism.",
+    "matches": {
+      "future": 1.0,
+      "bold": 0.85,
+      "playful": 0.6,
+      "crisp": 0.95,
+      "mystic": 0.55
+    },
+    "tags": ["Expressive display", "future", "crisp", "bold"]
+  },
+  {
+    "id": "yeseva-one",
+    "display": "Yeseva One",
+    "body": "DM Sans",
+    "weight": 400,
+    "character": "Decorative, rounded serifs make a warm, expressive display voice.",
+    "matches": {
+      "lyrical": 0.95,
+      "mystic": 0.8,
+      "grounded": 0.65,
+      "bold": 0.6,
+      "round": 0.85,
+      "playful": 0.65
+    },
+    "tags": ["Expressive serif", "lyrical", "round", "mystic"]
+  },
+  {
+    "id": "caveat",
+    "display": "Caveat",
+    "body": "Work Sans",
+    "weight": 600,
+    "character": "Loose pen strokes and a tilted rhythm feel personal and spontaneous.",
+    "matches": {
+      "lyrical": 0.95,
+      "playful": 0.9,
+      "round": 0.8,
+      "calm": 0.55,
+      "crisp": 0.2,
+      "airy": 0.8
+    },
+    "tags": ["Handwritten", "lyrical", "playful", "round"]
+  },
+  {
+    "id": "kalam",
+    "display": "Kalam",
+    "body": "Source Sans 3",
+    "weight": 700,
+    "character": "Handwritten rhythm with sturdy strokes; casual without fine hairlines.",
+    "matches": {
+      "lyrical": 0.85,
+      "playful": 0.95,
+      "round": 0.8,
+      "calm": 0.55,
+      "crisp": 0.2,
+      "grounded": 0.6
+    },
+    "tags": ["Handwritten", "playful", "lyrical", "round"]
+  },
+  {
+    "id": "patrick-hand",
+    "display": "Patrick Hand",
+    "body": "DM Sans",
+    "weight": 400,
+    "character": "Upright handwritten forms feel informal and plainly human.",
+    "matches": {
+      "lyrical": 0.85,
+      "playful": 0.95,
+      "round": 0.8,
+      "calm": 0.7,
+      "crisp": 0.2
+    },
+    "tags": ["Handwritten", "playful", "lyrical", "round"]
+  },
+  {
+    "id": "pacifico",
+    "display": "Pacifico",
+    "body": "Source Sans 3",
+    "weight": 400,
+    "character": "Connected brush script has a distinctly casual, retro sign-painting voice.",
+    "matches": {
+      "lyrical": 1.0,
+      "playful": 0.95,
+      "round": 0.95,
+      "calm": 0.55,
+      "crisp": 0.2
+    },
+    "tags": ["Handwritten", "lyrical", "playful", "round"]
+  },
+  {
+    "id": "eczar",
+    "display": "Eczar",
+    "body": "Work Sans",
+    "weight": 600,
+    "character": "Heavy, calligraphic details make the silhouette warm and distinctive.",
+    "matches": {
+      "lyrical": 0.95,
+      "mystic": 0.8,
+      "grounded": 0.9,
+      "bold": 0.85,
+      "round": 0.7
+    },
+    "tags": ["Expressive serif", "lyrical", "grounded", "bold"]
+  },
+  {
+    "id": "alegreya",
+    "display": "Alegreya",
+    "body": "Source Sans 3",
+    "weight": 600,
+    "character": "Calligraphic rhythm and varied strokes add literary movement.",
+    "matches": {
+      "lyrical": 1.0,
+      "grounded": 0.8,
+      "calm": 0.75,
+      "round": 0.6,
+      "mystic": 0.45
+    },
+    "tags": ["Reading serif", "lyrical", "grounded", "calm"]
+  }
+]

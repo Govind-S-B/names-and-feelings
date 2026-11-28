@@ -1,4 +1,11 @@
 import constants from "./constants.json";
+import {
+  FEELING_VERSION,
+  feelingFit,
+  impression,
+  phonesOfUnits,
+  validateMix,
+} from "./feelings";
 import prior from "./prior.json";
 import { PythonRandom } from "./random";
 import {
@@ -30,7 +37,7 @@ export const ENGINE_VERSION = 2;
  */
 export const ENGINE_ID = (() => {
   let hash = 0x811c9dc5;
-  const text = JSON.stringify([constants, prior]);
+  const text = JSON.stringify([constants, prior, FEELING_VERSION]);
   for (let i = 0; i < text.length; i++)
     hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
   return `${ENGINE_VERSION}.${(hash >>> 0).toString(16)}`;
@@ -260,6 +267,8 @@ export class MoodSpace {
   /** Teacher mood indexes and their shares (two entries when blending). */
   private reading: [number, number][];
   constructor(public settings: Settings = {}) {
+    if (settings.feelingTarget !== undefined)
+      validateMix(settings.feelingTarget);
     const {
       length = 7,
       seed = 42,
@@ -304,7 +313,10 @@ export class MoodSpace {
     ].map((v) => (v - 5) / 5));
     // A dial moved away from the mood's own recipe is an explicit request, so
     // the offset gets its own, stronger gain than the recipe itself.
-    const recipe = resolveProfile({ mood: settings.mood, blend: settings.blend }),
+    const recipe = resolveProfile({
+        mood: settings.mood,
+        blend: settings.blend,
+      }),
       offset = [
         this.profile.energy - recipe.energy,
         this.profile.weight - recipe.weight,
@@ -363,10 +375,7 @@ export class MoodSpace {
         };
       });
     const all = Object.fromEntries(
-      (["o", "m", "c", "i", "n", "f"] as Position[]).map((p) => [
-        p,
-        tokens(p),
-      ]),
+      (["o", "m", "c", "i", "n", "f"] as Position[]).map((p) => [p, tokens(p)]),
     ) as Record<Position, Token[]>;
     this.tokens = all;
     let onset = all.o;
@@ -537,7 +546,9 @@ export class MoodSpace {
         const { token, index } = options[pick];
         let child: Removed;
         if (depth < DENSE) {
-          const dense = (current.dense ??= new Array(shape.slots[depth].length));
+          const dense = (current.dense ??= new Array(
+            shape.slots[depth].length,
+          ));
           child = dense[index] ??= node();
         } else {
           const children = (current.children ??= new Map());
@@ -586,12 +597,7 @@ export class MoodSpace {
     };
     if (AMBIGUOUS.test(text) || blocked.test(text)) return reject;
     const t = traits(parts);
-    if (
-      t.doubleAfterLong ||
-      t.maxV >= 3 ||
-      t.maxC >= 3
-    )
-      return reject;
+    if (t.doubleAfterLong || t.maxV >= 3 || t.maxC >= 3) return reject;
     // Mood: position-weighted mean of token fits (first consonant, first
     // vowel and ending count extra) plus the single worst-fitting token.
     let total = 0,
@@ -666,7 +672,11 @@ export class MoodSpace {
       manner +
       signature -
       unclear -
-      1.6 * Math.max(0, t.complexity - c.budget - 0.5 * Math.max(0, this.length - 6)) -
+      1.6 *
+        Math.max(
+          0,
+          t.complexity - c.budget - 0.5 * Math.max(0, this.length - 6),
+        ) -
       1.5 * Math.max(0, t.digraphs - 1) -
       0.9 * Math.max(0, rare - 2) -
       (t.sibilants >= 3 ? 1.2 : 0);
@@ -715,7 +725,8 @@ export class MoodSpace {
     let top = -Infinity;
     for (let k = 0; k < TEACHER.length; k++) top = Math.max(top, lesson[k]);
     let total2 = 0;
-    for (let k = 0; k < TEACHER.length; k++) total2 += Math.exp(lesson[k] - top);
+    for (let k = 0; k < TEACHER.length; k++)
+      total2 += Math.exp(lesson[k] - top);
     const norm = top + Math.log(total2);
     let read = 0;
     let known = 0;
@@ -738,6 +749,21 @@ export class MoodSpace {
       // Only shortfalls count: chasing the most registered-looking spellings
       // would select exactly the names whose good versions are already taken.
       score:
+        (this.settings.feelingTarget
+          ? 8 *
+            Math.log(
+              Math.max(
+                0.01,
+                feelingFit(
+                  impression(text, {
+                    phones: phonesOfUnits(parts),
+                    source: "Generator reading assumption",
+                  }).feelings,
+                  this.settings.feelingTarget,
+                ),
+              ),
+            )
+          : 0) +
         mood +
         reading +
         quality +

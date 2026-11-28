@@ -1,6 +1,6 @@
 {
-  "name": "brand-name-explorer",
-  "version": "1.0.0",
+  "name": "brand-name-explorer-v2",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -18,7 +18,9 @@
     "measure:memory": "node web/scripts/measure-memory.mjs",
     "benchmark:core": "node --expose-gc --import tsx web/scripts/benchmark-core.ts",
     "benchmark:browser": "node web/scripts/benchmark-search.mjs",
-    "test:feed": "node web/scripts/verify-feed.mjs"
+    "test:feed": "node web/scripts/verify-feed.mjs",
+    "test:studio": "node web/scripts/verify-studio.mjs",
+    "test:studio:live": "node web/scripts/verify-studio-live.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

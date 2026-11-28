@@ -13,6 +13,7 @@ const types = {
   ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
   ".woff2": "font/woff2",
+  ".woff": "font/woff",
 };
 let transfers = [];
 const server = createServer(async (req, res) => {

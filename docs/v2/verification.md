@@ -1,0 +1,27 @@
+# Verification · 2026-11-28
+
+- Full Node suite: **165 tests passed**. Includes inherited generator parity, deterministic pagination, pronunciation, cache identity, provider validation and resume contracts.
+- v2 tests: **15 passed**, including reading/target consistency, every requested quality, neutral/unsupported LEX-ICON evidence, exact identity backup, separate variants, rejected invalid fonts/colors, expanded font assets, long-reference feedback, and explicit negative overrides.
+- Palette sweep: all ten-by-ten feeling pairs across 15 variations; **7,500 actual-hex role contrast checks passed**. Rechecked after the accent-relative support correction.
+- TypeScript checking and production build completed. No new runtime package dependency.
+- Browser workflow: 1280px desktop and 390px mobile. Default 24 identities, explicit 24→48→72 batches, scroll does not load, save/reload exact variants, font search/change, palette variation, name like/pass, optional rerank and original-order restore, interpretation round trip, backup, continuation and legacy/malformed import behavior.
+- Automated accessibility: zero axe violations on the tested desktop board, mobile board and word-reading states. No page errors, horizontal overflow, or clipped color blocks in those checks. This is bounded automated coverage, not a complete accessibility certification.
+- Font audit: **60 pairings / 62 families / 69 family-weight instances** loaded and rendered into five specimen sheets. All added files come from official Google Fonts delivery and include source URLs and licenses. Latin subsets are used; other scripts can fall back.
+
+## Availability is part of the evaluation
+
+At the user's request, final browsing checks keep the **.com filter on throughout**. The deterministic workflow uses DNS/RDAP fixtures through the real worker and proves that registered candidates are excluded. `browser-verification.json` records its counts and assertions; fixture results are not live availability evidence.
+
+`live-verification.json` records a separate run against real DNS and Verisign RDAP: four combinations (calm/playful, grounded/bold, crisp/airy, mystic/lyrical), **24 accepted names each, 96 total**, with no registration found at their stored check times. The final recorded four-batch run used 103 RDAP requests and 159 DNS requests. This record predates the final support-color refinement; its saved palettes remain exact historical snapshots. Name availability can change, and absence from RDAP is not trademark or purchase clearance.
+
+The word and typography reviews are documented in `taste-review.md`. They are model-based critique, not human validation. No listener study, multilingual affect benchmark, or measured predictive accuracy for the preference seed is claimed.
+
+## Artifacts and reproduction
+
+- `browser-verification.json` and `screenshots/identity-board-{desktop,mobile}.png`
+- `live-verification.json` and `screenshots/live-*.png`
+- `font-verification.json`, `font-library-sources.json`, `font-sources.json`, `screenshots/fonts-*.png`
+
+Run `npm test`, `npm run build`, and (with the app running) `npm run test:studio`. Run `npm run test:studio:live` explicitly for bounded live network checks. `BASE_URL` and `CHROME_PATH` configure browser scripts. `node web/scripts/render-font-library.mjs` verifies every type instance and refreshes the specimen sheets. `python3 scripts/fetch-font-library.py` refreshes the expanded font assets; it is a development utility, not part of runtime or install.
+
+The new repository is private and has no deployment workflow. V1's tracked files and its preexisting untracked `readme-assets/` were preserved.

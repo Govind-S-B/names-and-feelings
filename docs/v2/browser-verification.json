@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "identitySnapshotsAndVariants": true,
+  "fontPairingAndLoading": true,
+  "batchSize": 24,
+  "explicitLoadMore": true,
+  "scrollDoesNotLoad": true,
+  "tasteSortAndRestore": true,
+  "backupAndReload": true,
+  "continueSearch": true,
+  "multiFeelingReading": true,
+  "paletteVariation": true,
+  "meaningNotes": true,
+  "availabilityFilter": {
+    "fixture": true,
+    "rdapCalls": 148,
+    "registeredHidden": 52,
+    "enabledThroughout": true
+  },
+  "legacyImport": true,
+  "invalidImportPreservesData": true,
+  "mobileOverflow": false,
+  "axeViolations": 0,
+  "consoleErrors": []
+}

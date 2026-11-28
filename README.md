@@ -1,27 +1,47 @@
-# brand name explorer
+# Name & feeling · v2
 
-sound-symbolism based untaken brand name discovery tool 
-  
-making up brand names based on how they sound and feel, with a .com check to filter some out
+A private brand identity workbench. Start with a combination of feelings, discover names, and browse each one as a complete color and type study. Heart a card to save that exact identity.
 
-<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/86ddf130-7b5d-4071-88bd-b83a4fc90902" />
+- **Feelings → names → feelings:** the same simultaneous qualities guide generation and describe a word. Inspect pronunciation, sound cues, conflicting associations, and your own interpretation; reuse the reading as a new search.
+- **Names first, colors and fonts alongside:** a Pinterest-like board with 60 tagged font pairings across 62 free families, feeling-led palettes, and calculated contrast for the roles shown. Change the palette or pairing in a card’s details.
+- **Your taste:** saved identities and explicit name likes/passes seed an optional local reranker. Apply it to generated or imported collections and restore discovery order any time.
+- **A deliberate scroll:** 24 identities per batch by default, with 48/96 options and an explicit Load more button. Scrolling itself never generates or checks more names.
+- **Keep your work:** collections, exact saved identities, ratings, and personal interpretations persist in this browser. Export backups; import v1 shortlists, v1 CSVs, text lists, or v2 backups.
 
-# usage
+## Run locally
 
-[open the web app](https://govind-s-b.github.io/brand-name-explorer/) every time u reload the page u get a new set of words to work with
+Node 24.12+:
 
-but the fun part is when u explore surrounding words and reverse search, and use those to find interesting ones
-  
-make sure u collect the good ones, you blink and you miss
+```sh
+npm ci
+npm run dev -- --port 5188
+```
 
-# motivation
+Open <http://127.0.0.1:5188/>. Choose feelings and Find identities. The .com filter is enabled by default; disable it for immediate local exploration. Registry absence is shown as **possibly available**, never a guarantee of registration or trademark clearance.
 
-i always used to struggle coming up with good brand names but had a friend who did it effortlessly. he just spews random words and they sound nice. i came across the old [bouba/kiki experiment](https://en.wikipedia.org/wiki/Bouba/kiki_effect) and experimented with a few moods based on it. i think brand names need not be meaningful real words always, you can totally make a new word and associate a new meaning to it.
+```sh
+npm test
+npm run build
+npm run test:studio
+# Explicit live registry check across four 24-name batches:
+npm run test:studio:live
+```
 
-i set a few rules for how i want the sounds to be, then generate a sample i can quickly skim through.
+`test:studio` expects the development server on port 5188 and installed Chrome. Set `BASE_URL` or `CHROME_PATH` to override. The older named browser scripts exercise the historical v1 UI, not this board. The CLI and existing generator/domain tests remain available.
 
-to make it faster, i pair it with a TLD search to quickly filter some if i want to explore unique names.
+## What the model knows
 
-# everything else
+The earlier reference was **[LEX-ICON](https://github.com/jjhsnail0822/sound-symbolism)**. Its constructed-word method now appears as an attributed numerical sound projection with explicit coverage and neutral results. It is separate from our provisional ten-quality design model and from meaning/context. The engine does **not** claim to extract all emotions from an arbitrary word. Only twenty reference names currently have independent, blind Claude association notes; other names clearly say when no meaning review exists.
 
-just ask your agent bro, ik you aint reading all this text.
+Font and color associations are design judgments. Contrast is calculated, taste is a small similarity model, and none of these are probabilities of human preference. No runtime LLM, API key, analytics, or remote font request is required. Domain checks contact the existing DNS/RDAP providers when enabled. Data stays in browser storage unless you export it.
+
+## Project notes
+
+- [Research and reference projects](docs/v2/research.md)
+- [Architecture and preference model](docs/v2/architecture.md)
+- [Blind taste reviews and decisions](docs/v2/taste-review.md)
+- [Verification](docs/v2/verification.md)
+- [Expanded font sources](docs/v2/font-library-sources.json) · [initial font sources](docs/v2/font-sources.json)
+- [Rendered font specimens](docs/v2/screenshots/fonts-01.png)
+
+This is a separate private v2 repository. The v1 checkout and public app were left untouched. Documents outside `docs/v2/` and the retained legacy UI modules describe the inherited baseline; their screenshots, deployment instructions, and measurements are historical. This repo has CI checks and no publishing workflow.

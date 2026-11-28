@@ -1,0 +1,282 @@
+{
+  "pairings": 60,
+  "families": 62,
+  "loaded": [
+    {
+      "spec": "700 36px \"Nunito Sans\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 16px \"Inter\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Fraunces\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 16px \"Manrope\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Space Grotesk\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 36px \"DM Serif Display\"",
+      "loaded": true
+    },
+    {
+      "spec": "500 36px \"Funnel\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Manrope\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Sora\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 16px \"Source Sans 3\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Outfit\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 16px \"DM Sans\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Plus Jakarta Sans\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Urbanist\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 16px \"Lato\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Montserrat\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Poppins\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Raleway\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"League Spartan\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 16px \"Work Sans\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"DM Sans\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 16px \"Literata\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Work Sans\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 16px \"Lora\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Source Sans 3\"",
+      "loaded": true
+    },
+    {
+      "spec": "700 36px \"Lato\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Open Sans\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Figtree\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Karla\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Cabin\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Quicksand\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Comfortaa\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Dosis\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Bricolage Grotesque\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Fredoka\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Lora\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Literata\"",
+      "loaded": true
+    },
+    {
+      "spec": "700 36px \"Libre Baskerville\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Cormorant Garamond\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Playfair Display\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Bodoni Moda\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"EB Garamond\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Crimson Pro\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Spectral\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Newsreader\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Roboto Slab\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Bitter\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Zilla Slab\"",
+      "loaded": true
+    },
+    {
+      "spec": "700 36px \"Arvo\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"IBM Plex Mono\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 16px \"IBM Plex Sans\"",
+      "loaded": true
+    },
+    {
+      "spec": "700 36px \"Space Mono\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"JetBrains Mono\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Oswald\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Barlow Condensed\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Archivo Narrow\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 36px \"Bebas Neue\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 36px \"Anton\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Syne\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Unbounded\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 36px \"Righteous\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 36px \"Audiowide\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 36px \"Yeseva One\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Caveat\"",
+      "loaded": true
+    },
+    {
+      "spec": "700 36px \"Kalam\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 36px \"Patrick Hand\"",
+      "loaded": true
+    },
+    {
+      "spec": "400 36px \"Pacifico\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Eczar\"",
+      "loaded": true
+    },
+    {
+      "spec": "600 36px \"Alegreya\"",
+      "loaded": true
+    }
+  ]
+}
