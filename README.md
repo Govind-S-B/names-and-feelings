@@ -1,12 +1,12 @@
 # Name & feeling · v2
 
-A private brand identity workbench. Start with a combination of feelings, discover names, and browse each one as a complete color and type study. Heart a card to save that exact identity.
+A private brand identity workbench. Start with a combination of feelings, discover names, and browse each one as a complete color and type study. Heart a card to save its name, palette and font.
 
 - **Feelings → names → feelings:** the same simultaneous qualities guide generation and describe a word. Inspect pronunciation, sound cues, conflicting associations, and your own interpretation; reuse the reading as a new search.
-- **Names first, colors and fonts alongside:** a Pinterest-like board with 60 tagged font pairings across 62 free families, 32 whole-palette treatments with Coolors references, and calculated contrast for exported text/background roles. Cycle font and palette independently on each card. Each word gets its own visual reading; the search feelings only propose names.
+- **Names first, colors and fonts alongside:** a Pinterest-like board with 60 tagged font pairings across 62 free families, 32 whole-palette treatments with Coolors references, and calculated contrast for exported text/background roles. One current card layout, with a full-width color band. Moods establish the art direction; each name’s sounds and shape guide its palette and type. Font and palette editing lives in the detail view.
 - **Your taste:** saved identities and explicit name likes/passes seed an optional local reranker. Apply it to generated or imported collections and restore discovery order any time.
 - **A deliberate scroll:** 24 identities per batch by default, with 48/96 options and an explicit Load more button. Scrolling itself never generates or checks more names.
-- **Keep your work:** collections, exact saved identities, ratings, and personal interpretations persist in this browser. Export backups; import v1 shortlists, v1 CSVs, text lists, or v2 backups.
+- **Keep your work:** collections, saved choices, ratings, and personal interpretations persist in this browser. Export backups; import CSVs, text lists, or current backups.
 
 ## Run locally
 
@@ -25,7 +25,7 @@ npm run build
 npm run test:studio
 # With the app running; reading/editing with browser networking disabled:
 npm run test:offline
-# Explicit live registry check across four 24-name batches:
+# Explicit live registry check across five 24-name batches:
 npm run test:studio:live
 ```
 
@@ -39,14 +39,15 @@ Font and color associations are design judgments. Contrast is calculated, taste 
 
 ### Local and instant
 
-Word readings, font/palette recommendations and taste ranking run entirely in the browser. No model account, runtime AI call or inference server is used. The matcher keeps each word's distinctive cues: breathy sounds, open vowels, liquids, stop rhythms, clusters and recognizable lexical echoes. A sparse visual brief keeps broad calm/round defaults from overwhelming those differences. Saved identities and imported earlier reviews remain intact.
+Word readings, font/palette recommendations and taste ranking run entirely in the browser. No model account, runtime AI call or inference server is used. The matcher keeps each word's distinctive cues: breathy sounds, open vowels, liquids, stop rhythms, clusters and recognizable lexical echoes. A sparse visual brief keeps broad calm/round defaults from overwhelming those differences. Saved colors, fonts and association notes remain data; wordmarks are rebuilt with the current renderer. There is no old-look mode or historical rendering fallback.
 
 The .com filter still uses DNS/registry requests. Local assets work offline once cached; the pronunciation dictionary is fetched from this app only when first needed. Supplied pronunciations work without the dictionary. These are editorial design rules, not measured human emotion predictions.
 
 ## Project notes
 
 - [Research and reference projects](docs/v2/research.md)
-- [Word-to-visual research and implementation](docs/v2/word-visual-research.md)
+- [Current mood and word matching](docs/v2/mood-climate.md)
+- [Earlier word-to-visual research](docs/v2/word-visual-research.md)
 - [Architecture and preference model](docs/v2/architecture.md)
 - [Blind taste reviews and decisions](docs/v2/taste-review.md)
 - [Verification](docs/v2/verification.md)

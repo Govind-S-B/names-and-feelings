@@ -17,17 +17,13 @@ try {
   await page.locator('[data-tab=collections]').click();
   for (const [n,batch] of batches.entries()) {
     await page.locator('#collection-select').selectOption(batch.id);
-    for(const mode of ['new','original']) {
-      await page.locator(`#collection-look [data-look=${mode}]`).click();
-      await page.evaluate(()=>document.fonts.ready);
-      assert.deepEqual(await page.locator('#collection-results .name-open').allTextContents(),batch.items.map(i=>i.name));
-      await page.screenshot({path:`docs/v2/screenshots/app-look-${n+1}-${mode}.png`,fullPage:true});
-    }
+    await page.evaluate(()=>document.fonts.ready);
+    assert.deepEqual(await page.locator('#collection-results .name-open').allTextContents(),batch.items.map(i=>i.name));
+    await page.screenshot({path:`docs/v2/screenshots/current-board-${n+1}.png`,fullPage:true});
   }
   await page.locator('#collection-select').selectOption(batches[0].id);
-  await page.locator('#collection-look [data-look=new]').click();
   await page.setViewportSize({width:390,height:844});
-  await page.screenshot({path:'docs/v2/screenshots/app-look-mobile.png'});
-  await writeFile('docs/v2/app-look-review.json',JSON.stringify({renderedAt:new Date().toISOString(),
+  await page.screenshot({path:'docs/v2/screenshots/current-board-mobile.png'});
+  await writeFile('docs/v2/current-board-review.json',JSON.stringify({renderedAt:new Date().toISOString(),
     domainEvidenceCheckedAt:evidence.checkedAt,source:'Fresh live .com batches, re-rendered after final matcher changes. No new domain assertions.',batches},null,2)+'\n');
 } finally {await browser.close();}

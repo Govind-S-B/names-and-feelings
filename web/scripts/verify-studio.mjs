@@ -313,14 +313,14 @@ try {
   await page.locator("#letters").press("Escape");
   await page.locator("#results-count").click();
   assert.equal(await page.locator('[data-cycle]').count(), 0);
-  await page.locator('#results-tools [data-look="original"]').click();
-  assert.equal(await page.locator("#name-dialog").evaluate(el => el.open), false);
-  await page.locator('#results-tools [data-look="new"]').click();
+  assert.equal(await page.locator('[data-look], .look-switch').count(), 0);
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });
-    const controls = await page.locator('#results-tools .look-switch').boundingBox();
-    assert.ok(controls.x >= 0 && controls.x + controls.width <= width);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.ok(await page.locator('#results .identity-card').evaluateAll(cards => cards.every(card => {
+      const frame=card.getBoundingClientRect(), band=card.querySelector('.identity-blocks').getBoundingClientRect();
+      return Math.abs(band.width-frame.width)<1 && Math.abs(band.bottom-frame.bottom)<1 && Math.abs(band.height/frame.height-.27)<.005;
+    })));
   }
   await page.evaluate(() => scrollTo(0, 0));
   await page.locator("#results-count").click();
@@ -402,58 +402,44 @@ try {
   const compareCard = checkedPage.locator("#results .pin").first();
   const appearance = (card) => card.locator(".identity-card").evaluate(el => ({
     font: el.dataset.font,
-    layout: el.dataset.layout,
     casing: el.dataset.casing,
-    wordmark: ["--word-size", "--tracking", "--accent-share"].map(key => el.style.getPropertyValue(key)),
+    wordmark: ["--word-size", "--tracking"].map(key => el.style.getPropertyValue(key)),
     colors: ["--canvas", "--ink", "--accent", "--support"].map(key => el.style.getPropertyValue(key)),
   }));
   const newAppearance = await appearance(compareCard);
-  const namesBefore = await checkedPage.locator('#results .name-open').allTextContents();
   const collectionBefore = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem('bne.studio.v2')).collections[0]);
   await compareCard.locator("[data-save-identity]").click();
   const newSaved = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities[0]);
-  await checkedPage.locator('#results-tools [data-look="original"]').click();
-  const oldAppearance = await appearance(compareCard);
-  assert.notDeepEqual(oldAppearance, newAppearance);
-  assert.deepEqual(await checkedPage.locator('#results .name-open').allTextContents(), namesBefore);
-  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem('bne.studio.v2')).collections[0]), collectionBefore);
-  assert.equal(await compareCard.locator("[data-save-identity]").getAttribute("aria-pressed"), "false");
-  await compareCard.locator("[data-save-identity]").click();
-  await compareCard.locator(".pin-open").click();
-  assert.equal(await checkedPage.locator("#font-pair").inputValue(), oldAppearance.font);
-  assert.equal(await checkedPage.locator("#name-dialog [data-save-identity]").getAttribute("aria-pressed"), "true");
-  await checkedPage.locator("#name-dialog [data-close]").click();
-  const lookSnapshots = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities);
-  assert.equal(lookSnapshots.length, 2);
-  assert.deepEqual(lookSnapshots[1], newSaved);
-  await checkedPage.locator('#results-tools [data-look="new"]').click();
-  assert.deepEqual(await appearance(compareCard), newAppearance);
+  assert.equal(await checkedPage.locator('[data-look], .look-switch').count(),0);
+  await compareCard.locator('.pin-open').click();
+  assert.equal(await checkedPage.locator('#font-pair').inputValue(),newAppearance.font);
+  assert.equal(await checkedPage.locator('#name-dialog [data-save-identity]').getAttribute('aria-pressed'),'true');
+  await checkedPage.locator('#name-dialog [data-close]').click();
+  const currentSnapshots = [newSaved];
   await checkedPage.locator("#load-more").click();
   await checkedPage.waitForFunction(() => document.querySelector("#results").dataset.count === "48" && !document.querySelector("#load-more").hidden);
   assert.deepEqual(await appearance(compareCard), newAppearance);
   await checkedPage.locator('[data-tab="collections"]').click();
   await checkedPage.locator("#collection-select").selectOption("identities");
-  assert.equal(await checkedPage.locator('#collection-look').isVisible(), false);
+  assert.equal(await checkedPage.locator('[data-look], .look-switch').count(),0);
   assert.equal(await checkedPage.locator('[data-cycle]').count(), 0);
-  assert.deepEqual(await appearance(checkedPage.locator('#collection-results .pin').first()), oldAppearance);
-  assert.deepEqual(await appearance(checkedPage.locator('#collection-results .pin').nth(1)), newAppearance);
+  assert.deepEqual(await appearance(checkedPage.locator('#collection-results .pin').first()), newAppearance);
   await checkedPage.reload();
   await checkedPage.locator('[data-tab="collections"]').click();
-  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities), lookSnapshots);
-  // Older collections must use their own brief, even for the same word and
+  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities), currentSnapshots);
+  // Collections must use their own brief, even for the same word and
   // after the user selects a different mood in Explore.
-  const oldSnapshot = lookSnapshots[0];
-  await checkedPage.evaluate(({collection, oldSnapshot}) => {
+  const snapshot = currentSnapshots[0];
+  await checkedPage.evaluate(({collection, snapshot}) => {
     const state = JSON.parse(localStorage.getItem('bne.studio.v2'));
     state.collections = ['calm', 'future'].map(mood => ({...collection, id:`climate-${mood}`,title:mood,
       settings:{...collection.settings,feelingTarget:{[mood]:1}},
-      items:[{name:oldSnapshot.name,phones:oldSnapshot.phones,source:oldSnapshot.readingSource,identity:oldSnapshot}]}));
+      items:[{name:snapshot.name,phones:snapshot.phones,source:snapshot.readingSource,identity:snapshot}]}));
     localStorage.setItem('bne.studio.v2',JSON.stringify(state));
-  },{collection:collectionBefore,oldSnapshot});
+  },{collection:collectionBefore,snapshot});
   await checkedPage.reload();
   await checkedPage.locator('[data-tab="collections"]').click();
   await checkedPage.locator('#collection-select').selectOption('climate-calm');
-  await checkedPage.locator('#collection-look [data-look="new"]').click();
   const calmLook=await appearance(checkedPage.locator('#collection-results .pin').first());
   await checkedPage.locator('#collection-select').selectOption('climate-future');
   const futureLook=await appearance(checkedPage.locator('#collection-results .pin').first());
@@ -464,24 +450,8 @@ try {
   await checkedPage.locator('[data-tab="collections"]').click();
   await checkedPage.locator('#collection-select').selectOption('climate-calm');
   assert.deepEqual(await appearance(checkedPage.locator('#collection-results .pin').first()),calmLook);
-  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities),lookSnapshots);
-  const legacy = {
-    version: 1,
-    saved: { "numi.com": { name: "Numi", domain: "numi.com", addedAt: 1 } },
-  };
-  await checkedPage.locator("#import").setInputFiles({
-    name: "v1.json",
-    mimeType: "application/json",
-    buffer: Buffer.from(JSON.stringify(legacy)),
-  });
-  await checkedPage.waitForFunction(
-    () => document.querySelector("#collection-results").dataset.count === "1" &&
-      document.querySelector("#collection-results .name-open")?.textContent === "Numi",
-  );
-  assert.equal(
-    await checkedPage.locator("#collection-results .name-open").textContent(),
-    "Numi",
-  );
+  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities),currentSnapshots);
+  const beforeInvalidImport=await checkedPage.evaluate(()=>JSON.parse(localStorage.getItem('bne.studio.v2')));
   await checkedPage.locator("#import").setInputFiles({
     name: "invalid.json",
     mimeType: "application/json",
@@ -491,18 +461,15 @@ try {
     await checkedPage.locator("#notice").textContent(),
     /not a valid/,
   );
-  assert.equal(
-    await checkedPage.locator("#collection-results .name-open").textContent(),
-    "Numi",
-  );
+  assert.deepEqual(await checkedPage.evaluate(()=>JSON.parse(localStorage.getItem('bne.studio.v2'))),beforeInvalidImport);
   await checkedContext.close();
   assert.deepEqual(errors, []);
   const result = {
     passed: true,
     identitySnapshotsAndVariants: true,
-    appLevelLookComparison: true,
+    singleRenderer: true,
     browseSwitchersRemoved: true,
-    lookComparisonPreservesSavedSnapshots: true,
+    savedChoicesAndCurrentPresentation: true,
     collectionClimateIndependentOfCurrentControls: true,
     fontPairingAndLoading: true,
     batchSize: 24,
@@ -521,7 +488,6 @@ try {
       registeredHidden: fixture.registered + primaryFixture.registered,
       enabledThroughout: true,
     },
-    legacyImport: true,
     invalidImportPreservesData: true,
     mobileOverflow: false,
     axeViolations: 0,

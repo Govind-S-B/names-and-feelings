@@ -71,7 +71,7 @@ async function collect() {
         attempts.push({name,domain});
         if(domain.status!=='possibly available'||domain.source!=='rdap')continue;
         const p=generatedImpression(name);
-        names.push({id:`N${String(names.length+1).padStart(2,'0')}`,name,settings,domain,descriptor,baseline:baseline.identityForBoard(p,[])});
+        names.push({id:`N${String(names.length+1).padStart(2,'0')}`,name,settings,domain,descriptor,baseline:baseline.identityFor(p)});
         console.log(`${names.length}/24 ${name} ${domain.status}`);
         if(++accepted===2)break;
       }
@@ -79,7 +79,7 @@ async function collect() {
     }
   } finally {await engine.close();store.close();}
   assert.equal(names.length,24);
-  const manifest={version:1,createdAt:new Date().toISOString(),engine:ENGINE_ID,baselineCommit,baselineDesignVersion:names[0].baseline.designVersion,
+  const manifest={version:1,createdAt:new Date().toISOString(),engine:ENGINE_ID,baselineCommit,
     filterEnabled:true,exclusion:{exactTeacherAndReviewedNames:excludedNames.size,earlierReviewedPhones:excludedPhones.length,minPhoneEditDistance:3},names,attempts,lookupStats:engine.stats};
   await writeFile(manifestPath,JSON.stringify({...manifest,sha256:digest(manifest)},null,2)+'\n');
   await writeFile(`${root}/word-descriptors.json`,JSON.stringify(names.map(n=>({id:n.id,...n.descriptor})),null,2)+'\n');

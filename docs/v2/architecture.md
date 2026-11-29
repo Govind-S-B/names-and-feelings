@@ -12,7 +12,7 @@ Reading returns the same qualities. A full reading reused as a target has self-f
 
 ## Complete identity snapshots
 
-`core/identity.ts` combines name, pronunciation, feeling strengths, actual palette tokens, selected font pairing, variation and timestamp. Its id includes name, sounds, font and colors. Hearting saves a copy, so later variation or algorithm changes do not mutate that identity. Different combinations of the same name can be saved independently. Fonts are referenced by a validated, curated pairing id.
+`core/identity.ts` combines name, pronunciation, feeling strengths, actual palette tokens, selected font pairing, variation and timestamp. Its id includes name, sounds, font and colors. Hearting saves the selected name, colors and font. The current renderer rebuilds wordmark presentation when storage or a backup is read; no historical renderer is retained. Different combinations of the same name can be saved independently. Fonts are referenced by a validated, curated pairing id.
 
 The 60-pair library lives in `core/font-library.json`, with structural tags, provisional qualities, descriptions and paired body faces. `scripts/fetch-font-library.py` records official Google Fonts sources, downloads the Latin WOFF2 subsets and their licenses, and emits local CSS. There are 62 distinct families and 69 used family/weight instances.
 
@@ -24,9 +24,9 @@ The per-word color brief includes only salient structural cues. Broad round/calm
 
 `core/visual-reading.ts` retains validation of previously saved/imported review metadata. Those snapshots, their alternatives and their provenance work offline. The app no longer has an AI button, capability probe, model prompt, Claude process runner or inference endpoint. All new identities use the local matcher in development and production.
 
-`core/palette-library.json` contains 32 complete treatments with Coolors source URLs, role colors, profiles and descriptions. `core/palette.ts` assigns readable text without darkening the decorative accent fill. Roles remain canvas, ink, accent, accentText, onAccent, support, onSupport. Contrast checks use actual hex values; imported legacy snapshots must still pass. Palette variation holds the font constant.
+`core/palette-library.json` contains 32 complete treatments with Coolors source URLs, role colors, profiles and descriptions. `core/palette.ts` assigns readable text without darkening the decorative accent fill. Roles remain canvas, ink, accent, accentText, onAccent, support, onSupport. Contrast checks use actual hex values; all stored color choices must still pass. Palette variation holds the font constant.
 
-The board shows one wordmark, two sound qualities, a color strip and a heart. Domain evidence is compact and expanded in details. Font search, color values, contrast and reading evidence remain inspectable. The stylesheet replaces accumulated overrides; fixed card proportions remove the JavaScript masonry measurement loop.
+The board shows one wordmark, a full-width two-color band and a heart. Domain evidence is compact and expanded in details. Font search, color values, contrast and reading evidence remain inspectable. The stylesheet replaces accumulated overrides; fixed card proportions remove the JavaScript masonry measurement loop.
 
 ## Preference seed
 

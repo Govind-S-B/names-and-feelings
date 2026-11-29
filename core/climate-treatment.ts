@@ -7,15 +7,12 @@ import { base, isVowel } from './pronunciation';
 import { PALETTE_LIBRARY, colorCharacter, contrast, type Palette } from './palette';
 import type { TypeTraits } from './word-design';
 
-export const CLIMATE_VERSION = 7;
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const round = (n: number) => Math.round(n * 1000) / 1000;
 export interface Wordmark {
   tracking: number;
   size: number;
   casing: 'natural' | 'upper';
-  layout: 'open' | 'band' | 'panel';
-  accentShare: number;
 }
 // Art direction, not listener-study estimates. The brief supplies the climate;
 // articulation and letter anatomy control the weather inside it.
@@ -89,7 +86,7 @@ export function wordmarkFor(p:Impression, fontId:string, brief:FeelingMix):Wordm
   const capHeight=12+5*c.type.weight+2*w.type.weight;
   const availableWidth=82;
   const size=round(Math.max(1,Math.min(30,capHeight/geometry.cap,availableWidth/(geometry.width+tracking*p.word.length))));
-  return {casing,tracking,size,layout:'band',accentShare:.27};
+  return {casing,tracking,size};
 }
 export function climateTreatment(p:Impression, brief:FeelingMix, variant=0, fontOverride?:string) {
   const w=wordWeather(p), c=climate(brief);

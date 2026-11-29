@@ -1,4 +1,12 @@
-# Verification · 2026-11-28
+# Verification
+
+The current app has one rendering path. The latest browser report checks the absence of the appearance switch, current rendering of saved choices, mobile color-band geometry, save/reload/import, and offline editing. Historical review notes below describe the earlier iterations, not retained compatibility requirements.
+
+## Current renderer cleanup · 2026-11-29
+
+All **183 Node tests passed**, along with TypeScript checking, the production build, browser workflows and offline checks. Desktop and mobile screenshots show the single full-width color-band layout. Browser checks reported no page errors, horizontal overflow or axe violations. Saved choices retain their names, fonts and palettes while using current presentation; malformed imports leave the library intact.
+
+## Earlier verification · 2026-11-28
 
 - Full Node suite: **176 tests passed**. Includes inherited generator parity, deterministic pagination, pronunciation, cache identity, provider validation and resume contracts.
 - v2 tests: **21 passed**, including reading/target consistency, every requested quality, neutral/unsupported LEX-ICON evidence, exact identity backup, separate variants, rejected invalid fonts/colors, expanded font assets, long-reference feedback, explicit negative overrides, word-specific structure and board-order invariance, light/dark direction, firm-cluster sound cues, and refresh of older taste vectors.

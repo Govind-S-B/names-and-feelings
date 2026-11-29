@@ -1,7 +1,6 @@
 import { type FeelingMix, type Impression } from "./feelings";
 import { base, isVowel } from "./pronunciation";
 
-export const DESIGN_VERSION = 3;
 export const TYPE_TRAITS = ["edge", "weight", "flow", "bounce", "flourish", "openness"] as const;
 export type TypeTraits = Record<(typeof TYPE_TRAITS)[number], number>;
 export interface WordDesign {

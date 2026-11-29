@@ -1,12 +1,11 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
-import { FONT_PAIRS } from '../../core/identity.ts';
-import { CLIMATE_VERSION } from '../../core/climate-treatment.ts';
+import { FONT_PAIRS, readIdentity } from '../../core/identity.ts';
 const base=process.env.BASE_URL || 'http://127.0.0.1:5188/';
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
 const evidence=JSON.parse(await readFile('docs/v2/word-design-review.json','utf8'));
-const batch=structuredClone(evidence.batches[0]), saved=structuredClone(batch.items[0].identity);
+const batch=structuredClone(evidence.batches[0]), saved=readIdentity(batch.items[0].identity);
 const initial={version:2,collections:[batch],savedIdentities:[saved],feedback:{},interpretations:{}};
 const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block'});
 await context.addInitScript(s=>{if(!localStorage.getItem('bne.studio.v2'))localStorage.setItem('bne.studio.v2',JSON.stringify(s));},initial);
@@ -22,12 +21,11 @@ try {
  await context.setOffline(true);
  await page.locator('[data-tab=collections]').click();
  await page.locator('#collection-select').selectOption(batch.id);
- await page.locator('#collection-look [data-look=new]').click();
  assert.equal(await page.locator('[data-cycle]').count(),0);
  await page.locator('#collection-results .pin').first().locator('[data-save-identity]').click();
  const afterCycle=await page.evaluate(()=>JSON.parse(localStorage.getItem('bne.studio.v2')));
  assert.deepEqual(afterCycle.savedIdentities.find(i=>i.id===saved.id),saved);
- assert.ok(afterCycle.savedIdentities.some(i=>i.id!==saved.id && i.name===saved.name && i.designVersion===CLIMATE_VERSION));
+ assert.ok(afterCycle.savedIdentities.some(i=>i.id!==saved.id && i.name===saved.name));
  await page.locator('[data-tab=read]').click();
  await page.locator('#read-form details').evaluate(e=>e.open=true);
  await page.locator('#reading-mode').selectOption('phones');
@@ -55,6 +53,6 @@ try {
  await page.reload();
  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bne.studio.v2')).savedIdentities),stored);
  assert.deepEqual(apiRequests,[]);assert.deepEqual(externalRequests,[]);assert.deepEqual(errors,[]);
- await writeFile('docs/v2/offline-verification.json',JSON.stringify({checkedAt:new Date().toISOString(),passed:true,filterEnabled:true,networkDisabledDuringReadingAndEditing:true,legacySnapshotsPreserved:true,detailControlsAndGlobalComparison:true,apiRequests,externalRequests,errors},null,2)+'\n');
- console.log('Offline word reading, independent choices, legacy snapshots and persistence passed.');
+ await writeFile('docs/v2/offline-verification.json',JSON.stringify({checkedAt:new Date().toISOString(),passed:true,filterEnabled:true,networkDisabledDuringReadingAndEditing:true,savedChoicesUseCurrentLayout:true,detailControls:true,apiRequests,externalRequests,errors},null,2)+'\n');
+ console.log('Offline word reading, independent choices, current saved choices and persistence passed.');
 } finally {await browser.close();}

@@ -3,9 +3,7 @@ import {
   fontLabel,
   fontRecommendations,
   identityFor,
-  previousIdentityFor,
   identityId,
-  identityForBoard,
   cycleIdentity,
   identityFeedback,
   identityTaste,
@@ -24,8 +22,7 @@ import {
   type FeelingMix,
   type Impression,
 } from "../../core/feelings";
-import { CLIMATE_VERSION, wordmarkFor, type Wordmark } from "../../core/climate-treatment";
-import { wordDesign } from "../../core/word-design";
+import { wordmarkFor } from "../../core/climate-treatment";
 import { paletteChecks, type Palette } from "../../core/palette";
 import { feedbackFor, tasteKey, learnTaste } from "../../core/taste";
 import { readWord } from "../../core/reading";
@@ -37,12 +34,13 @@ import { WORD_NOTES } from "../../core/word-notes";
 import {
   emptyState,
   validState,
+  readState,
   collectionFromText,
   type StudioState,
   type Collection,
   type Entry,
 } from "./studio-state";
-import { validSaved, nameFrom } from "./name-row";
+import { nameFrom } from "./name-row";
 import type { DomainRow } from "../../lookup/store";
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string) =>
@@ -66,9 +64,7 @@ function notice(message: string) {
 try {
   const raw = localStorage.getItem(STORE);
   if (raw) {
-    const data = JSON.parse(raw);
-    if (!validState(data)) throw new Error("invalid");
-    state = data;
+    state = readState(JSON.parse(raw));
   }
 } catch {
   storageReadable = false;
@@ -118,8 +114,7 @@ let detailMix: FeelingMix = {},
 let detailIdentity: Identity | undefined, detailFontId: string | undefined;
 let detailCardScope: string | undefined;
 const profiles = new Map<string, Impression>();
-let look: "new" | "original" = "new";
-const lookCache = new Map<string, Identity>();
+const identityCache = new Map<string, Identity>();
 const savedIdentities = () => (state.savedIdentities ??= []);
 function effectiveFeedback() {
   return identityFeedback(
@@ -166,7 +161,7 @@ function generatedEntry(name: string, domain?: DomainRow): Entry {
       phones: p.phones,
       source: p.source,
       domain,
-      identity: identityForBoard(p, [], activeCollection?.settings?.feelingTarget),
+      identity: identityFor(p, 0, p.feelings, undefined, activeCollection?.settings?.feelingTarget),
     };
   profiles.set(key(entry), p);
   return entry;
@@ -234,16 +229,10 @@ function renderMix() {
     );
   renderTarget();
 }
-function paletteCard(
-  title: string,
-  p: Palette,
-  tagline: string,
-  cls = "",
-  fontId = "curious",
-  wordmark?: Wordmark,
-) {
-  const font = FONT_PAIRS.find((f) => f.id === fontId)!;
-  return `<div class="identity-card ${cls} ${title.length > 14 ? "long-name" : ""}" data-layout="${wordmark?.layout ?? "legacy"}" data-casing="${wordmark?.casing ?? "natural"}" data-font="${font.id}" data-style="${font.tags[0]}" style="${wordmark ? `--word-size:${wordmark.size}cqw;--tracking:${wordmark.tracking}em;--accent-share:${wordmark.accentShare * 100}%;` : ""}--display-font:'${font.display}';--body-font:'${font.body}';--display-weight:${font.weight};--word-scale:${Math.max(0.35, Math.min(1, 7 / title.length))};--canvas:${p.canvas};--ink:${p.ink};--accent:${p.accent};--accent-text:${p.accentText};--on-accent:${p.onAccent};--support:${p.support};--on-support:${p.onSupport}"><div class="identity-copy"><strong class="name-open">${h(title)}</strong>${wordmark ? "" : `<span class="identity-caption">${h(tagline)}</span>`}</div><div class="identity-blocks" aria-hidden="true"><span class="accent-block"></span><span class="support-block"></span><span class="ink-block"></span></div></div>`;
+function paletteCard(identity: Identity, cls = "") {
+  const {name, palette: p, fontId, wordmark} = identity;
+  const font = FONT_PAIRS.find(f => f.id === fontId)!;
+  return `<div class="identity-card ${cls} ${name.length > 14 ? "long-name" : ""}" data-casing="${wordmark.casing}" data-font="${font.id}" style="--word-size:${wordmark.size}cqw;--tracking:${wordmark.tracking}em;--display-font:'${font.display}';--display-weight:${font.weight};--canvas:${p.canvas};--ink:${p.ink};--accent:${p.accent};--accent-text:${p.accentText};--on-accent:${p.onAccent};--support:${p.support};--on-support:${p.onSupport}"><div class="identity-copy"><strong class="name-open">${h(name)}</strong></div><div class="identity-blocks" aria-hidden="true"><span class="accent-block"></span><span class="support-block"></span></div></div>`;
 }
 function renderTarget() {
   $("#target-preview").innerHTML = `<div class="empty-board"><span aria-hidden="true">↗</span><p>Choose a few feelings. Explore names.</p></div>`;
@@ -291,37 +280,23 @@ function entryIdentity(entry: Entry, p?: Impression, brief?: FeelingMix) {
   return (entry.identity = identityFor(p, 0, own?.feelings ?? p.feelings, undefined, brief));
 }
 function cardIdentity(entry: Entry, scope: string) {
+  if (scope === "identities") return entry.identity;
+  const p = getProfile(entry);
+  if (!p) return undefined;
   const collection = scope === "results" ? activeCollection : state.collections.find(c => c.id === scope);
-  const p = getProfile(entry), snapshot = entryIdentity(entry, p, collection?.settings?.feelingTarget);
-  if (!p || scope === "identities") return snapshot;
-  if (look === "original" && snapshot && snapshot.designVersion !== CLIMATE_VERSION) return snapshot;
-  if (look === "new" && snapshot?.designVersion === CLIMATE_VERSION) return snapshot;
-  const brief = collection?.settings?.feelingTarget ?? snapshot?.brief;
-  const cacheKey = `${look}|${key(entry)}|${JSON.stringify(brief)}`;
-  if (!lookCache.has(cacheKey)) lookCache.set(cacheKey, look === "new" ? identityFor(p, 0, p.feelings, undefined, brief) : previousIdentityFor(p));
-  return lookCache.get(cacheKey);
+  const brief = collection?.settings?.feelingTarget ?? entry.identity?.brief;
+  const feelings = state.interpretations[tasteKey(p.word,p.phones)]?.feelings ?? p.feelings;
+  const cacheKey = `${key(entry)}|${JSON.stringify(brief)}|${JSON.stringify(feelings)}`;
+  if (!identityCache.has(cacheKey)) identityCache.set(cacheKey, identityFor(p,0,feelings,undefined,brief));
+  return identityCache.get(cacheKey);
 }
-function updateLookControls() {
-  document.querySelectorAll<HTMLButtonElement>("[data-look]").forEach(button =>
-    button.setAttribute("aria-pressed", String(button.dataset.look === look)));
-  $("#collection-look").hidden = selectedCollection === "identities";
-}
-document.querySelectorAll<HTMLButtonElement>("[data-look]").forEach(button => {
-  button.onclick = () => {
-    look = button.dataset.look as typeof look;
-    renderResults(); renderCollections(); updateLookControls();
-    $("#variant-status").textContent = `${look === "new" ? "New" : "Original"} look. Same names and order. Saved identities are unchanged.`;
-  };
-});
 function card(entry: Entry, ranked = false, scope = "results") {
   const p = getProfile(entry),
     identity = cardIdentity(entry, scope);
   const domain = nameFrom(entry.name).domain,
     result = entry.domain,
     saved = !!identity && savedIdentities().some((i) => i.id === identity.id);
-  const feelings = identity?.reading ? identity.reading.qualities.slice(0, 2).join(" · ") :
-    p ? strongest(p.feelings, 2).map(([f]) => cap(f)).join(" · ") : "";
-  return `<article class="name-card pin" data-name="${h(entry.name)}" data-identity="${h(entry.identity?.id ?? "")}" data-preview-scope="${h(scope)}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)} identity">${identity ? paletteCard(entry.name, identity.palette, feelings, "pin-preview", identity.fontId, identity.wordmark) : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button><button class="save-identity" data-save-identity aria-pressed="${saved}" aria-label="${saved ? "Unsave" : "Save"} ${h(entry.name)} identity" title="${saved ? "Saved" : "Save identity"}">${saved ? "♥" : "♡"}</button></div><div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span><span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "not checked")}</span>${ranked && p ? `<p class="rank-reason">${h(tasteModel.reason(p))}</p>` : ""}</div></article>`;
+  return `<article class="name-card pin" data-name="${h(entry.name)}" data-identity="${h(entry.identity?.id ?? "")}" data-preview-scope="${h(scope)}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)} identity">${identity ? paletteCard(identity, "pin-preview") : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button><button class="save-identity" data-save-identity aria-pressed="${saved}" aria-label="${saved ? "Unsave" : "Save"} ${h(entry.name)} identity" title="${saved ? "Saved" : "Save identity"}">${saved ? "♥" : "♡"}</button></div><div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span><span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "not checked")}</span>${ranked && p ? `<p class="rank-reason">${h(tasteModel.reason(p))}</p>` : ""}</div></article>`;
 }
 function renderResults() {
   document.body.classList.toggle("has-results", !!activeCollection);
@@ -539,7 +514,6 @@ function collectionItems() {
 }
 function renderCollections() {
   updateLibrary();
-  updateLookControls();
   $("#collection-select").innerHTML =
     `<option value="identities">Saved identities</option><option value="likes">Liked names</option>${state.collections.map((c) => `<option value="${h(c.id)}">${h(c.title)} · ${c.items.length} names · ${h(new Date(c.createdAt).toLocaleDateString())}</option>`).join("")}`;
   if (
@@ -974,20 +948,19 @@ function fontOptions(selected: string, query = "") {
 function renderPalette(preserve = false) {
   if (!detailProfile || !detailHost) return;
   if (!preserve || !detailIdentity)
-    detailIdentity = (look === "new" ? identityFor : previousIdentityFor)(
+    detailIdentity = identityFor(
       detailProfile,
       detailVariant,
       detailMix,
       detailFontId,
       preserve ? detailIdentity?.brief : detailMix,
     );
-  const design = wordDesign(detailProfile, detailMix);
   const p = detailIdentity.palette,
     font = FONT_PAIRS.find((f) => f.id === detailIdentity!.fontId)!,
     checks = paletteChecks(p),
     target = detailHost.querySelector("#detail-palette")!,
     saved = savedIdentities().some((i) => i.id === detailIdentity!.id);
-  target.innerHTML = `${paletteCard(detailProfile.word, p, detailIdentity.reading?.qualities.slice(0, 2).join(" · ") ?? design.labels.join(" · "), "", font.id, detailIdentity.wordmark)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved ? "♥ Saved identity" : "♡ Save identity"}</button><button class="quiet" id="export-identity">Export identity</button></div><div class="identity-controls"><button class="secondary" id="another-palette">Next palette ↻</button><label>${FONT_PAIRS.length} free font pairings<input type="search" id="font-search" placeholder="Search serif, mono, playful, Sora…"></label><label>Font pairing<select id="font-pair">${fontOptions(font.id)}</select></label></div><details class="design-notes"><summary>Why this pairing?</summary>${detailIdentity.reading ? `<p>${h(detailIdentity.reading.summary)}</p><p class="muted">${h(detailIdentity.reading.caveat)}</p><p class="tiny">AI interpretation · ${h(detailIdentity.reading.model)} · not a listener study.</p>` : ""}<p class="font-explanation">${detailIdentity.designVersion === CLIMATE_VERSION ? "The selected moods set the visual climate. This name’s sounds, rhythm and letter shapes guide its color balance, font and wordmark within that climate." : design.cues.map(h).join(" ")}</p>${detailIdentity.designVersion !== CLIMATE_VERSION && design.association ? `<p class="font-explanation">${h(design.association)}</p>` : ""}<p class="tiny">An editorial starting point, not a measured color association. The same name can have a different direction in a different mood. Its treatment stays stable within that mood.</p><p class="font-tags">${font.tags.map((tag) => `<span>${h(tag)}</span>`).join("")}</p><p class="font-explanation">${h(font.character)}</p><p class="tiny">Display: ${h(font.display === "Funnel" ? "Funnel Display" : font.display)} · Body: ${h(font.body)}. Self-hosted, open-license fonts. Pairings are design judgments.</p><p class="muted">${h(p.note)}</p></details><details class="token-details"><summary>Color values</summary><div class="color-tokens">${(["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"] as const).map((role) => `<div><i style="background:${p[role]}" aria-hidden="true"></i><span>${role.replace(/([A-Z])/g, " $1").toLowerCase()}<code>${p[role]}</code></span></div>`).join("")}</div></details><details class="contrast-report"><summary>Readability · ${checks.filter((c) => c.pass).length}/${checks.length} pairs pass</summary><table><caption class="sr-only">Contrast for the roles used in this preview</caption><thead><tr><th>Used pair</th><th>Ratio</th><th>Result</th></tr></thead><tbody>${checks.map((c) => `<tr><td>${c.label}</td><td>${c.ratio.toFixed(2)}:1</td><td>${c.pass ? "Pass" : "Fail"} ≥ ${c.minimum}:1</td></tr>`).join("")}</tbody></table><p class="tiny">Text pairs need 4.5:1; control boundaries need 3:1. Decorative swatches are not text backgrounds.</p></details>`;
+  target.innerHTML = `${paletteCard(detailIdentity)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved ? "♥ Saved identity" : "♡ Save identity"}</button><button class="quiet" id="export-identity">Export identity</button></div><div class="identity-controls"><button class="secondary" id="another-palette">Next palette ↻</button><label>${FONT_PAIRS.length} free font pairings<input type="search" id="font-search" placeholder="Search serif, mono, playful, Sora…"></label><label>Font pairing<select id="font-pair">${fontOptions(font.id)}</select></label></div><details class="design-notes"><summary>Why this pairing?</summary>${detailIdentity.reading ? `<p>${h(detailIdentity.reading.summary)}</p><p class="muted">${h(detailIdentity.reading.caveat)}</p><p class="tiny">AI interpretation · ${h(detailIdentity.reading.model)} · not a listener study.</p>` : ""}<p class="font-explanation">The selected moods set the visual climate. This name’s sounds, rhythm and letter shapes guide its color balance, font and wordmark within that climate.</p><p class="tiny">An editorial starting point, not a measured color association. The same name can have a different direction in a different mood. Its treatment stays stable within that mood.</p><p class="font-tags">${font.tags.map((tag) => `<span>${h(tag)}</span>`).join("")}</p><p class="font-explanation">${h(font.character)}</p><p class="tiny">Display: ${h(font.display === "Funnel" ? "Funnel Display" : font.display)} · Body: ${h(font.body)}. Self-hosted, open-license fonts. Pairings are design judgments.</p><p class="muted">${h(p.note)}</p></details><details class="token-details"><summary>Color values</summary><div class="color-tokens">${(["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"] as const).map((role) => `<div><i style="background:${p[role]}" aria-hidden="true"></i><span>${role.replace(/([A-Z])/g, " $1").toLowerCase()}<code>${p[role]}</code></span></div>`).join("")}</div></details><details class="contrast-report"><summary>Readability · ${checks.filter((c) => c.pass).length}/${checks.length} pairs pass</summary><table><caption class="sr-only">Contrast for the roles used in this preview</caption><thead><tr><th>Used pair</th><th>Ratio</th><th>Result</th></tr></thead><tbody>${checks.map((c) => `<tr><td>${c.label}</td><td>${c.ratio.toFixed(2)}:1</td><td>${c.pass ? "Pass" : "Fail"} ≥ ${c.minimum}:1</td></tr>`).join("")}</tbody></table><p class="tiny">Text pairs need 4.5:1; control boundaries need 3:1. Decorative swatches are not text backgrounds.</p></details>`;
   detailHost.querySelector<HTMLInputElement>("#font-search")!.oninput = (
     event,
   ) => {
@@ -1004,7 +977,7 @@ function renderPalette(preserve = false) {
     detailFontId =
       detailHost!.querySelector<HTMLSelectElement>("#font-pair")!.value;
     detailIdentity = { ...detailIdentity!, fontId: detailFontId, createdAt: Date.now() };
-    if (detailIdentity.brief && detailIdentity.wordmark) detailIdentity.wordmark = wordmarkFor(detailProfile!, detailFontId!, detailIdentity.brief);
+    detailIdentity.wordmark = wordmarkFor(detailProfile!, detailFontId!, detailIdentity.brief);
     detailIdentity.id = identityId(detailIdentity);
     renderPalette(true);
   };
@@ -1030,86 +1003,63 @@ $("#import").onchange = async (event) => {
     if (file.size > 10000000)
       throw new Error("Use a backup smaller than 10 MB.");
     const raw = await file.text(),
-      data = /\.(csv|txt)$/i.test(file.name)
+      data = readState(/\.(csv|txt)$/i.test(file.name)
         ? {
             ...emptyState(),
             collections: [
               collectionFromText(raw, file.name.replace(/\.[^.]+$/, "")),
             ],
           }
-        : JSON.parse(raw);
-    if (data.version === 1 && validSaved(data.saved)) {
-      const c: Collection = {
-        id: crypto.randomUUID(),
-        title: "Imported v1 shortlist",
-        createdAt: Date.now(),
-        items: Object.values(data.saved as Record<string, any>).map((v) => ({
-          name: v.name,
-          phones: v.reading?.phones,
-          source: v.reading?.source,
-        })),
-        page: 0,
-        checked: false,
-      };
-      const merged = { ...state, collections: [c, ...state.collections] };
-      if (!validState(merged))
-        throw new Error("The combined library exceeds supported limits.");
-      state = merged;
-      selectedCollection = c.id;
-    } else if (validState(data)) {
-      const byId = new Map(state.collections.map((c) => [c.id, c]));
-      for (const c of data.collections) {
-        const own = byId.get(c.id);
-        if (!own) byId.set(c.id, c);
-        else if (
-          JSON.stringify(own.settings) !== JSON.stringify(c.settings) ||
-          own.count !== c.count ||
-          own.checked !== c.checked
-        ) {
-          const id = crypto.randomUUID();
-          byId.set(id, {
-            ...c,
-            id,
-            title: (c.title + " (imported)").slice(0, 120),
-          });
-        } else {
-          const items = new Map(
-            own.items.map((e) => [e.name.toLowerCase(), e]),
-          );
-          for (const e of c.items)
-            if (!items.has(e.name.toLowerCase()))
-              items.set(e.name.toLowerCase(), e);
-          byId.set(c.id, {
-            ...own,
-            items: [...items.values()],
-            page: Math.max(own.page, c.page),
-          });
-        }
+        : JSON.parse(raw));
+    const byId = new Map(state.collections.map((c) => [c.id, c]));
+    for (const c of data.collections) {
+      const own = byId.get(c.id);
+      if (!own) byId.set(c.id, c);
+      else if (
+        JSON.stringify(own.settings) !== JSON.stringify(c.settings) ||
+        own.count !== c.count ||
+        own.checked !== c.checked
+      ) {
+        const id = crypto.randomUUID();
+        byId.set(id, {
+          ...c,
+          id,
+          title: (c.title + " (imported)").slice(0, 120),
+        });
+      } else {
+        const items = new Map(
+          own.items.map((e) => [e.name.toLowerCase(), e]),
+        );
+        for (const e of c.items)
+          if (!items.has(e.name.toLowerCase()))
+            items.set(e.name.toLowerCase(), e);
+        byId.set(c.id, {
+          ...own,
+          items: [...items.values()],
+          page: Math.max(own.page, c.page),
+        });
       }
-      const feedback = { ...state.feedback };
-      for (const [id, f] of Object.entries(data.feedback))
-        if (!feedback[id] || f.at > feedback[id].at) feedback[id] = f;
-      const merged = {
-        ...state,
-        collections: [...byId.values()],
-        feedback,
-        interpretations: { ...data.interpretations, ...state.interpretations },
-        savedIdentities: [
-          ...new Map(
-            [...savedIdentities(), ...(data.savedIdentities ?? [])].map((i) => [
-              i.id,
-              i,
-            ]),
-          ).values(),
-        ],
-      };
-      if (!validState(merged))
-        throw new Error("The combined library exceeds supported limits.");
-      state = merged;
-    } else
-      throw new Error(
-        "This is not a valid v1 shortlist or v2 backup. Nothing was imported.",
-      );
+    }
+    const feedback = { ...state.feedback };
+    for (const [id, f] of Object.entries(data.feedback))
+      if (!feedback[id] || f.at > feedback[id].at) feedback[id] = f;
+    const merged = {
+      ...state,
+      collections: [...byId.values()],
+      feedback,
+      interpretations: { ...data.interpretations, ...state.interpretations },
+      savedIdentities: [
+        ...new Map(
+          [...savedIdentities(), ...(data.savedIdentities ?? [])].map((i) => [
+            i.id,
+            i,
+          ]),
+        ).values(),
+      ],
+    };
+    if (!validState(merged))
+      throw new Error("The combined library exceeds supported limits.");
+    state = merged;
     if (activeCollection)
       activeCollection = state.collections.find(
         (c) => c.id === activeCollection!.id,

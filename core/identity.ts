@@ -6,13 +6,12 @@ import {
   type FeelingMix,
   type Impression,
 } from "./feelings";
-import { wordDesign, typeFit, DESIGN_VERSION, type TypeTraits, type WordDesign } from "./word-design";
+import { wordDesign, typeFit, type TypeTraits, type WordDesign } from "./word-design";
 import { visualFit } from "./visual-fit";
-import { treatmentFor, treatmentPalette, TREATMENT_VERSION } from "./identity-treatment";
-import { climateTreatment, CLIMATE_VERSION, wordmarkFor, type Wordmark } from "./climate-treatment";
+import { climateTreatment, normalizedBrief, wordmarkFor, type Wordmark } from "./climate-treatment";
 import fontLibrary from "./font-library.json";
 import { validVisualReading, type VisualReading } from "./visual-reading";
-import { paletteFor, paletteChecks, paletteRecommendations, PALETTE_LIBRARY, paletteFromLibrary, type Palette } from "./palette";
+import { paletteChecks, paletteRecommendations, PALETTE_LIBRARY, paletteFromLibrary, type Palette } from "./palette";
 import { validatePhones } from "./pronunciation";
 import { feedbackFor, learnTaste, tasteKey, type FeedbackMap } from "./taste";
 
@@ -44,10 +43,9 @@ export function fontRecommendations(feelings: FeelingMix, p?: Impression): FontP
 export interface Identity {
   id: string;
   version: 1;
-  designVersion?: number;
   reading?: VisualReading;
-  brief?: FeelingMix;
-  wordmark?: Wordmark;
+  brief: FeelingMix;
+  wordmark: Wordmark;
   name: string;
   phones: string[];
   readingSource: string;
@@ -58,68 +56,37 @@ export interface Identity {
   createdAt: number;
 }
 export function identityId(identity: Omit<Identity, "id" | "createdAt">) {
-  return `${identity.name.toLowerCase()}|${identity.phones.join(" ")}|${identity.fontId}|${["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"].map((k) => identity.palette[k as keyof Palette]).join("")}${identity.wordmark ? `|${identity.wordmark.casing},${identity.wordmark.layout},${identity.wordmark.size},${identity.wordmark.tracking},${identity.wordmark.accentShare}` : ""}`;
-}
-export function originalIdentityFor(
-  p: Impression,
-  variant = 0,
-  feelings: FeelingMix = p.feelings,
-  fontId?: string,
-): Identity {
-  const design = wordDesign(p, feelings),
-    ranked = fontRecommendations(feelings, p),
-    font = fontId
-      ? FONT_PAIRS.find((f) => f.id === fontId)
-      : ranked[0];
-  if (!font) throw new Error("Choose a supported font pairing.");
-  const value = {
-    version: 1 as const,
-    designVersion: DESIGN_VERSION,
-    name: p.word,
-    phones: [...p.phones],
-    readingSource: p.source,
-    feelings: { ...feelings },
-    palette: paletteFor(feelings, variant, design),
-    fontId: font.id,
-    variant,
-  };
-  return { ...value, id: identityId(value), createdAt: Date.now() };
-}
-export function previousIdentityFor(p: Impression, variant = 0, feelings: FeelingMix = p.feelings, fontId?: string): Identity {
-  validateMix(feelings);
-  // Deliberate interpretation edits retain the existing detail editor behavior.
-  if (Object.entries(feelings).some(([key, value]) => value !== p.feelings[key as keyof FeelingMix]))
-    return originalIdentityFor(p, variant, feelings, fontId);
-  if (!Number.isSafeInteger(variant) || variant < 0) throw new Error("Invalid palette variation.");
-  const example = treatmentFor(p);
-  const font = FONT_PAIRS.find(f => f.id === (fontId ?? example.fontId));
-  if (!font) throw new Error("Choose a supported font pairing.");
-  const palette = variant ? paletteFor(feelings, variant - 1, wordDesign(p, feelings)) :
-    treatmentPalette(example, FEELINGS.filter(f => (feelings[f] ?? 0) > .5).slice(0, 3));
-  palette.variant = variant;
-  const value = { version: 1 as const, designVersion: TREATMENT_VERSION, name: p.word,
-    phones: [...p.phones], readingSource: p.source, feelings: { ...feelings },
-    palette, fontId: font.id, variant };
-  return { ...value, id: identityId(value), createdAt: Date.now() };
+  return `${identity.name.toLowerCase()}|${identity.phones.join(" ")}|${identity.fontId}|${["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"].map((k) => identity.palette[k as keyof Palette]).join("")}|${identity.wordmark.casing},${identity.wordmark.size},${identity.wordmark.tracking}`;
 }
 export function identityFor(p: Impression, variant = 0, feelings: FeelingMix = p.feelings, fontId?: string, brief?: FeelingMix): Identity {
   validateMix(feelings);
   if (!Number.isSafeInteger(variant) || variant < 0) throw new Error("Invalid palette variation.");
   const treatment = climateTreatment(p, brief ?? Object.fromEntries(strongest(feelings, 2)), variant, fontId);
-  const value = { version: 1 as const, designVersion: CLIMATE_VERSION, name: p.word, phones: [...p.phones],
+  const value = { version: 1 as const, name: p.word, phones: [...p.phones],
     readingSource: p.source, feelings: {...feelings}, ...treatment, variant };
   return {...value, id:identityId(value), createdAt:Date.now()};
+}
+// Stored choices are data; presentation is always rebuilt by the current renderer.
+export function readIdentity(value: unknown): Identity {
+  const i = value as Identity;
+  const p = impression(i.name, {phones:i.phones,source:i.readingSource});
+  const brief = normalizedBrief(i.brief ?? Object.fromEntries(strongest(i.feelings,2)));
+  const current = {version:i.version,name:i.name,phones:[...i.phones],readingSource:i.readingSource,
+    feelings:{...i.feelings},brief,fontId:i.fontId,palette:structuredClone(i.palette),variant:i.variant,
+    createdAt:i.createdAt,...(i.reading ? {reading:structuredClone(i.reading)} : {}),wordmark:wordmarkFor(p,i.fontId,brief)};
+  const identity = {...current,id:identityId(current)};
+  if (!validIdentity(identity)) throw new Error("Invalid identity.");
+  return identity;
 }
 export function identityWithReading(identity: Identity, reading: VisualReading): Identity {
   if (!validVisualReading(reading) || reading.word !== identity.name || reading.phones.join(" ") !== identity.phones.join(" "))
     throw new Error("The word reading does not match this identity.");
-  const next = { ...structuredClone(identity), reading: structuredClone(reading), designVersion: DESIGN_VERSION,
+  const next = { ...structuredClone(identity), reading: structuredClone(reading),
     fontId: reading.fonts[0], variant: 0,
     palette: paletteFromLibrary(PALETTE_LIBRARY.find(p => p.name === reading.palettes[0])!, identity.feelings),
     createdAt: Date.now() };
-  if (next.wordmark && next.brief) next.wordmark = wordmarkFor(
+  next.wordmark = wordmarkFor(
     impression(next.name, {phones:next.phones,source:next.readingSource}), next.fontId, next.brief);
-  if (next.wordmark) next.designVersion = CLIMATE_VERSION;
   next.id = identityId(next);
   return next;
 }
@@ -141,15 +108,10 @@ export function cycleIdentity(identity: Identity, part: "font" | "palette"): Ide
     next.variant = (index + 1) % palettes.length;
     next.palette = paletteFromLibrary(palettes[next.variant], identity.feelings, next.variant);
   }
-  if (next.wordmark && next.brief) next.wordmark = wordmarkFor(p, next.fontId, next.brief);
-  next.designVersion = next.wordmark ? CLIMATE_VERSION : DESIGN_VERSION;
+  next.wordmark = wordmarkFor(p, next.fontId, next.brief);
   next.id = identityId(next);
   next.createdAt = Date.now();
   return next;
-}
-// The word and its mood brief determine the identity; seed, neighbours and order do not.
-export function identityForBoard(p: Impression, _previous: Identity[], brief?: FeelingMix): Identity {
-  return identityFor(p, 0, p.feelings, undefined, brief);
 }
 export function validIdentity(value: unknown): value is Identity {
   try {
@@ -157,7 +119,6 @@ export function validIdentity(value: unknown): value is Identity {
     if (
       !i ||
       i.version !== 1 ||
-      (i.designVersion !== undefined && (!Number.isSafeInteger(i.designVersion) || i.designVersion < 1)) ||
       typeof i.name !== "string" ||
       !i.name.trim() ||
       i.name.length > 80 ||
@@ -173,13 +134,12 @@ export function validIdentity(value: unknown): value is Identity {
       return false;
     validatePhones(i.phones);
     validateMix(i.feelings);
-    if (i.brief !== undefined) validateMix(i.brief);
-    if (i.wordmark !== undefined) {
+    validateMix(i.brief);
+    {
       const w = i.wordmark;
-      if (!w || !i.brief || !["natural", "upper"].includes(w.casing) || !["open", "band", "panel"].includes(w.layout) ||
+      if (!w || Object.keys(w).some(k=>!["casing","size","tracking"].includes(k)) || !["natural", "upper"].includes(w.casing) ||
         !Number.isFinite(w.size) || w.size < 1 || w.size > 30 ||
-        !Number.isFinite(w.tracking) || w.tracking < -.06 || w.tracking > .08 ||
-        !Number.isFinite(w.accentShare) || w.accentShare < .1 || w.accentShare > .5) return false;
+        !Number.isFinite(w.tracking) || w.tracking < -.06 || w.tracking > .08) return false;
     }
     if (
       !i.palette ||

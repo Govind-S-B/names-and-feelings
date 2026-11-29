@@ -3,7 +3,7 @@
 import { chromium } from 'playwright';
 import { readFile, writeFile } from 'node:fs/promises';
 import { impression } from '../../core/feelings.ts';
-import { identityForBoard, identityWithReading } from '../../core/identity.ts';
+import { identityFor, identityWithReading } from '../../core/identity.ts';
 import { emptyState } from '../src/studio-state.ts';
 const evidence = JSON.parse(await readFile(process.env.REVIEW_INPUT || 'docs/v2/live-verification.json','utf8'));
 const readings = process.env.REVIEW_READINGS ? JSON.parse(await readFile(process.env.REVIEW_READINGS, 'utf8')).readings : [];
@@ -11,13 +11,11 @@ const output = process.env.REVIEW_OUTPUT || 'design-review';
 const imagePrefix = process.env.REVIEW_IMAGE_PREFIX || 'review';
 const state = emptyState();
 for (const batch of evidence.batches) {
-  const previous = [];
   const items = batch.items.filter(e => !readings.length || readings.some(r => r.word === e.name)).map(entry => {
     const p = impression(entry.name, {phones:entry.phones,source:entry.source});
-    const local = identityForBoard(p, previous);
+    const local = identityFor(p,0,p.feelings,undefined,batch.settings?.feelingTarget);
     const reading = readings.find(r => r.word === entry.name);
     const identity = reading ? identityWithReading(local, reading) : local;
-    previous.push(identity);
     return {...entry, identity};
   });
   state.collections.push({...batch, items});
@@ -30,8 +28,7 @@ try {
   await page.goto(process.env.BASE_URL || 'http://127.0.0.1:5189/');
   if (!await page.locator('#available').isChecked()) throw Error('Keep .com filter on');
   await page.locator('[data-tab=collections]').click();
-  // Blank captions make the taste-review specimens blind to the estimated feelings.
-  await page.addStyleTag({content:`.identity-caption{visibility:hidden} ${process.env.REVIEW_FULL ? '' : '#collection-results .pin:nth-child(n+9){display:none}'} .collection-toolbar,.taste-panel,.list-tools,#collection-more,footer{display:none!important}`});
+  await page.addStyleTag({content:`${process.env.REVIEW_FULL ? '' : '#collection-results .pin:nth-child(n+9){display:none}'} .collection-toolbar,.taste-panel,.list-tools,#collection-more,footer{display:none!important}`});
   for(let i=0;i<state.collections.length;i++) {
     await page.locator('#collection-select').selectOption(state.collections[i].id, {force:true});
     await page.evaluate(()=>document.fonts.ready);

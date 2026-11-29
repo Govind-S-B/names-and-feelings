@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import directions from '../core/mood-directions.json';
 import previousBoard from '../docs/v2/app-look-review.json';
 import { FEELINGS, generatedImpression, type FeelingMix } from '../core/feelings';
-import { identityFor, identityForBoard, identityId, validIdentity, originalIdentityFor, type Identity } from '../core/identity';
-import { CLIMATE_VERSION, normalizedBrief } from '../core/climate-treatment';
+import { identityFor, identityId, validIdentity, readIdentity } from '../core/identity';
+import { normalizedBrief } from '../core/climate-treatment';
 import { colorCharacter, PALETTE_LIBRARY, paletteChecks } from '../core/palette';
-import { emptyState, validState } from '../web/src/studio-state';
+import { emptyState, readState, validState } from '../web/src/studio-state';
 
 const names=['Sholoma','Moppura','Clangar','Krottan','Sularon','Luvonar','Sifteca','Tifirex','Zuvenex','Tetivex','Zilivox','Zettivix'];
 const design=(name:string,brief:FeelingMix)=>identityFor(generatedImpression(name),0,undefined,undefined,brief);
@@ -19,7 +19,7 @@ test('a mood changes the climate while the same word and brief keep their identi
   const first=names.map(n=>design(n,brief));
   for(const name of [...names].reverse()) {
     const p=generatedImpression(name), expected=first.find(i=>i.name===name)!;
-    assert.equal(identityForBoard(p,[...first].reverse(),brief).id,expected.id);
+    assert.equal(identityFor(p,0,p.feelings,undefined,brief).id,expected.id);
     assert.equal(design(name,{playful:.2,calm:.4}).id,expected.id);
   }
   assert.deepEqual(normalizedBrief({calm:0,future:.2}),{future:1});
@@ -30,10 +30,7 @@ test('salient differences within one brief affect type and tone inside one card 
   const quiet=design('Sholoma',brief), bounce=design('Moppura',brief), cluster=design('Clangar',brief);
   assert.notEqual(quiet.fontId,bounce.fontId);
   assert.notEqual(quiet.palette.canvas,bounce.palette.canvas);
-  for(const i of [quiet,bounce,cluster]) {
-    assert.equal(i.wordmark!.layout,'band');
-    assert.equal(i.wordmark!.accentShare,.27);
-  }
+  assert.notEqual(cluster.wordmark.size,quiet.wordmark.size);
 });
 
 test('every mood and pair stays inside its curation, with safe color roles and restrained tonal changes',()=>{
@@ -45,9 +42,6 @@ test('every mood and pair stays inside its curation, with safe color roles and r
   for(const brief of mixes) for(const name of names) {
     const i=design(name,brief);
     assert.ok(validIdentity(i),`${name} ${JSON.stringify(brief)}`);
-    assert.equal(i.designVersion,CLIMATE_VERSION);
-    assert.equal(i.wordmark!.layout,'band');
-    assert.equal(i.wordmark!.accentShare,.27);
     assert.ok(paletteChecks(i.palette).every(c=>c.pass));
     const allowed=Object.keys(brief) as (keyof typeof directions)[];
     assert.ok(allowed.some(f=>directions[f].fonts.includes(i.fontId)));
@@ -67,16 +61,22 @@ test('Future never falls back to a reading serif, including unused or reordered 
   }
 });
 
-test('legacy and climate snapshots round-trip unchanged, including the exact wordmark',()=>{
+test('stored choices use the current presentation without keeping historical layouts',()=>{
+  const stored=structuredClone(previousBoard.batches[0].items[0].identity);
+  const current=readIdentity(stored);
+  assert.ok(validIdentity(current));
+  assert.deepEqual(current.palette,stored.palette);
+  assert.equal(current.fontId,stored.fontId);
+  assert.equal(current.name,stored.name);
+  assert.equal('designVersion' in current,false);
+  assert.deepEqual(Object.keys(current.wordmark).sort(),['casing','size','tracking']);
   const state=emptyState();
-  const prior=structuredClone(previousBoard.batches[0].items[0].identity) as Identity;
-  assert.equal(prior.designVersion,6);
-  state.savedIdentities=[originalIdentityFor(generatedImpression('Moppura')),design('Moppura',{calm:.8,playful:.4}),prior];
-  const restored=JSON.parse(JSON.stringify(state));
-  assert.ok(validState(restored));
-  assert.deepEqual(restored.savedIdentities,state.savedIdentities);
-  assert.equal(restored.savedIdentities[0].wordmark,undefined);
-  assert.deepEqual(restored.savedIdentities[1].wordmark,state.savedIdentities[1].wordmark);
+  state.savedIdentities=[design('Moppura',{calm:.8,playful:.4})];
+  assert.deepEqual(readState(JSON.parse(JSON.stringify(state))),state);
+  const source={...state,savedIdentities:[stored,stored]};
+  assert.deepEqual(readState(source).savedIdentities,[current]);
+  assert.equal(source.savedIdentities[0].designVersion,6);
+  assert.throws(()=>readState({...state,savedIdentities:[{...stored,palette:{...stored.palette,canvas:'red;display:none'}}]}));
 });
 
 test('untrusted wordmark and brief fields cannot escape snapshot validation',()=>{

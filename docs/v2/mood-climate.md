@@ -14,16 +14,18 @@ The existing 60 free font pairs remain bundled locally. Compact glyph measuremen
 
 ## App and saved data
 
-New look uses design version 7. Original look compares the previous matcher on the same names. Older collections are restyled using their own brief, independently of the current Explore controls. Saved identities retain their exact historical palette, type, metadata and appearance. The heart saves the displayed treatment, including the new wordmark layout. Old snapshot IDs do not change.
+There is one current renderer and no appearance switch. The old heuristic and exemplar identity builders, exemplar catalog, alternate layout CSS, and appearance-preservation branches have been deleted. Collections use their own brief, independently of the current Explore controls.
+
+Stored names, pronunciations, palettes, fonts, association notes and timestamps remain data. On reading storage or a current backup, wordmark presentation and identity keys are rebuilt by the current implementation; obsolete layout metadata is discarded. Duplicate saved appearances collapse to one identity. There is no version-specific fallback renderer. V1 shortlist JSON imports are no longer supported; current backups, CSV and text lists are supported.
 
 Repeated mood captions are removed from new cards. There are no per-card cycling controls. The detail editor retains manual palette and font choices, and interpretation edits can change the visual direction without modifying a saved snapshot.
 
 ## Verification
 
-The five live .com-filtered batches cover Calm + Playful, Grounded + Bold, Crisp + Airy, Mystic + Lyrical, and Future. `live-verification.json` records domain evidence. `app-look-review.json` and `screenshots/app-look-*-new.png` re-render those names after the final matching changes, without making fresh domain claims.
+The five live .com-filtered batches cover Calm + Playful, Grounded + Bold, Crisp + Airy, Mystic + Lyrical, and Future. `live-verification.json` records domain evidence. `app-look-review.json` and `screenshots/app-look-*-new.png` record the earlier climate review; `web/scripts/render-app-boards.mjs` renders those names with the current implementation, without making fresh domain claims.
 
-Validation includes 186 unit tests, production build, actual browser saves and reloads, collection-specific moods for the same name, exact old/new snapshots, mobile containment, accessibility checks, and reading/editing with networking disabled. These verify software behavior; they do not prove subjective fit. Claude's build-time visual consultation is in `climate-curation.md`.
+Validation covers the current identity/state model, production build, actual browser saves and reloads, collection-specific moods for the same name, saved color/font choices, mobile containment, accessibility checks, and reading/editing with networking disabled. These verify software behavior; they do not prove subjective fit. Claude's build-time visual consultation is in `climate-curation.md`.
 
-The version 6 image review is in `climate-visual-review.md`. Its two contrast concerns were measured: Bamilen's wordmark is 6.50:1 and Ryvolen's is 9.31:1; all five text/control role checks pass for each. The user subsequently preferred its full-width bottom color band, so version 7 applies that layout consistently. Version 6 saved snapshots keep their original layout. Mystic + Lyrical remains the most visually uniform of the reviewed boards.
+The version 6 image review is in `climate-visual-review.md`. Its two contrast concerns were measured: Bamilen's wordmark is 6.50:1 and Ryvolen's is 9.31:1; all five text/control role checks pass for each. The user subsequently preferred its full-width bottom color band, so version 7 applies that layout consistently. All saved items now use the same current layout. Mystic + Lyrical remains the most visually uniform of the reviewed boards.
 
 Remaining limit: hue is art direction, and highly similar generated names can remain similar. The change is intended for appraisal in the app, not a claim of uniquely correct branding for every word.

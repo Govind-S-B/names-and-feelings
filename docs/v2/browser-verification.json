@@ -1,16 +1,16 @@
 {
   "passed": true,
   "identitySnapshotsAndVariants": true,
-  "appLevelLookComparison": true,
+  "singleRenderer": true,
   "browseSwitchersRemoved": true,
-  "lookComparisonPreservesSavedSnapshots": true,
+  "savedChoicesAndCurrentPresentation": true,
   "collectionClimateIndependentOfCurrentControls": true,
   "fontPairingAndLoading": true,
   "batchSize": 24,
   "compactLayout": {
     "desktop": {
       "columns": 5,
-      "top": 169.578125
+      "top": 166.1875
     },
     "tuneDismissal": true,
     "mobileTuneOverflow": false
@@ -25,11 +25,10 @@
   "meaningNotes": true,
   "availabilityFilter": {
     "fixture": true,
-    "rdapCalls": 168,
-    "registeredHidden": 48,
+    "rdapCalls": 195,
+    "registeredHidden": 75,
     "enabledThroughout": true
   },
-  "legacyImport": true,
   "invalidImportPreservesData": true,
   "mobileOverflow": false,
   "axeViolations": 0,

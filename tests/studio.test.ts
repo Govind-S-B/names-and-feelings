@@ -29,8 +29,6 @@ import {
 import { sessionId } from "../lookup/store";
 import {
   identityFor,
-  originalIdentityFor,
-  identityForBoard,
   cycleIdentity,
   type Identity,
   validIdentity,
@@ -89,7 +87,7 @@ test("identity snapshots preserve name, palette and font; variations remain sepa
   }
 });
 test("detail cycling changes one component, wraps, and never mutates a saved snapshot", () => {
-  const original = originalIdentityFor(generatedImpression("Lumora"), 1);
+  const original = identityFor(generatedImpression("Lumora"), 1);
   const saved = structuredClone(original);
   const font = cycleIdentity(original, "font");
   assert.notEqual(font.fontId, original.fontId);
@@ -105,9 +103,10 @@ test("detail cycling changes one component, wraps, and never mutates a saved sna
   let wrapped = original;
   for (let i = 0; i < FONT_PAIRS.length; i++) wrapped = cycleIdentity(wrapped, "font");
   assert.equal(wrapped.id, original.id);
-  wrapped = original;
+  const paletteStart = cycleIdentity(original, "palette");
+  wrapped = paletteStart;
   for (let i = 0; i < paletteRecommendations(original.feelings, wordDesign(generatedImpression(original.name))).length; i++) wrapped = cycleIdentity(wrapped, "palette");
-  assert.equal(wrapped.id, original.id);
+  assert.equal(wrapped.id, paletteStart.id);
 });
 test("type recommendations respond to both desired and avoided qualities", () => {
   assert.equal(fontRecommendations({ crisp: 1, future: 1 })[0].id, "precise");
@@ -389,22 +388,9 @@ test("palette families respect lightness and the whole brief without hash-driven
   assert.notEqual(playful.accent, earthy.accent);
 });
 
-test("a word keeps its recommendation across neighbours and palette changes", () => {
+test("palette changes preserve the recommended font", () => {
   const p = generatedImpression("Mironan"), first = identityFor(p);
-  const board = ["Kivex", "Clangar", "Numi"].map(n => identityFor(generatedImpression(n)));
-  for (const neighbours of [[], board, [...board].reverse(), Array(24).fill(first)]) {
-    const next = identityForBoard(p, neighbours);
-    assert.equal(next.id, first.id);
-    assert.ok(validIdentity(next));
-  }
   for (let n = 0; n < 8; n++) assert.equal(identityFor(p, n).fontId, first.fontId);
-});
-
-test("legacy identity snapshots remain readable without regeneration", () => {
-  const legacy = JSON.parse(readFileSync(new URL('../docs/v2/legacy-identity-fixture.json', import.meta.url), 'utf8'));
-  assert.ok(validIdentity(legacy));
-  const restored = JSON.parse(JSON.stringify(legacy));
-  assert.deepEqual(restored, legacy);
 });
 
 test("firm clusters survive sonorant averaging without changing the research projection", () => {

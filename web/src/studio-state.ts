@@ -4,7 +4,7 @@ import { validatePhones } from "../../core/pronunciation";
 import { resolveProfile, type Settings } from "../../core/profile";
 import type { DomainRow } from "../../lookup/store";
 import { nameFrom } from "./name-row";
-import { validIdentity, type Identity } from "../../core/identity";
+import { readIdentity, validIdentity, type Identity } from "../../core/identity";
 
 export interface Entry {
   name: string;
@@ -63,7 +63,7 @@ export function collectionFromText(
     const n = nameFrom(raw);
     if (!/^[\p{L}\p{N} -]+$/u.test(n.name))
       throw new Error(
-        "Use one plain name or .com domain per line, or a v1 CSV export.",
+        "Use one plain name or .com domain per line, or a CSV export.",
       );
     names.set(n.name.toLowerCase(), { name: n.name });
   }
@@ -78,6 +78,24 @@ export function collectionFromText(
     page: 0,
     checked: false,
   };
+}
+export function readState(value: unknown): StudioState {
+  try {
+    const state = structuredClone(value) as StudioState;
+    const saved = new Map<string, Identity>();
+    for (const value of state.savedIdentities ?? []) {
+      const identity = readIdentity(value);
+      if (!saved.has(identity.id)) saved.set(identity.id, identity);
+    }
+    state.savedIdentities = [...saved.values()];
+    for (const collection of state.collections)
+      for (const entry of collection.items)
+        if (entry.identity) entry.identity = readIdentity(entry.identity);
+    if (!validState(state)) throw new Error("This is not a valid backup. Nothing was imported.");
+    return state;
+  } catch {
+    throw new Error("This is not a valid backup. Nothing was imported.");
+  }
 }
 export function validState(value: unknown): value is StudioState {
   try {
