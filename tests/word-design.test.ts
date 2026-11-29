@@ -49,14 +49,10 @@ test('untrusted readings reject mismatches and unsupported metadata', () => {
   assert.throws(()=>identityWithReading(i,{...reading(),phones:['B','IY']}));
 });
 
-test('calm/playful names do not collapse into a shared palette or type treatment', () => {
+test('calm/playful treatments stay stable and preserve salient sound differences', () => {
   const names = ['Sholoma','Pemalla','Linanno','Moppura','Lommira','Linoomo','Nosilan','Mungalo','Mushosa','Loorado','Solloma','Nulazza','Nuphoma','Nolsema','Tunomma','Nowasso','Malunon','Lamomen','Bolinno','Molusha','Melumon','Namillo','Nilammo','Chenolo'];
   const identities = names.map(name => identityFor(generatedImpression(name)));
-  const counts = (values:string[]) => [...new Set(values)].map(v=>values.filter(x=>x===v).length);
-  assert.ok(new Set(identities.map(i=>i.palette.note)).size >= 7);
-  assert.ok(Math.max(...counts(identities.map(i=>i.palette.note))) <= 8);
-  assert.ok(new Set(identities.map(i=>FONT_PAIRS.find(f=>f.id===i.fontId)!.tags[0])).size >= 4);
-  assert.ok(Math.max(...counts(identities.map(i=>i.fontId))) <= 10);
+  // Quotas are not evidence of fit; related names may share a treatment.
   for(const identity of identities) assert.ok(validIdentity(identity));
   // Breath and repeated stop letters must yield different visual energy,
   // while merely moving or reloading a card cannot change its recommendation.

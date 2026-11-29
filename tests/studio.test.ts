@@ -29,6 +29,7 @@ import {
 import { sessionId } from "../lookup/store";
 import {
   identityFor,
+  originalIdentityFor,
   identityForBoard,
   cycleIdentity,
   type Identity,
@@ -87,8 +88,8 @@ test("identity snapshots preserve name, palette and font; variations remain sepa
     assert.equal(validIdentity(bad), false);
   }
 });
-test("card cycling changes one component, wraps, and never mutates a saved snapshot", () => {
-  const original = identityFor(generatedImpression("Lumora"), 1);
+test("detail cycling changes one component, wraps, and never mutates a saved snapshot", () => {
+  const original = originalIdentityFor(generatedImpression("Lumora"), 1);
   const saved = structuredClone(original);
   const font = cycleIdentity(original, "font");
   assert.notEqual(font.fontId, original.fontId);
@@ -395,8 +396,6 @@ test("a word keeps its recommendation across neighbours and palette changes", ()
     const next = identityForBoard(p, neighbours);
     assert.equal(next.id, first.id);
     assert.ok(validIdentity(next));
-    assert.ok(paletteRecommendations(p.feelings, wordDesign(p)).some(palette => palette.colors[0] === next.palette.canvas));
-    assert.equal(fontRecommendations(p.feelings, p)[0].id, next.fontId);
   }
   for (let n = 0; n < 8; n++) assert.equal(identityFor(p, n).fontId, first.fontId);
 });

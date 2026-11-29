@@ -7,6 +7,7 @@ import {
 } from "./feelings";
 import { wordDesign, typeFit, DESIGN_VERSION, type TypeTraits, type WordDesign } from "./word-design";
 import { visualFit } from "./visual-fit";
+import { treatmentFor, treatmentPalette, TREATMENT_VERSION } from "./identity-treatment";
 import fontLibrary from "./font-library.json";
 import { validVisualReading, type VisualReading } from "./visual-reading";
 import { paletteFor, paletteChecks, paletteRecommendations, PALETTE_LIBRARY, paletteFromLibrary, type Palette } from "./palette";
@@ -55,7 +56,7 @@ export interface Identity {
 export function identityId(identity: Omit<Identity, "id" | "createdAt">) {
   return `${identity.name.toLowerCase()}|${identity.phones.join(" ")}|${identity.fontId}|${["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"].map((k) => identity.palette[k as keyof Palette]).join("")}`;
 }
-export function identityFor(
+export function originalIdentityFor(
   p: Impression,
   variant = 0,
   feelings: FeelingMix = p.feelings,
@@ -78,6 +79,23 @@ export function identityFor(
     fontId: font.id,
     variant,
   };
+  return { ...value, id: identityId(value), createdAt: Date.now() };
+}
+export function identityFor(p: Impression, variant = 0, feelings: FeelingMix = p.feelings, fontId?: string): Identity {
+  validateMix(feelings);
+  // Deliberate interpretation edits retain the existing detail editor behavior.
+  if (Object.entries(feelings).some(([key, value]) => value !== p.feelings[key as keyof FeelingMix]))
+    return originalIdentityFor(p, variant, feelings, fontId);
+  if (!Number.isSafeInteger(variant) || variant < 0) throw new Error("Invalid palette variation.");
+  const example = treatmentFor(p);
+  const font = FONT_PAIRS.find(f => f.id === (fontId ?? example.fontId));
+  if (!font) throw new Error("Choose a supported font pairing.");
+  const palette = variant ? paletteFor(feelings, variant - 1, wordDesign(p, feelings)) :
+    treatmentPalette(example, FEELINGS.filter(f => (feelings[f] ?? 0) > .5).slice(0, 3));
+  palette.variant = variant;
+  const value = { version: 1 as const, designVersion: TREATMENT_VERSION, name: p.word,
+    phones: [...p.phones], readingSource: p.source, feelings: { ...feelings },
+    palette, fontId: font.id, variant };
   return { ...value, id: identityId(value), createdAt: Date.now() };
 }
 export function identityWithReading(identity: Identity, reading: VisualReading): Identity {

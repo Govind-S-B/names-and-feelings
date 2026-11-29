@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-11-29T11:26:56.989Z",
+  "checkedAt": "2026-11-29T16:18:19.702Z",
   "passed": true,
   "filterEnabled": true,
   "networkDisabledDuringReadingAndEditing": true,
   "legacySnapshotsPreserved": true,
-  "independentControls": true,
+  "detailControlsAndGlobalComparison": true,
   "apiRequests": [],
   "externalRequests": [],
   "errors": []

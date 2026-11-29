@@ -3,6 +3,7 @@ import {
   fontLabel,
   fontRecommendations,
   identityFor,
+  originalIdentityFor,
   identityId,
   identityForBoard,
   cycleIdentity,
@@ -23,7 +24,8 @@ import {
   type FeelingMix,
   type Impression,
 } from "../../core/feelings";
-import { wordDesign, DESIGN_VERSION } from "../../core/word-design";
+import { TREATMENT_VERSION } from "../../core/identity-treatment";
+import { wordDesign } from "../../core/word-design";
 import { paletteChecks, type Palette } from "../../core/palette";
 import { feedbackFor, tasteKey, learnTaste } from "../../core/taste";
 import { readWord } from "../../core/reading";
@@ -116,7 +118,8 @@ let detailMix: FeelingMix = {},
 let detailIdentity: Identity | undefined, detailFontId: string | undefined;
 let detailCardScope: string | undefined;
 const profiles = new Map<string, Impression>();
-const cardPreviews = new Map<string, Identity>();
+let look: "new" | "original" = "new";
+const lookCache = new Map<string, Identity>();
 const savedIdentities = () => (state.savedIdentities ??= []);
 function effectiveFeedback() {
   return identityFeedback(
@@ -285,21 +288,36 @@ function entryIdentity(entry: Entry, p?: Impression) {
   if (!p) return undefined;
   return (entry.identity = identityFor(p));
 }
-function previewKey(entry: Entry, scope: string) {
-  return `${scope}|${entry.identity?.id}`;
-}
 function cardIdentity(entry: Entry, scope: string) {
-  const original = entryIdentity(entry, getProfile(entry));
-  return cardPreviews.get(previewKey(entry, scope)) ?? original;
+  const p = getProfile(entry), snapshot = entryIdentity(entry, p);
+  if (!p || scope === "identities") return snapshot;
+  if (look === "original" && snapshot && snapshot.designVersion !== TREATMENT_VERSION) return snapshot;
+  if (look === "new" && snapshot?.designVersion === TREATMENT_VERSION) return snapshot;
+  const cacheKey = `${look}|${key(entry)}`;
+  if (!lookCache.has(cacheKey)) lookCache.set(cacheKey, look === "new" ? identityFor(p) : originalIdentityFor(p));
+  return lookCache.get(cacheKey);
 }
+function updateLookControls() {
+  document.querySelectorAll<HTMLButtonElement>("[data-look]").forEach(button =>
+    button.setAttribute("aria-pressed", String(button.dataset.look === look)));
+  $("#collection-look").hidden = selectedCollection === "identities";
+}
+document.querySelectorAll<HTMLButtonElement>("[data-look]").forEach(button => {
+  button.onclick = () => {
+    look = button.dataset.look as typeof look;
+    renderResults(); renderCollections(); updateLookControls();
+    $("#variant-status").textContent = `${look === "new" ? "New" : "Original"} look. Same names and order. Saved identities are unchanged.`;
+  };
+});
 function card(entry: Entry, ranked = false, scope = "results") {
   const p = getProfile(entry),
     identity = cardIdentity(entry, scope);
   const domain = nameFrom(entry.name).domain,
     result = entry.domain,
     saved = !!identity && savedIdentities().some((i) => i.id === identity.id);
-  const feelings = identity?.reading ? identity.reading.qualities.slice(0, 2).join(" · ") : identity && p && identity.designVersion === DESIGN_VERSION ? wordDesign(p, identity.feelings).labels.join(" · ") : identity ? strongest(identity.feelings, 2).map(([f]) => cap(f)).join(" · ") : "";
-  return `<article class="name-card pin" data-name="${h(entry.name)}" data-identity="${h(entry.identity?.id ?? "")}" data-preview-scope="${h(scope)}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)} identity">${identity ? paletteCard(entry.name, identity.palette, feelings, "pin-preview", identity.fontId) : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button>${identity ? `<div class="pin-variants"><button class="cycle-identity" data-cycle="font" aria-label="Next font for ${h(entry.name)}" title="Next font · ${h(fontLabel(FONT_PAIRS.find(f => f.id === identity.fontId)!))}"><span aria-hidden="true">Aa</span><span class="cycle-arrow" aria-hidden="true">↻</span></button><button class="cycle-identity" data-cycle="palette" aria-label="Next palette for ${h(entry.name)}" title="Next palette"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5" r="3.5" fill="${identity.palette.accent}" stroke="currentColor" stroke-width=".75"/><circle cx="10" cy="10" r="3.5" fill="${identity.palette.support}" stroke="currentColor" stroke-width=".75"/></svg><span class="cycle-arrow" aria-hidden="true">↻</span></button></div>` : ""}<button class="save-identity" data-save-identity aria-pressed="${saved}" aria-label="${saved ? "Unsave" : "Save"} ${h(entry.name)} identity" title="${saved ? "Saved" : "Save identity"}">${saved ? "♥" : "♡"}</button></div><div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span><span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "not checked")}</span>${ranked && p ? `<p class="rank-reason">${h(tasteModel.reason(p))}</p>` : ""}</div></article>`;
+  const feelings = identity?.reading ? identity.reading.qualities.slice(0, 2).join(" · ") :
+    p ? strongest(p.feelings, 2).map(([f]) => cap(f)).join(" · ") : "";
+  return `<article class="name-card pin" data-name="${h(entry.name)}" data-identity="${h(entry.identity?.id ?? "")}" data-preview-scope="${h(scope)}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)} identity">${identity ? paletteCard(entry.name, identity.palette, feelings, "pin-preview", identity.fontId) : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button><button class="save-identity" data-save-identity aria-pressed="${saved}" aria-label="${saved ? "Unsave" : "Save"} ${h(entry.name)} identity" title="${saved ? "Saved" : "Save identity"}">${saved ? "♥" : "♡"}</button></div><div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span><span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "not checked")}</span>${ranked && p ? `<p class="rank-reason">${h(tasteModel.reason(p))}</p>` : ""}</div></article>`;
 }
 function renderResults() {
   document.body.classList.toggle("has-results", !!activeCollection);
@@ -517,6 +535,7 @@ function collectionItems() {
 }
 function renderCollections() {
   updateLibrary();
+  updateLookControls();
   $("#collection-select").innerHTML =
     `<option value="identities">Saved identities</option><option value="likes">Liked names</option>${state.collections.map((c) => `<option value="${h(c.id)}">${h(c.title)} · ${c.items.length} names · ${h(new Date(c.createdAt).toLocaleDateString())}</option>`).join("")}`;
   if (
@@ -679,25 +698,6 @@ document.addEventListener("click", (event) => {
   const target = event.target as HTMLElement,
     open = target.closest<HTMLElement>("[data-open]"),
     voting = target.closest<HTMLElement>("[data-vote]");
-  const cycle = target.closest<HTMLButtonElement>("[data-cycle]");
-  if (cycle) {
-    const article = cycle.closest<HTMLElement>(".pin")!,
-      entry = findEntry(article.dataset.name!, article.dataset.identity),
-      scope = article.dataset.previewScope!;
-    if (!entry) return;
-    const identity = cardIdentity(entry, scope);
-    if (!identity) return;
-    const part = cycle.dataset.cycle as "font" | "palette",
-      next = cycleIdentity(identity, part);
-    cardPreviews.set(previewKey(entry, scope), next);
-    const template = document.createElement("template");
-    template.innerHTML = card(entry, !!article.querySelector(".rank-reason"), scope);
-    const replacement = template.content.firstElementChild as HTMLElement;
-    article.replaceWith(replacement);
-    replacement.querySelector<HTMLButtonElement>(`[data-cycle="${part}"]`)!.focus({ preventScroll: true });
-    $("#variant-status").textContent = `${entry.name}: ${part === "font" ? fontLabel(FONT_PAIRS.find(f => f.id === next.fontId)!) : next.palette.note.split(":")[0]}.`;
-    return;
-  }
   if (open) {
     const entry = findEntry(
       open.dataset.open!,
@@ -714,8 +714,6 @@ document.addEventListener("click", (event) => {
     if (entry) {
       const scope = article?.dataset.previewScope ?? detailCardScope,
         snapshot = article ? cardIdentity(entry, scope!) : detailIdentity;
-      // A new saved variant becomes its own card; keep the original saved card intact.
-      if (scope === "identities") cardPreviews.delete(previewKey(entry, scope));
       void saveIdentity(entry, snapshot);
     }
   }
@@ -769,7 +767,7 @@ $("#read-form").onsubmit = async (event) => {
       },
       p = impression(entry.name, reading);
     profiles.set(key(entry), p);
-    showReading(entry, p, $("#word-reading"));
+    showReading(entry, p, $("#word-reading"), cardIdentity(entry, "read"));
     $("#read-status").textContent = "";
   } catch (error) {
     if (epoch === detailEpoch)
@@ -972,7 +970,7 @@ function fontOptions(selected: string, query = "") {
 function renderPalette(preserve = false) {
   if (!detailProfile || !detailHost) return;
   if (!preserve || !detailIdentity)
-    detailIdentity = identityFor(
+    detailIdentity = (look === "new" ? identityFor : originalIdentityFor)(
       detailProfile,
       detailVariant,
       detailMix,
@@ -984,7 +982,7 @@ function renderPalette(preserve = false) {
     checks = paletteChecks(p),
     target = detailHost.querySelector("#detail-palette")!,
     saved = savedIdentities().some((i) => i.id === detailIdentity!.id);
-  target.innerHTML = `${paletteCard(detailProfile.word, p, detailIdentity.reading?.qualities.slice(0, 2).join(" · ") ?? design.labels.join(" · "), "", font.id)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved ? "♥ Saved identity" : "♡ Save identity"}</button><button class="quiet" id="export-identity">Export identity</button></div><div class="identity-controls"><button class="secondary" id="another-palette">Next palette ↻</button><label>${FONT_PAIRS.length} free font pairings<input type="search" id="font-search" placeholder="Search serif, mono, playful, Sora…"></label><label>Font pairing<select id="font-pair">${fontOptions(font.id)}</select></label></div><details class="design-notes"><summary>Why this pairing?</summary>${detailIdentity.reading ? `<p>${h(detailIdentity.reading.summary)}</p><p class="muted">${h(detailIdentity.reading.caveat)}</p><p class="tiny">AI interpretation · ${h(detailIdentity.reading.model)} · not a listener study.</p>` : ""}<p class="font-explanation">${design.cues.map(h).join(" ")}</p>${design.association ? `<p class="font-explanation">${h(design.association)}</p>` : ""}<p class="tiny">Based on this word’s pronunciation and letter structure. These are design interpretations; your chosen search feelings do not set the colors or font.</p><p class="font-tags">${font.tags.map((tag) => `<span>${h(tag)}</span>`).join("")}</p><p class="font-explanation">${h(font.character)}</p><p class="tiny">Display: ${h(font.display === "Funnel" ? "Funnel Display" : font.display)} · Body: ${h(font.body)}. Self-hosted, open-license fonts. Pairings are design judgments.</p><p class="muted">${h(p.note)}</p></details><details class="token-details"><summary>Color values</summary><div class="color-tokens">${(["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"] as const).map((role) => `<div><i style="background:${p[role]}" aria-hidden="true"></i><span>${role.replace(/([A-Z])/g, " $1").toLowerCase()}<code>${p[role]}</code></span></div>`).join("")}</div></details><details class="contrast-report"><summary>Readability · ${checks.filter((c) => c.pass).length}/${checks.length} pairs pass</summary><table><caption class="sr-only">Contrast for the roles used in this preview</caption><thead><tr><th>Used pair</th><th>Ratio</th><th>Result</th></tr></thead><tbody>${checks.map((c) => `<tr><td>${c.label}</td><td>${c.ratio.toFixed(2)}:1</td><td>${c.pass ? "Pass" : "Fail"} ≥ ${c.minimum}:1</td></tr>`).join("")}</tbody></table><p class="tiny">Text pairs need 4.5:1; control boundaries need 3:1. Decorative swatches are not text backgrounds.</p></details>`;
+  target.innerHTML = `${paletteCard(detailProfile.word, p, detailIdentity.reading?.qualities.slice(0, 2).join(" · ") ?? design.labels.join(" · "), "", font.id)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved ? "♥ Saved identity" : "♡ Save identity"}</button><button class="quiet" id="export-identity">Export identity</button></div><div class="identity-controls"><button class="secondary" id="another-palette">Next palette ↻</button><label>${FONT_PAIRS.length} free font pairings<input type="search" id="font-search" placeholder="Search serif, mono, playful, Sora…"></label><label>Font pairing<select id="font-pair">${fontOptions(font.id)}</select></label></div><details class="design-notes"><summary>Why this pairing?</summary>${detailIdentity.reading ? `<p>${h(detailIdentity.reading.summary)}</p><p class="muted">${h(detailIdentity.reading.caveat)}</p><p class="tiny">AI interpretation · ${h(detailIdentity.reading.model)} · not a listener study.</p>` : ""}<p class="font-explanation">${detailIdentity.designVersion === TREATMENT_VERSION ? "An offline example match uses this name’s ordered sounds, sound categories, rhythm and letter shape to select a complete font and palette treatment." : design.cues.map(h).join(" ")}</p>${detailIdentity.designVersion !== TREATMENT_VERSION && design.association ? `<p class="font-explanation">${h(design.association)}</p>` : ""}<p class="tiny">An editorial starting point, not a measured color association. Search feelings choose names; they do not stamp one style onto the whole batch.</p><p class="font-tags">${font.tags.map((tag) => `<span>${h(tag)}</span>`).join("")}</p><p class="font-explanation">${h(font.character)}</p><p class="tiny">Display: ${h(font.display === "Funnel" ? "Funnel Display" : font.display)} · Body: ${h(font.body)}. Self-hosted, open-license fonts. Pairings are design judgments.</p><p class="muted">${h(p.note)}</p></details><details class="token-details"><summary>Color values</summary><div class="color-tokens">${(["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"] as const).map((role) => `<div><i style="background:${p[role]}" aria-hidden="true"></i><span>${role.replace(/([A-Z])/g, " $1").toLowerCase()}<code>${p[role]}</code></span></div>`).join("")}</div></details><details class="contrast-report"><summary>Readability · ${checks.filter((c) => c.pass).length}/${checks.length} pairs pass</summary><table><caption class="sr-only">Contrast for the roles used in this preview</caption><thead><tr><th>Used pair</th><th>Ratio</th><th>Result</th></tr></thead><tbody>${checks.map((c) => `<tr><td>${c.label}</td><td>${c.ratio.toFixed(2)}:1</td><td>${c.pass ? "Pass" : "Fail"} ≥ ${c.minimum}:1</td></tr>`).join("")}</tbody></table><p class="tiny">Text pairs need 4.5:1; control boundaries need 3:1. Decorative swatches are not text backgrounds.</p></details>`;
   detailHost.querySelector<HTMLInputElement>("#font-search")!.oninput = (
     event,
   ) => {

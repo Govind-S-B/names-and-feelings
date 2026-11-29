@@ -1,0 +1,504 @@
+[
+  {
+    "name": "Wurona",
+    "fontId": "quicksand",
+    "paletteName": "Sea glass",
+    "cue": "All-sonorant, round 'w-u-r-o' gets airy rounded letters on a calm pale green. Rhymes with 'corona'.",
+    "phones": [
+      "W",
+      "UW",
+      "R",
+      "OW",
+      "N",
+      "AA"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Dumuna",
+    "fontId": "fredoka",
+    "paletteName": "Apricot sage",
+    "roleOrder": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "cue": "Plump repeated 'u' suits Fredoka; warm apricot with a coral accent keeps it cuddly.",
+    "phones": [
+      "D",
+      "UW",
+      "M",
+      "UW",
+      "N",
+      "AA"
+    ]
+  },
+  {
+    "name": "Maloten",
+    "fontId": "literata",
+    "paletteName": "Sage linen",
+    "cue": "Liquid start and closed '-ten' sit between flowing and plain; a quiet reading serif on sage linen.",
+    "phones": [
+      "M",
+      "AA",
+      "L",
+      "OW",
+      "T",
+      "EH",
+      "N"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Mersulo",
+    "fontId": "eb-garamond",
+    "paletteName": "Antique rose",
+    "cue": "Smooth m-r-s-l run with an open '-lo' gets a flowing traditional serif on warm rose paper.",
+    "phones": [
+      "M",
+      "EH",
+      "R",
+      "S",
+      "UW",
+      "L",
+      "OW"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Ludimola",
+    "fontId": "comfortaa",
+    "paletteName": "Pink lemonade",
+    "cue": "Bouncy, liquid four syllables; a round geometric face with a pink accent and burgundy ink.",
+    "phones": [
+      "L",
+      "UW",
+      "D",
+      "IH",
+      "M",
+      "OW",
+      "L",
+      "AA"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Farenulo",
+    "fontId": "cormorant-garamond",
+    "paletteName": "Antique rose",
+    "cue": "Long liquid run, unhurried; a lighter, airier serif than Mersulo, same warm family.",
+    "phones": [
+      "F",
+      "AA",
+      "R",
+      "EH",
+      "N",
+      "UW",
+      "L",
+      "OW"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Vomard",
+    "fontId": "archivo-narrow",
+    "paletteName": "Midnight gold",
+    "cue": "Heavy closed '-ard' gets compact, sturdy type on deep navy. 'Vom-' reads as vomit; flag.",
+    "phones": [
+      "V",
+      "OW",
+      "M",
+      "AA",
+      "R",
+      "D"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Zumban",
+    "fontId": "bricolage-grotesque",
+    "paletteName": "Sorbet",
+    "cue": "Buzzy 'Z' plus bouncy 'mb'; a chunky, lively grotesk on bright yellow with a pink accent. Very close to 'Zumba'.",
+    "phones": [
+      "Z",
+      "UW",
+      "M",
+      "B",
+      "AA",
+      "N"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Dovevan",
+    "fontId": "newsreader",
+    "paletteName": "Sea glass",
+    "cue": "Soft doubled 'v' sounds feel gentle; a calm reading serif on pale sea-green.",
+    "phones": [
+      "D",
+      "OW",
+      "V",
+      "EH",
+      "V",
+      "AA",
+      "N"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Stagren",
+    "fontId": "barlow-condensed",
+    "paletteName": "Forest ink",
+    "cue": "'St-' cluster and hard 'g-r' get compact grotesk, pale on deep forest green.",
+    "phones": [
+      "S",
+      "T",
+      "AA",
+      "G",
+      "R",
+      "EH",
+      "N"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Zaproban",
+    "fontId": "precise",
+    "paletteName": "Cobalt yellow",
+    "cue": "'Zap' plus stacked plosives feel quick and mechanical; a technical geometric face on cobalt with a yellow accent.",
+    "phones": [
+      "Z",
+      "AA",
+      "P",
+      "R",
+      "OW",
+      "B",
+      "AA",
+      "N"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Gonvardo",
+    "fontId": "bitter",
+    "paletteName": "Burgundy silk",
+    "cue": "Voiced, weighty g/v/d and back vowels get a solid slab serif, pale on deep burgundy.",
+    "phones": [
+      "G",
+      "OW",
+      "N",
+      "V",
+      "AA",
+      "R",
+      "D",
+      "OW"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Seflic",
+    "fontId": "ibm-plex-mono",
+    "paletteName": "Clear sky",
+    "cue": "Hissing s/f and a clipped '-ic' read technical; mono on a pale cool blue.",
+    "phones": [
+      "S",
+      "EH",
+      "F",
+      "L",
+      "IH",
+      "K"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Tivebi",
+    "fontId": "space-mono",
+    "paletteName": "Salt & coral",
+    "cue": "Small front vowels with light stops feel perky; quirky mono with a coral accent. 'Tive' can read as 'TV'.",
+    "phones": [
+      "T",
+      "IH",
+      "V",
+      "EH",
+      "B",
+      "IH"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Caftena",
+    "fontId": "spectral",
+    "paletteName": "Brick & parchment",
+    "cue": "Hard k/f/t gives crisp edges and the open '-ena' softens the ending, so a sharp-cut reading serif on light parchment fits, with a firm brick accent.",
+    "phones": [
+      "K",
+      "AA",
+      "F",
+      "T",
+      "EH",
+      "N",
+      "AA"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Stesani",
+    "fontId": "plus-jakarta-sans",
+    "paletteName": "Glacier",
+    "cue": "Clean repeated s/t softened by an open '-i'; a crisp, airy sans on pale cyan.",
+    "phones": [
+      "S",
+      "T",
+      "EH",
+      "S",
+      "AA",
+      "N",
+      "IH"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Lisicato",
+    "fontId": "spectral",
+    "paletteName": "Salt & coral",
+    "cue": "Light, ticking s/k/t, precise but musical; a crisp serif with a coral accent.",
+    "phones": [
+      "L",
+      "IH",
+      "S",
+      "IH",
+      "K",
+      "AA",
+      "T",
+      "OW"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Trifisha",
+    "fontId": "karla",
+    "paletteName": "Brick & parchment",
+    "cue": "Crisp 'Tr-' turning swishy; a lively grotesk on parchment with a brick accent. 'Fish' is visible.",
+    "phones": [
+      "T",
+      "R",
+      "IH",
+      "F",
+      "IH",
+      "SH",
+      "AA"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Ovulan",
+    "fontId": "quicksand",
+    "paletteName": "Sea glass",
+    "cue": "Round vowels and soft v/l, same family as Wurona. 'Ovul-' suggests ovulation; flag.",
+    "phones": [
+      "OW",
+      "V",
+      "UW",
+      "L",
+      "AA",
+      "N"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Orovys",
+    "fontId": "yeseva-one",
+    "paletteName": "Forest after dark",
+    "cue": "Two round 'o's and a mythic '-ys'; a round display serif in pale ink on near-black green.",
+    "phones": [
+      "OW",
+      "R",
+      "OW",
+      "V",
+      "IH",
+      "S"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Vathira",
+    "fontId": "cormorant-garamond",
+    "paletteName": "Violet night",
+    "cue": "Breathy 'th' and a fantasy rhythm; a fine serif in lilac on deep violet.",
+    "phones": [
+      "V",
+      "AA",
+      "TH",
+      "IH",
+      "R",
+      "AA"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Larasen",
+    "fontId": "lora",
+    "paletteName": "Lavender stone",
+    "cue": "Gentle liquid l-r with an ordinary, surname-like feel; a steady reading serif with indigo ink.",
+    "phones": [
+      "L",
+      "AA",
+      "R",
+      "AA",
+      "S",
+      "EH",
+      "N"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Subaroly",
+    "fontId": "fredoka",
+    "paletteName": "Apricot sage",
+    "roleOrder": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "cue": "Bouncy b-r-l with round vowels, same family as Dumuna. Strong 'Subaru' echo.",
+    "phones": [
+      "S",
+      "UW",
+      "B",
+      "AA",
+      "R",
+      "OW",
+      "L",
+      "IH"
+    ]
+  },
+  {
+    "name": "Molunary",
+    "fontId": "eb-garamond",
+    "paletteName": "Antique rose",
+    "cue": "Only soft sonorants (m-l-n-r) and rounded vowels over four syllables, so a flowing traditional serif on a light warm canvas fits, in the same sound family as Mersulo.",
+    "phones": [
+      "M",
+      "OW",
+      "L",
+      "UW",
+      "N",
+      "AA",
+      "R",
+      "IH"
+    ],
+    "roleOrder": [
+      0,
+      1,
+      2,
+      3
+    ]
+  }
+]

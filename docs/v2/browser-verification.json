@@ -1,14 +1,15 @@
 {
   "passed": true,
   "identitySnapshotsAndVariants": true,
-  "inlineFontAndPaletteCycling": true,
-  "cyclingPreservesSavedSnapshots": true,
+  "appLevelLookComparison": true,
+  "browseSwitchersRemoved": true,
+  "lookComparisonPreservesSavedSnapshots": true,
   "fontPairingAndLoading": true,
   "batchSize": 24,
   "compactLayout": {
     "desktop": {
       "columns": 5,
-      "top": 166.1875
+      "top": 169.578125
     },
     "tuneDismissal": true,
     "mobileTuneOverflow": false
@@ -23,8 +24,8 @@
   "meaningNotes": true,
   "availabilityFilter": {
     "fixture": true,
-    "rdapCalls": 169,
-    "registeredHidden": 49,
+    "rdapCalls": 194,
+    "registeredHidden": 74,
     "enabledThroughout": true
   },
   "legacyImport": true,

@@ -21,11 +21,12 @@ try {
  await context.setOffline(true);
  await page.locator('[data-tab=collections]').click();
  await page.locator('#collection-select').selectOption(batch.id);
- await page.locator('#collection-results .pin').first().locator('[data-cycle=font]').click();
+ await page.locator('#collection-look [data-look=new]').click();
+ assert.equal(await page.locator('[data-cycle]').count(),0);
  await page.locator('#collection-results .pin').first().locator('[data-save-identity]').click();
  const afterCycle=await page.evaluate(()=>JSON.parse(localStorage.getItem('bne.studio.v2')));
  assert.deepEqual(afterCycle.savedIdentities.find(i=>i.id===saved.id),saved);
- assert.ok(afterCycle.savedIdentities.some(i=>i.id!==saved.id && i.reading?.word===saved.name));
+ assert.ok(afterCycle.savedIdentities.some(i=>i.id!==saved.id && i.name===saved.name && i.designVersion===5));
  await page.locator('[data-tab=read]').click();
  await page.locator('#read-form details').evaluate(e=>e.open=true);
  await page.locator('#reading-mode').selectOption('phones');
@@ -53,6 +54,6 @@ try {
  await page.reload();
  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bne.studio.v2')).savedIdentities),stored);
  assert.deepEqual(apiRequests,[]);assert.deepEqual(externalRequests,[]);assert.deepEqual(errors,[]);
- await writeFile('docs/v2/offline-verification.json',JSON.stringify({checkedAt:new Date().toISOString(),passed:true,filterEnabled:true,networkDisabledDuringReadingAndEditing:true,legacySnapshotsPreserved:true,independentControls:true,apiRequests,externalRequests,errors},null,2)+'\n');
+ await writeFile('docs/v2/offline-verification.json',JSON.stringify({checkedAt:new Date().toISOString(),passed:true,filterEnabled:true,networkDisabledDuringReadingAndEditing:true,legacySnapshotsPreserved:true,detailControlsAndGlobalComparison:true,apiRequests,externalRequests,errors},null,2)+'\n');
  console.log('Offline word reading, independent choices, legacy snapshots and persistence passed.');
 } finally {await browser.close();}

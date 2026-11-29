@@ -312,16 +312,14 @@ try {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.locator("#letters").press("Escape");
   await page.locator("#results-count").click();
-  const mobileCard = page.locator("#results .pin").nth(3);
-  const mobileFont = await mobileCard.locator(".identity-card").getAttribute("data-font");
-  await mobileCard.locator('[data-cycle="font"]').click();
-  assert.notEqual(await mobileCard.locator(".identity-card").getAttribute("data-font"), mobileFont);
+  assert.equal(await page.locator('[data-cycle]').count(), 0);
+  await page.locator('#results-tools [data-look="original"]').click();
   assert.equal(await page.locator("#name-dialog").evaluate(el => el.open), false);
+  await page.locator('#results-tools [data-look="new"]').click();
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });
-    const controls = await mobileCard.locator(".pin-variants").boundingBox();
-    const heart = await mobileCard.locator(".save-identity").boundingBox();
-    assert.ok(controls.x + controls.width < heart.x);
+    const controls = await page.locator('#results-tools .look-switch').boundingBox();
+    assert.ok(controls.x >= 0 && controls.x + controls.width <= width);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   await page.evaluate(() => scrollTo(0, 0));
@@ -401,52 +399,44 @@ try {
     await checkedPage.locator("#results .domain-status.available").count(),
     24,
   );
-  const cycleCard = checkedPage.locator("#results .pin").first();
+  const compareCard = checkedPage.locator("#results .pin").first();
   const appearance = (card) => card.locator(".identity-card").evaluate(el => ({
     font: el.dataset.font,
     colors: ["--canvas", "--ink", "--accent", "--support"].map(key => el.style.getPropertyValue(key)),
   }));
-  const originalAppearance = await appearance(cycleCard);
-  await cycleCard.locator("[data-save-identity]").click();
-  const originalSaved = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities[0]);
-  await cycleCard.locator('[data-cycle="font"]').click();
-  assert.equal(await checkedPage.locator("#name-dialog").evaluate(el => el.open), false);
-  const fontAppearance = await appearance(cycleCard);
-  assert.notEqual(fontAppearance.font, originalAppearance.font);
-  assert.deepEqual(fontAppearance.colors, originalAppearance.colors);
-  assert.ok(await cycleCard.locator('[data-cycle="font"]').evaluate(el => el === document.activeElement));
-  await cycleCard.locator('[data-cycle="palette"]').press("Enter");
-  const nextAppearance = await appearance(cycleCard);
-  assert.equal(nextAppearance.font, fontAppearance.font);
-  assert.notDeepEqual(nextAppearance.colors, fontAppearance.colors);
-  assert.equal(await cycleCard.locator("[data-save-identity]").getAttribute("aria-pressed"), "false");
-  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities[0]), originalSaved);
-  await checkedPage.locator("#load-more").click();
-  await checkedPage.waitForFunction(() => document.querySelector("#results").dataset.count === "48" && !document.querySelector("#load-more").hidden);
-  assert.deepEqual(await appearance(cycleCard), nextAppearance);
-  await cycleCard.locator("[data-save-identity]").click();
-  await cycleCard.locator(".pin-open").click();
-  assert.equal(await checkedPage.locator("#font-pair").inputValue(), nextAppearance.font);
+  const newAppearance = await appearance(compareCard);
+  const namesBefore = await checkedPage.locator('#results .name-open').allTextContents();
+  const collectionBefore = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem('bne.studio.v2')).collections[0]);
+  await compareCard.locator("[data-save-identity]").click();
+  const newSaved = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities[0]);
+  await checkedPage.locator('#results-tools [data-look="original"]').click();
+  const oldAppearance = await appearance(compareCard);
+  assert.notDeepEqual(oldAppearance, newAppearance);
+  assert.deepEqual(await checkedPage.locator('#results .name-open').allTextContents(), namesBefore);
+  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem('bne.studio.v2')).collections[0]), collectionBefore);
+  assert.equal(await compareCard.locator("[data-save-identity]").getAttribute("aria-pressed"), "false");
+  await compareCard.locator("[data-save-identity]").click();
+  await compareCard.locator(".pin-open").click();
+  assert.equal(await checkedPage.locator("#font-pair").inputValue(), oldAppearance.font);
   assert.equal(await checkedPage.locator("#name-dialog [data-save-identity]").getAttribute("aria-pressed"), "true");
   await checkedPage.locator("#name-dialog [data-close]").click();
-  const cycleSnapshots = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities);
-  assert.equal(cycleSnapshots.length, 2);
-  assert.deepEqual(cycleSnapshots[1], originalSaved);
+  const lookSnapshots = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities);
+  assert.equal(lookSnapshots.length, 2);
+  assert.deepEqual(lookSnapshots[1], newSaved);
+  await checkedPage.locator('#results-tools [data-look="new"]').click();
+  assert.deepEqual(await appearance(compareCard), newAppearance);
+  await checkedPage.locator("#load-more").click();
+  await checkedPage.waitForFunction(() => document.querySelector("#results").dataset.count === "48" && !document.querySelector("#load-more").hidden);
+  assert.deepEqual(await appearance(compareCard), newAppearance);
   await checkedPage.locator('[data-tab="collections"]').click();
   await checkedPage.locator("#collection-select").selectOption("identities");
-  const savedCard = checkedPage.locator("#collection-results .pin").first();
-  await savedCard.locator('[data-cycle="font"]').click();
-  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities), cycleSnapshots);
-  await savedCard.locator(".pin-open").click();
-  await checkedPage.locator("#name-dialog [data-save-identity]").click();
-  await checkedPage.locator("#name-dialog [data-close]").click();
-  assert.equal(await checkedPage.locator("#collection-results .pin").count(), 3);
-  const savedAfterCycling = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities);
-  assert.deepEqual(savedAfterCycling.slice(1), cycleSnapshots);
-  assert.equal(new Set(await checkedPage.locator("#collection-results .identity-card").evaluateAll(cards => cards.map(el => el.dataset.font + el.style.cssText))).size, 3);
+  assert.equal(await checkedPage.locator('#collection-look').isVisible(), false);
+  assert.equal(await checkedPage.locator('[data-cycle]').count(), 0);
+  assert.deepEqual(await appearance(checkedPage.locator('#collection-results .pin').first()), oldAppearance);
+  assert.deepEqual(await appearance(checkedPage.locator('#collection-results .pin').nth(1)), newAppearance);
   await checkedPage.reload();
   await checkedPage.locator('[data-tab="collections"]').click();
-  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities), savedAfterCycling);
+  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities), lookSnapshots);
   const legacy = {
     version: 1,
     saved: { "numi.com": { name: "Numi", domain: "numi.com", addedAt: 1 } },
@@ -481,8 +471,9 @@ try {
   const result = {
     passed: true,
     identitySnapshotsAndVariants: true,
-    inlineFontAndPaletteCycling: true,
-    cyclingPreservesSavedSnapshots: true,
+    appLevelLookComparison: true,
+    browseSwitchersRemoved: true,
+    lookComparisonPreservesSavedSnapshots: true,
     fontPairingAndLoading: true,
     batchSize: 24,
     compactLayout: { desktop: desktopLayout, tuneDismissal: true, mobileTuneOverflow: false },
