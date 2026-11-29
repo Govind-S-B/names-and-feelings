@@ -1,3 +1,4 @@
+import { wordDesign } from "../core/word-design";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -104,7 +105,7 @@ test("card cycling changes one component, wraps, and never mutates a saved snaps
   for (let i = 0; i < FONT_PAIRS.length; i++) wrapped = cycleIdentity(wrapped, "font");
   assert.equal(wrapped.id, original.id);
   wrapped = original;
-  for (let i = 0; i < paletteRecommendations(original.feelings).length; i++) wrapped = cycleIdentity(wrapped, "palette");
+  for (let i = 0; i < paletteRecommendations(original.feelings, wordDesign(generatedImpression(original.name))).length; i++) wrapped = cycleIdentity(wrapped, "palette");
   assert.equal(wrapped.id, original.id);
 });
 test("type recommendations respond to both desired and avoided qualities", () => {
@@ -387,21 +388,17 @@ test("palette families respect lightness and the whole brief without hash-driven
   assert.notEqual(playful.accent, earthy.accent);
 });
 
-test("palette changes hold typography; board diversity stays within close word matches", () => {
+test("a word keeps its recommendation across neighbours and palette changes", () => {
   const p = generatedImpression("Mironan"), first = identityFor(p);
-  const board: Identity[] = [];
-  for (let n = 0; n < 24; n++) {
-    assert.equal(identityFor(p, n).fontId, first.fontId);
-    const next = identityForBoard(p, board);
+  const board = ["Kivex", "Clangar", "Numi"].map(n => identityFor(generatedImpression(n)));
+  for (const neighbours of [[], board, [...board].reverse(), Array(24).fill(first)]) {
+    const next = identityForBoard(p, neighbours);
+    assert.equal(next.id, first.id);
     assert.ok(validIdentity(next));
-    assert.ok(paletteRecommendations(p.feelings).some((palette) => palette.colors[0] === next.palette.canvas && palette.colors[1] === next.palette.accent));
-    assert.ok(fontRecommendations(p.feelings).slice(0, 6).some((f) => f.id === next.fontId));
-    assert.ok(!["caveat", "kalam", "patrick-hand", "pacifico"].includes(next.fontId), "calm names need playful evidence before using a handwritten face");
-    board.push(next);
+    assert.ok(paletteRecommendations(p.feelings, wordDesign(p)).some(palette => palette.colors[0] === next.palette.canvas));
+    assert.equal(fontRecommendations(p.feelings, p)[0].id, next.fontId);
   }
-  assert.ok(new Set(board.map((i) => i.palette.canvas)).size >= 4);
-  assert.ok(new Set(board.map((i) => i.fontId)).size >= 3);
-  assert.deepEqual(identityForBoard(p, []).palette, first.palette);
+  for (let n = 0; n < 8; n++) assert.equal(identityFor(p, n).fontId, first.fontId);
 });
 
 test("legacy identity snapshots remain readable without regeneration", () => {

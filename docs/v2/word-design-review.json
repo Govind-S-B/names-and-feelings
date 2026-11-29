@@ -1,0 +1,2446 @@
+{
+  "reviewedAt": "2026-11-29T05:36:25.941Z",
+  "domainEvidenceAt": "2026-11-29T03:06:14.805Z",
+  "filterEnabled": true,
+  "batches": [
+    {
+      "id": "eaaa111e-84e3-45cf-bf83-5f2e5f226ae9",
+      "title": "Calm + Playful",
+      "createdAt": 1795921560872,
+      "items": [
+        {
+          "name": "Sholoma",
+          "phones": [
+            "SH",
+            "OW",
+            "L",
+            "OW",
+            "M",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "sholoma.com",
+            "status": "possibly available",
+            "checkedAt": 1795921561218,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Sholoma",
+            "phones": [
+              "SH",
+              "OW",
+              "L",
+              "OW",
+              "M",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8366851750000001,
+              "airy": 0.5658662980769231,
+              "lyrical": 0.8022548166666668,
+              "playful": 0.36343336538461535,
+              "bold": 0.2492964333333333,
+              "grounded": 0.5236975,
+              "crisp": 0.17743456217948714,
+              "round": 0.773226325,
+              "mystic": 0.5471103846153846,
+              "future": 0.24861652499999995
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "soft",
+            "variant": 0,
+            "id": "sholoma|SH OW L OW M AA|soft|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795930585097,
+            "reading": {
+              "word": "Sholoma",
+              "phones": [
+                "SH",
+                "OW",
+                "L",
+                "OW",
+                "M",
+                "AA"
+              ],
+              "qualities": [
+                "hushed",
+                "rounded",
+                "slow",
+                "warm"
+              ],
+              "summary": "Opens with a soft SH, then two long OW vowels around L and ends on an open AA, so it sounds low, rounded and unhurried. The ending -oma may faintly echo 'aroma' or 'Roma', but that is only an echo. Rounded Nunito Sans at 700 and Quicksand-like softness suit the open vowels. Muted sage and sandstone keep it gentle and low in saturation.",
+              "caveat": "Could read as 'shalom' by sound-alike, which is only an echo and not a meaning. Soft shapes may feel too sleepy.",
+              "fonts": [
+                "soft",
+                "figtree",
+                "lora"
+              ],
+              "palettes": [
+                "Sage linen",
+                "Sandstone",
+                "Rose paper"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Pemalla",
+          "phones": [
+            "P",
+            "EH",
+            "M",
+            "AA",
+            "L",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "pemalla.com",
+            "status": "possibly available",
+            "checkedAt": 1795921561277,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Pemalla",
+            "phones": [
+              "P",
+              "EH",
+              "M",
+              "AA",
+              "L",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.710903475,
+              "airy": 0.6200515865384616,
+              "lyrical": 0.7090792166666666,
+              "playful": 0.47676855769230764,
+              "bold": 0.32437703333333334,
+              "grounded": 0.47573375,
+              "crisp": 0.34698843525641027,
+              "round": 0.644518275,
+              "mystic": 0.47144769230769235,
+              "future": 0.337798675
+            },
+            "palette": {
+              "canvas": "#FFE1A8",
+              "ink": "#472D30",
+              "accent": "#C9CBA3",
+              "accentText": "#472D30",
+              "onAccent": "#472D30",
+              "support": "#E26D5C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Apricot sage: Soft apricot and sage keep a warm coral note relaxed and friendly."
+            },
+            "fontId": "figtree",
+            "variant": 0,
+            "id": "pemalla|P EH M AA L AA|figtree|#FFE1A8#472D30#C9CBA3#472D30#472D30#E26D5C#000000",
+            "createdAt": 1795930585098,
+            "reading": {
+              "word": "Pemalla",
+              "phones": [
+                "P",
+                "EH",
+                "M",
+                "AA",
+                "L",
+                "AA"
+              ],
+              "qualities": [
+                "light",
+                "bouncy",
+                "friendly",
+                "open"
+              ],
+              "summary": "A plosive P begins it, then M and L alternate with open EH and AA vowels. That gives an even, lilting four-beat shape that feels friendly and easy. Figtree-style soft geometry and a warm, light palette match that bounce. The double l is spoken as a single L.",
+              "caveat": "Could sound like a generic product name. 'Pema' and 'malla' are only substring echoes.",
+              "fonts": [
+                "figtree",
+                "soft",
+                "outfit"
+              ],
+              "palettes": [
+                "Apricot sage",
+                "Rose paper",
+                "Sea glass"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Linanno",
+          "phones": [
+            "L",
+            "IH",
+            "N",
+            "AA",
+            "N",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "linanno.com",
+            "status": "possibly available",
+            "checkedAt": 1795921561393,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Linanno",
+            "phones": [
+              "L",
+              "IH",
+              "N",
+              "AA",
+              "N",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8759216375,
+              "airy": 0.6896776442307693,
+              "lyrical": 0.8782509333333334,
+              "playful": 0.4296775961538461,
+              "bold": 0.19280781666666666,
+              "grounded": 0.45210125,
+              "crisp": 0.2053263657051282,
+              "round": 0.7572796749999999,
+              "mystic": 0.5087786538461538,
+              "future": 0.23578985000000002
+            },
+            "palette": {
+              "canvas": "#E7ECEF",
+              "ink": "#274C77",
+              "accent": "#6096BA",
+              "accentText": "#274C77",
+              "onAccent": "#000000",
+              "support": "#A3CEF1",
+              "onSupport": "#274C77",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Clear sky: Blue-grey, sky blue and navy keep the edges clear and the overall weight light."
+            },
+            "fontId": "urbanist",
+            "variant": 0,
+            "id": "linanno|L IH N AA N OW|urbanist|#E7ECEF#274C77#6096BA#274C77#000000#A3CEF1#274C77",
+            "createdAt": 1795930585100,
+            "reading": {
+              "word": "Linanno",
+              "phones": [
+                "L",
+                "IH",
+                "N",
+                "AA",
+                "N",
+                "OW"
+              ],
+              "qualities": [
+                "smooth",
+                "nasal",
+                "flowing",
+                "gentle"
+              ],
+              "summary": "L and two N sounds linked by IH, AA and OW make a continuous, liquid line with no hard stops. It feels smooth and quiet, even slightly musical. Urbanist's circular geometry and a cool, pale palette keep that glide airy.",
+              "caveat": "The written nn is just one spoken N. Might echo 'Lina' or 'linen' loosely, with no real meaning implied.",
+              "fonts": [
+                "urbanist",
+                "plus-jakarta-sans",
+                "quicksand"
+              ],
+              "palettes": [
+                "Clear sky",
+                "Sea glass",
+                "Lavender stone"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Moppura",
+          "phones": [
+            "M",
+            "OW",
+            "P",
+            "UW",
+            "R",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "moppura.com",
+            "status": "possibly available",
+            "checkedAt": 1795921561519,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Moppura",
+            "phones": [
+              "M",
+              "OW",
+              "P",
+              "UW",
+              "R",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7796069750000001,
+              "airy": 0.5180972596153846,
+              "lyrical": 0.7400113833333334,
+              "playful": 0.35852567307692307,
+              "bold": 0.3042123666666667,
+              "grounded": 0.5484862500000001,
+              "crisp": 0.22187442243589744,
+              "round": 0.734293525,
+              "mystic": 0.5453030769230769,
+              "future": 0.282732925
+            },
+            "palette": {
+              "canvas": "#FB6F92",
+              "ink": "#000000",
+              "accent": "#FFE5EC",
+              "accentText": "#000000",
+              "onAccent": "#000000",
+              "support": "#590D22",
+              "onSupport": "#FFFFFF",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Rose pop: A clear rose field with pale pink and a deep berry anchor."
+            },
+            "fontId": "fredoka",
+            "variant": 0,
+            "id": "moppura|M OW P UW R AA|fredoka|#FB6F92#000000#FFE5EC#000000#000000#590D22#FFFFFF",
+            "createdAt": 1795930585101,
+            "reading": {
+              "word": "Moppura",
+              "phones": [
+                "M",
+                "OW",
+                "P",
+                "UW",
+                "R",
+                "AA"
+              ],
+              "qualities": [
+                "plush",
+                "rounded",
+                "playful",
+                "soft-edged"
+              ],
+              "summary": "Round M, OW and UW vowels with one P pop give a plump, cushiony feel. The R is a plain English R, not a trill. Fredoka's inflated curves and a warm coral-pink field match the plushness.",
+              "caveat": "'Mop' may intrude and suggest cleaning. Might feel childish.",
+              "fonts": [
+                "fredoka",
+                "bricolage-grotesque",
+                "soft"
+              ],
+              "palettes": [
+                "Rose pop",
+                "Pink lemonade",
+                "Apricot sage"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Lommira",
+          "phones": [
+            "L",
+            "OW",
+            "M",
+            "IH",
+            "R",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lommira.com",
+            "status": "possibly available",
+            "checkedAt": 1795921561667,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Lommira",
+            "phones": [
+              "L",
+              "OW",
+              "M",
+              "IH",
+              "R",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8759216375,
+              "airy": 0.6891237980769231,
+              "lyrical": 0.8782509333333334,
+              "playful": 0.4249583653846154,
+              "bold": 0.19280781666666666,
+              "grounded": 0.45710125,
+              "crisp": 0.2046340580128205,
+              "round": 0.7572796749999999,
+              "mystic": 0.49849788461538463,
+              "future": 0.22453985
+            },
+            "palette": {
+              "canvas": "#F9EAE1",
+              "ink": "#7D4F50",
+              "accent": "#CC8B86",
+              "accentText": "#7D4F50",
+              "onAccent": "#000000",
+              "support": "#D1BE9C",
+              "onSupport": "#000000",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Antique rose: Blush, antique rose and muted gold give a gentle, lyrical warmth."
+            },
+            "fontId": "lora",
+            "variant": 0,
+            "id": "lommira|L OW M IH R AA|lora|#F9EAE1#7D4F50#CC8B86#7D4F50#000000#D1BE9C#000000",
+            "createdAt": 1795930585101,
+            "reading": {
+              "word": "Lommira",
+              "phones": [
+                "L",
+                "OW",
+                "M",
+                "IH",
+                "R",
+                "AA"
+              ],
+              "qualities": [
+                "lyrical",
+                "warm",
+                "glowing",
+                "elegant"
+              ],
+              "summary": "The L-OW-M opening is round and warm, then IH brightens into R-AA, which lifts the ending. It feels lyrical and a little luminous. It may faintly echo 'mirror' or 'admira-', which is only a sound echo. A lyrical serif and dusty rose and gold tones suit it.",
+              "caveat": "Written mm is one spoken M. Could feel romantic or cosmetic-brand-like.",
+              "fonts": [
+                "lora",
+                "newsreader",
+                "cormorant-garamond"
+              ],
+              "palettes": [
+                "Antique rose",
+                "Lavender stone",
+                "Sandstone"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Linoomo",
+          "phones": [
+            "L",
+            "IH",
+            "N",
+            "UW",
+            "M",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "linoomo.com",
+            "status": "possibly available",
+            "checkedAt": 1795921561793,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Linoomo",
+            "phones": [
+              "L",
+              "IH",
+              "N",
+              "UW",
+              "M",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8759216375,
+              "airy": 0.6719545673076923,
+              "lyrical": 0.8782509333333334,
+              "playful": 0.39491221153846157,
+              "bold": 0.19280781666666666,
+              "grounded": 0.45710125,
+              "crisp": 0.18317251955128205,
+              "round": 0.7572796749999999,
+              "mystic": 0.5285440384615385,
+              "future": 0.22453985
+            },
+            "palette": {
+              "canvas": "#F2E9E4",
+              "ink": "#22223B",
+              "accent": "#9A8C98",
+              "accentText": "#22223B",
+              "onAccent": "#22223B",
+              "support": "#C9ADA7",
+              "onSupport": "#22223B",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Lavender stone: Smoky mauve, rose and warm white feel quiet and slightly wistful."
+            },
+            "fontId": "quicksand",
+            "variant": 0,
+            "id": "linoomo|L IH N UW M OW|quicksand|#F2E9E4#22223B#9A8C98#22223B#22223B#C9ADA7#22223B",
+            "createdAt": 1795930585102,
+            "reading": {
+              "word": "Linoomo",
+              "phones": [
+                "L",
+                "IH",
+                "N",
+                "UW",
+                "M",
+                "OW"
+              ],
+              "qualities": [
+                "hummed",
+                "soft",
+                "dreamy",
+                "round"
+              ],
+              "summary": "The long UW and OW with N and M give a hummed, almost lullaby quality. The sequence is mostly nasals and round vowels, with no hard consonants. Comfortaa-like softness or Quicksand suits it, with pale lilac and stone colors.",
+              "caveat": "Can feel childish or faintly cartoonish. The double o is one long UW, not a repeat.",
+              "fonts": [
+                "quicksand",
+                "comfortaa",
+                "soft"
+              ],
+              "palettes": [
+                "Lavender stone",
+                "Rose paper",
+                "Sea glass"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        }
+      ],
+      "settings": {
+        "mood": "calm",
+        "blend": "playful:0.30434782608695654",
+        "feelingTarget": {
+          "calm": 0.8,
+          "playful": 0.35
+        },
+        "length": 7,
+        "seed": 1851552481
+      },
+      "page": 1,
+      "count": 24,
+      "checked": true,
+      "exhausted": false
+    },
+    {
+      "id": "1e7ba384-0fd6-4be3-b91d-33afd45c85cc",
+      "title": "Grounded + Bold",
+      "createdAt": 1795921564314,
+      "items": [
+        {
+          "name": "Clabran",
+          "phones": [
+            "K",
+            "L",
+            "AA",
+            "B",
+            "R",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "clabran.com",
+            "status": "possibly available",
+            "checkedAt": 1795921564517,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Clabran",
+            "phones": [
+              "K",
+              "L",
+              "AA",
+              "B",
+              "R",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.44595359285714287,
+              "airy": 0.38801285714285716,
+              "lyrical": 0.4322257428571429,
+              "playful": 0.4685414285714285,
+              "bold": 0.5729442571428571,
+              "grounded": 0.6082157142857143,
+              "crisp": 0.47808526428571435,
+              "round": 0.5486479428571428,
+              "mystic": 0.43303500000000006,
+              "future": 0.4510760285714286
+            },
+            "palette": {
+              "canvas": "#FEFAE0",
+              "ink": "#283618",
+              "accent": "#BC6C25",
+              "accentText": "#283618",
+              "onAccent": "#000000",
+              "support": "#606C38",
+              "onSupport": "#FFFFFF",
+              "feelings": [
+                "grounded",
+                "bold",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Ochre field: Burnt orange, olive and cream create an earthy, sturdy contrast."
+            },
+            "fontId": "bitter",
+            "variant": 0,
+            "id": "clabran|K L AA B R AA N|bitter|#FEFAE0#283618#BC6C25#283618#000000#606C38#FFFFFF",
+            "createdAt": 1795930585103,
+            "reading": {
+              "word": "Clabran",
+              "phones": [
+                "K",
+                "L",
+                "AA",
+                "B",
+                "R",
+                "AA",
+                "N"
+              ],
+              "qualities": [
+                "blunt",
+                "chunky",
+                "sturdy",
+                "direct"
+              ],
+              "summary": "Hard K and B, a CL cluster and BR cluster, and two AA vowels make a clumped, strong word. It feels chunky and practical. Bold slab or condensed type and an earthy palette fit that weight.",
+              "caveat": "May echo 'clam' or 'clobber' loosely. Might feel clumsy.",
+              "fonts": [
+                "bitter",
+                "arvo",
+                "league-spartan"
+              ],
+              "palettes": [
+                "Ochre field",
+                "Forest red",
+                "Brick & parchment"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Candror",
+          "phones": [
+            "K",
+            "AA",
+            "N",
+            "D",
+            "R",
+            "OW",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "candror.com",
+            "status": "possibly available",
+            "checkedAt": 1795921564655,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Candror",
+            "phones": [
+              "K",
+              "AA",
+              "N",
+              "D",
+              "R",
+              "OW",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.5353535928571428,
+              "airy": 0.42809285714285716,
+              "lyrical": 0.5150257428571429,
+              "playful": 0.4353314285714286,
+              "bold": 0.4961442571428572,
+              "grounded": 0.5786157142857143,
+              "crisp": 0.4084852642857143,
+              "round": 0.5894479428571429,
+              "mystic": 0.481245,
+              "future": 0.4167260285714286
+            },
+            "palette": {
+              "canvas": "#344E41",
+              "ink": "#FFFFFF",
+              "accent": "#DAD7CD",
+              "accentText": "#DAD7CD",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "round",
+                "grounded",
+                "calm"
+              ],
+              "variant": 0,
+              "note": "Forest ink: Dark forest carries the weight, balanced by linen and sage."
+            },
+            "fontId": "libre-baskerville",
+            "variant": 0,
+            "id": "candror|K AA N D R OW R|libre-baskerville|#344E41#FFFFFF#DAD7CD#DAD7CD#000000#A3B18A#000000",
+            "createdAt": 1795930585103,
+            "reading": {
+              "word": "Candror",
+              "phones": [
+                "K",
+                "AA",
+                "N",
+                "D",
+                "R",
+                "OW",
+                "R"
+              ],
+              "qualities": [
+                "firm",
+                "earnest",
+                "weighty",
+                "plain"
+              ],
+              "summary": "K, N, D and R-clusters give a firm, spoken-with-weight cadence, ending on an R-colored closing. It can echo 'candor' by sound, though that is only an echo. A sober serif or slab with deep green and navy suits it.",
+              "caveat": "The 'candor' echo may promise honesty that the name doesn't establish. Could feel stiff.",
+              "fonts": [
+                "libre-baskerville",
+                "roboto-slab",
+                "literata"
+              ],
+              "palettes": [
+                "Forest ink",
+                "Brick & parchment",
+                "Midnight gold"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Criblon",
+          "phones": [
+            "K",
+            "R",
+            "IH",
+            "B",
+            "L",
+            "OW",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "criblon.com",
+            "status": "possibly available",
+            "checkedAt": 1795921564790,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Criblon",
+            "phones": [
+              "K",
+              "R",
+              "IH",
+              "B",
+              "L",
+              "OW",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.38706487857142857,
+              "airy": 0.44690821428571426,
+              "lyrical": 0.4057124571428572,
+              "playful": 0.5200278571428572,
+              "bold": 0.5902282571428572,
+              "grounded": 0.5458564285714286,
+              "crisp": 0.5497082642857143,
+              "round": 0.47169772857142855,
+              "mystic": 0.41959500000000005,
+              "future": 0.49827524285714286
+            },
+            "palette": {
+              "canvas": "#219EBC",
+              "ink": "#000000",
+              "accent": "#FFB703",
+              "accentText": "#000000",
+              "onAccent": "#000000",
+              "support": "#8ECAE6",
+              "onSupport": "#000000",
+              "feelings": [
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "variant": 0,
+              "note": "Blue workshop: A clear blue field with a warm yellow interruption."
+            },
+            "fontId": "precise",
+            "variant": 0,
+            "id": "criblon|K R IH B L OW N|precise|#219EBC#000000#FFB703#000000#000000#8ECAE6#000000",
+            "createdAt": 1795930585104,
+            "reading": {
+              "word": "Criblon",
+              "phones": [
+                "K",
+                "R",
+                "IH",
+                "B",
+                "L",
+                "OW",
+                "N"
+              ],
+              "qualities": [
+                "clipped",
+                "quick",
+                "technical",
+                "wry"
+              ],
+              "summary": "Short IH between K-R and B-L clusters makes a clipped, quick start, then OW N closes round. It feels slightly technical and quirky. Space Grotesk and a sharp contrasting palette support that.",
+              "caveat": "'Crib' and 'cribble' echoes may suggest babies or cheating. Not a meaning.",
+              "fonts": [
+                "precise",
+                "curious",
+                "space-mono"
+              ],
+              "palettes": [
+                "Blue workshop",
+                "Cobalt yellow",
+                "Salt & coral"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Dotaron",
+          "phones": [
+            "D",
+            "OW",
+            "T",
+            "AA",
+            "R",
+            "OW",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "dotaron.com",
+            "status": "possibly available",
+            "checkedAt": 1795921564912,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Dotaron",
+            "phones": [
+              "D",
+              "OW",
+              "T",
+              "AA",
+              "R",
+              "OW",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7255779821428572,
+              "airy": 0.4839061785714286,
+              "lyrical": 0.6712295714285714,
+              "playful": 0.3724440714285714,
+              "bold": 0.35279078571428574,
+              "grounded": 0.5677453571428571,
+              "crisp": 0.28176005357142864,
+              "round": 0.6909824642857143,
+              "mystic": 0.5284948571428572,
+              "future": 0.3205127857142857
+            },
+            "palette": {
+              "canvas": "#F2E8CF",
+              "ink": "#386641",
+              "accent": "#BC4749",
+              "accentText": "#386641",
+              "onAccent": "#FFFFFF",
+              "support": "#A7C957",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "round",
+                "lyrical"
+              ],
+              "variant": 0,
+              "note": "Forest red: Moss green and a brick accent give a grounded identity a direct, emphatic edge."
+            },
+            "fontId": "montserrat",
+            "variant": 0,
+            "id": "dotaron|D OW T AA R OW N|montserrat|#F2E8CF#386641#BC4749#386641#FFFFFF#A7C957#000000",
+            "createdAt": 1795930585105,
+            "reading": {
+              "word": "Dotaron",
+              "phones": [
+                "D",
+                "OW",
+                "T",
+                "AA",
+                "R",
+                "OW",
+                "N"
+              ],
+              "qualities": [
+                "steady",
+                "rhythmic",
+                "solid",
+                "brisk"
+              ],
+              "summary": "D and T stops spaced by open vowels give an even, marching rhythm, closing on ON. It feels solid and practical. Montserrat's sturdy sans and an earthy green and rust palette ground it.",
+              "caveat": "May echo 'Dota' or 'baron' by sound only. Could feel like a game or sci-fi character.",
+              "fonts": [
+                "montserrat",
+                "work-sans",
+                "league-spartan"
+              ],
+              "palettes": [
+                "Forest red",
+                "Ochre field",
+                "Forest ink"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Tormava",
+          "phones": [
+            "T",
+            "OW",
+            "R",
+            "M",
+            "AA",
+            "V",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "tormava.com",
+            "status": "possibly available",
+            "checkedAt": 1795921565038,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Tormava",
+            "phones": [
+              "T",
+              "OW",
+              "R",
+              "M",
+              "AA",
+              "V",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.6788359535714286,
+              "airy": 0.4949534642857143,
+              "lyrical": 0.6523894857142858,
+              "playful": 0.4236695,
+              "bold": 0.3897387285714286,
+              "grounded": 0.5501557142857143,
+              "crisp": 0.3314322964285714,
+              "round": 0.6622914928571428,
+              "mystic": 0.5265737142857143,
+              "future": 0.37482255714285717
+            },
+            "palette": {
+              "canvas": "#49111C",
+              "ink": "#F2F4F3",
+              "accent": "#A9927D",
+              "accentText": "#A9927D",
+              "onAccent": "#000000",
+              "support": "#5E503F",
+              "onSupport": "#F2F4F3",
+              "feelings": [
+                "calm",
+                "round",
+                "lyrical"
+              ],
+              "variant": 0,
+              "note": "Burgundy silk: Wine, bronze and soft white give a dark, dramatic and tactile character."
+            },
+            "fontId": "eczar",
+            "variant": 0,
+            "id": "tormava|T OW R M AA V AA|eczar|#49111C#F2F4F3#A9927D#A9927D#000000#5E503F#F2F4F3",
+            "createdAt": 1795930585106,
+            "reading": {
+              "word": "Tormava",
+              "phones": [
+                "T",
+                "OW",
+                "R",
+                "M",
+                "AA",
+                "V",
+                "AA"
+              ],
+              "qualities": [
+                "dramatic",
+                "deep",
+                "rolling",
+                "strong"
+              ],
+              "summary": "T-OW-R-M gives a dark, heavy start, then V with open AA vowels releases it. It feels dramatic and weighty. A high-contrast serif and burgundy or deep tones suit it.",
+              "caveat": "'Torm-' might sound like 'storm' or 'torment', which is only an echo. The R is not trilled.",
+              "fonts": [
+                "eczar",
+                "playfair-display",
+                "bitter"
+              ],
+              "palettes": [
+                "Burgundy silk",
+                "Plum dusk",
+                "Forest after dark"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Praglan",
+          "phones": [
+            "P",
+            "R",
+            "AA",
+            "G",
+            "L",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "praglan.com",
+            "status": "possibly available",
+            "checkedAt": 1795921565175,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Praglan",
+            "phones": [
+              "P",
+              "R",
+              "AA",
+              "G",
+              "L",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.44595359285714287,
+              "airy": 0.38935685714285717,
+              "lyrical": 0.4322257428571429,
+              "playful": 0.4708934285714285,
+              "bold": 0.5729442571428571,
+              "grounded": 0.6082157142857143,
+              "crisp": 0.47976526428571437,
+              "round": 0.5486479428571428,
+              "mystic": 0.43068300000000004,
+              "future": 0.4510760285714286
+            },
+            "palette": {
+              "canvas": "#001D3D",
+              "ink": "#FFFFFF",
+              "accent": "#FFD60A",
+              "accentText": "#FFD60A",
+              "onAccent": "#000000",
+              "support": "#003566",
+              "onSupport": "#FFFFFF",
+              "feelings": [
+                "grounded",
+                "bold",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Cobalt yellow: Dense blue and electric yellow give a sharp, forward-looking contrast."
+            },
+            "fontId": "league-spartan",
+            "variant": 0,
+            "id": "praglan|P R AA G L AA N|league-spartan|#001D3D#FFFFFF#FFD60A#FFD60A#000000#003566#FFFFFF",
+            "createdAt": 1795930585106,
+            "reading": {
+              "word": "Praglan",
+              "phones": [
+                "P",
+                "R",
+                "AA",
+                "G",
+                "L",
+                "AA",
+                "N"
+              ],
+              "qualities": [
+                "blunt",
+                "energetic",
+                "dense",
+                "bold"
+              ],
+              "summary": "P-R and G-L clusters with two AA vowels feel crunchy and energetic. League Spartan's dense geometry and a saturated yellow and navy palette reinforce that.",
+              "caveat": "May echo 'pragmatic' or 'plaque' loosely; only an echo. Could be harsh.",
+              "fonts": [
+                "league-spartan",
+                "montserrat",
+                "oswald"
+              ],
+              "palettes": [
+                "Cobalt yellow",
+                "Midnight gold",
+                "Forest red"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        }
+      ],
+      "settings": {
+        "mood": "grounded",
+        "blend": "bold:0.3793103448275862",
+        "feelingTarget": {
+          "grounded": 0.9,
+          "bold": 0.55
+        },
+        "length": 7,
+        "seed": 1728115186
+      },
+      "page": 1,
+      "count": 24,
+      "checked": true,
+      "exhausted": false
+    },
+    {
+      "id": "0145ed8f-d8a4-491b-bb83-a4de4a17df79",
+      "title": "Crisp + Airy",
+      "createdAt": 1795921567714,
+      "items": [
+        {
+          "name": "Sifteca",
+          "phones": [
+            "S",
+            "IH",
+            "F",
+            "T",
+            "EH",
+            "K",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "sifteca.com",
+            "status": "possibly available",
+            "checkedAt": 1795921567860,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Sifteca",
+            "phones": [
+              "S",
+              "IH",
+              "F",
+              "T",
+              "EH",
+              "K",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.2861573,
+              "airy": 0.5553151071428571,
+              "lyrical": 0.32544032857142857,
+              "playful": 0.6566140714285713,
+              "bold": 0.6166407428571429,
+              "grounded": 0.4283082142857143,
+              "crisp": 0.7095817,
+              "round": 0.3327186642857143,
+              "mystic": 0.3952691428571428,
+              "future": 0.6247848642857142
+            },
+            "palette": {
+              "canvas": "#E7ECEF",
+              "ink": "#274C77",
+              "accent": "#6096BA",
+              "accentText": "#274C77",
+              "onAccent": "#000000",
+              "support": "#A3CEF1",
+              "onSupport": "#274C77",
+              "feelings": [
+                "crisp",
+                "playful",
+                "future"
+              ],
+              "variant": 0,
+              "note": "Clear sky: Blue-grey, sky blue and navy keep the edges clear and the overall weight light."
+            },
+            "fontId": "precise",
+            "variant": 0,
+            "id": "sifteca|S IH F T EH K AA|precise|#E7ECEF#274C77#6096BA#274C77#000000#A3CEF1#274C77",
+            "createdAt": 1795930585107,
+            "reading": {
+              "word": "Sifteca",
+              "phones": [
+                "S",
+                "IH",
+                "F",
+                "T",
+                "EH",
+                "K",
+                "AA"
+              ],
+              "qualities": [
+                "crisp",
+                "light",
+                "scattered",
+                "technical"
+              ],
+              "summary": "S, F, T, K are all voiceless and crisp, so it sounds dry and precise with a bright IH and EH. It echoes 'sift' by sound, only an echo. Space Grotesk and cool clear blues suit it.",
+              "caveat": "'Sift' may suggest filtering or flour. Not a definition.",
+              "fonts": [
+                "precise",
+                "sora",
+                "dm-sans"
+              ],
+              "palettes": [
+                "Clear sky",
+                "Glacier",
+                "Blue slate"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Tikeris",
+          "phones": [
+            "T",
+            "IH",
+            "K",
+            "EH",
+            "R",
+            "IH",
+            "S"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "tikeris.com",
+            "status": "possibly available",
+            "checkedAt": 1795921567975,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Tikeris",
+            "phones": [
+              "T",
+              "IH",
+              "K",
+              "EH",
+              "R",
+              "IH",
+              "S"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.4010885535714286,
+              "airy": 0.7026106785714286,
+              "lyrical": 0.4381798571428571,
+              "playful": 0.6704057857142857,
+              "bold": 0.49262192857142867,
+              "grounded": 0.3425257142857143,
+              "crisp": 0.7051784107142858,
+              "round": 0.3171501071428571,
+              "mystic": 0.3825452857142857,
+              "future": 0.5719477142857143
+            },
+            "palette": {
+              "canvas": "#F1FAEE",
+              "ink": "#1D3557",
+              "accent": "#E63946",
+              "accentText": "#1D3557",
+              "onAccent": "#000000",
+              "support": "#A8DADC",
+              "onSupport": "#1D3557",
+              "feelings": [
+                "crisp",
+                "airy",
+                "playful"
+              ],
+              "variant": 0,
+              "note": "Salt & coral: A clear coral accent gives pale sea green a small, lively interruption."
+            },
+            "fontId": "precise",
+            "variant": 0,
+            "id": "tikeris|T IH K EH R IH S|precise|#F1FAEE#1D3557#E63946#1D3557#000000#A8DADC#1D3557",
+            "createdAt": 1795930585108,
+            "reading": {
+              "word": "Tikeris",
+              "phones": [
+                "T",
+                "IH",
+                "K",
+                "EH",
+                "R",
+                "IH",
+                "S"
+              ],
+              "qualities": [
+                "quick",
+                "tapping",
+                "sharp",
+                "bright"
+              ],
+              "summary": "T and K stops with short IH and EH vowels give a tapping, quick cadence ending in a hiss. It feels sharp and nimble. A compact geometric sans and a crisp red and teal palette fit.",
+              "caveat": "Might echo 'ticket' or 'tiki' by sound only. Could feel clipped.",
+              "fonts": [
+                "precise",
+                "outfit",
+                "curious"
+              ],
+              "palettes": [
+                "Salt & coral",
+                "Electric blue",
+                "Poolside"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Jectina",
+          "phones": [
+            "JH",
+            "EH",
+            "K",
+            "T",
+            "IH",
+            "N",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "jectina.com",
+            "status": "possibly available",
+            "checkedAt": 1795921568101,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Jectina",
+            "phones": [
+              "JH",
+              "EH",
+              "K",
+              "T",
+              "IH",
+              "N",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.23643399999999998,
+              "airy": 0.430116,
+              "lyrical": 0.23552799999999996,
+              "playful": 0.622344,
+              "bold": 0.6858,
+              "grounded": 0.510836,
+              "crisp": 0.700898,
+              "round": 0.356388,
+              "mystic": 0.406296,
+              "future": 0.645852
+            },
+            "palette": {
+              "canvas": "#03045E",
+              "ink": "#CAF0F8",
+              "accent": "#00B4D8",
+              "accentText": "#00B4D8",
+              "onAccent": "#000000",
+              "support": "#90E0EF",
+              "onSupport": "#000000",
+              "feelings": [
+                "crisp",
+                "bold",
+                "future"
+              ],
+              "variant": 0,
+              "note": "Electric blue: Deep blue and luminous cyan feel technical, clear and high energy."
+            },
+            "fontId": "sora",
+            "variant": 0,
+            "id": "jectina|JH EH K T IH N AA|sora|#03045E#CAF0F8#00B4D8#00B4D8#000000#90E0EF#000000",
+            "createdAt": 1795930585108,
+            "reading": {
+              "word": "Jectina",
+              "phones": [
+                "JH",
+                "EH",
+                "K",
+                "T",
+                "IH",
+                "N",
+                "AA"
+              ],
+              "qualities": [
+                "sharp",
+                "modern",
+                "springy",
+                "clear"
+              ],
+              "summary": "The JH onset and K-T cluster give a snappy start, then IH N AA relaxes it open. It sounds modern and clear. It may echo 'inject' or 'object' only by sound. Sora and cool cyan fit.",
+              "caveat": "The 'ject' echo may feel medical or mechanical. Not a meaning.",
+              "fonts": [
+                "sora",
+                "precise",
+                "outfit"
+              ],
+              "palettes": [
+                "Electric blue",
+                "Glacier",
+                "Cobalt yellow"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Siresak",
+          "phones": [
+            "S",
+            "IH",
+            "R",
+            "EH",
+            "S",
+            "AA",
+            "K"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "siresak.com",
+            "status": "possibly available",
+            "checkedAt": 1795921568235,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Siresak",
+            "phones": [
+              "S",
+              "IH",
+              "R",
+              "EH",
+              "S",
+              "AA",
+              "K"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.45675143928571427,
+              "airy": 0.6415611785714286,
+              "lyrical": 0.4697446571428572,
+              "playful": 0.6139276428571429,
+              "bold": 0.4730671285714286,
+              "grounded": 0.39298749999999993,
+              "crisp": 0.6114153107142858,
+              "round": 0.40367129285714287,
+              "mystic": 0.4217327142857143,
+              "future": 0.5333558714285714
+            },
+            "palette": {
+              "canvas": "#01161E",
+              "ink": "#EFF6E0",
+              "accent": "#AEC3B0",
+              "accentText": "#AEC3B0",
+              "onAccent": "#000000",
+              "support": "#598392",
+              "onSupport": "#000000",
+              "feelings": [
+                "airy",
+                "playful",
+                "crisp"
+              ],
+              "variant": 0,
+              "note": "Forest after dark: Deep teal and misty green create a quiet, shaded atmosphere."
+            },
+            "fontId": "ibm-plex-mono",
+            "variant": 0,
+            "id": "siresak|S IH R EH S AA K|ibm-plex-mono|#01161E#EFF6E0#AEC3B0#AEC3B0#000000#598392#000000",
+            "createdAt": 1795930585109,
+            "reading": {
+              "word": "Siresak",
+              "phones": [
+                "S",
+                "IH",
+                "R",
+                "EH",
+                "S",
+                "AA",
+                "K"
+              ],
+              "qualities": [
+                "sleek",
+                "hissing",
+                "alert",
+                "dry"
+              ],
+              "summary": "Two S sounds, a short IH and EH and a final K make a sleek, dry word with an abrupt end. It feels alert. Mono or technical type with cool dark colors reinforce that.",
+              "caveat": "May echo 'siren' or 'Siri' by sound only. The abrupt K can feel cold.",
+              "fonts": [
+                "ibm-plex-mono",
+                "precise",
+                "jetbrains-mono"
+              ],
+              "palettes": [
+                "Forest after dark",
+                "Blue slate",
+                "Violet night"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Tifleta",
+          "phones": [
+            "T",
+            "IH",
+            "F",
+            "L",
+            "EH",
+            "T",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "tifleta.com",
+            "status": "possibly available",
+            "checkedAt": 1795921568368,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Tifleta",
+            "phones": [
+              "T",
+              "IH",
+              "F",
+              "L",
+              "EH",
+              "T",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.4829772678571428,
+              "airy": 0.6445913214285713,
+              "lyrical": 0.513693142857143,
+              "playful": 0.6110773571428572,
+              "bold": 0.46133792857142863,
+              "grounded": 0.39988499999999993,
+              "crisp": 0.5747754107142857,
+              "round": 0.4436003214285714,
+              "mystic": 0.42882728571428574,
+              "future": 0.5149985
+            },
+            "palette": {
+              "canvas": "#FFD166",
+              "ink": "#073B4C",
+              "accent": "#EF476F",
+              "accentText": "#073B4C",
+              "onAccent": "#000000",
+              "support": "#06D6A0",
+              "onSupport": "#073B4C",
+              "feelings": [
+                "airy",
+                "playful",
+                "crisp"
+              ],
+              "variant": 0,
+              "note": "Sorbet: Warm yellow, watermelon and mint feel buoyant and deliberately extroverted."
+            },
+            "fontId": "karla",
+            "variant": 0,
+            "id": "tifleta|T IH F L EH T AA|karla|#FFD166#073B4C#EF476F#073B4C#000000#06D6A0#073B4C",
+            "createdAt": 1795930585110,
+            "reading": {
+              "word": "Tifleta",
+              "phones": [
+                "T",
+                "IH",
+                "F",
+                "L",
+                "EH",
+                "T",
+                "AA"
+              ],
+              "qualities": [
+                "light",
+                "flicking",
+                "playful",
+                "quick"
+              ],
+              "summary": "T and F-L flicks with short vowels feel light and quick, ending open on AA. It is small and playful. Karla's quirky grotesque and a bright, buoyant palette suit it.",
+              "caveat": "Might echo 'tiffin' or 'tablet' loosely. Could feel trivial.",
+              "fonts": [
+                "karla",
+                "figtree",
+                "curious"
+              ],
+              "palettes": [
+                "Sorbet",
+                "Pink lemonade",
+                "Poolside"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Filteca",
+          "phones": [
+            "F",
+            "IH",
+            "L",
+            "T",
+            "EH",
+            "K",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "filteca.com",
+            "status": "possibly available",
+            "checkedAt": 1795921568490,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Filteca",
+            "phones": [
+              "F",
+              "IH",
+              "L",
+              "T",
+              "EH",
+              "K",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.3786772678571429,
+              "airy": 0.5805513214285716,
+              "lyrical": 0.4170931428571429,
+              "playful": 0.6202073571428571,
+              "bold": 0.5509379285714285,
+              "grounded": 0.433585,
+              "crisp": 0.6343754107142856,
+              "round": 0.39600032142857144,
+              "mystic": 0.4046972857142857,
+              "future": 0.5569485
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "crisp",
+                "playful",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            },
+            "fontId": "dm-sans",
+            "variant": 0,
+            "id": "filteca|F IH L T EH K AA|dm-sans|#EFF6E0#124559#598392#124559#000000#AEC3B0#124559",
+            "createdAt": 1795930585110,
+            "reading": {
+              "word": "Filteca",
+              "phones": [
+                "F",
+                "IH",
+                "L",
+                "T",
+                "EH",
+                "K",
+                "AA"
+              ],
+              "qualities": [
+                "clean",
+                "crisp",
+                "functional",
+                "cool"
+              ],
+              "summary": "F-IH-L-T and then EH K AA make a clean, crisp word. It echoes 'filter' by sound only, which may suggest function. DM Sans and cool glassy colors support that.",
+              "caveat": "'Filter' echo might feel utilitarian. Not a defined meaning.",
+              "fonts": [
+                "dm-sans",
+                "open",
+                "sora"
+              ],
+              "palettes": [
+                "Sea glass",
+                "Clear sky",
+                "Glacier"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        }
+      ],
+      "settings": {
+        "mood": "crisp",
+        "blend": "airy:0.44827586206896547",
+        "feelingTarget": {
+          "crisp": 0.8,
+          "airy": 0.65
+        },
+        "length": 7,
+        "seed": 3132232598
+      },
+      "page": 1,
+      "count": 24,
+      "checked": true,
+      "exhausted": false
+    },
+    {
+      "id": "359189e7-614e-4e88-af81-6004572f40f9",
+      "title": "Mystic + Lyrical",
+      "createdAt": 1795921571030,
+      "items": [
+        {
+          "name": "Sularon",
+          "phones": [
+            "S",
+            "UW",
+            "L",
+            "AA",
+            "R",
+            "OW",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "sularon.com",
+            "status": "possibly available",
+            "checkedAt": 1795921571312,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Sularon",
+            "phones": [
+              "S",
+              "UW",
+              "L",
+              "AA",
+              "R",
+              "OW",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.860642975,
+              "airy": 0.61078475,
+              "lyrical": 0.8077283714285713,
+              "playful": 0.3684176428571428,
+              "bold": 0.21522270000000002,
+              "grounded": 0.49766214285714283,
+              "crisp": 0.20433663214285716,
+              "round": 0.741306007142857,
+              "mystic": 0.5279484285714287,
+              "future": 0.2361920857142857
+            },
+            "palette": {
+              "canvas": "#FEFAE0",
+              "ink": "#283618",
+              "accent": "#606C38",
+              "accentText": "#606C38",
+              "onAccent": "#FFFFFF",
+              "support": "#DDA15E",
+              "onSupport": "#283618",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Olive cream: Cream, olive and a restrained ochre feel warm, tactile and settled."
+            },
+            "fontId": "literata",
+            "variant": 0,
+            "id": "sularon|S UW L AA R OW N|literata|#FEFAE0#283618#606C38#606C38#FFFFFF#DDA15E#283618",
+            "createdAt": 1795930585111,
+            "reading": {
+              "word": "Sularon",
+              "phones": [
+                "S",
+                "UW",
+                "L",
+                "AA",
+                "R",
+                "OW",
+                "N"
+              ],
+              "qualities": [
+                "warm",
+                "glowing",
+                "calm",
+                "broad"
+              ],
+              "summary": "S then UW L give a soft, low opening, and open AA and OW carry a broad ending. It feels warm and spacious. It may echo 'solar' by sound only. A humanist serif and golden warm palette suit it.",
+              "caveat": "The 'solar' echo is not an etymology. Could feel like an energy company.",
+              "fonts": [
+                "literata",
+                "lato",
+                "lora"
+              ],
+              "palettes": [
+                "Olive cream",
+                "Ochre field",
+                "Sandstone"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Novilma",
+          "phones": [
+            "N",
+            "OW",
+            "V",
+            "IH",
+            "L",
+            "M",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "novilma.com",
+            "status": "possibly available",
+            "checkedAt": 1795921571568,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Novilma",
+            "phones": [
+              "N",
+              "OW",
+              "V",
+              "IH",
+              "L",
+              "M",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7613913785714286,
+              "airy": 0.6257508928571429,
+              "lyrical": 0.7708805285714286,
+              "playful": 0.45296749999999997,
+              "bold": 0.2942491142857143,
+              "grounded": 0.4718257142857143,
+              "crisp": 0.29690890714285717,
+              "round": 0.6819939071428571,
+              "mystic": 0.5140992857142856,
+              "future": 0.3249427785714286
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            },
+            "fontId": "plus-jakarta-sans",
+            "variant": 0,
+            "id": "novilma|N OW V IH L M AA|plus-jakarta-sans|#EFF6E0#124559#598392#124559#000000#AEC3B0#124559",
+            "createdAt": 1795930585112,
+            "reading": {
+              "word": "Novilma",
+              "phones": [
+                "N",
+                "OW",
+                "V",
+                "IH",
+                "L",
+                "M",
+                "AA"
+              ],
+              "qualities": [
+                "fresh",
+                "smooth",
+                "modern",
+                "soft"
+              ],
+              "summary": "N-OW-V opens smooth and slightly bright, with the L-M cluster closing softly. It feels fresh and gentle. It may echo 'novel' or 'nova' only by sound. Plus Jakarta Sans and pale green work well.",
+              "caveat": "'Nova' and 'novel' echoes are only sound echoes. Could feel generic.",
+              "fonts": [
+                "plus-jakarta-sans",
+                "open",
+                "figtree"
+              ],
+              "palettes": [
+                "Sea glass",
+                "Sage linen",
+                "Clear sky"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Savenar",
+          "phones": [
+            "S",
+            "AA",
+            "V",
+            "EH",
+            "N",
+            "AA",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "savenar.com",
+            "status": "possibly available",
+            "checkedAt": 1795921571693,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Savenar",
+            "phones": [
+              "S",
+              "AA",
+              "V",
+              "EH",
+              "N",
+              "AA",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.6458714107142856,
+              "airy": 0.5981986785714286,
+              "lyrical": 0.6302277142857142,
+              "playful": 0.49844621428571423,
+              "bold": 0.3739519285714286,
+              "grounded": 0.46654892857142855,
+              "crisp": 0.42909519642857147,
+              "round": 0.56921225,
+              "mystic": 0.4855991428571429,
+              "future": 0.4137791428571429
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "source-sans-3",
+            "variant": 0,
+            "id": "savenar|S AA V EH N AA R|source-sans-3|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795930585112,
+            "reading": {
+              "word": "Savenar",
+              "phones": [
+                "S",
+                "AA",
+                "V",
+                "EH",
+                "N",
+                "AA",
+                "R"
+              ],
+              "qualities": [
+                "open",
+                "airy",
+                "even",
+                "calm"
+              ],
+              "summary": "Open AA and EH vowels with soft S, V and N give an even, airy cadence. It feels calm and clear. It may echo 'save' or 'savannah' by sound only. Source Sans 3 and sage tones suit it.",
+              "caveat": "Echoes are loose and not meanings. The final R is not trilled.",
+              "fonts": [
+                "source-sans-3",
+                "lato",
+                "dm-sans"
+              ],
+              "palettes": [
+                "Sage linen",
+                "Olive cream",
+                "Sea glass"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Tharula",
+          "phones": [
+            "TH",
+            "AA",
+            "R",
+            "UW",
+            "L",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "tharula.com",
+            "status": "possibly available",
+            "checkedAt": 1795921571823,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Tharula",
+            "phones": [
+              "TH",
+              "AA",
+              "R",
+              "UW",
+              "L",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8366851750000001,
+              "airy": 0.5717370673076922,
+              "lyrical": 0.8022548166666668,
+              "playful": 0.3737072115384615,
+              "bold": 0.2492964333333333,
+              "grounded": 0.5236975,
+              "crisp": 0.18477302371794868,
+              "round": 0.773226325,
+              "mystic": 0.5368365384615386,
+              "future": 0.24861652499999995
+            },
+            "palette": {
+              "canvas": "#22223B",
+              "ink": "#F2E9E4",
+              "accent": "#C9ADA7",
+              "accentText": "#C9ADA7",
+              "onAccent": "#000000",
+              "support": "#4A4E69",
+              "onSupport": "#F2E9E4",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Plum dusk: Ink plum, dusty rose and smoky violet create depth without neon."
+            },
+            "fontId": "cormorant-garamond",
+            "variant": 0,
+            "id": "tharula|TH AA R UW L AA|cormorant-garamond|#22223B#F2E9E4#C9ADA7#C9ADA7#000000#4A4E69#F2E9E4",
+            "createdAt": 1795930585113,
+            "reading": {
+              "word": "Tharula",
+              "phones": [
+                "TH",
+                "AA",
+                "R",
+                "UW",
+                "L",
+                "AA"
+              ],
+              "qualities": [
+                "breathy",
+                "soft",
+                "mysterious",
+                "gliding"
+              ],
+              "summary": "The breathy TH, then R, UW and L glide into an open AA. It feels soft and slightly mysterious. Cormorant-style delicate type and violet or smoky tones suit it.",
+              "caveat": "Delicate type needs size. Could echo 'tarot' or 'tarantula' by sound only.",
+              "fonts": [
+                "cormorant-garamond",
+                "yeseva-one",
+                "spectral"
+              ],
+              "palettes": [
+                "Plum dusk",
+                "Violet night",
+                "Lavender stone"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Selonar",
+          "phones": [
+            "S",
+            "EH",
+            "L",
+            "OW",
+            "N",
+            "AA",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "selonar.com",
+            "status": "possibly available",
+            "checkedAt": 1795921572074,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Selonar",
+            "phones": [
+              "S",
+              "EH",
+              "L",
+              "OW",
+              "N",
+              "AA",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8017542607142856,
+              "airy": 0.6850401071428571,
+              "lyrical": 0.7812150857142857,
+              "playful": 0.4467840714285714,
+              "bold": 0.2325067,
+              "grounded": 0.4353028571428571,
+              "crisp": 0.2951596321428571,
+              "round": 0.6643557928571429,
+              "mystic": 0.4876284285714286,
+              "future": 0.2833913
+            },
+            "palette": {
+              "canvas": "#01161E",
+              "ink": "#EFF6E0",
+              "accent": "#AEC3B0",
+              "accentText": "#AEC3B0",
+              "onAccent": "#000000",
+              "support": "#598392",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Forest after dark: Deep teal and misty green create a quiet, shaded atmosphere."
+            },
+            "fontId": "newsreader",
+            "variant": 0,
+            "id": "selonar|S EH L OW N AA R|newsreader|#01161E#EFF6E0#AEC3B0#AEC3B0#000000#598392#000000",
+            "createdAt": 1795930585113,
+            "reading": {
+              "word": "Selonar",
+              "phones": [
+                "S",
+                "EH",
+                "L",
+                "OW",
+                "N",
+                "AA",
+                "R"
+              ],
+              "qualities": [
+                "smooth",
+                "celestial",
+                "calm",
+                "measured"
+              ],
+              "summary": "S-EH-L-OW-N-AA-R flows through liquid and nasal sounds with gentle vowels. It feels smooth and measured. It may echo 'moon' words like 'selene' by sound only. A restrained serif with deep teal and mist suits it.",
+              "caveat": "The 'Selene' echo is not an etymology. Could feel generic or sci-fi.",
+              "fonts": [
+                "newsreader",
+                "literata",
+                "plus-jakarta-sans"
+              ],
+              "palettes": [
+                "Forest after dark",
+                "Sea glass",
+                "Plum dusk"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        },
+        {
+          "name": "Senalor",
+          "phones": [
+            "S",
+            "EH",
+            "N",
+            "AA",
+            "L",
+            "OW",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "senalor.com",
+            "status": "possibly available",
+            "checkedAt": 1795921572353,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 2,
+            "name": "Senalor",
+            "phones": [
+              "S",
+              "EH",
+              "N",
+              "AA",
+              "L",
+              "OW",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8017542607142856,
+              "airy": 0.6850401071428571,
+              "lyrical": 0.7812150857142857,
+              "playful": 0.4467840714285714,
+              "bold": 0.2325067,
+              "grounded": 0.4353028571428571,
+              "crisp": 0.2951596321428571,
+              "round": 0.6643557928571429,
+              "mystic": 0.4876284285714286,
+              "future": 0.2833913
+            },
+            "palette": {
+              "canvas": "#344E41",
+              "ink": "#FFFFFF",
+              "accent": "#DAD7CD",
+              "accentText": "#DAD7CD",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Forest ink: Dark forest carries the weight, balanced by linen and sage."
+            },
+            "fontId": "crimson-pro",
+            "variant": 0,
+            "id": "senalor|S EH N AA L OW R|crimson-pro|#344E41#FFFFFF#DAD7CD#DAD7CD#000000#A3B18A#000000",
+            "createdAt": 1795930585114,
+            "reading": {
+              "word": "Senalor",
+              "phones": [
+                "S",
+                "EH",
+                "N",
+                "AA",
+                "L",
+                "OW",
+                "R"
+              ],
+              "qualities": [
+                "measured",
+                "steady",
+                "dignified",
+                "soft"
+              ],
+              "summary": "Soft S and N, open AA and a round OW end in R-colored closing. It feels steady and dignified. It echoes 'senator' or 'solar' only by sound. A reading serif and deep forest colors suit it.",
+              "caveat": "Senator echo may feel political or formal. Not a meaning.",
+              "fonts": [
+                "crimson-pro",
+                "literata",
+                "eb-garamond"
+              ],
+              "palettes": [
+                "Forest ink",
+                "Sage linen",
+                "Burgundy silk"
+              ],
+              "version": 1,
+              "model": "claude-sonnet-5-5",
+              "readAt": 1795930510715
+            }
+          }
+        }
+      ],
+      "settings": {
+        "mood": "mystic",
+        "blend": "lyrical:0.41935483870967744",
+        "feelingTarget": {
+          "mystic": 0.9,
+          "lyrical": 0.65
+        },
+        "length": 7,
+        "seed": 3565175046
+      },
+      "page": 1,
+      "count": 24,
+      "checked": true,
+      "exhausted": false
+    }
+  ]
+}

@@ -1,12 +1,15 @@
 import {
   FEELINGS,
+  impression,
   validateMix,
   type FeelingMix,
   type Impression,
 } from "./feelings";
+import { wordDesign, typeFit, DESIGN_VERSION, type TypeTraits, type WordDesign } from "./word-design";
 import { visualFit } from "./visual-fit";
 import fontLibrary from "./font-library.json";
-import { paletteFor, paletteChecks, paletteRecommendations, type Palette } from "./palette";
+import { validVisualReading, type VisualReading } from "./visual-reading";
+import { paletteFor, paletteChecks, paletteRecommendations, PALETTE_LIBRARY, paletteFromLibrary, type Palette } from "./palette";
 import { validatePhones } from "./pronunciation";
 import { feedbackFor, learnTaste, tasteKey, type FeedbackMap } from "./taste";
 
@@ -18,22 +21,27 @@ export interface FontPair {
   character: string;
   tags: string[];
   matches: FeelingMix;
+  visual: TypeTraits;
 }
 export const FONT_PAIRS: FontPair[] = fontLibrary as FontPair[];
 export const fontLabel = (pair: FontPair) =>
   `${pair.display === "Funnel" ? "Funnel Display" : pair.display} + ${pair.body}`;
-function fontFit(feelings: FeelingMix, font: FontPair) {
+function fontFit(feelings: FeelingMix, font: FontPair, design?: WordDesign) {
+  if (design) return .18 * visualFit(feelings, font.matches) + .82 * typeFit(design.type, font.visual);
   return visualFit(feelings, font.matches) -
     (font.tags[0] === "Handwritten" && (feelings.playful ?? 0.5) < 0.65 ? 0.06 : 0) -
     (font.tags[0] === "Condensed" && (feelings.bold ?? 0.5) < 0.65 ? 0.06 : 0);
 }
-export function fontRecommendations(feelings: FeelingMix): FontPair[] {
+export function fontRecommendations(feelings: FeelingMix, p?: Impression): FontPair[] {
   validateMix(feelings);
-  return [...FONT_PAIRS].sort((a, b) => fontFit(feelings, b) - fontFit(feelings, a));
+  const design = p ? wordDesign(p, feelings) : undefined;
+  return [...FONT_PAIRS].sort((a, b) => fontFit(feelings, b, design) - fontFit(feelings, a, design));
 }
 export interface Identity {
   id: string;
   version: 1;
+  designVersion?: number;
+  reading?: VisualReading;
   name: string;
   phones: string[];
   readingSource: string;
@@ -52,64 +60,62 @@ export function identityFor(
   feelings: FeelingMix = p.feelings,
   fontId?: string,
 ): Identity {
-  const ranked = fontRecommendations(feelings),
+  const design = wordDesign(p, feelings),
+    ranked = fontRecommendations(feelings, p),
     font = fontId
       ? FONT_PAIRS.find((f) => f.id === fontId)
       : ranked[0];
   if (!font) throw new Error("Choose a supported font pairing.");
   const value = {
     version: 1 as const,
+    designVersion: DESIGN_VERSION,
     name: p.word,
     phones: [...p.phones],
     readingSource: p.source,
     feelings: { ...feelings },
-    palette: paletteFor(feelings, variant),
+    palette: paletteFor(feelings, variant, design),
     fontId: font.id,
     variant,
   };
   return { ...value, id: identityId(value), createdAt: Date.now() };
 }
+export function identityWithReading(identity: Identity, reading: VisualReading): Identity {
+  if (!validVisualReading(reading) || reading.word !== identity.name || reading.phones.join(" ") !== identity.phones.join(" "))
+    throw new Error("The word reading does not match this identity.");
+  const next = { ...structuredClone(identity), reading: structuredClone(reading), designVersion: DESIGN_VERSION,
+    fontId: reading.fonts[0], variant: 0,
+    palette: paletteFromLibrary(PALETTE_LIBRARY.find(p => p.name === reading.palettes[0])!, identity.feelings),
+    createdAt: Date.now() };
+  next.id = identityId(next);
+  return next;
+}
 export function cycleIdentity(identity: Identity, part: "font" | "palette"): Identity {
   const next = structuredClone(identity);
+  const p = impression(identity.name, { phones: identity.phones, source: identity.readingSource });
+  const design = wordDesign(p, identity.feelings);
   if (part === "font") {
-    const fonts = fontRecommendations(identity.feelings);
+    const fonts = identity.reading ? identity.reading.fonts.map(id => FONT_PAIRS.find(f => f.id === id)!) : fontRecommendations(identity.feelings, p);
     const index = fonts.findIndex((f) => f.id === identity.fontId);
     next.fontId = fonts[(index + 1) % fonts.length].id;
   } else {
-    const palettes = paletteRecommendations(identity.feelings);
+    const palettes = identity.reading ? identity.reading.palettes.map(name => PALETTE_LIBRARY.find(p => p.name === name)!) : paletteRecommendations(identity.feelings, design);
     const index = palettes.findIndex((p) =>
       p.colors[0] === identity.palette.canvas &&
       p.colors[1] === identity.palette.accent &&
       p.colors[2] === identity.palette.support,
     );
     next.variant = (index + 1) % palettes.length;
-    next.palette = paletteFor(identity.feelings, next.variant);
+    next.palette = paletteFromLibrary(palettes[next.variant], identity.feelings, next.variant);
   }
+  next.designVersion = DESIGN_VERSION;
   next.id = identityId(next);
   next.createdAt = Date.now();
   return next;
 }
-// Small score differences are not evidence that one design is uniquely right.
-// Show less-repeated alternatives only inside the same close-fit candidate pool.
-export function identityForBoard(p: Impression, previous: Identity[]): Identity {
-  const palettes = paletteRecommendations(p.feelings);
-  const paletteKey = (colors: string[]) => colors.join("|");
-  const paletteCount = (colors: string[]) => previous.filter((i) =>
-    paletteKey([i.palette.canvas, i.palette.accent, i.palette.support]) === paletteKey(colors.slice(0, 3)),
-  ).length;
-  const variant = palettes.map((palette, index) => ({
-    index,
-    score: visualFit(p.feelings, palette.matches) - Math.min(0.04, 0.012 * paletteCount(palette.colors)),
-  })).sort((a, b) => b.score - a.score)[0].index;
-  const ranked = fontRecommendations(p.feelings);
-  const best = fontFit(p.feelings, ranked[0]);
-  const font = ranked.slice(0, 6).filter((f) => fontFit(p.feelings, f) >= best - 0.012)
-    .sort((a, b) => {
-      const score = (f: FontPair) => fontFit(p.feelings, f) -
-        Math.min(0.016, 0.004 * previous.filter((i) => i.fontId === f.id).length);
-      return score(b) - score(a);
-    })[0];
-  return identityFor(p, variant, p.feelings, font.id);
+// The same word/reading gets the same recommendation regardless of its search
+// brief or neighbours. Alternatives are explicit choices, not board-order noise.
+export function identityForBoard(p: Impression, _previous: Identity[]): Identity {
+  return identityFor(p);
 }
 export function validIdentity(value: unknown): value is Identity {
   try {
@@ -117,6 +123,7 @@ export function validIdentity(value: unknown): value is Identity {
     if (
       !i ||
       i.version !== 1 ||
+      (i.designVersion !== undefined && (!Number.isSafeInteger(i.designVersion) || i.designVersion < 1)) ||
       typeof i.name !== "string" ||
       !i.name.trim() ||
       i.name.length > 80 ||
@@ -126,7 +133,8 @@ export function validIdentity(value: unknown): value is Identity {
       !FONT_PAIRS.some((f) => f.id === i.fontId) ||
       !Number.isSafeInteger(i.variant) ||
       i.variant < 0 ||
-      !Number.isFinite(i.createdAt)
+      !Number.isFinite(i.createdAt) ||
+      (i.reading !== undefined && (!validVisualReading(i.reading) || i.reading.word !== i.name || i.reading.phones.join(" ") !== i.phones.join(" ")))
     )
       return false;
     validatePhones(i.phones);

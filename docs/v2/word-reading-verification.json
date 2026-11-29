@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-11-29T05:33:38.013Z",
+  "passed": true,
+  "filterEnabled": true,
+  "model": "fixture; no model calls",
+  "checks": [
+    "saved and in-flight-saved snapshots protected",
+    "manual font choice protected",
+    "per-word readings persisted",
+    "detail font and palette independent",
+    "reading retained on saved variant",
+    "failure preserves state"
+  ],
+  "errors": []
+}

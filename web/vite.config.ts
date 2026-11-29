@@ -1,10 +1,13 @@
 import { defineConfig } from "vite";
+import { resolve } from "node:path";
+import { wordReadingsPlugin } from "./server/word-readings";
 import { studioShell as shell } from "./src/studio-shell";
 export default defineConfig({
   base: "./",
   build: { target: "es2022", modulePreload: false },
   worker: { format: "es" },
   plugins: [
+    wordReadingsPlugin(resolve(".cache/word-readings")),
     {
       name: "static-app-shell",
       transformIndexHtml: (html) =>

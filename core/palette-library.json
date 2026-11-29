@@ -622,5 +622,157 @@
       "name": "Ocean Serenity",
       "url": "https://coolors.co/01161e-124559-598392-aec3b0-eff6e0"
     }
+  },
+  {
+    "name": "Coral signal",
+    "colors": [
+      "#E63946",
+      "#F1FAEE",
+      "#A8DADC",
+      "#000000"
+    ],
+    "character": "A vivid coral field with light sea-green and paper accents.",
+    "matches": {
+      "bold": 0.8,
+      "playful": 0.7,
+      "crisp": 0.7
+    },
+    "source": {
+      "name": "Summer Ocean Breeze",
+      "url": "https://coolors.co/e63946-f1faee-a8dadc-457b9d-1d3557"
+    }
+  },
+  {
+    "name": "Blue workshop",
+    "colors": [
+      "#219EBC",
+      "#FFB703",
+      "#8ECAE6",
+      "#000000"
+    ],
+    "character": "A clear blue field with a warm yellow interruption.",
+    "matches": {
+      "crisp": 0.85,
+      "playful": 0.65,
+      "future": 0.6
+    },
+    "source": {
+      "name": "Refreshing Summer Fun",
+      "url": "https://coolors.co/8ecae6-219ebc-023047-ffb703-fb8500"
+    }
+  },
+  {
+    "name": "Terracotta studio",
+    "colors": [
+      "#BC6C25",
+      "#FEFAE0",
+      "#606C38",
+      "#000000"
+    ],
+    "character": "Warm terracotta carries the composition; cream and olive provide relief.",
+    "matches": {
+      "grounded": 0.9,
+      "bold": 0.75,
+      "calm": 0.35
+    },
+    "source": {
+      "name": "Olive Garden Feast",
+      "url": "https://coolors.co/606c38-283618-fefae0-dda15e-bc6c25"
+    }
+  },
+  {
+    "name": "Meadow",
+    "colors": [
+      "#A7C957",
+      "#BC4749",
+      "#F2E8CF",
+      "#283618"
+    ],
+    "character": "Fresh green, a small red accent and warm paper.",
+    "matches": {
+      "round": 0.65,
+      "playful": 0.6,
+      "grounded": 0.75
+    },
+    "source": {
+      "name": "Fresh Greens",
+      "url": "https://coolors.co/386641-6a994e-a7c957-f2e8cf-bc4749"
+    }
+  },
+  {
+    "name": "Rose pop",
+    "colors": [
+      "#FB6F92",
+      "#FFE5EC",
+      "#590D22",
+      "#000000"
+    ],
+    "character": "A clear rose field with pale pink and a deep berry anchor.",
+    "matches": {
+      "playful": 0.9,
+      "round": 0.8,
+      "bold": 0.6
+    },
+    "source": {
+      "name": "Soft Pink Delight",
+      "url": "https://coolors.co/ffe5ec-ffc2d1-ffb3c6-ff8fab-fb6f92"
+    }
+  },
+  {
+    "name": "Violet glow",
+    "colors": [
+      "#5A189A",
+      "#E0AAFF",
+      "#C77DFF",
+      "#FFFFFF"
+    ],
+    "character": "A saturated violet field with luminous lilac accents.",
+    "matches": {
+      "mystic": 0.9,
+      "lyrical": 0.7,
+      "future": 0.6
+    },
+    "source": {
+      "name": "Vivid Nightfall",
+      "url": "https://coolors.co/10002b-240046-3c096c-5a189a-7b2cbf-9d4edd-c77dff-e0aaff"
+    }
+  },
+  {
+    "name": "Blue slate",
+    "colors": [
+      "#6096BA",
+      "#E7ECEF",
+      "#274C77",
+      "#000000"
+    ],
+    "character": "A mid-blue field between pale grey and deep navy.",
+    "matches": {
+      "crisp": 0.7,
+      "calm": 0.6,
+      "grounded": 0.5
+    },
+    "source": {
+      "name": "Serene Blue",
+      "url": "https://coolors.co/e7ecef-274c77-6096ba-a3cef1-8b8c89"
+    }
+  },
+  {
+    "name": "Forest ink",
+    "colors": [
+      "#344E41",
+      "#DAD7CD",
+      "#A3B18A",
+      "#FFFFFF"
+    ],
+    "character": "Dark forest carries the weight, balanced by linen and sage.",
+    "matches": {
+      "grounded": 0.9,
+      "calm": 0.65,
+      "bold": 0.7
+    },
+    "source": {
+      "name": "Earthy Forest Hues",
+      "url": "https://coolors.co/dad7cd-a3b18a-588157-3a5a40-344e41"
+    }
   }
 ]

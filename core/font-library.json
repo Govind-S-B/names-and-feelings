@@ -11,7 +11,18 @@
       "calm": 0.8,
       "airy": 0.6
     },
-    "tags": ["Rounded sans", "welcoming"]
+    "tags": [
+      "Rounded sans",
+      "welcoming"
+    ],
+    "visual": {
+      "edge": 0.1,
+      "weight": 0.5,
+      "flow": 0.45,
+      "bounce": 0.7,
+      "flourish": 0.1,
+      "openness": 0.65
+    }
   },
   {
     "id": "organic",
@@ -25,7 +36,18 @@
       "round": 0.75,
       "mystic": 0.5
     },
-    "tags": ["Expressive serif", "crafted"]
+    "tags": [
+      "Expressive serif",
+      "crafted"
+    ],
+    "visual": {
+      "edge": 0.2,
+      "weight": 0.6,
+      "flow": 0.6,
+      "bounce": 0.4,
+      "flourish": 0.65,
+      "openness": 0.4
+    }
   },
   {
     "id": "precise",
@@ -39,7 +61,18 @@
       "bold": 0.85,
       "playful": 0.3
     },
-    "tags": ["Geometric sans", "technical"]
+    "tags": [
+      "Geometric sans",
+      "technical"
+    ],
+    "visual": {
+      "edge": 0.75,
+      "weight": 0.5,
+      "flow": 0.15,
+      "bounce": 0.25,
+      "flourish": 0.1,
+      "openness": 0.6
+    }
   },
   {
     "id": "editorial",
@@ -53,7 +86,18 @@
       "grounded": 0.65,
       "bold": 0.5
     },
-    "tags": ["Expressive serif", "editorial"]
+    "tags": [
+      "Expressive serif",
+      "editorial"
+    ],
+    "visual": {
+      "edge": 0.45,
+      "weight": 0.4,
+      "flow": 0.7,
+      "bounce": 0.05,
+      "flourish": 0.85,
+      "openness": 0.55
+    }
   },
   {
     "id": "curious",
@@ -67,7 +111,18 @@
       "future": 0.6,
       "airy": 0.7
     },
-    "tags": ["Geometric sans", "curious"]
+    "tags": [
+      "Geometric sans",
+      "curious"
+    ],
+    "visual": {
+      "edge": 0.35,
+      "weight": 0.35,
+      "flow": 0.4,
+      "bounce": 0.6,
+      "flourish": 0.2,
+      "openness": 0.6
+    }
   },
   {
     "id": "open",
@@ -81,7 +136,18 @@
       "crisp": 0.85,
       "grounded": 0.45
     },
-    "tags": ["Geometric sans", "restrained"]
+    "tags": [
+      "Geometric sans",
+      "restrained"
+    ],
+    "visual": {
+      "edge": 0.45,
+      "weight": 0.3,
+      "flow": 0.4,
+      "bounce": 0.15,
+      "flourish": 0.1,
+      "openness": 0.8
+    }
   },
   {
     "id": "sora",
@@ -97,7 +163,20 @@
       "calm": 0.55,
       "round": 0.6
     },
-    "tags": ["Geometric sans", "future", "crisp", "airy"]
+    "tags": [
+      "Geometric sans",
+      "future",
+      "crisp",
+      "airy"
+    ],
+    "visual": {
+      "edge": 0.65,
+      "weight": 0.5,
+      "flow": 0.2,
+      "bounce": 0.35,
+      "flourish": 0.15,
+      "openness": 0.8
+    }
   },
   {
     "id": "outfit",
@@ -114,7 +193,20 @@
       "round": 0.8,
       "playful": 0.65
     },
-    "tags": ["Geometric sans", "crisp", "round", "future"]
+    "tags": [
+      "Geometric sans",
+      "crisp",
+      "round",
+      "future"
+    ],
+    "visual": {
+      "edge": 0.55,
+      "weight": 0.4,
+      "flow": 0.25,
+      "bounce": 0.35,
+      "flourish": 0.1,
+      "openness": 0.65
+    }
   },
   {
     "id": "plus-jakarta-sans",
@@ -130,7 +222,20 @@
       "calm": 0.75,
       "round": 0.55
     },
-    "tags": ["Geometric sans", "crisp", "airy", "calm"]
+    "tags": [
+      "Geometric sans",
+      "crisp",
+      "airy",
+      "calm"
+    ],
+    "visual": {
+      "edge": 0.55,
+      "weight": 0.4,
+      "flow": 0.25,
+      "bounce": 0.35,
+      "flourish": 0.1,
+      "openness": 0.65
+    }
   },
   {
     "id": "urbanist",
@@ -146,7 +251,20 @@
       "calm": 0.55,
       "round": 0.8
     },
-    "tags": ["Geometric sans", "airy", "crisp", "round"]
+    "tags": [
+      "Geometric sans",
+      "airy",
+      "crisp",
+      "round"
+    ],
+    "visual": {
+      "edge": 0.45,
+      "weight": 0.3,
+      "flow": 0.4,
+      "bounce": 0.35,
+      "flourish": 0.1,
+      "openness": 0.8
+    }
   },
   {
     "id": "montserrat",
@@ -163,7 +281,20 @@
       "round": 0.55,
       "grounded": 0.8
     },
-    "tags": ["Geometric sans", "crisp", "bold", "grounded"]
+    "tags": [
+      "Geometric sans",
+      "crisp",
+      "bold",
+      "grounded"
+    ],
+    "visual": {
+      "edge": 0.6,
+      "weight": 0.65,
+      "flow": 0.2,
+      "bounce": 0.3,
+      "flourish": 0.1,
+      "openness": 0.55
+    }
   },
   {
     "id": "poppins",
@@ -180,7 +311,20 @@
       "round": 0.9,
       "playful": 0.65
     },
-    "tags": ["Geometric sans", "round", "crisp", "future"]
+    "tags": [
+      "Geometric sans",
+      "round",
+      "crisp",
+      "future"
+    ],
+    "visual": {
+      "edge": 0.4,
+      "weight": 0.6,
+      "flow": 0.3,
+      "bounce": 0.45,
+      "flourish": 0.1,
+      "openness": 0.6
+    }
   },
   {
     "id": "raleway",
@@ -197,7 +341,20 @@
       "round": 0.55,
       "lyrical": 0.7
     },
-    "tags": ["Geometric sans", "airy", "crisp", "future"]
+    "tags": [
+      "Geometric sans",
+      "airy",
+      "crisp",
+      "future"
+    ],
+    "visual": {
+      "edge": 0.65,
+      "weight": 0.25,
+      "flow": 0.4,
+      "bounce": 0.15,
+      "flourish": 0.35,
+      "openness": 0.85
+    }
   },
   {
     "id": "league-spartan",
@@ -214,7 +371,20 @@
       "round": 0.55,
       "grounded": 0.85
     },
-    "tags": ["Geometric sans", "bold", "crisp", "grounded"]
+    "tags": [
+      "Geometric sans",
+      "bold",
+      "crisp",
+      "grounded"
+    ],
+    "visual": {
+      "edge": 0.65,
+      "weight": 0.85,
+      "flow": 0.1,
+      "bounce": 0.25,
+      "flourish": 0.05,
+      "openness": 0.5
+    }
   },
   {
     "id": "dm-sans",
@@ -230,7 +400,20 @@
       "round": 0.5,
       "lyrical": 0.4
     },
-    "tags": ["Grotesque", "calm", "airy", "crisp"]
+    "tags": [
+      "Grotesque",
+      "calm",
+      "airy",
+      "crisp"
+    ],
+    "visual": {
+      "edge": 0.4,
+      "weight": 0.4,
+      "flow": 0.35,
+      "bounce": 0.35,
+      "flourish": 0.1,
+      "openness": 0.55
+    }
   },
   {
     "id": "work-sans",
@@ -246,7 +429,20 @@
       "round": 0.5,
       "lyrical": 0.4
     },
-    "tags": ["Grotesque", "grounded", "calm", "crisp"]
+    "tags": [
+      "Grotesque",
+      "grounded",
+      "calm",
+      "crisp"
+    ],
+    "visual": {
+      "edge": 0.4,
+      "weight": 0.5,
+      "flow": 0.3,
+      "bounce": 0.2,
+      "flourish": 0.1,
+      "openness": 0.5
+    }
   },
   {
     "id": "source-sans-3",
@@ -262,7 +458,20 @@
       "round": 0.5,
       "lyrical": 0.4
     },
-    "tags": ["Humanist sans", "airy", "crisp", "calm"]
+    "tags": [
+      "Humanist sans",
+      "airy",
+      "crisp",
+      "calm"
+    ],
+    "visual": {
+      "edge": 0.25,
+      "weight": 0.35,
+      "flow": 0.5,
+      "bounce": 0.25,
+      "flourish": 0.25,
+      "openness": 0.65
+    }
   },
   {
     "id": "lato",
@@ -278,7 +487,20 @@
       "round": 0.7,
       "lyrical": 0.4
     },
-    "tags": ["Humanist sans", "calm", "airy", "crisp"]
+    "tags": [
+      "Humanist sans",
+      "calm",
+      "airy",
+      "crisp"
+    ],
+    "visual": {
+      "edge": 0.25,
+      "weight": 0.35,
+      "flow": 0.5,
+      "bounce": 0.25,
+      "flourish": 0.25,
+      "openness": 0.65
+    }
   },
   {
     "id": "open-sans",
@@ -294,7 +516,20 @@
       "round": 0.5,
       "lyrical": 0.4
     },
-    "tags": ["Humanist sans", "calm", "airy", "crisp"]
+    "tags": [
+      "Humanist sans",
+      "calm",
+      "airy",
+      "crisp"
+    ],
+    "visual": {
+      "edge": 0.25,
+      "weight": 0.35,
+      "flow": 0.5,
+      "bounce": 0.25,
+      "flourish": 0.25,
+      "openness": 0.65
+    }
   },
   {
     "id": "figtree",
@@ -311,7 +546,20 @@
       "lyrical": 0.4,
       "playful": 0.65
     },
-    "tags": ["Grotesque", "calm", "airy", "round"]
+    "tags": [
+      "Grotesque",
+      "calm",
+      "airy",
+      "round"
+    ],
+    "visual": {
+      "edge": 0.25,
+      "weight": 0.4,
+      "flow": 0.45,
+      "bounce": 0.4,
+      "flourish": 0.1,
+      "openness": 0.65
+    }
   },
   {
     "id": "karla",
@@ -328,7 +576,20 @@
       "lyrical": 0.4,
       "playful": 0.7
     },
-    "tags": ["Grotesque", "calm", "crisp", "playful"]
+    "tags": [
+      "Grotesque",
+      "calm",
+      "crisp",
+      "playful"
+    ],
+    "visual": {
+      "edge": 0.5,
+      "weight": 0.45,
+      "flow": 0.3,
+      "bounce": 0.5,
+      "flourish": 0.2,
+      "openness": 0.6
+    }
   },
   {
     "id": "cabin",
@@ -344,7 +605,20 @@
       "round": 0.75,
       "lyrical": 0.4
     },
-    "tags": ["Humanist sans", "calm", "grounded", "airy"]
+    "tags": [
+      "Humanist sans",
+      "calm",
+      "grounded",
+      "airy"
+    ],
+    "visual": {
+      "edge": 0.25,
+      "weight": 0.35,
+      "flow": 0.5,
+      "bounce": 0.25,
+      "flourish": 0.25,
+      "openness": 0.65
+    }
   },
   {
     "id": "quicksand",
@@ -359,7 +633,20 @@
       "airy": 0.9,
       "lyrical": 0.55
     },
-    "tags": ["Rounded sans", "round", "airy", "playful"]
+    "tags": [
+      "Rounded sans",
+      "round",
+      "airy",
+      "playful"
+    ],
+    "visual": {
+      "edge": 0.05,
+      "weight": 0.2,
+      "flow": 0.6,
+      "bounce": 0.6,
+      "flourish": 0.1,
+      "openness": 0.8
+    }
   },
   {
     "id": "comfortaa",
@@ -374,7 +661,20 @@
       "airy": 0.7,
       "lyrical": 0.55
     },
-    "tags": ["Rounded sans", "round", "playful", "calm"]
+    "tags": [
+      "Rounded sans",
+      "round",
+      "playful",
+      "calm"
+    ],
+    "visual": {
+      "edge": 0.05,
+      "weight": 0.25,
+      "flow": 0.55,
+      "bounce": 0.7,
+      "flourish": 0.15,
+      "openness": 0.65
+    }
   },
   {
     "id": "dosis",
@@ -390,7 +690,21 @@
       "lyrical": 0.55,
       "crisp": 0.5
     },
-    "tags": ["Soft condensed", "round", "playful", "calm", "compact"]
+    "tags": [
+      "Soft condensed",
+      "round",
+      "playful",
+      "calm",
+      "compact"
+    ],
+    "visual": {
+      "edge": 0.25,
+      "weight": 0.3,
+      "flow": 0.45,
+      "bounce": 0.5,
+      "flourish": 0.15,
+      "openness": 0.4
+    }
   },
   {
     "id": "bricolage-grotesque",
@@ -407,7 +721,20 @@
       "bold": 0.8,
       "future": 0.55
     },
-    "tags": ["Grotesque", "playful", "bold", "calm"]
+    "tags": [
+      "Grotesque",
+      "playful",
+      "bold",
+      "calm"
+    ],
+    "visual": {
+      "edge": 0.4,
+      "weight": 0.7,
+      "flow": 0.3,
+      "bounce": 0.7,
+      "flourish": 0.4,
+      "openness": 0.4
+    }
   },
   {
     "id": "fredoka",
@@ -423,7 +750,20 @@
       "lyrical": 0.55,
       "bold": 0.75
     },
-    "tags": ["Rounded sans", "round", "playful", "bold"]
+    "tags": [
+      "Rounded sans",
+      "round",
+      "playful",
+      "bold"
+    ],
+    "visual": {
+      "edge": 0.05,
+      "weight": 0.7,
+      "flow": 0.4,
+      "bounce": 0.9,
+      "flourish": 0.15,
+      "openness": 0.45
+    }
   },
   {
     "id": "lora",
@@ -438,7 +778,20 @@
       "round": 0.65,
       "mystic": 0.45
     },
-    "tags": ["Reading serif", "lyrical", "grounded", "calm"]
+    "tags": [
+      "Reading serif",
+      "lyrical",
+      "grounded",
+      "calm"
+    ],
+    "visual": {
+      "edge": 0.35,
+      "weight": 0.45,
+      "flow": 0.55,
+      "bounce": 0.1,
+      "flourish": 0.55,
+      "openness": 0.4
+    }
   },
   {
     "id": "literata",
@@ -453,7 +806,20 @@
       "round": 0.5,
       "mystic": 0.45
     },
-    "tags": ["Reading serif", "grounded", "calm", "lyrical"]
+    "tags": [
+      "Reading serif",
+      "grounded",
+      "calm",
+      "lyrical"
+    ],
+    "visual": {
+      "edge": 0.35,
+      "weight": 0.45,
+      "flow": 0.55,
+      "bounce": 0.1,
+      "flourish": 0.55,
+      "openness": 0.4
+    }
   },
   {
     "id": "libre-baskerville",
@@ -468,7 +834,20 @@
       "round": 0.5,
       "mystic": 0.45
     },
-    "tags": ["Reading serif", "grounded", "calm", "lyrical"]
+    "tags": [
+      "Reading serif",
+      "grounded",
+      "calm",
+      "lyrical"
+    ],
+    "visual": {
+      "edge": 0.45,
+      "weight": 0.7,
+      "flow": 0.4,
+      "bounce": 0.05,
+      "flourish": 0.55,
+      "openness": 0.3
+    }
   },
   {
     "id": "cormorant-garamond",
@@ -484,7 +863,20 @@
       "round": 0.45,
       "airy": 0.85
     },
-    "tags": ["Expressive serif", "lyrical", "mystic", "airy"]
+    "tags": [
+      "Expressive serif",
+      "lyrical",
+      "mystic",
+      "airy"
+    ],
+    "visual": {
+      "edge": 0.5,
+      "weight": 0.15,
+      "flow": 0.75,
+      "bounce": 0.05,
+      "flourish": 0.95,
+      "openness": 0.7
+    }
   },
   {
     "id": "playfair-display",
@@ -499,7 +891,21 @@
       "bold": 0.8,
       "round": 0.45
     },
-    "tags": ["Expressive serif", "lyrical", "bold", "grounded", "editorial"]
+    "tags": [
+      "Expressive serif",
+      "lyrical",
+      "bold",
+      "grounded",
+      "editorial"
+    ],
+    "visual": {
+      "edge": 0.55,
+      "weight": 0.55,
+      "flow": 0.5,
+      "bounce": 0.1,
+      "flourish": 0.85,
+      "openness": 0.45
+    }
   },
   {
     "id": "bodoni-moda",
@@ -516,7 +922,21 @@
       "crisp": 0.9,
       "airy": 0.7
     },
-    "tags": ["Expressive serif", "lyrical", "crisp", "bold", "editorial"]
+    "tags": [
+      "Expressive serif",
+      "lyrical",
+      "crisp",
+      "bold",
+      "editorial"
+    ],
+    "visual": {
+      "edge": 0.75,
+      "weight": 0.4,
+      "flow": 0.45,
+      "bounce": 0.05,
+      "flourish": 0.85,
+      "openness": 0.5
+    }
   },
   {
     "id": "eb-garamond",
@@ -531,7 +951,20 @@
       "round": 0.5,
       "mystic": 0.45
     },
-    "tags": ["Reading serif", "lyrical", "calm", "grounded"]
+    "tags": [
+      "Reading serif",
+      "lyrical",
+      "calm",
+      "grounded"
+    ],
+    "visual": {
+      "edge": 0.3,
+      "weight": 0.3,
+      "flow": 0.65,
+      "bounce": 0.05,
+      "flourish": 0.65,
+      "openness": 0.5
+    }
   },
   {
     "id": "crimson-pro",
@@ -546,7 +979,20 @@
       "round": 0.5,
       "mystic": 0.45
     },
-    "tags": ["Reading serif", "lyrical", "calm", "grounded"]
+    "tags": [
+      "Reading serif",
+      "lyrical",
+      "calm",
+      "grounded"
+    ],
+    "visual": {
+      "edge": 0.35,
+      "weight": 0.45,
+      "flow": 0.55,
+      "bounce": 0.1,
+      "flourish": 0.55,
+      "openness": 0.4
+    }
   },
   {
     "id": "spectral",
@@ -562,7 +1008,20 @@
       "mystic": 0.45,
       "crisp": 0.8
     },
-    "tags": ["Reading serif", "lyrical", "grounded", "crisp"]
+    "tags": [
+      "Reading serif",
+      "lyrical",
+      "grounded",
+      "crisp"
+    ],
+    "visual": {
+      "edge": 0.35,
+      "weight": 0.45,
+      "flow": 0.55,
+      "bounce": 0.1,
+      "flourish": 0.55,
+      "openness": 0.4
+    }
   },
   {
     "id": "newsreader",
@@ -577,7 +1036,20 @@
       "round": 0.65,
       "mystic": 0.45
     },
-    "tags": ["Reading serif", "lyrical", "calm", "grounded"]
+    "tags": [
+      "Reading serif",
+      "lyrical",
+      "calm",
+      "grounded"
+    ],
+    "visual": {
+      "edge": 0.3,
+      "weight": 0.3,
+      "flow": 0.6,
+      "bounce": 0.05,
+      "flourish": 0.45,
+      "openness": 0.6
+    }
   },
   {
     "id": "roboto-slab",
@@ -593,7 +1065,20 @@
       "calm": 0.5,
       "future": 0.6
     },
-    "tags": ["Slab serif", "grounded", "bold", "crisp"]
+    "tags": [
+      "Slab serif",
+      "grounded",
+      "bold",
+      "crisp"
+    ],
+    "visual": {
+      "edge": 0.55,
+      "weight": 0.75,
+      "flow": 0.2,
+      "bounce": 0.2,
+      "flourish": 0.25,
+      "openness": 0.3
+    }
   },
   {
     "id": "bitter",
@@ -608,7 +1093,20 @@
       "crisp": 0.6,
       "calm": 0.65
     },
-    "tags": ["Slab serif", "grounded", "bold", "calm"]
+    "tags": [
+      "Slab serif",
+      "grounded",
+      "bold",
+      "calm"
+    ],
+    "visual": {
+      "edge": 0.55,
+      "weight": 0.75,
+      "flow": 0.2,
+      "bounce": 0.2,
+      "flourish": 0.25,
+      "openness": 0.3
+    }
   },
   {
     "id": "zilla-slab",
@@ -624,7 +1122,20 @@
       "calm": 0.5,
       "playful": 0.6
     },
-    "tags": ["Slab serif", "grounded", "bold", "round"]
+    "tags": [
+      "Slab serif",
+      "grounded",
+      "bold",
+      "round"
+    ],
+    "visual": {
+      "edge": 0.45,
+      "weight": 0.6,
+      "flow": 0.3,
+      "bounce": 0.45,
+      "flourish": 0.35,
+      "openness": 0.4
+    }
   },
   {
     "id": "arvo",
@@ -639,7 +1150,20 @@
       "crisp": 0.8,
       "calm": 0.5
     },
-    "tags": ["Slab serif", "grounded", "bold", "crisp"]
+    "tags": [
+      "Slab serif",
+      "grounded",
+      "bold",
+      "crisp"
+    ],
+    "visual": {
+      "edge": 0.65,
+      "weight": 0.85,
+      "flow": 0.1,
+      "bounce": 0.15,
+      "flourish": 0.2,
+      "openness": 0.25
+    }
   },
   {
     "id": "ibm-plex-mono",
@@ -654,7 +1178,20 @@
       "bold": 0.5,
       "playful": 0.4
     },
-    "tags": ["Monospace", "crisp", "future", "grounded"]
+    "tags": [
+      "Monospace",
+      "crisp",
+      "future",
+      "grounded"
+    ],
+    "visual": {
+      "edge": 0.75,
+      "weight": 0.45,
+      "flow": 0.1,
+      "bounce": 0.2,
+      "flourish": 0.1,
+      "openness": 0.5
+    }
   },
   {
     "id": "space-mono",
@@ -670,7 +1207,20 @@
       "playful": 0.8,
       "round": 0.65
     },
-    "tags": ["Monospace", "crisp", "future", "playful"]
+    "tags": [
+      "Monospace",
+      "crisp",
+      "future",
+      "playful"
+    ],
+    "visual": {
+      "edge": 0.75,
+      "weight": 0.65,
+      "flow": 0.1,
+      "bounce": 0.4,
+      "flourish": 0.2,
+      "openness": 0.4
+    }
   },
   {
     "id": "jetbrains-mono",
@@ -685,7 +1235,20 @@
       "bold": 0.5,
       "playful": 0.4
     },
-    "tags": ["Monospace", "crisp", "future", "grounded"]
+    "tags": [
+      "Monospace",
+      "crisp",
+      "future",
+      "grounded"
+    ],
+    "visual": {
+      "edge": 0.8,
+      "weight": 0.35,
+      "flow": 0.1,
+      "bounce": 0.1,
+      "flourish": 0.05,
+      "openness": 0.5
+    }
   },
   {
     "id": "oswald",
@@ -700,7 +1263,20 @@
       "future": 0.5,
       "airy": 0.2
     },
-    "tags": ["Condensed", "bold", "grounded", "crisp"]
+    "tags": [
+      "Condensed",
+      "bold",
+      "grounded",
+      "crisp"
+    ],
+    "visual": {
+      "edge": 0.7,
+      "weight": 0.8,
+      "flow": 0.1,
+      "bounce": 0.15,
+      "flourish": 0.05,
+      "openness": 0.2
+    }
   },
   {
     "id": "barlow-condensed",
@@ -716,7 +1292,20 @@
       "airy": 0.2,
       "round": 0.6
     },
-    "tags": ["Condensed", "bold", "crisp", "grounded"]
+    "tags": [
+      "Condensed",
+      "bold",
+      "crisp",
+      "grounded"
+    ],
+    "visual": {
+      "edge": 0.7,
+      "weight": 0.8,
+      "flow": 0.1,
+      "bounce": 0.15,
+      "flourish": 0.05,
+      "openness": 0.2
+    }
   },
   {
     "id": "archivo-narrow",
@@ -732,7 +1321,21 @@
       "airy": 0.2,
       "calm": 0.65
     },
-    "tags": ["Condensed", "grounded", "crisp", "bold", "compact"]
+    "tags": [
+      "Condensed",
+      "grounded",
+      "crisp",
+      "bold",
+      "compact"
+    ],
+    "visual": {
+      "edge": 0.5,
+      "weight": 0.5,
+      "flow": 0.25,
+      "bounce": 0.1,
+      "flourish": 0.1,
+      "openness": 0.4
+    }
   },
   {
     "id": "bebas-neue",
@@ -747,7 +1350,21 @@
       "future": 0.5,
       "airy": 0.2
     },
-    "tags": ["Condensed", "bold", "crisp", "grounded", "all caps"]
+    "tags": [
+      "Condensed",
+      "bold",
+      "crisp",
+      "grounded",
+      "all caps"
+    ],
+    "visual": {
+      "edge": 0.8,
+      "weight": 0.6,
+      "flow": 0.1,
+      "bounce": 0.1,
+      "flourish": 0.05,
+      "openness": 0.25
+    }
   },
   {
     "id": "anton",
@@ -762,7 +1379,20 @@
       "future": 0.5,
       "airy": 0.1
     },
-    "tags": ["Condensed", "bold", "grounded", "crisp"]
+    "tags": [
+      "Condensed",
+      "bold",
+      "grounded",
+      "crisp"
+    ],
+    "visual": {
+      "edge": 0.65,
+      "weight": 0.95,
+      "flow": 0.05,
+      "bounce": 0.15,
+      "flourish": 0.05,
+      "openness": 0.1
+    }
   },
   {
     "id": "syne",
@@ -778,7 +1408,20 @@
       "mystic": 0.55,
       "airy": 0.7
     },
-    "tags": ["Expressive display", "future", "playful", "crisp"]
+    "tags": [
+      "Expressive display",
+      "future",
+      "playful",
+      "crisp"
+    ],
+    "visual": {
+      "edge": 0.65,
+      "weight": 0.3,
+      "flow": 0.25,
+      "bounce": 0.6,
+      "flourish": 0.6,
+      "openness": 0.85
+    }
   },
   {
     "id": "unbounded",
@@ -793,7 +1436,20 @@
       "crisp": 0.7,
       "mystic": 0.55
     },
-    "tags": ["Expressive display", "future", "bold", "playful"]
+    "tags": [
+      "Expressive display",
+      "future",
+      "bold",
+      "playful"
+    ],
+    "visual": {
+      "edge": 0.7,
+      "weight": 0.7,
+      "flow": 0.1,
+      "bounce": 0.6,
+      "flourish": 0.5,
+      "openness": 0.9
+    }
   },
   {
     "id": "righteous",
@@ -809,7 +1465,20 @@
       "mystic": 0.55,
       "round": 0.85
     },
-    "tags": ["Expressive display", "playful", "bold", "round"]
+    "tags": [
+      "Expressive display",
+      "playful",
+      "bold",
+      "round"
+    ],
+    "visual": {
+      "edge": 0.25,
+      "weight": 0.65,
+      "flow": 0.35,
+      "bounce": 0.75,
+      "flourish": 0.4,
+      "openness": 0.45
+    }
   },
   {
     "id": "audiowide",
@@ -824,7 +1493,20 @@
       "crisp": 0.95,
       "mystic": 0.55
     },
-    "tags": ["Expressive display", "future", "crisp", "bold"]
+    "tags": [
+      "Expressive display",
+      "future",
+      "crisp",
+      "bold"
+    ],
+    "visual": {
+      "edge": 0.85,
+      "weight": 0.55,
+      "flow": 0.15,
+      "bounce": 0.35,
+      "flourish": 0.4,
+      "openness": 0.8
+    }
   },
   {
     "id": "yeseva-one",
@@ -840,7 +1522,20 @@
       "round": 0.85,
       "playful": 0.65
     },
-    "tags": ["Expressive serif", "lyrical", "round", "mystic"]
+    "tags": [
+      "Expressive serif",
+      "lyrical",
+      "round",
+      "mystic"
+    ],
+    "visual": {
+      "edge": 0.3,
+      "weight": 0.6,
+      "flow": 0.6,
+      "bounce": 0.35,
+      "flourish": 0.8,
+      "openness": 0.4
+    }
   },
   {
     "id": "caveat",
@@ -856,7 +1551,20 @@
       "crisp": 0.2,
       "airy": 0.8
     },
-    "tags": ["Handwritten", "lyrical", "playful", "round"]
+    "tags": [
+      "Handwritten",
+      "lyrical",
+      "playful",
+      "round"
+    ],
+    "visual": {
+      "edge": 0.1,
+      "weight": 0.25,
+      "flow": 0.9,
+      "bounce": 0.65,
+      "flourish": 0.85,
+      "openness": 0.65
+    }
   },
   {
     "id": "kalam",
@@ -872,7 +1580,20 @@
       "crisp": 0.2,
       "grounded": 0.6
     },
-    "tags": ["Handwritten", "playful", "lyrical", "round"]
+    "tags": [
+      "Handwritten",
+      "playful",
+      "lyrical",
+      "round"
+    ],
+    "visual": {
+      "edge": 0.2,
+      "weight": 0.55,
+      "flow": 0.65,
+      "bounce": 0.75,
+      "flourish": 0.6,
+      "openness": 0.5
+    }
   },
   {
     "id": "patrick-hand",
@@ -887,7 +1608,20 @@
       "calm": 0.7,
       "crisp": 0.2
     },
-    "tags": ["Handwritten", "playful", "lyrical", "round"]
+    "tags": [
+      "Handwritten",
+      "playful",
+      "lyrical",
+      "round"
+    ],
+    "visual": {
+      "edge": 0.1,
+      "weight": 0.25,
+      "flow": 0.65,
+      "bounce": 0.65,
+      "flourish": 0.5,
+      "openness": 0.6
+    }
   },
   {
     "id": "pacifico",
@@ -902,7 +1636,20 @@
       "calm": 0.55,
       "crisp": 0.2
     },
-    "tags": ["Handwritten", "lyrical", "playful", "round"]
+    "tags": [
+      "Handwritten",
+      "lyrical",
+      "playful",
+      "round"
+    ],
+    "visual": {
+      "edge": 0.05,
+      "weight": 0.6,
+      "flow": 0.9,
+      "bounce": 0.55,
+      "flourish": 0.95,
+      "openness": 0.3
+    }
   },
   {
     "id": "eczar",
@@ -917,7 +1664,20 @@
       "bold": 0.85,
       "round": 0.7
     },
-    "tags": ["Expressive serif", "lyrical", "grounded", "bold"]
+    "tags": [
+      "Expressive serif",
+      "lyrical",
+      "grounded",
+      "bold"
+    ],
+    "visual": {
+      "edge": 0.4,
+      "weight": 0.75,
+      "flow": 0.4,
+      "bounce": 0.25,
+      "flourish": 0.7,
+      "openness": 0.35
+    }
   },
   {
     "id": "alegreya",
@@ -932,6 +1692,19 @@
       "round": 0.6,
       "mystic": 0.45
     },
-    "tags": ["Reading serif", "lyrical", "grounded", "calm"]
+    "tags": [
+      "Reading serif",
+      "lyrical",
+      "grounded",
+      "calm"
+    ],
+    "visual": {
+      "edge": 0.35,
+      "weight": 0.45,
+      "flow": 0.55,
+      "bounce": 0.1,
+      "flourish": 0.55,
+      "openness": 0.4
+    }
   }
 ]

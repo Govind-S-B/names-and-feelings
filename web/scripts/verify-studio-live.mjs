@@ -44,6 +44,7 @@ try {
     for (const feeling of selected)
       if (!(feeling in mix))
         await page.locator(`[data-feeling="${feeling}"]`).click();
+    await page.locator("#composer-wrap").evaluate((e) => (e.open = true));
     for (const [f, strength] of Object.entries(mix))
       await page.locator(`[data-mix="${f}"]`).fill(String(strength * 100));
     assert.ok(await page.locator("#available").isChecked());

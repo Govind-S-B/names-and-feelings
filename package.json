@@ -20,6 +20,7 @@
     "benchmark:browser": "node web/scripts/benchmark-search.mjs",
     "test:feed": "node web/scripts/verify-feed.mjs",
     "test:studio": "node web/scripts/verify-studio.mjs",
+    "test:word-readings": "node --import tsx web/scripts/verify-word-readings.mjs",
     "test:studio:live": "node web/scripts/verify-studio-live.mjs"
   },
   "devDependencies": {

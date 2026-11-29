@@ -1,7 +1,7 @@
 # Verification · 2026-11-28
 
-- Full Node suite: **171 tests passed**. Includes inherited generator parity, deterministic pagination, pronunciation, cache identity, provider validation and resume contracts.
-- v2 tests: **21 passed**, including reading/target consistency, every requested quality, neutral/unsupported LEX-ICON evidence, exact identity backup, separate variants, rejected invalid fonts/colors, expanded font assets, long-reference feedback, explicit negative overrides, bounded design diversity, light/dark direction, firm-cluster sound cues, and refresh of older taste vectors.
+- Full Node suite: **178 tests passed**. Includes inherited generator parity, deterministic pagination, pronunciation, cache identity, provider validation and resume contracts.
+- v2 tests: **21 passed**, including reading/target consistency, every requested quality, neutral/unsupported LEX-ICON evidence, exact identity backup, separate variants, rejected invalid fonts/colors, expanded font assets, long-reference feedback, explicit negative overrides, word-specific structure and board-order invariance, light/dark direction, firm-cluster sound cues, and refresh of older taste vectors.
 - Palette sweep: all ten-by-ten feeling pairs across 15 variations; **7,500 actual-hex role contrast checks passed**. Rechecked against the curated whole-palette library.
 - TypeScript checking and production build completed. No new runtime package dependency.
 - Browser workflow: 1280px desktop and 390px mobile. Default 24 identities, explicit 24→48→72 batches, scroll does not load, save/reload exact variants, font search/change, palette variation, name like/pass, optional rerank and original-order restore, interpretation round trip, backup, continuation and legacy/malformed import behavior.
@@ -37,3 +37,14 @@ The word and typography reviews are documented in `taste-review.md`. They are mo
 Run `npm test`, `npm run build`, and (with the app running) `npm run test:studio`. Run `npm run test:studio:live` explicitly for bounded live network checks. `BASE_URL` and `CHROME_PATH` configure browser scripts. `node web/scripts/render-font-library.mjs` verifies every type instance and refreshes the specimen sheets. `python3 scripts/fetch-font-library.py` refreshes the expanded font assets; it is a development utility, not part of runtime or install.
 
 The new repository is private and has no deployment workflow. V1's tracked files and its preexisting untracked `readme-assets/` were preserved.
+
+
+## Individual word design pass
+
+The instant matcher now uses the word's sound sequence, visible shape and bounded lexical cues. A word is stable across board neighbours. The optional local Claude reading chooses only validated catalogue fonts/palettes and records its uncertainty; the model never generates contrast figures.
+
+Seven new tests cover structure despite identical broad feelings, pronunciation sensitivity, meaning/sound tension with unchanged research projections, all catalogue role contrasts, validated/cached per-word readings, independent AI alternatives, cache corruption, concurrency and same-origin rejection. The full suite totals 178 tests.
+
+The browser model-response fixture checks saved snapshots, manual cycling, a save during a pending reading, exact metadata on saved alternatives, reload, and unchanged state after failure. Its report is `word-reading-verification.json`; it makes no model calls. The main browser suite retains zero axe violations and no overflow/errors with .com filtering enabled.
+
+`word-design-review.json` and `screenshots/word-design-*.png` record 24 actual Claude readings on previously live-filtered names. Registry evidence is preserved with its original timestamp, not presented as a new availability check. Reviews are model opinions, not a calibrated benchmark. Runtime AI is opt-in and local-development-only; production builds preserve the offline fallback.
