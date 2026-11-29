@@ -2,6 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { FONT_PAIRS } from '../../core/identity.ts';
+import { CLIMATE_VERSION } from '../../core/climate-treatment.ts';
 const base=process.env.BASE_URL || 'http://127.0.0.1:5188/';
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
 const evidence=JSON.parse(await readFile('docs/v2/word-design-review.json','utf8'));
@@ -26,7 +27,7 @@ try {
  await page.locator('#collection-results .pin').first().locator('[data-save-identity]').click();
  const afterCycle=await page.evaluate(()=>JSON.parse(localStorage.getItem('bne.studio.v2')));
  assert.deepEqual(afterCycle.savedIdentities.find(i=>i.id===saved.id),saved);
- assert.ok(afterCycle.savedIdentities.some(i=>i.id!==saved.id && i.name===saved.name && i.designVersion===6));
+ assert.ok(afterCycle.savedIdentities.some(i=>i.id!==saved.id && i.name===saved.name && i.designVersion===CLIMATE_VERSION));
  await page.locator('[data-tab=read]').click();
  await page.locator('#read-form details').evaluate(e=>e.open=true);
  await page.locator('#reading-mode').selectOption('phones');

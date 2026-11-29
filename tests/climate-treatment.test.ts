@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import directions from '../core/mood-directions.json';
+import previousBoard from '../docs/v2/app-look-review.json';
 import { FEELINGS, generatedImpression, type FeelingMix } from '../core/feelings';
-import { identityFor, identityForBoard, identityId, validIdentity, originalIdentityFor } from '../core/identity';
+import { identityFor, identityForBoard, identityId, validIdentity, originalIdentityFor, type Identity } from '../core/identity';
 import { CLIMATE_VERSION, normalizedBrief } from '../core/climate-treatment';
 import { colorCharacter, PALETTE_LIBRARY, paletteChecks } from '../core/palette';
 import { emptyState, validState } from '../web/src/studio-state';
@@ -24,14 +25,15 @@ test('a mood changes the climate while the same word and brief keep their identi
   assert.deepEqual(normalizedBrief({calm:0,future:.2}),{future:1});
 });
 
-test('salient differences within one brief affect type, tone and color proportions',()=>{
+test('salient differences within one brief affect type and tone inside one card frame',()=>{
   const brief={calm:.8,playful:.4};
   const quiet=design('Sholoma',brief), bounce=design('Moppura',brief), cluster=design('Clangar',brief);
   assert.notEqual(quiet.fontId,bounce.fontId);
   assert.notEqual(quiet.palette.canvas,bounce.palette.canvas);
-  assert.notEqual(quiet.wordmark!.accentShare,bounce.wordmark!.accentShare);
-  assert.equal(cluster.wordmark!.layout,'panel');
-  assert.equal(bounce.wordmark!.layout,'band');
+  for(const i of [quiet,bounce,cluster]) {
+    assert.equal(i.wordmark!.layout,'band');
+    assert.equal(i.wordmark!.accentShare,.27);
+  }
 });
 
 test('every mood and pair stays inside its curation, with safe color roles and restrained tonal changes',()=>{
@@ -44,6 +46,8 @@ test('every mood and pair stays inside its curation, with safe color roles and r
     const i=design(name,brief);
     assert.ok(validIdentity(i),`${name} ${JSON.stringify(brief)}`);
     assert.equal(i.designVersion,CLIMATE_VERSION);
+    assert.equal(i.wordmark!.layout,'band');
+    assert.equal(i.wordmark!.accentShare,.27);
     assert.ok(paletteChecks(i.palette).every(c=>c.pass));
     const allowed=Object.keys(brief) as (keyof typeof directions)[];
     assert.ok(allowed.some(f=>directions[f].fonts.includes(i.fontId)));
@@ -65,7 +69,9 @@ test('Future never falls back to a reading serif, including unused or reordered 
 
 test('legacy and climate snapshots round-trip unchanged, including the exact wordmark',()=>{
   const state=emptyState();
-  state.savedIdentities=[originalIdentityFor(generatedImpression('Moppura')),design('Moppura',{calm:.8,playful:.4})];
+  const prior=structuredClone(previousBoard.batches[0].items[0].identity) as Identity;
+  assert.equal(prior.designVersion,6);
+  state.savedIdentities=[originalIdentityFor(generatedImpression('Moppura')),design('Moppura',{calm:.8,playful:.4}),prior];
   const restored=JSON.parse(JSON.stringify(state));
   assert.ok(validState(restored));
   assert.deepEqual(restored.savedIdentities,state.savedIdentities);

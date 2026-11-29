@@ -7,7 +7,7 @@ import { base, isVowel } from './pronunciation';
 import { PALETTE_LIBRARY, colorCharacter, contrast, type Palette } from './palette';
 import type { TypeTraits } from './word-design';
 
-export const CLIMATE_VERSION = 6;
+export const CLIMATE_VERSION = 7;
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const round = (n: number) => Math.round(n * 1000) / 1000;
 export interface Wordmark {
@@ -19,17 +19,17 @@ export interface Wordmark {
 }
 // Art direction, not listener-study estimates. The brief supplies the climate;
 // articulation and letter anatomy control the weather inside it.
-const climates: Record<Feeling, {type: number[]; light: number}> = {
-  calm: {type:[.15,.25,.7,.2,.25,.8], light:.91},
-  airy: {type:[.35,.15,.6,.25,.25,.95], light:.95},
-  lyrical: {type:[.3,.3,.85,.35,.85,.65], light:.78},
-  playful: {type:[.2,.65,.5,.9,.5,.65], light:.77},
-  bold: {type:[.7,.95,.15,.35,.2,.35], light:.32},
-  grounded: {type:[.45,.8,.35,.15,.35,.35], light:.58},
-  crisp: {type:[.85,.4,.15,.2,.1,.7], light:.88},
-  round: {type:[.05,.65,.65,.7,.35,.7], light:.8},
-  mystic: {type:[.4,.35,.65,.15,.9,.6], light:.25},
-  future: {type:[.85,.55,.15,.45,.4,.8], light:.35},
+const climates: Record<Feeling, number[]> = {
+  calm: [.15,.25,.7,.2,.25,.8],
+  airy: [.35,.15,.6,.25,.25,.95],
+  lyrical: [.3,.3,.85,.35,.85,.65],
+  playful: [.2,.65,.5,.9,.5,.65],
+  bold: [.7,.95,.15,.35,.2,.35],
+  grounded: [.45,.8,.35,.15,.35,.35],
+  crisp: [.85,.4,.15,.2,.1,.7],
+  round: [.05,.65,.65,.7,.35,.7],
+  mystic: [.4,.35,.65,.15,.9,.6],
+  future: [.85,.55,.15,.45,.4,.8],
 };
 const typeKeys = ['edge','weight','flow','bounce','flourish','openness'] as const;
 export function wordWeather(p: Impression) {
@@ -59,8 +59,7 @@ export function wordWeather(p: Impression) {
   const openness=clamp(.15*sustainedOnset+.25+.5*front+.25*(1-closed)-.15*clusters);
   return {type:{edge,weight,flow,bounce,flourish,openness}, lift,
     warmth:clamp((.5*(1-vowelFront(firstVowel))+.3*(1-vowelFront(lastVowel))+.2*(1-contour)-.1)/.8),
-    width:clamp(.4+.35*back+.3*angular+.2*sustainedOnset-.25*clusters),
-    opening};
+    width:clamp(.4+.35*back+.3*angular+.2*sustainedOnset-.25*clusters)};
 }
 export function normalizedBrief(brief:FeelingMix): FeelingMix {
   validateMix(brief);
@@ -69,8 +68,7 @@ export function normalizedBrief(brief:FeelingMix): FeelingMix {
 }
 function climate(brief:FeelingMix) {
   const mix=normalizedBrief(brief), blend=(get:(f:Feeling)=>number)=>FEELINGS.reduce((s,f)=>s+(mix[f]??0)*get(f),0);
-  return { mix, type:Object.fromEntries(typeKeys.map((key,i)=>[key,blend(f=>climates[f].type[i])])) as TypeTraits,
-    light:blend(f=>climates[f].light) };
+  return { mix, type:Object.fromEntries(typeKeys.map((key,i)=>[key,blend(f=>climates[f][i])])) as TypeTraits };
 }
 interface Direction { fonts:string[]; palettes:string[]; direction:string }
 const moodDirections=directions as Record<Feeling,Direction>;
@@ -88,12 +86,10 @@ export function wordmarkFor(p:Impression, fontId:string, brief:FeelingMix):Wordm
   const geometry=fontGeometry(fontId,casing==='upper'?p.word.toUpperCase():p.word);
   const script=library.find(f=>f.id===fontId)!.tags[0]==='Handwritten';
   const tracking=script?0:round(-.025+.065*w.type.openness-.025*w.type.weight);
-  const layout:Wordmark['layout']=w.opening || (w.type.weight>.7 && c.light<.6) ? 'panel':
-    w.type.bounce>.38 || (c.mix.playful??0)>.45 ? 'band':'open';
   const capHeight=12+5*c.type.weight+2*w.type.weight;
-  const availableWidth=layout==='panel'?75:82;
+  const availableWidth=82;
   const size=round(Math.max(1,Math.min(30,capHeight/geometry.cap,availableWidth/(geometry.width+tracking*p.word.length))));
-  return {casing,tracking,size,layout,accentShare:round(.15+.2*w.type.bounce+.1*(c.mix.playful??0))};
+  return {casing,tracking,size,layout:'band',accentShare:.27};
 }
 export function climateTreatment(p:Impression, brief:FeelingMix, variant=0, fontOverride?:string) {
   const w=wordWeather(p), c=climate(brief);
