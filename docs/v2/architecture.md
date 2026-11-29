@@ -8,7 +8,7 @@ The name remains primary. A shared `FeelingMix` connects intended qualities, a w
 
 Reading returns the same qualities. A full reading reused as a target has self-fit 1. Missing dimensions are unconstrained; explicit zero is a low-strength request. This supports a reusable direction, not recovery of the unique configuration that originally generated a word.
 
-`core/reading.ts` chooses supplied ARPABET, a supplied syllable reading, dictionary pronunciation, then labelled English spelling fallback. `core/sound-evidence.ts` reports the separate LEX-ICON projection, coverage and unsupported sounds. `core/word-notes.ts` holds twenty attributed, provisional semantic reviews. Personal interpretations do not overwrite the original sound evidence.
+`core/reading.ts` chooses supplied ARPABET, a supplied syllable reading, dictionary pronunciation, then labelled English spelling fallback. `core/sound-evidence.ts` reports the separate LEX-ICON projection, coverage and unsupported sounds. `core/word-notes.ts` holds twenty attributed, provisional semantic reviews. Personal interpretations do not overwrite the original sound evidence. The versioned reading also retains firm cluster/onset/closure cues in the designed axes; the independent research projection remains unchanged.
 
 ## Complete identity snapshots
 
@@ -16,13 +16,15 @@ Reading returns the same qualities. A full reading reused as a target has self-f
 
 The 60-pair library lives in `core/font-library.json`, with structural tags, provisional qualities, descriptions and paired body faces. `scripts/fetch-font-library.py` records official Google Fonts sources, downloads the Latin WOFF2 subsets and their licenses, and emits local CSS. There are 62 distinct families and 69 used family/weight instances.
 
-Fonts are ranked using squared distance over the requested qualities; variants rotate among the best twelve pairs. Palette variation changes color roles while an explicitly selected font remains selected. The board shows the name large, a body specimen and accent/support specimens; technical details and feelings sit in the expanded reading.
+Fonts and complete palettes share `core/visual-fit.ts`: weighted squared distance over specified qualities, with stronger and avoided cues carrying more weight than neutral ones. Missing font tags are neutral. An isolated reading starts with its best match. The board uses bounded alternatives among close scores to avoid one repeated treatment: palette fit within 0.03, and at most six font candidates within 0.012. Capped reuse penalties do not open up unrelated choices. There is no spelling-hash choice of dark mode or twelfth-ranked font. Strong stylized type receives a penalty when the supporting cue is absent.
 
-`core/palette.ts` produces deterministic OKLCH variations, maps to sRGB, selects contrasting text, and solves accent text/border contrast against the canvas. Roles: canvas, ink, accent, accentText, onAccent, support, onSupport. Checks use quantized hex values, and imported snapshots must also pass.
+`core/palette-library.json` contains 24 complete treatments with Coolors source URLs, role colors, profiles and descriptions. `core/palette.ts` assigns readable text without darkening the decorative accent fill. Roles remain canvas, ink, accent, accentText, onAccent, support, onSupport. Contrast checks use actual hex values; imported legacy snapshots must still pass. Palette variation holds the font constant.
+
+The board shows one wordmark, two sound qualities, a color strip and a heart. Domain evidence is compact and expanded in details. Font search, color values, contrast and reading evidence remain inspectable. The stylesheet replaces accumulated overrides; fixed card proportions remove the JavaScript masonry measurement loop.
 
 ## Preference seed
 
-There is no runtime neural model or LLM inference. `core/taste.ts` uses 41 features: six sound axes, length/shape features, and signed hashed spelling bigrams. Explicit positive and negative examples form separate centroids; the score compares distance to those centroids. Unrated names are never treated as negative. A nearest-example explanation describes similarity, not causation or predicted probability.
+There is no runtime neural model or LLM inference. `core/taste.ts` uses 41 features: six sound axes, length/shape features, and signed hashed spelling bigrams. Explicit positive and negative examples form separate centroids; the score compares distance to those centroids. Unrated names are never treated as negative. Stored votes are re-read from their name/pronunciation in memory after model changes, with a per-object cache; this avoids mixing old sound vectors with new ones without mutating backups or votes. A nearest-example explanation describes similarity, not causation or predicted probability.
 
 Saving an identity supplies one positive name example per name/pronunciation. Explicit name feedback overrides that signal. `identityTaste` uses 75% name similarity, 17% RGB palette similarity, and 8% saved font frequency for unseen names. Those weights are hand-chosen initial priorities, not learned coefficients. Explicit passes rank below unseen names, even if a matching identity was saved. Exact saved identities rank first otherwise, followed by explicitly liked names. Colors/type remain informed by saved cards even when the name is explicitly passed. Unsave a card to remove those signals.
 
@@ -30,7 +32,7 @@ Sorting is optional, stable on ties, and leaves original collection order intact
 
 ## Browser and data
 
-The active app is `studio-shell.ts`, `studio.ts`, `studio.css` and `studio-state.ts`. Vanilla TypeScript reuses the existing lookup worker and generator. A responsive grid measures card heights; ResizeObserver adjusts layout only, never pagination. Default batches are 24, with 48/96 options. Collections initially display up to 60 already-collected cards, followed by Show more. Search batches require Load more or an explicit resume/continue action.
+The active app is `studio-shell.ts`, `studio.ts`, `studio.css` and `studio-state.ts`. Vanilla TypeScript reuses the existing lookup worker and generator. A responsive CSS grid lays out equal-proportion cards. There is no scroll or resize pagination observer. Default batches are 24, with 48/96 options. Collections initially display up to 60 already-collected cards, followed by Load more. Search batches require Load more or an explicit resume/continue action.
 
 LocalStorage key `bne.studio.v2` stores collections, exact identity snapshots, feedback and interpretations. Backups merge without replacing current collections; malformed input is rejected before mutation. v1 shortlists, CSVs and text lists are supported. Imported CSV availability is discarded as stale. Imported words without pronunciation get a labelled pending preview until opened or ranked. Identity export is a standalone design specification; library restore uses Export backup.
 

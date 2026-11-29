@@ -3,7 +3,7 @@
 A private brand identity workbench. Start with a combination of feelings, discover names, and browse each one as a complete color and type study. Heart a card to save that exact identity.
 
 - **Feelings → names → feelings:** the same simultaneous qualities guide generation and describe a word. Inspect pronunciation, sound cues, conflicting associations, and your own interpretation; reuse the reading as a new search.
-- **Names first, colors and fonts alongside:** a Pinterest-like board with 60 tagged font pairings across 62 free families, feeling-led palettes, and calculated contrast for the roles shown. Change the palette or pairing in a card’s details.
+- **Names first, colors and fonts alongside:** a Pinterest-like board with 60 tagged font pairings across 62 free families, 24 whole-palette treatments with Coolors references, and calculated contrast for exported text/background roles. Change the palette or pairing in a card’s details.
 - **Your taste:** saved identities and explicit name likes/passes seed an optional local reranker. Apply it to generated or imported collections and restore discovery order any time.
 - **A deliberate scroll:** 24 identities per batch by default, with 48/96 options and an explicit Load more button. Scrolling itself never generates or checks more names.
 - **Keep your work:** collections, exact saved identities, ratings, and personal interpretations persist in this browser. Export backups; import v1 shortlists, v1 CSVs, text lists, or v2 backups.
@@ -41,6 +41,7 @@ Font and color associations are design judgments. Contrast is calculated, taste 
 - [Architecture and preference model](docs/v2/architecture.md)
 - [Blind taste reviews and decisions](docs/v2/taste-review.md)
 - [Verification](docs/v2/verification.md)
+- [Palette curation and sources](docs/v2/palette-curation.md)
 - [Expanded font sources](docs/v2/font-library-sources.json) · [initial font sources](docs/v2/font-sources.json)
 - [Rendered font specimens](docs/v2/screenshots/fonts-01.png)
 

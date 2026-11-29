@@ -51,7 +51,7 @@ const base = process.env.BASE_URL || "http://127.0.0.1:5188/";
 await mkdir("docs/v2/screenshots", { recursive: true });
 try {
   await page.goto(base);
-  await page.locator("#try-clerfi").waitFor();
+  await page.locator(".generate-button").waitFor();
   await page.screenshot({
     path: "docs/v2/screenshots/explore-desktop.png",
     fullPage: true,
@@ -240,7 +240,7 @@ try {
   await page.locator('[data-tab="collections"]').click();
   assert.match(
     await page.locator("#taste-summary").textContent(),
-    /1 names liked · 1 passed/,
+    /1 liked · 1 passed/,
   );
   await page.locator("#collection-select").selectOption({ index: 2 });
   assert.deepEqual(

@@ -1,0 +1,626 @@
+[
+  {
+    "name": "Sage linen",
+    "colors": [
+      "#DAD7CD",
+      "#588157",
+      "#A3B18A",
+      "#344E41"
+    ],
+    "character": "Muted sage and warm paper keep the contrast quiet and organic.",
+    "matches": {
+      "calm": 0.9,
+      "airy": 0.55,
+      "lyrical": 0.65,
+      "playful": 0.25,
+      "bold": 0.25,
+      "grounded": 0.85,
+      "crisp": 0.35,
+      "round": 0.7,
+      "mystic": 0.35,
+      "future": 0.2
+    },
+    "source": {
+      "name": "Earthy Forest Hues",
+      "url": "https://coolors.co/dad7cd-a3b18a-588157-3a5a40-344e41"
+    }
+  },
+  {
+    "name": "Olive cream",
+    "colors": [
+      "#FEFAE0",
+      "#606C38",
+      "#DDA15E",
+      "#283618"
+    ],
+    "character": "Cream, olive and a restrained ochre feel warm, tactile and settled.",
+    "matches": {
+      "calm": 0.8,
+      "airy": 0.55,
+      "lyrical": 0.6,
+      "playful": 0.35,
+      "bold": 0.4,
+      "grounded": 0.9,
+      "crisp": 0.35,
+      "round": 0.65,
+      "mystic": 0.3,
+      "future": 0.15
+    },
+    "source": {
+      "name": "Olive Garden Feast",
+      "url": "https://coolors.co/606c38-283618-fefae0-dda15e-bc6c25"
+    }
+  },
+  {
+    "name": "Sandstone",
+    "colors": [
+      "#F5EBE0",
+      "#D5BDAF",
+      "#D6CCC2",
+      "#582F0E"
+    ],
+    "character": "Warm neutrals and small tonal steps keep the identity soft and unhurried.",
+    "matches": {
+      "calm": 0.95,
+      "airy": 0.7,
+      "lyrical": 0.7,
+      "playful": 0.2,
+      "bold": 0.15,
+      "grounded": 0.65,
+      "crisp": 0.3,
+      "round": 0.75,
+      "mystic": 0.3,
+      "future": 0.15
+    },
+    "source": {
+      "name": "Soft Sand",
+      "url": "https://coolors.co/edede9-d6ccc2-f5ebe0-e3d5ca-d5bdaf"
+    }
+  },
+  {
+    "name": "Rose paper",
+    "colors": [
+      "#F7E1D7",
+      "#EDAFB8",
+      "#B0C4B1",
+      "#4A5759"
+    ],
+    "character": "Dusty rose and sage soften warm paper without becoming sugary.",
+    "matches": {
+      "calm": 0.85,
+      "airy": 0.7,
+      "lyrical": 0.85,
+      "playful": 0.4,
+      "bold": 0.2,
+      "grounded": 0.5,
+      "crisp": 0.25,
+      "round": 0.8,
+      "mystic": 0.4,
+      "future": 0.25
+    },
+    "source": {
+      "name": "Earthy Tones",
+      "url": "https://coolors.co/edafb8-f7e1d7-dedbd2-b0c4b1-4a5759"
+    }
+  },
+  {
+    "name": "Antique rose",
+    "colors": [
+      "#F9EAE1",
+      "#CC8B86",
+      "#D1BE9C",
+      "#7D4F50"
+    ],
+    "character": "Blush, antique rose and muted gold give a gentle, lyrical warmth.",
+    "matches": {
+      "calm": 0.8,
+      "airy": 0.65,
+      "lyrical": 0.9,
+      "playful": 0.35,
+      "bold": 0.3,
+      "grounded": 0.6,
+      "crisp": 0.3,
+      "round": 0.7,
+      "mystic": 0.45,
+      "future": 0.2
+    },
+    "source": {
+      "name": "Antique Rose",
+      "url": "https://coolors.co/cc8b86-f9eae1-7d4f50-d1be9c-aa998f"
+    }
+  },
+  {
+    "name": "Lavender stone",
+    "colors": [
+      "#F2E9E4",
+      "#9A8C98",
+      "#C9ADA7",
+      "#22223B"
+    ],
+    "character": "Smoky mauve, rose and warm white feel quiet and slightly wistful.",
+    "matches": {
+      "calm": 0.85,
+      "airy": 0.65,
+      "lyrical": 0.9,
+      "playful": 0.25,
+      "bold": 0.2,
+      "grounded": 0.4,
+      "crisp": 0.3,
+      "round": 0.65,
+      "mystic": 0.65,
+      "future": 0.25
+    },
+    "source": {
+      "name": "Soft Lavender",
+      "url": "https://coolors.co/22223b-4a4e69-9a8c98-c9ada7-f2e9e4"
+    }
+  },
+  {
+    "name": "Sea glass",
+    "colors": [
+      "#EFF6E0",
+      "#598392",
+      "#AEC3B0",
+      "#124559"
+    ],
+    "character": "Pale green, desaturated blue and deep teal give calm an open, cooler voice.",
+    "matches": {
+      "calm": 0.9,
+      "airy": 0.85,
+      "lyrical": 0.45,
+      "playful": 0.25,
+      "bold": 0.25,
+      "grounded": 0.5,
+      "crisp": 0.75,
+      "round": 0.45,
+      "mystic": 0.35,
+      "future": 0.4
+    },
+    "source": {
+      "name": "Ocean Serenity",
+      "url": "https://coolors.co/01161e-124559-598392-aec3b0-eff6e0"
+    }
+  },
+  {
+    "name": "Clear sky",
+    "colors": [
+      "#E7ECEF",
+      "#6096BA",
+      "#A3CEF1",
+      "#274C77"
+    ],
+    "character": "Blue-grey, sky blue and navy keep the edges clear and the overall weight light.",
+    "matches": {
+      "calm": 0.85,
+      "airy": 0.95,
+      "lyrical": 0.35,
+      "playful": 0.3,
+      "bold": 0.3,
+      "grounded": 0.3,
+      "crisp": 0.9,
+      "round": 0.35,
+      "mystic": 0.25,
+      "future": 0.55
+    },
+    "source": {
+      "name": "Serene Blue",
+      "url": "https://coolors.co/e7ecef-274c77-6096ba-a3cef1-8b8c89"
+    }
+  },
+  {
+    "name": "Glacier",
+    "colors": [
+      "#CAF0F8",
+      "#00B4D8",
+      "#90E0EF",
+      "#03045E"
+    ],
+    "character": "Icy blue and clean cyan give a sharper, brighter impression.",
+    "matches": {
+      "calm": 0.6,
+      "airy": 0.95,
+      "lyrical": 0.25,
+      "playful": 0.5,
+      "bold": 0.45,
+      "grounded": 0.2,
+      "crisp": 0.95,
+      "round": 0.35,
+      "mystic": 0.2,
+      "future": 0.75
+    },
+    "source": {
+      "name": "Ocean Breeze",
+      "url": "https://coolors.co/03045e-0077b6-00b4d8-90e0ef-caf0f8"
+    }
+  },
+  {
+    "name": "Salt & coral",
+    "colors": [
+      "#F1FAEE",
+      "#E63946",
+      "#A8DADC",
+      "#1D3557"
+    ],
+    "character": "A clear coral accent gives pale sea green a small, lively interruption.",
+    "matches": {
+      "calm": 0.65,
+      "airy": 0.8,
+      "lyrical": 0.4,
+      "playful": 0.75,
+      "bold": 0.65,
+      "grounded": 0.3,
+      "crisp": 0.8,
+      "round": 0.45,
+      "mystic": 0.2,
+      "future": 0.5
+    },
+    "source": {
+      "name": "Summer Ocean Breeze",
+      "url": "https://coolors.co/e63946-f1faee-a8dadc-457b9d-1d3557"
+    }
+  },
+  {
+    "name": "Apricot sage",
+    "colors": [
+      "#FFE1A8",
+      "#C9CBA3",
+      "#E26D5C",
+      "#472D30"
+    ],
+    "character": "Soft apricot and sage keep a warm coral note relaxed and friendly.",
+    "matches": {
+      "calm": 0.75,
+      "airy": 0.6,
+      "lyrical": 0.6,
+      "playful": 0.8,
+      "bold": 0.35,
+      "grounded": 0.45,
+      "crisp": 0.25,
+      "round": 0.9,
+      "mystic": 0.2,
+      "future": 0.2
+    },
+    "source": {
+      "name": "Golden Peachy Glow",
+      "url": "https://coolors.co/c9cba3-ffe1a8-e26d5c-723d46-472d30"
+    }
+  },
+  {
+    "name": "Pink lemonade",
+    "colors": [
+      "#FFE5EC",
+      "#FB6F92",
+      "#FFB3C6",
+      "#590D22"
+    ],
+    "character": "A bright rose accent adds bounce to a simple pink family.",
+    "matches": {
+      "calm": 0.55,
+      "airy": 0.65,
+      "lyrical": 0.55,
+      "playful": 0.95,
+      "bold": 0.5,
+      "grounded": 0.2,
+      "crisp": 0.4,
+      "round": 0.95,
+      "mystic": 0.2,
+      "future": 0.35
+    },
+    "source": {
+      "name": "Soft Pink Delight",
+      "url": "https://coolors.co/ffe5ec-ffc2d1-ffb3c6-ff8fab-fb6f92"
+    }
+  },
+  {
+    "name": "Poolside",
+    "colors": [
+      "#8ECAE6",
+      "#FFB703",
+      "#219EBC",
+      "#023047"
+    ],
+    "character": "Sunny yellow and blue make a clean, energetic complementary pair.",
+    "matches": {
+      "calm": 0.35,
+      "airy": 0.7,
+      "lyrical": 0.25,
+      "playful": 0.9,
+      "bold": 0.75,
+      "grounded": 0.25,
+      "crisp": 0.8,
+      "round": 0.6,
+      "mystic": 0.15,
+      "future": 0.65
+    },
+    "source": {
+      "name": "Refreshing Summer Fun",
+      "url": "https://coolors.co/8ecae6-219ebc-023047-ffb703-fb8500"
+    }
+  },
+  {
+    "name": "Sorbet",
+    "colors": [
+      "#FFD166",
+      "#EF476F",
+      "#06D6A0",
+      "#073B4C"
+    ],
+    "character": "Warm yellow, watermelon and mint feel buoyant and deliberately extroverted.",
+    "matches": {
+      "calm": 0.25,
+      "airy": 0.55,
+      "lyrical": 0.3,
+      "playful": 1,
+      "bold": 0.85,
+      "grounded": 0.25,
+      "crisp": 0.6,
+      "round": 0.85,
+      "mystic": 0.15,
+      "future": 0.55
+    },
+    "source": {
+      "name": "Watermelon Sorbet",
+      "url": "https://coolors.co/ef476f-ffd166-06d6a0-118ab2-073b4c"
+    }
+  },
+  {
+    "name": "Brick & parchment",
+    "colors": [
+      "#FDF0D5",
+      "#C1121F",
+      "#669BBC",
+      "#003049"
+    ],
+    "character": "Parchment and brick red give weight; a restrained blue keeps it crisp.",
+    "matches": {
+      "calm": 0.35,
+      "airy": 0.3,
+      "lyrical": 0.45,
+      "playful": 0.35,
+      "bold": 0.95,
+      "grounded": 0.8,
+      "crisp": 0.65,
+      "round": 0.35,
+      "mystic": 0.3,
+      "future": 0.25
+    },
+    "source": {
+      "name": "Fiery Ocean",
+      "url": "https://coolors.co/780000-c1121f-fdf0d5-003049-669bbc"
+    }
+  },
+  {
+    "name": "Ochre field",
+    "colors": [
+      "#FEFAE0",
+      "#BC6C25",
+      "#606C38",
+      "#283618"
+    ],
+    "character": "Burnt orange, olive and cream create an earthy, sturdy contrast.",
+    "matches": {
+      "calm": 0.45,
+      "airy": 0.3,
+      "lyrical": 0.45,
+      "playful": 0.35,
+      "bold": 0.8,
+      "grounded": 1,
+      "crisp": 0.4,
+      "round": 0.55,
+      "mystic": 0.35,
+      "future": 0.15
+    },
+    "source": {
+      "name": "Olive Garden Feast",
+      "url": "https://coolors.co/606c38-283618-fefae0-dda15e-bc6c25"
+    }
+  },
+  {
+    "name": "Forest red",
+    "colors": [
+      "#F2E8CF",
+      "#BC4749",
+      "#A7C957",
+      "#386641"
+    ],
+    "character": "Moss green and a brick accent give a grounded identity a direct, emphatic edge.",
+    "matches": {
+      "calm": 0.45,
+      "airy": 0.35,
+      "lyrical": 0.4,
+      "playful": 0.4,
+      "bold": 0.85,
+      "grounded": 0.9,
+      "crisp": 0.55,
+      "round": 0.55,
+      "mystic": 0.25,
+      "future": 0.2
+    },
+    "source": {
+      "name": "Fresh Greens",
+      "url": "https://coolors.co/386641-6a994e-a7c957-f2e8cf-bc4749"
+    }
+  },
+  {
+    "name": "Midnight gold",
+    "colors": [
+      "#14213D",
+      "#FCA311",
+      "#E5E5E5",
+      "#FFFFFF"
+    ],
+    "character": "Deep navy and a single golden accent create a firm, precise silhouette.",
+    "matches": {
+      "calm": 0.35,
+      "airy": 0.15,
+      "lyrical": 0.25,
+      "playful": 0.35,
+      "bold": 0.95,
+      "grounded": 0.55,
+      "crisp": 0.9,
+      "round": 0.2,
+      "mystic": 0.65,
+      "future": 0.85
+    },
+    "source": {
+      "name": "Black & Gold Elegance",
+      "url": "https://coolors.co/000000-14213d-fca311-e5e5e5-ffffff"
+    }
+  },
+  {
+    "name": "Electric blue",
+    "colors": [
+      "#03045E",
+      "#00B4D8",
+      "#90E0EF",
+      "#CAF0F8"
+    ],
+    "character": "Deep blue and luminous cyan feel technical, clear and high energy.",
+    "matches": {
+      "calm": 0.35,
+      "airy": 0.25,
+      "lyrical": 0.2,
+      "playful": 0.45,
+      "bold": 0.85,
+      "grounded": 0.2,
+      "crisp": 0.95,
+      "round": 0.25,
+      "mystic": 0.6,
+      "future": 1
+    },
+    "source": {
+      "name": "Ocean Breeze",
+      "url": "https://coolors.co/03045e-0077b6-00b4d8-90e0ef-caf0f8"
+    }
+  },
+  {
+    "name": "Cobalt yellow",
+    "colors": [
+      "#001D3D",
+      "#FFD60A",
+      "#003566",
+      "#FFFFFF"
+    ],
+    "character": "Dense blue and electric yellow give a sharp, forward-looking contrast.",
+    "matches": {
+      "calm": 0.25,
+      "airy": 0.15,
+      "lyrical": 0.2,
+      "playful": 0.45,
+      "bold": 0.95,
+      "grounded": 0.35,
+      "crisp": 0.95,
+      "round": 0.2,
+      "mystic": 0.65,
+      "future": 0.95
+    },
+    "source": {
+      "name": "Golden Twilight",
+      "url": "https://coolors.co/000814-001d3d-003566-ffc300-ffd60a"
+    }
+  },
+  {
+    "name": "Plum dusk",
+    "colors": [
+      "#22223B",
+      "#C9ADA7",
+      "#4A4E69",
+      "#F2E9E4"
+    ],
+    "character": "Ink plum, dusty rose and smoky violet create depth without neon.",
+    "matches": {
+      "calm": 0.65,
+      "airy": 0.2,
+      "lyrical": 0.9,
+      "playful": 0.15,
+      "bold": 0.5,
+      "grounded": 0.45,
+      "crisp": 0.25,
+      "round": 0.5,
+      "mystic": 0.95,
+      "future": 0.35
+    },
+    "source": {
+      "name": "Soft Lavender",
+      "url": "https://coolors.co/22223b-4a4e69-9a8c98-c9ada7-f2e9e4"
+    }
+  },
+  {
+    "name": "Violet night",
+    "colors": [
+      "#240046",
+      "#C77DFF",
+      "#5A189A",
+      "#E0AAFF"
+    ],
+    "character": "Deep violet and a luminous orchid accent make the identity nocturnal and otherworldly.",
+    "matches": {
+      "calm": 0.4,
+      "airy": 0.15,
+      "lyrical": 0.75,
+      "playful": 0.4,
+      "bold": 0.7,
+      "grounded": 0.2,
+      "crisp": 0.45,
+      "round": 0.45,
+      "mystic": 1,
+      "future": 0.75
+    },
+    "source": {
+      "name": "Vivid Nightfall",
+      "url": "https://coolors.co/10002b-240046-3c096c-5a189a-7b2cbf-9d4edd-c77dff-e0aaff"
+    }
+  },
+  {
+    "name": "Burgundy silk",
+    "colors": [
+      "#49111C",
+      "#A9927D",
+      "#5E503F",
+      "#F2F4F3"
+    ],
+    "character": "Wine, bronze and soft white give a dark, dramatic and tactile character.",
+    "matches": {
+      "calm": 0.5,
+      "airy": 0.15,
+      "lyrical": 0.85,
+      "playful": 0.15,
+      "bold": 0.7,
+      "grounded": 0.7,
+      "crisp": 0.3,
+      "round": 0.4,
+      "mystic": 0.9,
+      "future": 0.15
+    },
+    "source": {
+      "name": "Gothic Romance",
+      "url": "https://coolors.co/0a0908-49111c-f2f4f3-a9927d-5e503f"
+    }
+  },
+  {
+    "name": "Forest after dark",
+    "colors": [
+      "#01161E",
+      "#AEC3B0",
+      "#598392",
+      "#EFF6E0"
+    ],
+    "character": "Deep teal and misty green create a quiet, shaded atmosphere.",
+    "matches": {
+      "calm": 0.75,
+      "airy": 0.2,
+      "lyrical": 0.6,
+      "playful": 0.15,
+      "bold": 0.55,
+      "grounded": 0.75,
+      "crisp": 0.4,
+      "round": 0.4,
+      "mystic": 0.85,
+      "future": 0.3
+    },
+    "source": {
+      "name": "Ocean Serenity",
+      "url": "https://coolors.co/01161e-124559-598392-aec3b0-eff6e0"
+    }
+  }
+]

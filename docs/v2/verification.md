@@ -1,8 +1,8 @@
 # Verification · 2026-11-28
 
-- Full Node suite: **165 tests passed**. Includes inherited generator parity, deterministic pagination, pronunciation, cache identity, provider validation and resume contracts.
-- v2 tests: **15 passed**, including reading/target consistency, every requested quality, neutral/unsupported LEX-ICON evidence, exact identity backup, separate variants, rejected invalid fonts/colors, expanded font assets, long-reference feedback, and explicit negative overrides.
-- Palette sweep: all ten-by-ten feeling pairs across 15 variations; **7,500 actual-hex role contrast checks passed**. Rechecked after the accent-relative support correction.
+- Full Node suite: **170 tests passed**. Includes inherited generator parity, deterministic pagination, pronunciation, cache identity, provider validation and resume contracts.
+- v2 tests: **20 passed**, including reading/target consistency, every requested quality, neutral/unsupported LEX-ICON evidence, exact identity backup, separate variants, rejected invalid fonts/colors, expanded font assets, long-reference feedback, explicit negative overrides, bounded design diversity, light/dark direction, firm-cluster sound cues, and refresh of older taste vectors.
+- Palette sweep: all ten-by-ten feeling pairs across 15 variations; **7,500 actual-hex role contrast checks passed**. Rechecked against the curated whole-palette library.
 - TypeScript checking and production build completed. No new runtime package dependency.
 - Browser workflow: 1280px desktop and 390px mobile. Default 24 identities, explicit 24→48→72 batches, scroll does not load, save/reload exact variants, font search/change, palette variation, name like/pass, optional rerank and original-order restore, interpretation round trip, backup, continuation and legacy/malformed import behavior.
 - Automated accessibility: zero axe violations on the tested desktop board, mobile board and word-reading states. No page errors, horizontal overflow, or clipped color blocks in those checks. This is bounded automated coverage, not a complete accessibility certification.
@@ -12,7 +12,7 @@
 
 At the user's request, final browsing checks keep the **.com filter on throughout**. The deterministic workflow uses DNS/RDAP fixtures through the real worker and proves that registered candidates are excluded. `browser-verification.json` records its counts and assertions; fixture results are not live availability evidence.
 
-`live-verification.json` records a separate run against real DNS and Verisign RDAP: four combinations (calm/playful, grounded/bold, crisp/airy, mystic/lyrical), **24 accepted names each, 96 total**, with no registration found at their stored check times. The final recorded four-batch run used 103 RDAP requests and 159 DNS requests. This record predates the final support-color refinement; its saved palettes remain exact historical snapshots. Name availability can change, and absence from RDAP is not trademark or purchase clearance.
+`live-verification.json` records a separate run against real DNS and Verisign RDAP: four combinations (calm/playful, grounded/bold, crisp/airy, mystic/lyrical), **24 accepted names each, 96 total**, with no registration found at their stored check times. The final run used 101 RDAP and 167 DNS requests. Its current identity snapshots and check timestamps are in the JSON artifact. Name availability can change, and absence from RDAP is not trademark or purchase clearance.
 
 The word and typography reviews are documented in `taste-review.md`. They are model-based critique, not human validation. No listener study, multilingual affect benchmark, or measured predictive accuracy for the preference seed is claimed.
 

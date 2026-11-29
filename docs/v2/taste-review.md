@@ -1,5 +1,7 @@
 # Blind taste reviews
 
+Earlier sections record earlier prototypes. The final refinement section supersedes the hue generator and varied-height card guidance.
+
 Claude Code via Paseo, 2026-11-28, `claude-opus-5-5`. Questions were narrow artifact reviews without broad project rationale. These are a model's critiques, not human listener data or empirical psychology.
 
 ## Words
@@ -51,3 +53,16 @@ Applied: retag DM Sans, Figtree, Karla, Work Sans and Bricolage as grotesques; l
 Not adopted wholesale: the recommendation to remove similar fonts. The user explicitly wanted broad choice, and differences become useful on different names. Similar options remain grouped and searchable. “Round” is a provisional felt quality, distinct from the structural “rounded terminals” classification. Reviewer speculation that some weights were clamped was not established: official CSS requests, declared weights, and browser loading were verified, but binary weight-table inspection was not completed because the local Python WOFF2 decoder lacks Brotli. No unsupported weight-mismatch claim is made.
 
 Files: `screenshots/fonts-01.png` through `fonts-05.png`, `font-verification.json`, and `font-library-sources.json`. All type is local; the larger library adds 61 WOFF2 assets totaling 1,022,980 bytes, beyond the original font assets.
+
+
+## Palette and UI refinement — Coolors reference pass
+
+The first replacement used complete palettes but still repeated rose-and-serif treatments across most quiet and clustered names. Opus's review of live .com-filtered samples identified Clangar/Krundan as especially poor fits; Sonnet's subsequent blind image review independently called out Clangar, Duvrons and Darvalt. Both found that similar serif voices still dominated. Positive examples included Lonimba with sage, Mazzent with navy/mint/red, and Kitesha with sky/yellow.
+
+Applied: bounded alternatives among close palette/type matches, preservation of strong consonant clusters and closures in the shared sound reading, less automatic handwriting without a playful signal, and larger domain metadata. Clangar and Krundan now retain firmer sound cues instead of inheriting mostly calm/lyrical averages. This changes the heuristic interpretation, not LEX-ICON's source coefficients or reported projections. Tests cover the cluster effect and unchanged projections for reordered identical phoneme inventories. `review-identities.mjs` renders the same names after changes; `design-review.json` preserves their original live availability timestamps.
+
+The reviewers disagreed about whether the swatch strip was too dominant or too small. We retained a restrained strip and one primary wordmark. Their estimated contrast ratios were not used: the questioned rose-on-paper and slate-on-peach pairs calculate to 5.76:1 and 5.97:1 respectively. Automated checks cover actual hex values.
+
+Remaining limits: broad English phoneme classes do not understand hidden real-word meanings, cultural readings or every rhythmic quality. A repeated serif can be a reasonable fit for similar liquid names. The current approach offers plausible treatments, not one objectively correct identity per name. The UI preserves manual pronunciation, personal interpretation, font choice and palette alternatives.
+
+The same-name follow-up judged Darvalt and Duvrons closer to their sounds and Clangar partly closer, while still finding the latter too friendly and some repeated earthy treatments. Condensed wordmarks were enlarged and their tracking relaxed for legibility. We retain the remaining criticism: a bounded curated library cannot make every word visually unique or infer a metallic semantic association from sound alone.

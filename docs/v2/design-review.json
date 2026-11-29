@@ -1,0 +1,6283 @@
+{
+  "reviewedAt": "2026-11-29T03:04:04.016Z",
+  "domainEvidenceAt": "2026-11-29T02:54:07.181Z",
+  "filterEnabled": true,
+  "batches": [
+    {
+      "id": "46886738-d00f-4002-9388-3db817ea1b92",
+      "title": "Calm + Playful",
+      "createdAt": 1795920831035,
+      "items": [
+        {
+          "name": "Mironan",
+          "phones": [
+            "M",
+            "IH",
+            "R",
+            "OW",
+            "N",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "mironan.com",
+            "status": "possibly available",
+            "checkedAt": 1795920831868,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Mironan",
+            "phones": [
+              "M",
+              "IH",
+              "R",
+              "OW",
+              "N",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8942742285714285,
+              "airy": 0.7101803214285715,
+              "lyrical": 0.8728679,
+              "playful": 0.41395935714285714,
+              "bold": 0.16680388571428575,
+              "grounded": 0.4355796428571429,
+              "crisp": 0.21983334285714287,
+              "round": 0.72763745,
+              "mystic": 0.5084745714285714,
+              "future": 0.22680493571428575
+            },
+            "palette": {
+              "canvas": "#F7E1D7",
+              "ink": "#4A5759",
+              "accent": "#EDAFB8",
+              "accentText": "#4A5759",
+              "onAccent": "#000000",
+              "support": "#B0C4B1",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Rose paper: Dusty rose and sage soften warm paper without becoming sugary."
+            },
+            "fontId": "newsreader",
+            "variant": 0,
+            "id": "mironan|M IH R OW N AA N|newsreader|#F7E1D7#4A5759#EDAFB8#4A5759#000000#B0C4B1#000000",
+            "createdAt": 1795921443016
+          }
+        },
+        {
+          "name": "Dammola",
+          "phones": [
+            "D",
+            "AA",
+            "M",
+            "OW",
+            "L",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "dammola.com",
+            "status": "possibly available",
+            "checkedAt": 1795920831894,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Dammola",
+            "phones": [
+              "D",
+              "AA",
+              "M",
+              "OW",
+              "L",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8441275125000001,
+              "airy": 0.5048396634615385,
+              "lyrical": 0.8121779333333334,
+              "playful": 0.3476914423076923,
+              "bold": 0.27822331666666666,
+              "grounded": 0.58682875,
+              "crisp": 0.14781520224358974,
+              "round": 0.8272769249999999,
+              "mystic": 0.5434273076923077,
+              "future": 0.23373185
+            },
+            "palette": {
+              "canvas": "#F9EAE1",
+              "ink": "#7D4F50",
+              "accent": "#CC8B86",
+              "accentText": "#7D4F50",
+              "onAccent": "#000000",
+              "support": "#D1BE9C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "round",
+                "lyrical"
+              ],
+              "variant": 1,
+              "note": "Antique rose: Blush, antique rose and muted gold give a gentle, lyrical warmth."
+            },
+            "fontId": "lora",
+            "variant": 1,
+            "id": "dammola|D AA M OW L AA|lora|#F9EAE1#7D4F50#CC8B86#7D4F50#000000#D1BE9C#000000",
+            "createdAt": 1795921443019
+          }
+        },
+        {
+          "name": "Lirumon",
+          "phones": [
+            "L",
+            "IH",
+            "R",
+            "UW",
+            "M",
+            "OW",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lirumon.com",
+            "status": "possibly available",
+            "checkedAt": 1795920832042,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Lirumon",
+            "phones": [
+              "L",
+              "IH",
+              "R",
+              "UW",
+              "M",
+              "OW",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8942742285714285,
+              "airy": 0.7000043214285715,
+              "lyrical": 0.8728679,
+              "playful": 0.39240135714285707,
+              "bold": 0.16680388571428575,
+              "grounded": 0.4405796428571429,
+              "crisp": 0.2071133428571429,
+              "round": 0.72763745,
+              "mystic": 0.5150325714285715,
+              "future": 0.21555493571428574
+            },
+            "palette": {
+              "canvas": "#F2E9E4",
+              "ink": "#22223B",
+              "accent": "#9A8C98",
+              "accentText": "#22223B",
+              "onAccent": "#22223B",
+              "support": "#C9ADA7",
+              "onSupport": "#22223B",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 1,
+              "note": "Lavender stone: Smoky mauve, rose and warm white feel quiet and slightly wistful."
+            },
+            "fontId": "newsreader",
+            "variant": 1,
+            "id": "lirumon|L IH R UW M OW N|newsreader|#F2E9E4#22223B#9A8C98#22223B#22223B#C9ADA7#22223B",
+            "createdAt": 1795921443020
+          }
+        },
+        {
+          "name": "Morossa",
+          "phones": [
+            "M",
+            "OW",
+            "R",
+            "OW",
+            "S",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "morossa.com",
+            "status": "possibly available",
+            "checkedAt": 1795920832162,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Morossa",
+            "phones": [
+              "M",
+              "OW",
+              "R",
+              "OW",
+              "S",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8366851750000001,
+              "airy": 0.5665309134615384,
+              "lyrical": 0.8022548166666668,
+              "playful": 0.3645964423076923,
+              "bold": 0.24929643333333332,
+              "grounded": 0.5236975,
+              "crisp": 0.17826533141025644,
+              "round": 0.7732263249999999,
+              "mystic": 0.5459473076923076,
+              "future": 0.248616525
+            },
+            "palette": {
+              "canvas": "#F5EBE0",
+              "ink": "#582F0E",
+              "accent": "#D5BDAF",
+              "accentText": "#582F0E",
+              "onAccent": "#582F0E",
+              "support": "#D6CCC2",
+              "onSupport": "#582F0E",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 3,
+              "note": "Sandstone: Warm neutrals and small tonal steps keep the identity soft and unhurried."
+            },
+            "fontId": "lora",
+            "variant": 3,
+            "id": "morossa|M OW R OW S AA|lora|#F5EBE0#582F0E#D5BDAF#582F0E#582F0E#D6CCC2#582F0E",
+            "createdAt": 1795921443021
+          }
+        },
+        {
+          "name": "Lappena",
+          "phones": [
+            "L",
+            "AA",
+            "P",
+            "EH",
+            "N",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lappena.com",
+            "status": "possibly available",
+            "checkedAt": 1795920832307,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Lappena",
+            "phones": [
+              "L",
+              "AA",
+              "P",
+              "EH",
+              "N",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.710903475,
+              "airy": 0.6214915865384616,
+              "lyrical": 0.7090792166666666,
+              "playful": 0.47928855769230766,
+              "bold": 0.32437703333333334,
+              "grounded": 0.47573375000000007,
+              "crisp": 0.34878843525641023,
+              "round": 0.644518275,
+              "mystic": 0.4689276923076924,
+              "future": 0.33779867499999994
+            },
+            "palette": {
+              "canvas": "#FEFAE0",
+              "ink": "#283618",
+              "accent": "#606C38",
+              "accentText": "#606C38",
+              "onAccent": "#FFFFFF",
+              "support": "#DDA15E",
+              "onSupport": "#283618",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 3,
+              "note": "Olive cream: Cream, olive and a restrained ochre feel warm, tactile and settled."
+            },
+            "fontId": "alegreya",
+            "variant": 3,
+            "id": "lappena|L AA P EH N AA|alegreya|#FEFAE0#283618#606C38#606C38#FFFFFF#DDA15E#283618",
+            "createdAt": 1795921443021
+          }
+        },
+        {
+          "name": "Nafarro",
+          "phones": [
+            "N",
+            "AA",
+            "F",
+            "AA",
+            "R",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "nafarro.com",
+            "status": "possibly available",
+            "checkedAt": 1795920832444,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Nafarro",
+            "phones": [
+              "N",
+              "AA",
+              "F",
+              "AA",
+              "R",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8366851750000001,
+              "airy": 0.5767216826923076,
+              "lyrical": 0.8022548166666668,
+              "playful": 0.3824302884615384,
+              "bold": 0.2492964333333333,
+              "grounded": 0.5236975,
+              "crisp": 0.19100379294871792,
+              "round": 0.773226325,
+              "mystic": 0.5281134615384615,
+              "future": 0.24861652499999995
+            },
+            "palette": {
+              "canvas": "#F7E1D7",
+              "ink": "#4A5759",
+              "accent": "#EDAFB8",
+              "accentText": "#4A5759",
+              "onAccent": "#000000",
+              "support": "#B0C4B1",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Rose paper: Dusty rose and sage soften warm paper without becoming sugary."
+            },
+            "fontId": "crimson-pro",
+            "variant": 0,
+            "id": "nafarro|N AA F AA R OW|crimson-pro|#F7E1D7#4A5759#EDAFB8#4A5759#000000#B0C4B1#000000",
+            "createdAt": 1795921443022
+          }
+        },
+        {
+          "name": "Pholeno",
+          "phones": [
+            "F",
+            "OW",
+            "L",
+            "EH",
+            "N",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "pholeno.com",
+            "status": "possibly available",
+            "checkedAt": 1795920832516,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Pholeno",
+            "phones": [
+              "F",
+              "OW",
+              "L",
+              "EH",
+              "N",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.767981675,
+              "airy": 0.6402390865384616,
+              "lyrical": 0.7713226500000001,
+              "playful": 0.4334085576923077,
+              "bold": 0.2694611,
+              "grounded": 0.45094500000000004,
+              "crisp": 0.2680716519230769,
+              "round": 0.6834510749999999,
+              "mystic": 0.5215226923076923,
+              "future": 0.303682275
+            },
+            "palette": {
+              "canvas": "#F9EAE1",
+              "ink": "#7D4F50",
+              "accent": "#CC8B86",
+              "accentText": "#7D4F50",
+              "onAccent": "#000000",
+              "support": "#D1BE9C",
+              "onSupport": "#000000",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 1,
+              "note": "Antique rose: Blush, antique rose and muted gold give a gentle, lyrical warmth."
+            },
+            "fontId": "eb-garamond",
+            "variant": 1,
+            "id": "pholeno|F OW L EH N OW|eb-garamond|#F9EAE1#7D4F50#CC8B86#7D4F50#000000#D1BE9C#000000",
+            "createdAt": 1795921443023
+          }
+        },
+        {
+          "name": "Lonimba",
+          "phones": [
+            "L",
+            "OW",
+            "N",
+            "IH",
+            "M",
+            "B",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lonimba.com",
+            "status": "possibly available",
+            "checkedAt": 1795920832650,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Lonimba",
+            "phones": [
+              "L",
+              "OW",
+              "N",
+              "IH",
+              "M",
+              "B",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.726833407142857,
+              "airy": 0.5730436071428571,
+              "lyrical": 0.7421206142857142,
+              "playful": 0.4406620714285714,
+              "bold": 0.33290117142857145,
+              "grounded": 0.5181153571428572,
+              "crisp": 0.2749366642857143,
+              "round": 0.7125848785714285,
+              "mystic": 0.48710042857142855,
+              "future": 0.3028330071428571
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 3,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "lora",
+            "variant": 3,
+            "id": "lonimba|L OW N IH M B AA|lora|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795921443024
+          }
+        },
+        {
+          "name": "Lamiddo",
+          "phones": [
+            "L",
+            "AA",
+            "M",
+            "IH",
+            "D",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lamiddo.com",
+            "status": "possibly available",
+            "checkedAt": 1795920832765,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Lamiddo",
+            "phones": [
+              "L",
+              "AA",
+              "M",
+              "IH",
+              "D",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7754240125,
+              "airy": 0.5851939903846154,
+              "lyrical": 0.7812457666666668,
+              "playful": 0.4281343269230769,
+              "bold": 0.2983879833333334,
+              "grounded": 0.51407625,
+              "crisp": 0.24592921506410254,
+              "round": 0.7375016750000001,
+              "mystic": 0.5073719230769231,
+              "future": 0.2887976
+            },
+            "palette": {
+              "canvas": "#F2E9E4",
+              "ink": "#22223B",
+              "accent": "#9A8C98",
+              "accentText": "#22223B",
+              "onAccent": "#22223B",
+              "support": "#C9ADA7",
+              "onSupport": "#22223B",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 2,
+              "note": "Lavender stone: Smoky mauve, rose and warm white feel quiet and slightly wistful."
+            },
+            "fontId": "literata",
+            "variant": 2,
+            "id": "lamiddo|L AA M IH D OW|literata|#F2E9E4#22223B#9A8C98#22223B#22223B#C9ADA7#22223B",
+            "createdAt": 1795921443025
+          }
+        },
+        {
+          "name": "Bolomin",
+          "phones": [
+            "B",
+            "OW",
+            "L",
+            "OW",
+            "M",
+            "IH",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "bolomin.com",
+            "status": "possibly available",
+            "checkedAt": 1795920832943,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Bolomin",
+            "phones": [
+              "B",
+              "OW",
+              "L",
+              "OW",
+              "M",
+              "IH",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.808133407142857,
+              "airy": 0.6141276071428571,
+              "lyrical": 0.7897206142857143,
+              "playful": 0.4007340714285714,
+              "bold": 0.25730117142857145,
+              "grounded": 0.48941535714285717,
+              "crisp": 0.24651666428571428,
+              "round": 0.7106848785714285,
+              "mystic": 0.5170284285714286,
+              "future": 0.27063300714285715
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 3,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "newsreader",
+            "variant": 3,
+            "id": "bolomin|B OW L OW M IH N|newsreader|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795921443025
+          }
+        },
+        {
+          "name": "Diluson",
+          "phones": [
+            "D",
+            "IH",
+            "L",
+            "UW",
+            "S",
+            "OW",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "diluson.com",
+            "status": "possibly available",
+            "checkedAt": 1795920833067,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Diluson",
+            "phones": [
+              "D",
+              "IH",
+              "L",
+              "UW",
+              "S",
+              "OW",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7156134392857143,
+              "airy": 0.5882193928571429,
+              "lyrical": 0.6980678,
+              "playful": 0.43596478571428565,
+              "bold": 0.32300398571428574,
+              "grounded": 0.4841385714285714,
+              "crisp": 0.3208829535714286,
+              "round": 0.6474032214285714,
+              "mystic": 0.5087762857142857,
+              "future": 0.3384693714285714
+            },
+            "palette": {
+              "canvas": "#FFE1A8",
+              "ink": "#472D30",
+              "accent": "#C9CBA3",
+              "accentText": "#472D30",
+              "onAccent": "#472D30",
+              "support": "#E26D5C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 6,
+              "note": "Apricot sage: Soft apricot and sage keep a warm coral note relaxed and friendly."
+            },
+            "fontId": "libre-baskerville",
+            "variant": 6,
+            "id": "diluson|D IH L UW S OW N|libre-baskerville|#FFE1A8#472D30#C9CBA3#472D30#472D30#E26D5C#000000",
+            "createdAt": 1795921443026
+          }
+        },
+        {
+          "name": "Lennima",
+          "phones": [
+            "L",
+            "EH",
+            "N",
+            "IH",
+            "M",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lennima.com",
+            "status": "possibly available",
+            "checkedAt": 1795920833219,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Lennima",
+            "phones": [
+              "L",
+              "EH",
+              "N",
+              "IH",
+              "M",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8072181375,
+              "airy": 0.7710288942307693,
+              "lyrical": 0.8473187666666667,
+              "playful": 0.5081150961538462,
+              "bold": 0.21297248333333335,
+              "grounded": 0.38434874999999996,
+              "crisp": 0.3046865323717948,
+              "round": 0.667504425,
+              "mystic": 0.4597286538461539,
+              "future": 0.2796056
+            },
+            "palette": {
+              "canvas": "#F7E1D7",
+              "ink": "#4A5759",
+              "accent": "#EDAFB8",
+              "accentText": "#4A5759",
+              "onAccent": "#000000",
+              "support": "#B0C4B1",
+              "onSupport": "#000000",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Rose paper: Dusty rose and sage soften warm paper without becoming sugary."
+            },
+            "fontId": "crimson-pro",
+            "variant": 0,
+            "id": "lennima|L EH N IH M AA|crimson-pro|#F7E1D7#4A5759#EDAFB8#4A5759#000000#B0C4B1#000000",
+            "createdAt": 1795921443027
+          }
+        },
+        {
+          "name": "Munilan",
+          "phones": [
+            "M",
+            "UW",
+            "N",
+            "IH",
+            "L",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "munilan.com",
+            "status": "possibly available",
+            "checkedAt": 1795920833340,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Munilan",
+            "phones": [
+              "M",
+              "UW",
+              "N",
+              "IH",
+              "L",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8942742285714285,
+              "airy": 0.7082603214285714,
+              "lyrical": 0.8728679,
+              "playful": 0.4105993571428571,
+              "bold": 0.16680388571428575,
+              "grounded": 0.4355796428571429,
+              "crisp": 0.21743334285714286,
+              "round": 0.72763745,
+              "mystic": 0.5118345714285715,
+              "future": 0.22680493571428575
+            },
+            "palette": {
+              "canvas": "#F5EBE0",
+              "ink": "#582F0E",
+              "accent": "#D5BDAF",
+              "accentText": "#582F0E",
+              "onAccent": "#582F0E",
+              "support": "#D6CCC2",
+              "onSupport": "#582F0E",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 3,
+              "note": "Sandstone: Warm neutrals and small tonal steps keep the identity soft and unhurried."
+            },
+            "fontId": "eb-garamond",
+            "variant": 3,
+            "id": "munilan|M UW N IH L AA N|eb-garamond|#F5EBE0#582F0E#D5BDAF#582F0E#582F0E#D6CCC2#582F0E",
+            "createdAt": 1795921443027
+          }
+        },
+        {
+          "name": "Morushi",
+          "phones": [
+            "M",
+            "OW",
+            "R",
+            "UW",
+            "SH",
+            "IH"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "morushi.com",
+            "status": "possibly available",
+            "checkedAt": 1795920833405,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Morushi",
+            "phones": [
+              "M",
+              "OW",
+              "R",
+              "UW",
+              "SH",
+              "IH"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.767981675,
+              "airy": 0.6403498557692308,
+              "lyrical": 0.7713226500000001,
+              "playful": 0.43360240384615384,
+              "bold": 0.2694611,
+              "grounded": 0.45094500000000004,
+              "crisp": 0.26821011346153845,
+              "round": 0.6834510749999999,
+              "mystic": 0.5213288461538461,
+              "future": 0.303682275
+            },
+            "palette": {
+              "canvas": "#F9EAE1",
+              "ink": "#7D4F50",
+              "accent": "#CC8B86",
+              "accentText": "#7D4F50",
+              "onAccent": "#000000",
+              "support": "#D1BE9C",
+              "onSupport": "#000000",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 1,
+              "note": "Antique rose: Blush, antique rose and muted gold give a gentle, lyrical warmth."
+            },
+            "fontId": "alegreya",
+            "variant": 1,
+            "id": "morushi|M OW R UW SH IH|alegreya|#F9EAE1#7D4F50#CC8B86#7D4F50#000000#D1BE9C#000000",
+            "createdAt": 1795921443028
+          }
+        },
+        {
+          "name": "Mecolla",
+          "phones": [
+            "M",
+            "EH",
+            "K",
+            "OW",
+            "L",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "mecolla.com",
+            "status": "possibly available",
+            "checkedAt": 1795920833497,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Mecolla",
+            "phones": [
+              "M",
+              "EH",
+              "K",
+              "OW",
+              "L",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.710903475,
+              "airy": 0.6022177403846154,
+              "lyrical": 0.7090792166666666,
+              "playful": 0.4455593269230769,
+              "bold": 0.32437703333333334,
+              "grounded": 0.47573375,
+              "crisp": 0.32469612756410254,
+              "round": 0.644518275,
+              "mystic": 0.5026569230769231,
+              "future": 0.337798675
+            },
+            "palette": {
+              "canvas": "#FEFAE0",
+              "ink": "#283618",
+              "accent": "#606C38",
+              "accentText": "#606C38",
+              "onAccent": "#FFFFFF",
+              "support": "#DDA15E",
+              "onSupport": "#283618",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 3,
+              "note": "Olive cream: Cream, olive and a restrained ochre feel warm, tactile and settled."
+            },
+            "fontId": "literata",
+            "variant": 3,
+            "id": "mecolla|M EH K OW L AA|literata|#FEFAE0#283618#606C38#606C38#FFFFFF#DDA15E#283618",
+            "createdAt": 1795921443029
+          }
+        },
+        {
+          "name": "Laphemo",
+          "phones": [
+            "L",
+            "AA",
+            "F",
+            "EH",
+            "M",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "laphemo.com",
+            "status": "possibly available",
+            "checkedAt": 1795920833841,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Laphemo",
+            "phones": [
+              "L",
+              "AA",
+              "F",
+              "EH",
+              "M",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.767981675,
+              "airy": 0.6483252403846155,
+              "lyrical": 0.7713226500000001,
+              "playful": 0.44755932692307693,
+              "bold": 0.2694611,
+              "grounded": 0.45094500000000004,
+              "crisp": 0.27817934423076923,
+              "round": 0.6834510749999999,
+              "mystic": 0.5073719230769231,
+              "future": 0.303682275
+            },
+            "palette": {
+              "canvas": "#F2E9E4",
+              "ink": "#22223B",
+              "accent": "#9A8C98",
+              "accentText": "#22223B",
+              "onAccent": "#22223B",
+              "support": "#C9ADA7",
+              "onSupport": "#22223B",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 2,
+              "note": "Lavender stone: Smoky mauve, rose and warm white feel quiet and slightly wistful."
+            },
+            "fontId": "lora",
+            "variant": 2,
+            "id": "laphemo|L AA F EH M OW|lora|#F2E9E4#22223B#9A8C98#22223B#22223B#C9ADA7#22223B",
+            "createdAt": 1795921443029
+          }
+        },
+        {
+          "name": "Pummalo",
+          "phones": [
+            "P",
+            "UW",
+            "M",
+            "AA",
+            "L",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "pummalo.com",
+            "status": "possibly available",
+            "checkedAt": 1795920833968,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Pummalo",
+            "phones": [
+              "P",
+              "UW",
+              "M",
+              "AA",
+              "L",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7796069750000001,
+              "airy": 0.5209772596153847,
+              "lyrical": 0.7400113833333334,
+              "playful": 0.36356567307692306,
+              "bold": 0.3042123666666667,
+              "grounded": 0.5484862500000001,
+              "crisp": 0.22547442243589744,
+              "round": 0.734293525,
+              "mystic": 0.540263076923077,
+              "future": 0.282732925
+            },
+            "palette": {
+              "canvas": "#22223B",
+              "ink": "#F2E9E4",
+              "accent": "#C9ADA7",
+              "accentText": "#C9ADA7",
+              "onAccent": "#000000",
+              "support": "#4A4E69",
+              "onSupport": "#F2E9E4",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 7,
+              "note": "Plum dusk: Ink plum, dusty rose and smoky violet create depth without neon."
+            },
+            "fontId": "newsreader",
+            "variant": 7,
+            "id": "pummalo|P UW M AA L OW|newsreader|#22223B#F2E9E4#C9ADA7#C9ADA7#000000#4A4E69#F2E9E4",
+            "createdAt": 1795921443030
+          }
+        },
+        {
+          "name": "Limanom",
+          "phones": [
+            "L",
+            "IH",
+            "M",
+            "AA",
+            "N",
+            "OW",
+            "M"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "limanom.com",
+            "status": "possibly available",
+            "checkedAt": 1795920834131,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Limanom",
+            "phones": [
+              "L",
+              "IH",
+              "M",
+              "AA",
+              "N",
+              "OW",
+              "M"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8942742285714285,
+              "airy": 0.7112363214285714,
+              "lyrical": 0.8728679,
+              "playful": 0.4158073571428571,
+              "bold": 0.16680388571428575,
+              "grounded": 0.4355796428571429,
+              "crisp": 0.22115334285714286,
+              "round": 0.72763745,
+              "mystic": 0.5066265714285715,
+              "future": 0.22680493571428575
+            },
+            "palette": {
+              "canvas": "#F5EBE0",
+              "ink": "#582F0E",
+              "accent": "#D5BDAF",
+              "accentText": "#582F0E",
+              "onAccent": "#582F0E",
+              "support": "#D6CCC2",
+              "onSupport": "#582F0E",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 3,
+              "note": "Sandstone: Warm neutrals and small tonal steps keep the identity soft and unhurried."
+            },
+            "fontId": "crimson-pro",
+            "variant": 3,
+            "id": "limanom|L IH M AA N OW M|crimson-pro|#F5EBE0#582F0E#D5BDAF#582F0E#582F0E#D6CCC2#582F0E",
+            "createdAt": 1795921443031
+          }
+        },
+        {
+          "name": "Daloomo",
+          "phones": [
+            "D",
+            "AA",
+            "L",
+            "UW",
+            "M",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "daloomo.com",
+            "status": "possibly available",
+            "checkedAt": 1795920834239,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Daloomo",
+            "phones": [
+              "D",
+              "AA",
+              "L",
+              "UW",
+              "M",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8441275125000001,
+              "airy": 0.48767043269230775,
+              "lyrical": 0.8121779333333334,
+              "playful": 0.31764528846153844,
+              "bold": 0.27822331666666666,
+              "grounded": 0.58682875,
+              "crisp": 0.1263536637820513,
+              "round": 0.8272769249999999,
+              "mystic": 0.5734734615384616,
+              "future": 0.23373185
+            },
+            "palette": {
+              "canvas": "#F7E1D7",
+              "ink": "#4A5759",
+              "accent": "#EDAFB8",
+              "accentText": "#4A5759",
+              "onAccent": "#000000",
+              "support": "#B0C4B1",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "round",
+                "lyrical"
+              ],
+              "variant": 0,
+              "note": "Rose paper: Dusty rose and sage soften warm paper without becoming sugary."
+            },
+            "fontId": "alegreya",
+            "variant": 0,
+            "id": "daloomo|D AA L UW M OW|alegreya|#F7E1D7#4A5759#EDAFB8#4A5759#000000#B0C4B1#000000",
+            "createdAt": 1795921443031
+          }
+        },
+        {
+          "name": "Losunda",
+          "phones": [
+            "L",
+            "OW",
+            "S",
+            "UW",
+            "N",
+            "D",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "losunda.com",
+            "status": "possibly available",
+            "checkedAt": 1795920834469,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Losunda",
+            "phones": [
+              "L",
+              "OW",
+              "S",
+              "UW",
+              "N",
+              "D",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.6932021535714286,
+              "airy": 0.4690400357142857,
+              "lyrical": 0.6769810857142857,
+              "playful": 0.39080635714285705,
+              "bold": 0.3813199857142857,
+              "grounded": 0.5751978571428572,
+              "crisp": 0.2536799535714286,
+              "round": 0.7262534357142857,
+              "mystic": 0.5258882857142857,
+              "future": 0.3234701571428571
+            },
+            "palette": {
+              "canvas": "#01161E",
+              "ink": "#EFF6E0",
+              "accent": "#AEC3B0",
+              "accentText": "#AEC3B0",
+              "onAccent": "#000000",
+              "support": "#598392",
+              "onSupport": "#000000",
+              "feelings": [
+                "round",
+                "calm",
+                "lyrical"
+              ],
+              "variant": 8,
+              "note": "Forest after dark: Deep teal and misty green create a quiet, shaded atmosphere."
+            },
+            "fontId": "organic",
+            "variant": 8,
+            "id": "losunda|L OW S UW N D AA|organic|#01161E#EFF6E0#AEC3B0#AEC3B0#000000#598392#000000",
+            "createdAt": 1795921443032
+          }
+        },
+        {
+          "name": "Noshamo",
+          "phones": [
+            "N",
+            "OW",
+            "SH",
+            "AA",
+            "M",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "noshamo.com",
+            "status": "possibly available",
+            "checkedAt": 1795920834542,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Noshamo",
+            "phones": [
+              "N",
+              "OW",
+              "SH",
+              "AA",
+              "M",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8366851750000001,
+              "airy": 0.5612139903846154,
+              "lyrical": 0.8022548166666668,
+              "playful": 0.35529182692307687,
+              "bold": 0.2492964333333333,
+              "grounded": 0.5236975,
+              "crisp": 0.17161917756410253,
+              "round": 0.773226325,
+              "mystic": 0.5552519230769231,
+              "future": 0.24861652499999995
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 4,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "newsreader",
+            "variant": 4,
+            "id": "noshamo|N OW SH AA M OW|newsreader|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795921443033
+          }
+        },
+        {
+          "name": "Semolon",
+          "phones": [
+            "S",
+            "EH",
+            "M",
+            "OW",
+            "L",
+            "OW",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "semolon.com",
+            "status": "possibly available",
+            "checkedAt": 1795920834576,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Semolon",
+            "phones": [
+              "S",
+              "EH",
+              "M",
+              "OW",
+              "L",
+              "OW",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8017542607142856,
+              "airy": 0.6735201071428571,
+              "lyrical": 0.7812150857142857,
+              "playful": 0.42662407142857145,
+              "bold": 0.2325067,
+              "grounded": 0.4353028571428571,
+              "crisp": 0.28075963214285715,
+              "round": 0.6643557928571429,
+              "mystic": 0.5077884285714285,
+              "future": 0.2833913
+            },
+            "palette": {
+              "canvas": "#FFE1A8",
+              "ink": "#472D30",
+              "accent": "#C9CBA3",
+              "accentText": "#472D30",
+              "onAccent": "#472D30",
+              "support": "#E26D5C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 5,
+              "note": "Apricot sage: Soft apricot and sage keep a warm coral note relaxed and friendly."
+            },
+            "fontId": "eb-garamond",
+            "variant": 5,
+            "id": "semolon|S EH M OW L OW N|eb-garamond|#FFE1A8#472D30#C9CBA3#472D30#472D30#E26D5C#000000",
+            "createdAt": 1795921443034
+          }
+        },
+        {
+          "name": "Muttaro",
+          "phones": [
+            "M",
+            "UW",
+            "T",
+            "AA",
+            "R",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "muttaro.com",
+            "status": "possibly available",
+            "checkedAt": 1795920834737,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Muttaro",
+            "phones": [
+              "M",
+              "UW",
+              "T",
+              "AA",
+              "R",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7796069750000001,
+              "airy": 0.5164357211538462,
+              "lyrical": 0.7400113833333334,
+              "playful": 0.35561798076923073,
+              "bold": 0.3042123666666667,
+              "grounded": 0.5484862500000001,
+              "crisp": 0.21979749935897436,
+              "round": 0.734293525,
+              "mystic": 0.5482107692307692,
+              "future": 0.282732925
+            },
+            "palette": {
+              "canvas": "#F9EAE1",
+              "ink": "#7D4F50",
+              "accent": "#CC8B86",
+              "accentText": "#7D4F50",
+              "onAccent": "#000000",
+              "support": "#D1BE9C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Antique rose: Blush, antique rose and muted gold give a gentle, lyrical warmth."
+            },
+            "fontId": "lora",
+            "variant": 0,
+            "id": "muttaro|M UW T AA R OW|lora|#F9EAE1#7D4F50#CC8B86#7D4F50#000000#D1BE9C#000000",
+            "createdAt": 1795921443034
+          }
+        },
+        {
+          "name": "Molanto",
+          "phones": [
+            "M",
+            "OW",
+            "L",
+            "AA",
+            "N",
+            "T",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "molanto.com",
+            "status": "possibly available",
+            "checkedAt": 1795920834835,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Molanto",
+            "phones": [
+              "M",
+              "OW",
+              "L",
+              "AA",
+              "N",
+              "T",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7304188035714285,
+              "airy": 0.5181388928571428,
+              "lyrical": 0.7067768571428572,
+              "playful": 0.3855593571428571,
+              "bold": 0.3378935,
+              "grounded": 0.5476096428571429,
+              "crisp": 0.25757673214285715,
+              "round": 0.7098350357142857,
+              "mystic": 0.5150509999999999,
+              "future": 0.2976347142857143
+            },
+            "palette": {
+              "canvas": "#FEFAE0",
+              "ink": "#283618",
+              "accent": "#606C38",
+              "accentText": "#606C38",
+              "onAccent": "#FFFFFF",
+              "support": "#DDA15E",
+              "onSupport": "#283618",
+              "feelings": [
+                "calm",
+                "round",
+                "lyrical"
+              ],
+              "variant": 4,
+              "note": "Olive cream: Cream, olive and a restrained ochre feel warm, tactile and settled."
+            },
+            "fontId": "libre-baskerville",
+            "variant": 4,
+            "id": "molanto|M OW L AA N T OW|libre-baskerville|#FEFAE0#283618#606C38#606C38#FFFFFF#DDA15E#283618",
+            "createdAt": 1795921443035
+          }
+        }
+      ],
+      "settings": {
+        "mood": "calm",
+        "blend": "playful:0.30434782608695654",
+        "feelingTarget": {
+          "calm": 0.8,
+          "playful": 0.35
+        },
+        "length": 7,
+        "seed": 1171207541
+      },
+      "page": 1,
+      "count": 24,
+      "checked": true,
+      "exhausted": false
+    },
+    {
+      "id": "6edac18c-d6c3-49c1-829a-4c856ee70d75",
+      "title": "Grounded + Bold",
+      "createdAt": 1795920835173,
+      "items": [
+        {
+          "name": "Gletran",
+          "phones": [
+            "G",
+            "L",
+            "EH",
+            "T",
+            "R",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "gletran.com",
+            "status": "possibly available",
+            "checkedAt": 1795920835548,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Gletran",
+            "phones": [
+              "G",
+              "L",
+              "EH",
+              "T",
+              "R",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.38706487857142857,
+              "airy": 0.44614021428571426,
+              "lyrical": 0.4057124571428572,
+              "playful": 0.5186838571428571,
+              "bold": 0.5902282571428572,
+              "grounded": 0.5458564285714286,
+              "crisp": 0.5487482642857143,
+              "round": 0.47169772857142855,
+              "mystic": 0.42093900000000006,
+              "future": 0.49827524285714286
+            },
+            "palette": {
+              "canvas": "#F2E8CF",
+              "ink": "#386641",
+              "accent": "#BC4749",
+              "accentText": "#386641",
+              "onAccent": "#FFFFFF",
+              "support": "#A7C957",
+              "onSupport": "#000000",
+              "feelings": [
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "variant": 0,
+              "note": "Forest red: Moss green and a brick accent give a grounded identity a direct, emphatic edge."
+            },
+            "fontId": "zilla-slab",
+            "variant": 0,
+            "id": "gletran|G L EH T R AA N|zilla-slab|#F2E8CF#386641#BC4749#386641#FFFFFF#A7C957#000000",
+            "createdAt": 1795921443036
+          }
+        },
+        {
+          "name": "Darvalt",
+          "phones": [
+            "D",
+            "AA",
+            "R",
+            "V",
+            "AA",
+            "L",
+            "T"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "darvalt.com",
+            "status": "possibly available",
+            "checkedAt": 1795920835745,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Darvalt",
+            "phones": [
+              "D",
+              "AA",
+              "R",
+              "V",
+              "AA",
+              "L",
+              "T"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.3273207428571428,
+              "airy": 0.3180634285714285,
+              "lyrical": 0.3157383714285714,
+              "playful": 0.5051395714285714,
+              "bold": 0.6823894857142858,
+              "grounded": 0.6292117857142858,
+              "crisp": 0.5832608285714286,
+              "round": 0.47050440000000004,
+              "mystic": 0.4460697142857143,
+              "future": 0.5624638714285715
+            },
+            "palette": {
+              "canvas": "#FDF0D5",
+              "ink": "#003049",
+              "accent": "#C1121F",
+              "accentText": "#C1121F",
+              "onAccent": "#FFFFFF",
+              "support": "#669BBC",
+              "onSupport": "#003049",
+              "feelings": [
+                "bold",
+                "grounded",
+                "crisp"
+              ],
+              "variant": 0,
+              "note": "Brick & parchment: Parchment and brick red give weight; a restrained blue keeps it crisp."
+            },
+            "fontId": "barlow-condensed",
+            "variant": 0,
+            "id": "darvalt|D AA R V AA L T|barlow-condensed|#FDF0D5#003049#C1121F#C1121F#FFFFFF#669BBC#003049",
+            "createdAt": 1795921443036
+          }
+        },
+        {
+          "name": "Duvrons",
+          "phones": [
+            "D",
+            "UW",
+            "V",
+            "R",
+            "OW",
+            "N",
+            "S"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "duvrons.com",
+            "status": "possibly available",
+            "checkedAt": 1795920835866,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Duvrons",
+            "phones": [
+              "D",
+              "UW",
+              "V",
+              "R",
+              "OW",
+              "N",
+              "S"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.5326949142857142,
+              "airy": 0.42142928571428573,
+              "lyrical": 0.5139898857142857,
+              "playful": 0.4311578571428571,
+              "bold": 0.5009186857142858,
+              "grounded": 0.5649142857142857,
+              "crisp": 0.41372072857142855,
+              "round": 0.5752753714285714,
+              "mystic": 0.5258071428571428,
+              "future": 0.4534212428571428
+            },
+            "palette": {
+              "canvas": "#FEFAE0",
+              "ink": "#283618",
+              "accent": "#606C38",
+              "accentText": "#606C38",
+              "onAccent": "#FFFFFF",
+              "support": "#DDA15E",
+              "onSupport": "#283618",
+              "feelings": [
+                "round",
+                "grounded",
+                "calm"
+              ],
+              "variant": 0,
+              "note": "Olive cream: Cream, olive and a restrained ochre feel warm, tactile and settled."
+            },
+            "fontId": "lora",
+            "variant": 0,
+            "id": "duvrons|D UW V R OW N S|lora|#FEFAE0#283618#606C38#606C38#FFFFFF#DDA15E#283618",
+            "createdAt": 1795921443037
+          }
+        },
+        {
+          "name": "Mazzent",
+          "phones": [
+            "M",
+            "AA",
+            "Z",
+            "EH",
+            "N",
+            "T"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "mazzent.com",
+            "status": "possibly available",
+            "checkedAt": 1795920836004,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Mazzent",
+            "phones": [
+              "M",
+              "AA",
+              "Z",
+              "EH",
+              "N",
+              "T"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.4231783624999999,
+              "airy": 0.5052627884615385,
+              "lyrical": 0.4304894833333333,
+              "playful": 0.5429326923076924,
+              "bold": 0.5511755166666668,
+              "grounded": 0.49243625,
+              "crisp": 0.5893198522435898,
+              "round": 0.4290272,
+              "mystic": 0.4539323076923077,
+              "future": 0.539108275
+            },
+            "palette": {
+              "canvas": "#F1FAEE",
+              "ink": "#1D3557",
+              "accent": "#E63946",
+              "accentText": "#1D3557",
+              "onAccent": "#000000",
+              "support": "#A8DADC",
+              "onSupport": "#1D3557",
+              "feelings": [
+                "crisp",
+                "bold",
+                "playful"
+              ],
+              "variant": 0,
+              "note": "Salt & coral: A clear coral accent gives pale sea green a small, lively interruption."
+            },
+            "fontId": "syne",
+            "variant": 0,
+            "id": "mazzent|M AA Z EH N T|syne|#F1FAEE#1D3557#E63946#1D3557#000000#A8DADC#1D3557",
+            "createdAt": 1795921443037
+          }
+        },
+        {
+          "name": "Clangar",
+          "phones": [
+            "K",
+            "L",
+            "AA",
+            "N",
+            "G",
+            "AA",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "clangar.com",
+            "status": "possibly available",
+            "checkedAt": 1795920836119,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Clangar",
+            "phones": [
+              "K",
+              "L",
+              "AA",
+              "N",
+              "G",
+              "AA",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.44595359285714287,
+              "airy": 0.38417285714285715,
+              "lyrical": 0.4322257428571429,
+              "playful": 0.46182142857142855,
+              "bold": 0.5729442571428571,
+              "grounded": 0.6082157142857143,
+              "crisp": 0.4732852642857144,
+              "round": 0.5486479428571428,
+              "mystic": 0.439755,
+              "future": 0.4510760285714286
+            },
+            "palette": {
+              "canvas": "#FEFAE0",
+              "ink": "#283618",
+              "accent": "#BC6C25",
+              "accentText": "#283618",
+              "onAccent": "#000000",
+              "support": "#606C38",
+              "onSupport": "#FFFFFF",
+              "feelings": [
+                "grounded",
+                "bold",
+                "round"
+              ],
+              "variant": 2,
+              "note": "Ochre field: Burnt orange, olive and cream create an earthy, sturdy contrast."
+            },
+            "fontId": "karla",
+            "variant": 2,
+            "id": "clangar|K L AA N G AA R|karla|#FEFAE0#283618#BC6C25#283618#000000#606C38#FFFFFF",
+            "createdAt": 1795921443038
+          }
+        },
+        {
+          "name": "Marolet",
+          "phones": [
+            "M",
+            "AA",
+            "R",
+            "OW",
+            "L",
+            "EH",
+            "T"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "marolet.com",
+            "status": "possibly available",
+            "checkedAt": 1795920836187,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Marolet",
+            "phones": [
+              "M",
+              "AA",
+              "R",
+              "OW",
+              "L",
+              "EH",
+              "T"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7006800892857142,
+              "airy": 0.6131702499999999,
+              "lyrical": 0.6795635714285714,
+              "playful": 0.45093378571428566,
+              "bold": 0.3243775,
+              "grounded": 0.47090035714285716,
+              "crisp": 0.36441973214285717,
+              "round": 0.6071848214285712,
+              "mystic": 0.477723,
+              "future": 0.33923392857142853
+            },
+            "palette": {
+              "canvas": "#F9EAE1",
+              "ink": "#7D4F50",
+              "accent": "#CC8B86",
+              "accentText": "#7D4F50",
+              "onAccent": "#000000",
+              "support": "#D1BE9C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Antique rose: Blush, antique rose and muted gold give a gentle, lyrical warmth."
+            },
+            "fontId": "lora",
+            "variant": 0,
+            "id": "marolet|M AA R OW L EH T|lora|#F9EAE1#7D4F50#CC8B86#7D4F50#000000#D1BE9C#000000",
+            "createdAt": 1795921443039
+          }
+        },
+        {
+          "name": "Cralvan",
+          "phones": [
+            "K",
+            "R",
+            "AA",
+            "L",
+            "V",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "cralvan.com",
+            "status": "possibly available",
+            "checkedAt": 1795920836337,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Cralvan",
+            "phones": [
+              "K",
+              "R",
+              "AA",
+              "L",
+              "V",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.37621156428571423,
+              "airy": 0.38119214285714287,
+              "lyrical": 0.3643856571428571,
+              "playful": 0.5016228571428571,
+              "bold": 0.6238922,
+              "grounded": 0.5906260714285715,
+              "crisp": 0.5652975071428571,
+              "round": 0.47045697142857146,
+              "mystic": 0.4392578571428571,
+              "future": 0.5263858
+            },
+            "palette": {
+              "canvas": "#F2E8CF",
+              "ink": "#386641",
+              "accent": "#BC4749",
+              "accentText": "#386641",
+              "onAccent": "#FFFFFF",
+              "support": "#A7C957",
+              "onSupport": "#000000",
+              "feelings": [
+                "bold",
+                "grounded",
+                "crisp"
+              ],
+              "variant": 0,
+              "note": "Forest red: Moss green and a brick accent give a grounded identity a direct, emphatic edge."
+            },
+            "fontId": "roboto-slab",
+            "variant": 0,
+            "id": "cralvan|K R AA L V AA N|roboto-slab|#F2E8CF#386641#BC4749#386641#FFFFFF#A7C957#000000",
+            "createdAt": 1795921443039
+          }
+        },
+        {
+          "name": "Narcold",
+          "phones": [
+            "N",
+            "AA",
+            "R",
+            "K",
+            "OW",
+            "L",
+            "D"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "narcold.com",
+            "status": "possibly available",
+            "checkedAt": 1795920836457,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Narcold",
+            "phones": [
+              "N",
+              "AA",
+              "R",
+              "K",
+              "OW",
+              "L",
+              "D"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.5279035928571428,
+              "airy": 0.42513685714285715,
+              "lyrical": 0.5081257428571428,
+              "playful": 0.4353334285714286,
+              "bold": 0.5025442571428572,
+              "grounded": 0.5856657142857143,
+              "crisp": 0.41476526428571425,
+              "round": 0.5860479428571428,
+              "mystic": 0.46624299999999996,
+              "future": 0.40927602857142853
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "round",
+                "grounded",
+                "calm"
+              ],
+              "variant": 3,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "playfair-display",
+            "variant": 3,
+            "id": "narcold|N AA R K OW L D|playfair-display|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795921443040
+          }
+        },
+        {
+          "name": "Paromen",
+          "phones": [
+            "P",
+            "AA",
+            "R",
+            "OW",
+            "M",
+            "EH",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "paromen.com",
+            "status": "possibly available",
+            "checkedAt": 1795920836637,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Paromen",
+            "phones": [
+              "P",
+              "AA",
+              "R",
+              "OW",
+              "M",
+              "EH",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7528300892857143,
+              "airy": 0.64279025,
+              "lyrical": 0.7278635714285715,
+              "playful": 0.44029378571428573,
+              "bold": 0.27957750000000003,
+              "grounded": 0.45655035714285713,
+              "crisp": 0.3316197321428571,
+              "round": 0.6309848214285715,
+              "mystic": 0.488363,
+              "future": 0.3126339285714286
+            },
+            "palette": {
+              "canvas": "#F7E1D7",
+              "ink": "#4A5759",
+              "accent": "#EDAFB8",
+              "accentText": "#4A5759",
+              "onAccent": "#000000",
+              "support": "#B0C4B1",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 1,
+              "note": "Rose paper: Dusty rose and sage soften warm paper without becoming sugary."
+            },
+            "fontId": "newsreader",
+            "variant": 1,
+            "id": "paromen|P AA R OW M EH N|newsreader|#F7E1D7#4A5759#EDAFB8#4A5759#000000#B0C4B1#000000",
+            "createdAt": 1795921443041
+          }
+        },
+        {
+          "name": "Tashord",
+          "phones": [
+            "T",
+            "AA",
+            "SH",
+            "OW",
+            "R",
+            "D"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "tashord.com",
+            "status": "possibly available",
+            "checkedAt": 1795920836745,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Tashord",
+            "phones": [
+              "T",
+              "AA",
+              "SH",
+              "OW",
+              "R",
+              "D"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.42060759999999997,
+              "airy": 0.37628586538461534,
+              "lyrical": 0.3922401333333333,
+              "playful": 0.47242807692307687,
+              "bold": 0.5866248666666668,
+              "grounded": 0.5918537500000001,
+              "crisp": 0.503126585897436,
+              "round": 0.51579665,
+              "mystic": 0.46566942307692305,
+              "future": 0.49812355
+            },
+            "palette": {
+              "canvas": "#FDF0D5",
+              "ink": "#003049",
+              "accent": "#C1121F",
+              "accentText": "#C1121F",
+              "onAccent": "#FFFFFF",
+              "support": "#669BBC",
+              "onSupport": "#003049",
+              "feelings": [
+                "grounded",
+                "bold",
+                "round"
+              ],
+              "variant": 1,
+              "note": "Brick & parchment: Parchment and brick red give weight; a restrained blue keeps it crisp."
+            },
+            "fontId": "ibm-plex-mono",
+            "variant": 1,
+            "id": "tashord|T AA SH OW R D|ibm-plex-mono|#FDF0D5#003049#C1121F#C1121F#FFFFFF#669BBC#003049",
+            "createdAt": 1795921443042
+          }
+        },
+        {
+          "name": "Krundan",
+          "phones": [
+            "K",
+            "R",
+            "UW",
+            "N",
+            "D",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "krundan.com",
+            "status": "possibly available",
+            "checkedAt": 1795920836827,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Krundan",
+            "phones": [
+              "K",
+              "R",
+              "UW",
+              "N",
+              "D",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.44595359285714287,
+              "airy": 0.3726528571428572,
+              "lyrical": 0.4322257428571429,
+              "playful": 0.44541142857142857,
+              "bold": 0.5729442571428571,
+              "grounded": 0.6032157142857143,
+              "crisp": 0.45888526428571436,
+              "round": 0.5486479428571428,
+              "mystic": 0.47116500000000006,
+              "future": 0.46232602857142857
+            },
+            "palette": {
+              "canvas": "#01161E",
+              "ink": "#EFF6E0",
+              "accent": "#AEC3B0",
+              "accentText": "#AEC3B0",
+              "onAccent": "#000000",
+              "support": "#598392",
+              "onSupport": "#000000",
+              "feelings": [
+                "grounded",
+                "bold",
+                "round"
+              ],
+              "variant": 3,
+              "note": "Forest after dark: Deep teal and misty green create a quiet, shaded atmosphere."
+            },
+            "fontId": "karla",
+            "variant": 3,
+            "id": "krundan|K R UW N D AA N|karla|#01161E#EFF6E0#AEC3B0#AEC3B0#000000#598392#000000",
+            "createdAt": 1795921443042
+          }
+        },
+        {
+          "name": "Dunvart",
+          "phones": [
+            "D",
+            "UW",
+            "N",
+            "V",
+            "AA",
+            "R",
+            "T"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "dunvart.com",
+            "status": "possibly available",
+            "checkedAt": 1795920837108,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Dunvart",
+            "phones": [
+              "D",
+              "UW",
+              "N",
+              "V",
+              "AA",
+              "R",
+              "T"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.3273207428571428,
+              "airy": 0.3027034285714285,
+              "lyrical": 0.3157383714285714,
+              "playful": 0.47825957142857145,
+              "bold": 0.6823894857142858,
+              "grounded": 0.6292117857142858,
+              "crisp": 0.5640608285714286,
+              "round": 0.47050440000000004,
+              "mystic": 0.4729497142857143,
+              "future": 0.5624638714285715
+            },
+            "palette": {
+              "canvas": "#14213D",
+              "ink": "#FFFFFF",
+              "accent": "#FCA311",
+              "accentText": "#FCA311",
+              "onAccent": "#000000",
+              "support": "#E5E5E5",
+              "onSupport": "#000000",
+              "feelings": [
+                "bold",
+                "grounded",
+                "crisp"
+              ],
+              "variant": 2,
+              "note": "Midnight gold: Deep navy and a single golden accent create a firm, precise silhouette."
+            },
+            "fontId": "barlow-condensed",
+            "variant": 2,
+            "id": "dunvart|D UW N V AA R T|barlow-condensed|#14213D#FFFFFF#FCA311#FCA311#000000#E5E5E5#000000",
+            "createdAt": 1795921443043
+          }
+        },
+        {
+          "name": "Brotran",
+          "phones": [
+            "B",
+            "R",
+            "OW",
+            "T",
+            "R",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "brotran.com",
+            "status": "possibly available",
+            "checkedAt": 1795920837289,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Brotran",
+            "phones": [
+              "B",
+              "R",
+              "OW",
+              "T",
+              "R",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.44595359285714287,
+              "airy": 0.3789888571428572,
+              "lyrical": 0.4322257428571429,
+              "playful": 0.45649942857142856,
+              "bold": 0.5729442571428571,
+              "grounded": 0.6032157142857143,
+              "crisp": 0.46680526428571434,
+              "round": 0.5486479428571428,
+              "mystic": 0.46007700000000007,
+              "future": 0.46232602857142857
+            },
+            "palette": {
+              "canvas": "#FEFAE0",
+              "ink": "#283618",
+              "accent": "#BC6C25",
+              "accentText": "#283618",
+              "onAccent": "#000000",
+              "support": "#606C38",
+              "onSupport": "#FFFFFF",
+              "feelings": [
+                "grounded",
+                "bold",
+                "round"
+              ],
+              "variant": 2,
+              "note": "Ochre field: Burnt orange, olive and cream create an earthy, sturdy contrast."
+            },
+            "fontId": "karla",
+            "variant": 2,
+            "id": "brotran|B R OW T R AA N|karla|#FEFAE0#283618#BC6C25#283618#000000#606C38#FFFFFF",
+            "createdAt": 1795921443043
+          }
+        },
+        {
+          "name": "Bokovan",
+          "phones": [
+            "B",
+            "OW",
+            "K",
+            "OW",
+            "V",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "bokovan.com",
+            "status": "possibly available",
+            "checkedAt": 1795920837475,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Bokovan",
+            "phones": [
+              "B",
+              "OW",
+              "K",
+              "OW",
+              "V",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.5696951321428572,
+              "airy": 0.38554475,
+              "lyrical": 0.5202422,
+              "playful": 0.4039462142857143,
+              "bold": 0.4942360142857143,
+              "grounded": 0.5989914285714286,
+              "crisp": 0.40129561785714285,
+              "round": 0.5958389214285714,
+              "mystic": 0.5466255714285715,
+              "future": 0.45090062857142854
+            },
+            "palette": {
+              "canvas": "#22223B",
+              "ink": "#F2E9E4",
+              "accent": "#C9ADA7",
+              "accentText": "#C9ADA7",
+              "onAccent": "#000000",
+              "support": "#4A4E69",
+              "onSupport": "#F2E9E4",
+              "feelings": [
+                "grounded",
+                "round",
+                "calm"
+              ],
+              "variant": 6,
+              "note": "Plum dusk: Ink plum, dusty rose and smoky violet create depth without neon."
+            },
+            "fontId": "organic",
+            "variant": 6,
+            "id": "bokovan|B OW K OW V AA N|organic|#22223B#F2E9E4#C9ADA7#C9ADA7#000000#4A4E69#F2E9E4",
+            "createdAt": 1795921443044
+          }
+        },
+        {
+          "name": "Covesan",
+          "phones": [
+            "K",
+            "OW",
+            "V",
+            "EH",
+            "S",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "covesan.com",
+            "status": "possibly available",
+            "checkedAt": 1795920837598,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Covesan",
+            "phones": [
+              "K",
+              "OW",
+              "V",
+              "EH",
+              "S",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.5044272714285715,
+              "airy": 0.5210166071428571,
+              "lyrical": 0.48522338571428564,
+              "playful": 0.5113946428571429,
+              "bold": 0.4867255428571429,
+              "grounded": 0.4825196428571428,
+              "crisp": 0.5286415857142857,
+              "round": 0.4725596214285714,
+              "mystic": 0.49387357142857147,
+              "future": 0.5108581357142857
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "crisp",
+                "airy",
+                "playful"
+              ],
+              "variant": 1,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            },
+            "fontId": "dm-sans",
+            "variant": 1,
+            "id": "covesan|K OW V EH S AA N|dm-sans|#EFF6E0#124559#598392#124559#000000#AEC3B0#124559",
+            "createdAt": 1795921443045
+          }
+        },
+        {
+          "name": "Bosavon",
+          "phones": [
+            "B",
+            "OW",
+            "S",
+            "AA",
+            "V",
+            "OW",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "bosavon.com",
+            "status": "possibly available",
+            "checkedAt": 1795920837763,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Bosavon",
+            "phones": [
+              "B",
+              "OW",
+              "S",
+              "AA",
+              "V",
+              "OW",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.6186193035714285,
+              "airy": 0.4271226071428572,
+              "lyrical": 0.5735937142857142,
+              "playful": 0.4092605,
+              "bold": 0.4471652142857143,
+              "grounded": 0.5777439285714285,
+              "crisp": 0.3639955178571429,
+              "round": 0.6292098928571428,
+              "mystic": 0.547067,
+              "future": 0.42165800000000003
+            },
+            "palette": {
+              "canvas": "#F2E9E4",
+              "ink": "#22223B",
+              "accent": "#9A8C98",
+              "accentText": "#22223B",
+              "onAccent": "#22223B",
+              "support": "#C9ADA7",
+              "onSupport": "#22223B",
+              "feelings": [
+                "round",
+                "calm",
+                "grounded"
+              ],
+              "variant": 4,
+              "note": "Lavender stone: Smoky mauve, rose and warm white feel quiet and slightly wistful."
+            },
+            "fontId": "alegreya",
+            "variant": 4,
+            "id": "bosavon|B OW S AA V OW N|alegreya|#F2E9E4#22223B#9A8C98#22223B#22223B#C9ADA7#22223B",
+            "createdAt": 1795921443045
+          }
+        },
+        {
+          "name": "Dutocan",
+          "phones": [
+            "D",
+            "UW",
+            "T",
+            "OW",
+            "K",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "dutocan.com",
+            "status": "possibly available",
+            "checkedAt": 1795920837853,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Dutocan",
+            "phones": [
+              "D",
+              "UW",
+              "T",
+              "OW",
+              "K",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.5841338428571428,
+              "airy": 0.4145001071428571,
+              "lyrical": 0.5262252428571429,
+              "playful": 0.3990005,
+              "bold": 0.46556440000000004,
+              "grounded": 0.5837160714285715,
+              "crisp": 0.39102644285714294,
+              "round": 0.5943298357142858,
+              "mystic": 0.5231612857142858,
+              "future": 0.4175917785714286
+            },
+            "palette": {
+              "canvas": "#FEFAE0",
+              "ink": "#283618",
+              "accent": "#606C38",
+              "accentText": "#606C38",
+              "onAccent": "#FFFFFF",
+              "support": "#DDA15E",
+              "onSupport": "#283618",
+              "feelings": [
+                "round",
+                "calm",
+                "grounded"
+              ],
+              "variant": 0,
+              "note": "Olive cream: Cream, olive and a restrained ochre feel warm, tactile and settled."
+            },
+            "fontId": "lora",
+            "variant": 0,
+            "id": "dutocan|D UW T OW K AA N|lora|#FEFAE0#283618#606C38#606C38#FFFFFF#DDA15E#283618",
+            "createdAt": 1795921443046
+          }
+        },
+        {
+          "name": "Rocatun",
+          "phones": [
+            "R",
+            "OW",
+            "K",
+            "AA",
+            "T",
+            "UW",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "rocatun.com",
+            "status": "possibly available",
+            "checkedAt": 1795920838044,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Rocatun",
+            "phones": [
+              "R",
+              "OW",
+              "K",
+              "AA",
+              "T",
+              "UW",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.6702746642857143,
+              "airy": 0.5035448214285714,
+              "lyrical": 0.6093725285714285,
+              "playful": 0.3962117857142857,
+              "bold": 0.37506711428571426,
+              "grounded": 0.5348803571428572,
+              "crisp": 0.3555831214285715,
+              "round": 0.6112824071428571,
+              "mystic": 0.5156214285714286,
+              "future": 0.36251370714285713
+            },
+            "palette": {
+              "canvas": "#F9EAE1",
+              "ink": "#7D4F50",
+              "accent": "#CC8B86",
+              "accentText": "#7D4F50",
+              "onAccent": "#000000",
+              "support": "#D1BE9C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "round",
+                "lyrical"
+              ],
+              "variant": 0,
+              "note": "Antique rose: Blush, antique rose and muted gold give a gentle, lyrical warmth."
+            },
+            "fontId": "libre-baskerville",
+            "variant": 0,
+            "id": "rocatun|R OW K AA T UW N|libre-baskerville|#F9EAE1#7D4F50#CC8B86#7D4F50#000000#D1BE9C#000000",
+            "createdAt": 1795921443047
+          }
+        },
+        {
+          "name": "Tecamor",
+          "phones": [
+            "T",
+            "EH",
+            "K",
+            "AA",
+            "M",
+            "OW",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "tecamor.com",
+            "status": "possibly available",
+            "checkedAt": 1795920838130,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Tecamor",
+            "phones": [
+              "T",
+              "EH",
+              "K",
+              "AA",
+              "M",
+              "OW",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.61138595,
+              "airy": 0.5772241785714286,
+              "lyrical": 0.5828592428571429,
+              "playful": 0.47357021428571433,
+              "bold": 0.39235111428571423,
+              "grounded": 0.47252107142857136,
+              "crisp": 0.44568612142857145,
+              "round": 0.5343321928571428,
+              "mystic": 0.4763094285714286,
+              "future": 0.40971292142857146
+            },
+            "palette": {
+              "canvas": "#FFE1A8",
+              "ink": "#472D30",
+              "accent": "#C9CBA3",
+              "accentText": "#472D30",
+              "onAccent": "#472D30",
+              "support": "#E26D5C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 3,
+              "note": "Apricot sage: Soft apricot and sage keep a warm coral note relaxed and friendly."
+            },
+            "fontId": "dosis",
+            "variant": 3,
+            "id": "tecamor|T EH K AA M OW R|dosis|#FFE1A8#472D30#C9CBA3#472D30#472D30#E26D5C#000000",
+            "createdAt": 1795921443047
+          }
+        },
+        {
+          "name": "Racamon",
+          "phones": [
+            "R",
+            "AA",
+            "K",
+            "AA",
+            "M",
+            "OW",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "racamon.com",
+            "status": "possibly available",
+            "checkedAt": 1795920838249,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Racamon",
+            "phones": [
+              "R",
+              "AA",
+              "K",
+              "AA",
+              "M",
+              "OW",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8117188035714284,
+              "airy": 0.5767908928571428,
+              "lyrical": 0.7543768571428572,
+              "playful": 0.37637535714285714,
+              "bold": 0.2622935,
+              "grounded": 0.5189096428571429,
+              "crisp": 0.2511167321428571,
+              "round": 0.7079350357142857,
+              "mystic": 0.514235,
+              "future": 0.2654347142857143
+            },
+            "palette": {
+              "canvas": "#F5EBE0",
+              "ink": "#582F0E",
+              "accent": "#D5BDAF",
+              "accentText": "#582F0E",
+              "onAccent": "#582F0E",
+              "support": "#D6CCC2",
+              "onSupport": "#582F0E",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 4,
+              "note": "Sandstone: Warm neutrals and small tonal steps keep the identity soft and unhurried."
+            },
+            "fontId": "newsreader",
+            "variant": 4,
+            "id": "racamon|R AA K AA M OW N|newsreader|#F5EBE0#582F0E#D5BDAF#582F0E#582F0E#D6CCC2#582F0E",
+            "createdAt": 1795921443048
+          }
+        },
+        {
+          "name": "Cluvron",
+          "phones": [
+            "K",
+            "L",
+            "UW",
+            "V",
+            "R",
+            "OW",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "cluvron.com",
+            "status": "possibly available",
+            "checkedAt": 1795920838366,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Cluvron",
+            "phones": [
+              "K",
+              "L",
+              "UW",
+              "V",
+              "R",
+              "OW",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.37621156428571423,
+              "airy": 0.3581521428571428,
+              "lyrical": 0.3643856571428571,
+              "playful": 0.4613028571428571,
+              "bold": 0.6238922,
+              "grounded": 0.5906260714285715,
+              "crisp": 0.536497507142857,
+              "round": 0.47045697142857146,
+              "mystic": 0.47957785714285717,
+              "future": 0.5263858
+            },
+            "palette": {
+              "canvas": "#F2E8CF",
+              "ink": "#386641",
+              "accent": "#BC4749",
+              "accentText": "#386641",
+              "onAccent": "#FFFFFF",
+              "support": "#A7C957",
+              "onSupport": "#000000",
+              "feelings": [
+                "bold",
+                "grounded",
+                "crisp"
+              ],
+              "variant": 0,
+              "note": "Forest red: Moss green and a brick accent give a grounded identity a direct, emphatic edge."
+            },
+            "fontId": "roboto-slab",
+            "variant": 0,
+            "id": "cluvron|K L UW V R OW N|roboto-slab|#F2E8CF#386641#BC4749#386641#FFFFFF#A7C957#000000",
+            "createdAt": 1795921443049
+          }
+        },
+        {
+          "name": "Daptona",
+          "phones": [
+            "D",
+            "AA",
+            "P",
+            "T",
+            "OW",
+            "N",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "daptona.com",
+            "status": "possibly available",
+            "checkedAt": 1795920838497,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Daptona",
+            "phones": [
+              "D",
+              "AA",
+              "P",
+              "T",
+              "OW",
+              "N",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.4581338428571428,
+              "airy": 0.3532801071428572,
+              "lyrical": 0.43722524285714287,
+              "playful": 0.45724049999999994,
+              "bold": 0.5795644,
+              "grounded": 0.6247160714285716,
+              "crisp": 0.4541264428571428,
+              "round": 0.5758298357142857,
+              "mystic": 0.4749212857142857,
+              "future": 0.47259177857142853
+            },
+            "palette": {
+              "canvas": "#01161E",
+              "ink": "#EFF6E0",
+              "accent": "#AEC3B0",
+              "accentText": "#AEC3B0",
+              "onAccent": "#000000",
+              "support": "#598392",
+              "onSupport": "#000000",
+              "feelings": [
+                "grounded",
+                "bold",
+                "round"
+              ],
+              "variant": 3,
+              "note": "Forest after dark: Deep teal and misty green create a quiet, shaded atmosphere."
+            },
+            "fontId": "bitter",
+            "variant": 3,
+            "id": "daptona|D AA P T OW N AA|bitter|#01161E#EFF6E0#AEC3B0#AEC3B0#000000#598392#000000",
+            "createdAt": 1795921443050
+          }
+        },
+        {
+          "name": "Marazed",
+          "phones": [
+            "M",
+            "AA",
+            "R",
+            "AA",
+            "Z",
+            "EH",
+            "D"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "marazed.com",
+            "status": "possibly available",
+            "checkedAt": 1795920838568,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Marazed",
+            "phones": [
+              "M",
+              "AA",
+              "R",
+              "AA",
+              "Z",
+              "EH",
+              "D"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.6001005571428571,
+              "airy": 0.4992021785714286,
+              "lyrical": 0.5904332428571428,
+              "playful": 0.46572421428571426,
+              "bold": 0.4435464,
+              "grounded": 0.5350114285714286,
+              "crisp": 0.4151722285714286,
+              "round": 0.5917413357142858,
+              "mystic": 0.5016711428571429,
+              "future": 0.42762085
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "round",
+                "lyrical"
+              ],
+              "variant": 3,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "figtree",
+            "variant": 3,
+            "id": "marazed|M AA R AA Z EH D|figtree|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795921443050
+          }
+        },
+        {
+          "name": "Darront",
+          "phones": [
+            "D",
+            "AA",
+            "R",
+            "OW",
+            "N",
+            "T"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "darront.com",
+            "status": "possibly available",
+            "checkedAt": 1795920839127,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Darront",
+            "phones": [
+              "D",
+              "AA",
+              "R",
+              "OW",
+              "N",
+              "T"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.5285475624999999,
+              "airy": 0.407004423076923,
+              "lyrical": 0.4991684166666666,
+              "playful": 0.4321871153846154,
+              "bold": 0.5099715833333334,
+              "grounded": 0.5980100000000002,
+              "crisp": 0.41698129967948727,
+              "round": 0.58962525,
+              "mystic": 0.4744353846153846,
+              "future": 0.418981125
+            },
+            "palette": {
+              "canvas": "#49111C",
+              "ink": "#F2F4F3",
+              "accent": "#A9927D",
+              "accentText": "#A9927D",
+              "onAccent": "#000000",
+              "support": "#5E503F",
+              "onSupport": "#F2F4F3",
+              "feelings": [
+                "grounded",
+                "round",
+                "calm"
+              ],
+              "variant": 11,
+              "note": "Burgundy silk: Wine, bronze and soft white give a dark, dramatic and tactile character."
+            },
+            "fontId": "playfair-display",
+            "variant": 11,
+            "id": "darront|D AA R OW N T|playfair-display|#49111C#F2F4F3#A9927D#A9927D#000000#5E503F#F2F4F3",
+            "createdAt": 1795921443051
+          }
+        }
+      ],
+      "settings": {
+        "mood": "grounded",
+        "blend": "bold:0.3793103448275862",
+        "feelingTarget": {
+          "grounded": 0.9,
+          "bold": 0.55
+        },
+        "length": 7,
+        "seed": 95477778
+      },
+      "page": 1,
+      "count": 24,
+      "checked": true,
+      "exhausted": false
+    },
+    {
+      "id": "9df3af5a-26f7-44f6-8f8d-3421c36fa501",
+      "title": "Crisp + Airy",
+      "createdAt": 1795920839455,
+      "items": [
+        {
+          "name": "Chelati",
+          "phones": [
+            "CH",
+            "EH",
+            "L",
+            "AA",
+            "T",
+            "IH"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "chelati.com",
+            "status": "possibly available",
+            "checkedAt": 1795920840013,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Chelati",
+            "phones": [
+              "CH",
+              "EH",
+              "L",
+              "AA",
+              "T",
+              "IH"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.4187884615384615,
+              "airy": 0.5870830769230768,
+              "lyrical": 0.42111999999999994,
+              "playful": 0.6117107692307693,
+              "bold": 0.5139353846153847,
+              "grounded": 0.4411676923076923,
+              "crisp": 0.6096438461538461,
+              "round": 0.4232092307692307,
+              "mystic": 0.38693846153846156,
+              "future": 0.5220246153846154
+            },
+            "palette": {
+              "canvas": "#F1FAEE",
+              "ink": "#1D3557",
+              "accent": "#E63946",
+              "accentText": "#1D3557",
+              "onAccent": "#000000",
+              "support": "#A8DADC",
+              "onSupport": "#1D3557",
+              "feelings": [
+                "playful",
+                "crisp",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Salt & coral: A clear coral accent gives pale sea green a small, lively interruption."
+            },
+            "fontId": "syne",
+            "variant": 0,
+            "id": "chelati|CH EH L AA T IH|syne|#F1FAEE#1D3557#E63946#1D3557#000000#A8DADC#1D3557",
+            "createdAt": 1795921443052
+          }
+        },
+        {
+          "name": "Siserti",
+          "phones": [
+            "S",
+            "IH",
+            "S",
+            "EH",
+            "R",
+            "T",
+            "IH"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "siserti.com",
+            "status": "possibly available",
+            "checkedAt": 1795920839921,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Siserti",
+            "phones": [
+              "S",
+              "IH",
+              "S",
+              "EH",
+              "R",
+              "T",
+              "IH"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.368712725,
+              "airy": 0.6938885357142858,
+              "lyrical": 0.4439313714285715,
+              "playful": 0.7032700714285715,
+              "bold": 0.5211511285714285,
+              "grounded": 0.3449782142857143,
+              "crisp": 0.6847783107142856,
+              "round": 0.35242107857142857,
+              "mystic": 0.3804367142857143,
+              "future": 0.5861550857142858
+            },
+            "palette": {
+              "canvas": "#8ECAE6",
+              "ink": "#023047",
+              "accent": "#FFB703",
+              "accentText": "#023047",
+              "onAccent": "#023047",
+              "support": "#219EBC",
+              "onSupport": "#000000",
+              "feelings": [
+                "playful",
+                "airy",
+                "crisp"
+              ],
+              "variant": 1,
+              "note": "Poolside: Sunny yellow and blue make a clean, energetic complementary pair."
+            },
+            "fontId": "syne",
+            "variant": 1,
+            "id": "siserti|S IH S EH R T IH|syne|#8ECAE6#023047#FFB703#023047#023047#219EBC#000000",
+            "createdAt": 1795921443052
+          }
+        },
+        {
+          "name": "Kitesha",
+          "phones": [
+            "K",
+            "IH",
+            "T",
+            "EH",
+            "SH",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "kitesha.com",
+            "status": "possibly available",
+            "checkedAt": 1795920840156,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Kitesha",
+            "phones": [
+              "K",
+              "IH",
+              "T",
+              "EH",
+              "SH",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.36924185,
+              "airy": 0.5892059134615385,
+              "lyrical": 0.40204705,
+              "playful": 0.6292964423076922,
+              "bold": 0.5527642,
+              "grounded": 0.4154575,
+              "crisp": 0.6593405730769231,
+              "round": 0.368153025,
+              "mystic": 0.4195423076923077,
+              "future": 0.585265675
+            },
+            "palette": {
+              "canvas": "#F1FAEE",
+              "ink": "#1D3557",
+              "accent": "#E63946",
+              "accentText": "#1D3557",
+              "onAccent": "#000000",
+              "support": "#A8DADC",
+              "onSupport": "#1D3557",
+              "feelings": [
+                "crisp",
+                "playful",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Salt & coral: A clear coral accent gives pale sea green a small, lively interruption."
+            },
+            "fontId": "sora",
+            "variant": 0,
+            "id": "kitesha|K IH T EH SH AA|sora|#F1FAEE#1D3557#E63946#1D3557#000000#A8DADC#1D3557",
+            "createdAt": 1795921443053
+          }
+        },
+        {
+          "name": "Tinesis",
+          "phones": [
+            "T",
+            "IH",
+            "N",
+            "EH",
+            "S",
+            "IH",
+            "S"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "tinesis.com",
+            "status": "possibly available",
+            "checkedAt": 1795920840307,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Tinesis",
+            "phones": [
+              "T",
+              "IH",
+              "N",
+              "EH",
+              "S",
+              "IH",
+              "S"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.45001272499999995,
+              "airy": 0.7441885357142857,
+              "lyrical": 0.49153137142857145,
+              "playful": 0.6794700714285714,
+              "bold": 0.44555112857142865,
+              "grounded": 0.3162782142857143,
+              "crisp": 0.6678783107142858,
+              "round": 0.35052107857142856,
+              "mystic": 0.3942367142857143,
+              "future": 0.5539550857142858
+            },
+            "palette": {
+              "canvas": "#CAF0F8",
+              "ink": "#03045E",
+              "accent": "#00B4D8",
+              "accentText": "#03045E",
+              "onAccent": "#03045E",
+              "support": "#90E0EF",
+              "onSupport": "#03045E",
+              "feelings": [
+                "airy",
+                "playful",
+                "crisp"
+              ],
+              "variant": 2,
+              "note": "Glacier: Icy blue and clean cyan give a sharper, brighter impression."
+            },
+            "fontId": "raleway",
+            "variant": 2,
+            "id": "tinesis|T IH N EH S IH S|raleway|#CAF0F8#03045E#00B4D8#03045E#03045E#90E0EF#03045E",
+            "createdAt": 1795921443053
+          }
+        },
+        {
+          "name": "Tasiret",
+          "phones": [
+            "T",
+            "AA",
+            "S",
+            "IH",
+            "R",
+            "EH",
+            "T"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "tasiret.com",
+            "status": "possibly available",
+            "checkedAt": 1795920840517,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Tasiret",
+            "phones": [
+              "T",
+              "AA",
+              "S",
+              "IH",
+              "R",
+              "EH",
+              "T"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.4078272678571428,
+              "airy": 0.6075673214285715,
+              "lyrical": 0.4163931428571429,
+              "playful": 0.6218853571428572,
+              "bold": 0.5201379285714286,
+              "grounded": 0.414235,
+              "crisp": 0.6581954107142858,
+              "round": 0.37030032142857133,
+              "mystic": 0.40801928571428575,
+              "future": 0.5625985
+            },
+            "palette": {
+              "canvas": "#F1FAEE",
+              "ink": "#1D3557",
+              "accent": "#E63946",
+              "accentText": "#1D3557",
+              "onAccent": "#000000",
+              "support": "#A8DADC",
+              "onSupport": "#1D3557",
+              "feelings": [
+                "crisp",
+                "playful",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Salt & coral: A clear coral accent gives pale sea green a small, lively interruption."
+            },
+            "fontId": "syne",
+            "variant": 0,
+            "id": "tasiret|T AA S IH R EH T|syne|#F1FAEE#1D3557#E63946#1D3557#000000#A8DADC#1D3557",
+            "createdAt": 1795921443054
+          }
+        },
+        {
+          "name": "Sikelta",
+          "phones": [
+            "S",
+            "IH",
+            "K",
+            "EH",
+            "L",
+            "T",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "sikelta.com",
+            "status": "possibly available",
+            "checkedAt": 1795920840668,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Sikelta",
+            "phones": [
+              "S",
+              "IH",
+              "K",
+              "EH",
+              "L",
+              "T",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.3786772678571429,
+              "airy": 0.5831433214285715,
+              "lyrical": 0.4170931428571429,
+              "playful": 0.6247433571428571,
+              "bold": 0.5509379285714285,
+              "grounded": 0.433585,
+              "crisp": 0.6376154107142856,
+              "round": 0.39600032142857144,
+              "mystic": 0.4001612857142857,
+              "future": 0.5569485
+            },
+            "palette": {
+              "canvas": "#8ECAE6",
+              "ink": "#023047",
+              "accent": "#FFB703",
+              "accentText": "#023047",
+              "onAccent": "#023047",
+              "support": "#219EBC",
+              "onSupport": "#000000",
+              "feelings": [
+                "crisp",
+                "playful",
+                "airy"
+              ],
+              "variant": 1,
+              "note": "Poolside: Sunny yellow and blue make a clean, energetic complementary pair."
+            },
+            "fontId": "outfit",
+            "variant": 1,
+            "id": "sikelta|S IH K EH L T AA|outfit|#8ECAE6#023047#FFB703#023047#023047#219EBC#000000",
+            "createdAt": 1795921443055
+          }
+        },
+        {
+          "name": "Sitirie",
+          "phones": [
+            "S",
+            "IH",
+            "T",
+            "IH",
+            "R",
+            "IH"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "sitirie.com",
+            "status": "possibly available",
+            "checkedAt": 1795920840767,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Sitirie",
+            "phones": [
+              "S",
+              "IH",
+              "T",
+              "IH",
+              "R",
+              "IH"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.4655565125,
+              "airy": 0.7639986057692308,
+              "lyrical": 0.5402866000000001,
+              "playful": 0.7023199038461538,
+              "bold": 0.44135965,
+              "grounded": 0.3240725,
+              "crisp": 0.6468079009615384,
+              "round": 0.391139175,
+              "mystic": 0.36614634615384617,
+              "future": 0.5270726
+            },
+            "palette": {
+              "canvas": "#CAF0F8",
+              "ink": "#03045E",
+              "accent": "#00B4D8",
+              "accentText": "#03045E",
+              "onAccent": "#03045E",
+              "support": "#90E0EF",
+              "onSupport": "#03045E",
+              "feelings": [
+                "airy",
+                "playful",
+                "crisp"
+              ],
+              "variant": 2,
+              "note": "Glacier: Icy blue and clean cyan give a sharper, brighter impression."
+            },
+            "fontId": "plus-jakarta-sans",
+            "variant": 2,
+            "id": "sitirie|S IH T IH R IH|plus-jakarta-sans|#CAF0F8#03045E#00B4D8#03045E#03045E#90E0EF#03045E",
+            "createdAt": 1795921443055
+          }
+        },
+        {
+          "name": "Fetinsa",
+          "phones": [
+            "F",
+            "EH",
+            "T",
+            "IH",
+            "N",
+            "S",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "fetinsa.com",
+            "status": "possibly available",
+            "checkedAt": 1795920840846,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Fetinsa",
+            "phones": [
+              "F",
+              "EH",
+              "T",
+              "IH",
+              "N",
+              "S",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.5319014392857143,
+              "airy": 0.6804091785714286,
+              "lyrical": 0.5670446571428572,
+              "playful": 0.6025616428571429,
+              "bold": 0.41426712857142856,
+              "grounded": 0.3836375,
+              "crisp": 0.5302753107142857,
+              "round": 0.4769712928571429,
+              "mystic": 0.42809871428571433,
+              "future": 0.4745058714285714
+            },
+            "palette": {
+              "canvas": "#FFE1A8",
+              "ink": "#472D30",
+              "accent": "#C9CBA3",
+              "accentText": "#472D30",
+              "onAccent": "#472D30",
+              "support": "#E26D5C",
+              "onSupport": "#000000",
+              "feelings": [
+                "airy",
+                "playful",
+                "lyrical"
+              ],
+              "variant": 1,
+              "note": "Apricot sage: Soft apricot and sage keep a warm coral note relaxed and friendly."
+            },
+            "fontId": "dm-sans",
+            "variant": 1,
+            "id": "fetinsa|F EH T IH N S AA|dm-sans|#FFE1A8#472D30#C9CBA3#472D30#472D30#E26D5C#000000",
+            "createdAt": 1795921443056
+          }
+        },
+        {
+          "name": "Kersita",
+          "phones": [
+            "K",
+            "EH",
+            "R",
+            "S",
+            "IH",
+            "T",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "kersita.com",
+            "status": "possibly available",
+            "checkedAt": 1795920841056,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Kersita",
+            "phones": [
+              "K",
+              "EH",
+              "R",
+              "S",
+              "IH",
+              "T",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.4829772678571428,
+              "airy": 0.6394073214285714,
+              "lyrical": 0.513693142857143,
+              "playful": 0.5982553571428572,
+              "bold": 0.46133792857142863,
+              "grounded": 0.404885,
+              "crisp": 0.5682954107142858,
+              "round": 0.4436003214285714,
+              "mystic": 0.42664928571428573,
+              "future": 0.5037484999999999
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "airy",
+                "playful",
+                "crisp"
+              ],
+              "variant": 1,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            },
+            "fontId": "karla",
+            "variant": 1,
+            "id": "kersita|K EH R S IH T AA|karla|#EFF6E0#124559#598392#124559#000000#AEC3B0#124559",
+            "createdAt": 1795921443057
+          }
+        },
+        {
+          "name": "Tilesac",
+          "phones": [
+            "T",
+            "IH",
+            "L",
+            "EH",
+            "S",
+            "AA",
+            "K"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "tilesac.com",
+            "status": "possibly available",
+            "checkedAt": 1795920841120,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Tilesac",
+            "phones": [
+              "T",
+              "IH",
+              "L",
+              "EH",
+              "S",
+              "AA",
+              "K"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.4078272678571428,
+              "airy": 0.6050713214285715,
+              "lyrical": 0.4163931428571429,
+              "playful": 0.6137673571428571,
+              "bold": 0.5201379285714286,
+              "grounded": 0.419235,
+              "crisp": 0.6550754107142858,
+              "round": 0.37030032142857133,
+              "mystic": 0.4011372857142857,
+              "future": 0.5513485
+            },
+            "palette": {
+              "canvas": "#FDF0D5",
+              "ink": "#003049",
+              "accent": "#C1121F",
+              "accentText": "#C1121F",
+              "onAccent": "#FFFFFF",
+              "support": "#669BBC",
+              "onSupport": "#003049",
+              "feelings": [
+                "crisp",
+                "playful",
+                "airy"
+              ],
+              "variant": 3,
+              "note": "Brick & parchment: Parchment and brick red give weight; a restrained blue keeps it crisp."
+            },
+            "fontId": "sora",
+            "variant": 3,
+            "id": "tilesac|T IH L EH S AA K|sora|#FDF0D5#003049#C1121F#C1121F#FFFFFF#669BBC#003049",
+            "createdAt": 1795921443057
+          }
+        },
+        {
+          "name": "Fetitas",
+          "phones": [
+            "F",
+            "EH",
+            "T",
+            "IH",
+            "T",
+            "AA",
+            "S"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "fetitas.com",
+            "status": "possibly available",
+            "checkedAt": 1795920841329,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Fetitas",
+            "phones": [
+              "F",
+              "EH",
+              "T",
+              "IH",
+              "T",
+              "AA",
+              "S"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.3674573,
+              "airy": 0.6120471071428571,
+              "lyrical": 0.37304032857142855,
+              "playful": 0.6478200714285713,
+              "bold": 0.5410407428571429,
+              "grounded": 0.3946082142857143,
+              "crisp": 0.7007217000000001,
+              "round": 0.33081866428571427,
+              "mystic": 0.40906314285714285,
+              "future": 0.6038348642857143
+            },
+            "palette": {
+              "canvas": "#8ECAE6",
+              "ink": "#023047",
+              "accent": "#FFB703",
+              "accentText": "#023047",
+              "onAccent": "#023047",
+              "support": "#219EBC",
+              "onSupport": "#000000",
+              "feelings": [
+                "crisp",
+                "playful",
+                "airy"
+              ],
+              "variant": 1,
+              "note": "Poolside: Sunny yellow and blue make a clean, energetic complementary pair."
+            },
+            "fontId": "syne",
+            "variant": 1,
+            "id": "fetitas|F EH T IH T AA S|syne|#8ECAE6#023047#FFB703#023047#023047#219EBC#000000",
+            "createdAt": 1795921443058
+          }
+        },
+        {
+          "name": "Velivit",
+          "phones": [
+            "V",
+            "EH",
+            "L",
+            "IH",
+            "V",
+            "IH",
+            "T"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "velivit.com",
+            "status": "possibly available",
+            "checkedAt": 1795920841455,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Velivit",
+            "phones": [
+              "V",
+              "EH",
+              "L",
+              "IH",
+              "V",
+              "IH",
+              "T"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.2711369607142856,
+              "airy": 0.5733101071428571,
+              "lyrical": 0.3245622571428571,
+              "playful": 0.6890369285714286,
+              "bold": 0.6418359571428572,
+              "grounded": 0.40367392857142853,
+              "crisp": 0.7955768607142859,
+              "round": 0.26299730714285696,
+              "mystic": 0.4299784285714286,
+              "future": 0.7056580428571431
+            },
+            "palette": {
+              "canvas": "#03045E",
+              "ink": "#CAF0F8",
+              "accent": "#00B4D8",
+              "accentText": "#00B4D8",
+              "onAccent": "#000000",
+              "support": "#90E0EF",
+              "onSupport": "#000000",
+              "feelings": [
+                "crisp",
+                "future",
+                "playful"
+              ],
+              "variant": 2,
+              "note": "Electric blue: Deep blue and luminous cyan feel technical, clear and high energy."
+            },
+            "fontId": "audiowide",
+            "variant": 2,
+            "id": "velivit|V EH L IH V IH T|audiowide|#03045E#CAF0F8#00B4D8#00B4D8#000000#90E0EF#000000",
+            "createdAt": 1795921443059
+          }
+        },
+        {
+          "name": "Tiliset",
+          "phones": [
+            "T",
+            "IH",
+            "L",
+            "IH",
+            "S",
+            "EH",
+            "T"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "tiliset.com",
+            "status": "possibly available",
+            "checkedAt": 1795920841516,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Tiliset",
+            "phones": [
+              "T",
+              "IH",
+              "L",
+              "IH",
+              "S",
+              "EH",
+              "T"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.3489385535714285,
+              "airy": 0.6779826785714287,
+              "lyrical": 0.3898798571428571,
+              "playful": 0.6935317857142858,
+              "bold": 0.5374219285714287,
+              "grounded": 0.35187571428571424,
+              "crisp": 0.7442184107142858,
+              "round": 0.29335010714285703,
+              "mystic": 0.3744192857142858,
+              "future": 0.6097977142857143
+            },
+            "palette": {
+              "canvas": "#F1FAEE",
+              "ink": "#1D3557",
+              "accent": "#E63946",
+              "accentText": "#1D3557",
+              "onAccent": "#000000",
+              "support": "#A8DADC",
+              "onSupport": "#1D3557",
+              "feelings": [
+                "crisp",
+                "playful",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Salt & coral: A clear coral accent gives pale sea green a small, lively interruption."
+            },
+            "fontId": "syne",
+            "variant": 0,
+            "id": "tiliset|T IH L IH S EH T|syne|#F1FAEE#1D3557#E63946#1D3557#000000#A8DADC#1D3557",
+            "createdAt": 1795921443059
+          }
+        },
+        {
+          "name": "Nispeca",
+          "phones": [
+            "N",
+            "IH",
+            "S",
+            "P",
+            "EH",
+            "K",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "nispeca.com",
+            "status": "possibly available",
+            "checkedAt": 1795920841663,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Nispeca",
+            "phones": [
+              "N",
+              "IH",
+              "S",
+              "P",
+              "EH",
+              "K",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.3786772678571429,
+              "airy": 0.5792073214285716,
+              "lyrical": 0.4170931428571429,
+              "playful": 0.6178553571428571,
+              "bold": 0.5509379285714285,
+              "grounded": 0.433585,
+              "crisp": 0.6326954107142856,
+              "round": 0.39600032142857144,
+              "mystic": 0.4070492857142857,
+              "future": 0.5569485
+            },
+            "palette": {
+              "canvas": "#F2E8CF",
+              "ink": "#386641",
+              "accent": "#BC4749",
+              "accentText": "#386641",
+              "onAccent": "#FFFFFF",
+              "support": "#A7C957",
+              "onSupport": "#000000",
+              "feelings": [
+                "crisp",
+                "playful",
+                "airy"
+              ],
+              "variant": 4,
+              "note": "Forest red: Moss green and a brick accent give a grounded identity a direct, emphatic edge."
+            },
+            "fontId": "montserrat",
+            "variant": 4,
+            "id": "nispeca|N IH S P EH K AA|montserrat|#F2E8CF#386641#BC4749#386641#FFFFFF#A7C957#000000",
+            "createdAt": 1795921443060
+          }
+        },
+        {
+          "name": "Pitines",
+          "phones": [
+            "P",
+            "IH",
+            "T",
+            "IH",
+            "N",
+            "EH",
+            "S"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "pitines.com",
+            "status": "possibly available",
+            "checkedAt": 1795920841797,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Pitines",
+            "phones": [
+              "P",
+              "IH",
+              "T",
+              "IH",
+              "N",
+              "EH",
+              "S"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.4010885535714286,
+              "airy": 0.7064506785714285,
+              "lyrical": 0.4381798571428571,
+              "playful": 0.6771257857142856,
+              "bold": 0.49262192857142867,
+              "grounded": 0.3425257142857143,
+              "crisp": 0.7099784107142858,
+              "round": 0.3171501071428571,
+              "mystic": 0.37582528571428575,
+              "future": 0.5719477142857143
+            },
+            "palette": {
+              "canvas": "#F1FAEE",
+              "ink": "#1D3557",
+              "accent": "#E63946",
+              "accentText": "#1D3557",
+              "onAccent": "#000000",
+              "support": "#A8DADC",
+              "onSupport": "#1D3557",
+              "feelings": [
+                "crisp",
+                "airy",
+                "playful"
+              ],
+              "variant": 0,
+              "note": "Salt & coral: A clear coral accent gives pale sea green a small, lively interruption."
+            },
+            "fontId": "raleway",
+            "variant": 0,
+            "id": "pitines|P IH T IH N EH S|raleway|#F1FAEE#1D3557#E63946#1D3557#000000#A8DADC#1D3557",
+            "createdAt": 1795921443061
+          }
+        },
+        {
+          "name": "Pitefel",
+          "phones": [
+            "P",
+            "IH",
+            "T",
+            "EH",
+            "F",
+            "EH",
+            "L"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "pitefel.com",
+            "status": "possibly available",
+            "checkedAt": 1795920841894,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Pitefel",
+            "phones": [
+              "P",
+              "IH",
+              "T",
+              "EH",
+              "F",
+              "EH",
+              "L"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.4010885535714286,
+              "airy": 0.6981946785714287,
+              "lyrical": 0.4381798571428572,
+              "playful": 0.6626777857142857,
+              "bold": 0.4926219285714286,
+              "grounded": 0.3425257142857143,
+              "crisp": 0.6996584107142857,
+              "round": 0.31715010714285713,
+              "mystic": 0.3902732857142857,
+              "future": 0.5719477142857143
+            },
+            "palette": {
+              "canvas": "#F1FAEE",
+              "ink": "#1D3557",
+              "accent": "#E63946",
+              "accentText": "#1D3557",
+              "onAccent": "#000000",
+              "support": "#A8DADC",
+              "onSupport": "#1D3557",
+              "feelings": [
+                "crisp",
+                "airy",
+                "playful"
+              ],
+              "variant": 0,
+              "note": "Salt & coral: A clear coral accent gives pale sea green a small, lively interruption."
+            },
+            "fontId": "plus-jakarta-sans",
+            "variant": 0,
+            "id": "pitefel|P IH T EH F EH L|plus-jakarta-sans|#F1FAEE#1D3557#E63946#1D3557#000000#A8DADC#1D3557",
+            "createdAt": 1795921443061
+          }
+        },
+        {
+          "name": "Stinena",
+          "phones": [
+            "S",
+            "T",
+            "IH",
+            "N",
+            "EH",
+            "N",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "stinena.com",
+            "status": "possibly available",
+            "checkedAt": 1795920842075,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Stinena",
+            "phones": [
+              "S",
+              "T",
+              "IH",
+              "N",
+              "EH",
+              "N",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.5201214071428572,
+              "airy": 0.6467893928571429,
+              "lyrical": 0.5620974714285715,
+              "playful": 0.5918569285714286,
+              "bold": 0.4381643142857143,
+              "grounded": 0.4126142857142857,
+              "crisp": 0.5211490214285714,
+              "round": 0.4926529499999999,
+              "mystic": 0.4268248571428572,
+              "future": 0.4711195071428571
+            },
+            "palette": {
+              "canvas": "#FFE5EC",
+              "ink": "#590D22",
+              "accent": "#FB6F92",
+              "accentText": "#590D22",
+              "onAccent": "#590D22",
+              "support": "#FFB3C6",
+              "onSupport": "#590D22",
+              "feelings": [
+                "airy",
+                "playful",
+                "lyrical"
+              ],
+              "variant": 3,
+              "note": "Pink lemonade: A bright rose accent adds bounce to a simple pink family."
+            },
+            "fontId": "figtree",
+            "variant": 3,
+            "id": "stinena|S T IH N EH N AA|figtree|#FFE5EC#590D22#FB6F92#590D22#590D22#FFB3C6#590D22",
+            "createdAt": 1795921443062
+          }
+        },
+        {
+          "name": "Feterca",
+          "phones": [
+            "F",
+            "EH",
+            "T",
+            "EH",
+            "R",
+            "K",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "feterca.com",
+            "status": "possibly available",
+            "checkedAt": 1795920842204,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Feterca",
+            "phones": [
+              "F",
+              "EH",
+              "T",
+              "EH",
+              "R",
+              "K",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.3786772678571429,
+              "airy": 0.5709513214285715,
+              "lyrical": 0.4170931428571429,
+              "playful": 0.6034073571428571,
+              "bold": 0.5509379285714285,
+              "grounded": 0.433585,
+              "crisp": 0.6223754107142856,
+              "round": 0.39600032142857144,
+              "mystic": 0.42149728571428574,
+              "future": 0.5569485
+            },
+            "palette": {
+              "canvas": "#FDF0D5",
+              "ink": "#003049",
+              "accent": "#C1121F",
+              "accentText": "#C1121F",
+              "onAccent": "#FFFFFF",
+              "support": "#669BBC",
+              "onSupport": "#003049",
+              "feelings": [
+                "crisp",
+                "playful",
+                "airy"
+              ],
+              "variant": 2,
+              "note": "Brick & parchment: Parchment and brick red give weight; a restrained blue keeps it crisp."
+            },
+            "fontId": "sora",
+            "variant": 2,
+            "id": "feterca|F EH T EH R K AA|sora|#FDF0D5#003049#C1121F#C1121F#FFFFFF#669BBC#003049",
+            "createdAt": 1795921443062
+          }
+        },
+        {
+          "name": "Secatri",
+          "phones": [
+            "S",
+            "EH",
+            "K",
+            "AA",
+            "T",
+            "R",
+            "IH"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "secatri.com",
+            "status": "possibly available",
+            "checkedAt": 1795920842329,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Secatri",
+            "phones": [
+              "S",
+              "EH",
+              "K",
+              "AA",
+              "T",
+              "R",
+              "IH"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.3786772678571429,
+              "airy": 0.5838153214285715,
+              "lyrical": 0.4170931428571429,
+              "playful": 0.6259193571428571,
+              "bold": 0.5509379285714285,
+              "grounded": 0.433585,
+              "crisp": 0.6384554107142856,
+              "round": 0.39600032142857144,
+              "mystic": 0.3989852857142857,
+              "future": 0.5569485
+            },
+            "palette": {
+              "canvas": "#F1FAEE",
+              "ink": "#1D3557",
+              "accent": "#E63946",
+              "accentText": "#1D3557",
+              "onAccent": "#000000",
+              "support": "#A8DADC",
+              "onSupport": "#1D3557",
+              "feelings": [
+                "crisp",
+                "playful",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Salt & coral: A clear coral accent gives pale sea green a small, lively interruption."
+            },
+            "fontId": "outfit",
+            "variant": 0,
+            "id": "secatri|S EH K AA T R IH|outfit|#F1FAEE#1D3557#E63946#1D3557#000000#A8DADC#1D3557",
+            "createdAt": 1795921443063
+          }
+        },
+        {
+          "name": "Siperta",
+          "phones": [
+            "S",
+            "IH",
+            "P",
+            "EH",
+            "R",
+            "T",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "siperta.com",
+            "status": "possibly available",
+            "checkedAt": 1795920842476,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Siperta",
+            "phones": [
+              "S",
+              "IH",
+              "P",
+              "EH",
+              "R",
+              "T",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.3786772678571429,
+              "airy": 0.5850633214285715,
+              "lyrical": 0.4170931428571429,
+              "playful": 0.6281033571428571,
+              "bold": 0.5509379285714285,
+              "grounded": 0.433585,
+              "crisp": 0.6400154107142856,
+              "round": 0.39600032142857144,
+              "mystic": 0.3968012857142857,
+              "future": 0.5569485
+            },
+            "palette": {
+              "canvas": "#F1FAEE",
+              "ink": "#1D3557",
+              "accent": "#E63946",
+              "accentText": "#1D3557",
+              "onAccent": "#000000",
+              "support": "#A8DADC",
+              "onSupport": "#1D3557",
+              "feelings": [
+                "crisp",
+                "playful",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Salt & coral: A clear coral accent gives pale sea green a small, lively interruption."
+            },
+            "fontId": "montserrat",
+            "variant": 0,
+            "id": "siperta|S IH P EH R T AA|montserrat|#F1FAEE#1D3557#E63946#1D3557#000000#A8DADC#1D3557",
+            "createdAt": 1795921443064
+          }
+        },
+        {
+          "name": "Setinda",
+          "phones": [
+            "S",
+            "EH",
+            "T",
+            "IH",
+            "N",
+            "D",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "setinda.com",
+            "status": "possibly available",
+            "checkedAt": 1795920842583,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Setinda",
+            "phones": [
+              "S",
+              "EH",
+              "T",
+              "IH",
+              "N",
+              "D",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.43398058571428577,
+              "airy": 0.5590886785714285,
+              "lyrical": 0.4789501857142858,
+              "playful": 0.5932476428571428,
+              "bold": 0.5286616,
+              "grounded": 0.46645000000000003,
+              "crisp": 0.5582723428571428,
+              "round": 0.4757003785714286,
+              "mystic": 0.42076271428571427,
+              "future": 0.5149475785714285
+            },
+            "palette": {
+              "canvas": "#F2E8CF",
+              "ink": "#386641",
+              "accent": "#BC4749",
+              "accentText": "#386641",
+              "onAccent": "#FFFFFF",
+              "support": "#A7C957",
+              "onSupport": "#000000",
+              "feelings": [
+                "playful",
+                "airy",
+                "crisp"
+              ],
+              "variant": 2,
+              "note": "Forest red: Moss green and a brick accent give a grounded identity a direct, emphatic edge."
+            },
+            "fontId": "playfair-display",
+            "variant": 2,
+            "id": "setinda|S EH T IH N D AA|playfair-display|#F2E8CF#386641#BC4749#386641#FFFFFF#A7C957#000000",
+            "createdAt": 1795921443064
+          }
+        },
+        {
+          "name": "Tesseti",
+          "phones": [
+            "T",
+            "EH",
+            "S",
+            "EH",
+            "T",
+            "IH"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "tesseti.com",
+            "status": "possibly available",
+            "checkedAt": 1795920842666,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Tesseti",
+            "phones": [
+              "T",
+              "EH",
+              "S",
+              "EH",
+              "T",
+              "IH"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.30053835,
+              "airy": 0.6734371634615385,
+              "lyrical": 0.3711148833333333,
+              "playful": 0.7202739423076921,
+              "bold": 0.5729288666666668,
+              "grounded": 0.337705,
+              "crisp": 0.7623007397435898,
+              "round": 0.27837777499999994,
+              "mystic": 0.3879523076923077,
+              "future": 0.651581425
+            },
+            "palette": {
+              "canvas": "#CAF0F8",
+              "ink": "#03045E",
+              "accent": "#00B4D8",
+              "accentText": "#03045E",
+              "onAccent": "#03045E",
+              "support": "#90E0EF",
+              "onSupport": "#03045E",
+              "feelings": [
+                "crisp",
+                "playful",
+                "airy"
+              ],
+              "variant": 2,
+              "note": "Glacier: Icy blue and clean cyan give a sharper, brighter impression."
+            },
+            "fontId": "syne",
+            "variant": 2,
+            "id": "tesseti|T EH S EH T IH|syne|#CAF0F8#03045E#00B4D8#03045E#03045E#90E0EF#03045E",
+            "createdAt": 1795921443065
+          }
+        },
+        {
+          "name": "Feritti",
+          "phones": [
+            "F",
+            "EH",
+            "R",
+            "IH",
+            "T",
+            "IH"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "feritti.com",
+            "status": "possibly available",
+            "checkedAt": 1795920842792,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Feritti",
+            "phones": [
+              "F",
+              "EH",
+              "R",
+              "IH",
+              "T",
+              "IH"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.4655565125,
+              "airy": 0.7521462980769231,
+              "lyrical": 0.5402866000000001,
+              "playful": 0.6815783653846154,
+              "bold": 0.44135965,
+              "grounded": 0.3240725,
+              "crisp": 0.6319925163461537,
+              "round": 0.391139175,
+              "mystic": 0.38688788461538465,
+              "future": 0.5270726
+            },
+            "palette": {
+              "canvas": "#F1FAEE",
+              "ink": "#1D3557",
+              "accent": "#E63946",
+              "accentText": "#1D3557",
+              "onAccent": "#000000",
+              "support": "#A8DADC",
+              "onSupport": "#1D3557",
+              "feelings": [
+                "airy",
+                "playful",
+                "crisp"
+              ],
+              "variant": 0,
+              "note": "Salt & coral: A clear coral accent gives pale sea green a small, lively interruption."
+            },
+            "fontId": "raleway",
+            "variant": 0,
+            "id": "feritti|F EH R IH T IH|raleway|#F1FAEE#1D3557#E63946#1D3557#000000#A8DADC#1D3557",
+            "createdAt": 1795921443066
+          }
+        },
+        {
+          "name": "Vatilet",
+          "phones": [
+            "V",
+            "AA",
+            "T",
+            "IH",
+            "L",
+            "EH",
+            "T"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "vatilet.com",
+            "status": "possibly available",
+            "checkedAt": 1795920842901,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Vatilet",
+            "phones": [
+              "V",
+              "AA",
+              "T",
+              "IH",
+              "L",
+              "EH",
+              "T"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.3444643857142857,
+              "airy": 0.5376101071428572,
+              "lyrical": 0.35705858571428567,
+              "playful": 0.6225247857142857,
+              "bold": 0.5958803428571429,
+              "grounded": 0.45075785714285715,
+              "crisp": 0.7064846857142857,
+              "round": 0.3384384357142857,
+              "mystic": 0.43003414285714286,
+              "future": 0.6251499785714286
+            },
+            "palette": {
+              "canvas": "#14213D",
+              "ink": "#FFFFFF",
+              "accent": "#FCA311",
+              "accentText": "#FCA311",
+              "onAccent": "#000000",
+              "support": "#E5E5E5",
+              "onSupport": "#000000",
+              "feelings": [
+                "crisp",
+                "future",
+                "playful"
+              ],
+              "variant": 3,
+              "note": "Midnight gold: Deep navy and a single golden accent create a firm, precise silhouette."
+            },
+            "fontId": "roboto-slab",
+            "variant": 3,
+            "id": "vatilet|V AA T IH L EH T|roboto-slab|#14213D#FFFFFF#FCA311#FCA311#000000#E5E5E5#000000",
+            "createdAt": 1795921443066
+          }
+        }
+      ],
+      "settings": {
+        "mood": "crisp",
+        "blend": "airy:0.44827586206896547",
+        "feelingTarget": {
+          "crisp": 0.8,
+          "airy": 0.65
+        },
+        "length": 7,
+        "seed": 2315021076
+      },
+      "page": 1,
+      "count": 24,
+      "checked": true,
+      "exhausted": false
+    },
+    {
+      "id": "5583ddd8-0d45-4cc9-8d9f-ccecc184de0d",
+      "title": "Mystic + Lyrical",
+      "createdAt": 1795920843187,
+      "items": [
+        {
+          "name": "Vamulor",
+          "phones": [
+            "V",
+            "AA",
+            "M",
+            "UW",
+            "L",
+            "OW",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "vamulor.com",
+            "status": "possibly available",
+            "checkedAt": 1795920843668,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Vamulor",
+            "phones": [
+              "V",
+              "AA",
+              "M",
+              "UW",
+              "L",
+              "OW",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7972800928571429,
+              "airy": 0.5363155357142858,
+              "lyrical": 0.7483938142857144,
+              "playful": 0.36116107142857146,
+              "bold": 0.29096511428571425,
+              "grounded": 0.534185,
+              "crisp": 0.24698590714285718,
+              "round": 0.7094441214285714,
+              "mystic": 0.5578592857142857,
+              "future": 0.29874356428571436
+            },
+            "palette": {
+              "canvas": "#F9EAE1",
+              "ink": "#7D4F50",
+              "accent": "#CC8B86",
+              "accentText": "#7D4F50",
+              "onAccent": "#000000",
+              "support": "#D1BE9C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Antique rose: Blush, antique rose and muted gold give a gentle, lyrical warmth."
+            },
+            "fontId": "lora",
+            "variant": 0,
+            "id": "vamulor|V AA M UW L OW R|lora|#F9EAE1#7D4F50#CC8B86#7D4F50#000000#D1BE9C#000000",
+            "createdAt": 1795921443067
+          }
+        },
+        {
+          "name": "Lynevra",
+          "phones": [
+            "L",
+            "IH",
+            "N",
+            "EH",
+            "V",
+            "R",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lynevra.com",
+            "status": "possibly available",
+            "checkedAt": 1795920843913,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Lynevra",
+            "phones": [
+              "L",
+              "IH",
+              "N",
+              "EH",
+              "V",
+              "R",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.5982026642857142,
+              "airy": 0.63855825,
+              "lyrical": 0.6477672428571428,
+              "playful": 0.5487499285714286,
+              "bold": 0.4011331142857143,
+              "grounded": 0.4381664285714286,
+              "crisp": 0.4505719071428571,
+              "round": 0.5574436928571429,
+              "mystic": 0.45636328571428575,
+              "future": 0.42534199285714286
+            },
+            "palette": {
+              "canvas": "#F7E1D7",
+              "ink": "#4A5759",
+              "accent": "#EDAFB8",
+              "accentText": "#4A5759",
+              "onAccent": "#000000",
+              "support": "#B0C4B1",
+              "onSupport": "#000000",
+              "feelings": [
+                "lyrical",
+                "airy",
+                "calm"
+              ],
+              "variant": 1,
+              "note": "Rose paper: Dusty rose and sage soften warm paper without becoming sugary."
+            },
+            "fontId": "dosis",
+            "variant": 1,
+            "id": "lynevra|L IH N EH V R AA|dosis|#F7E1D7#4A5759#EDAFB8#4A5759#000000#B0C4B1#000000",
+            "createdAt": 1795921443068
+          }
+        },
+        {
+          "name": "Lanesar",
+          "phones": [
+            "L",
+            "AA",
+            "N",
+            "EH",
+            "S",
+            "AA",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lanesar.com",
+            "status": "possibly available",
+            "checkedAt": 1795920843855,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Lanesar",
+            "phones": [
+              "L",
+              "AA",
+              "N",
+              "EH",
+              "S",
+              "AA",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8017542607142856,
+              "airy": 0.6932961071428572,
+              "lyrical": 0.7812150857142857,
+              "playful": 0.4612320714285715,
+              "bold": 0.2325067,
+              "grounded": 0.4353028571428571,
+              "crisp": 0.30547963214285717,
+              "round": 0.6643557928571429,
+              "mystic": 0.47318042857142856,
+              "future": 0.2833913
+            },
+            "palette": {
+              "canvas": "#F2E9E4",
+              "ink": "#22223B",
+              "accent": "#9A8C98",
+              "accentText": "#22223B",
+              "onAccent": "#22223B",
+              "support": "#C9ADA7",
+              "onSupport": "#22223B",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 2,
+              "note": "Lavender stone: Smoky mauve, rose and warm white feel quiet and slightly wistful."
+            },
+            "fontId": "newsreader",
+            "variant": 2,
+            "id": "lanesar|L AA N EH S AA R|newsreader|#F2E9E4#22223B#9A8C98#22223B#22223B#C9ADA7#22223B",
+            "createdAt": 1795921443068
+          }
+        },
+        {
+          "name": "Sevulon",
+          "phones": [
+            "S",
+            "EH",
+            "V",
+            "UW",
+            "L",
+            "OW",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "sevulon.com",
+            "status": "possibly available",
+            "checkedAt": 1795920844236,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Sevulon",
+            "phones": [
+              "S",
+              "EH",
+              "V",
+              "UW",
+              "L",
+              "OW",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.6458714107142856,
+              "airy": 0.5770786785714286,
+              "lyrical": 0.6302277142857142,
+              "playful": 0.46148621428571424,
+              "bold": 0.3739519285714286,
+              "grounded": 0.46654892857142855,
+              "crisp": 0.4026951964285715,
+              "round": 0.56921225,
+              "mystic": 0.5225591428571429,
+              "future": 0.4137791428571429
+            },
+            "palette": {
+              "canvas": "#FEFAE0",
+              "ink": "#283618",
+              "accent": "#606C38",
+              "accentText": "#606C38",
+              "onAccent": "#FFFFFF",
+              "support": "#DDA15E",
+              "onSupport": "#283618",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 3,
+              "note": "Olive cream: Cream, olive and a restrained ochre feel warm, tactile and settled."
+            },
+            "fontId": "lora",
+            "variant": 3,
+            "id": "sevulon|S EH V UW L OW N|lora|#FEFAE0#283618#606C38#606C38#FFFFFF#DDA15E#283618",
+            "createdAt": 1795921443069
+          }
+        },
+        {
+          "name": "Nylvara",
+          "phones": [
+            "N",
+            "IH",
+            "L",
+            "V",
+            "AA",
+            "R",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "nylvara.com",
+            "status": "possibly available",
+            "checkedAt": 1795920844320,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Nylvara",
+            "phones": [
+              "N",
+              "IH",
+              "L",
+              "V",
+              "AA",
+              "R",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.6570913785714286,
+              "airy": 0.5770708928571429,
+              "lyrical": 0.6742805285714285,
+              "playful": 0.49272749999999993,
+              "bold": 0.38384911428571433,
+              "grounded": 0.5005257142857144,
+              "crisp": 0.3757089071428571,
+              "round": 0.634393907142857,
+              "mystic": 0.47433928571428574,
+              "future": 0.3781427785714286
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 3,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "libre-baskerville",
+            "variant": 3,
+            "id": "nylvara|N IH L V AA R AA|libre-baskerville|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795921443069
+          }
+        },
+        {
+          "name": "Sylanar",
+          "phones": [
+            "S",
+            "IH",
+            "L",
+            "AA",
+            "N",
+            "AA",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "sylanar.com",
+            "status": "possibly available",
+            "checkedAt": 1795920844483,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Sylanar",
+            "phones": [
+              "S",
+              "IH",
+              "L",
+              "AA",
+              "N",
+              "AA",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8017542607142856,
+              "airy": 0.7023201071428571,
+              "lyrical": 0.7812150857142857,
+              "playful": 0.47702407142857145,
+              "bold": 0.2325067,
+              "grounded": 0.4353028571428571,
+              "crisp": 0.3167596321428572,
+              "round": 0.6643557928571429,
+              "mystic": 0.45738842857142853,
+              "future": 0.2833913
+            },
+            "palette": {
+              "canvas": "#F5EBE0",
+              "ink": "#582F0E",
+              "accent": "#D5BDAF",
+              "accentText": "#582F0E",
+              "onAccent": "#582F0E",
+              "support": "#D6CCC2",
+              "onSupport": "#582F0E",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 3,
+              "note": "Sandstone: Warm neutrals and small tonal steps keep the identity soft and unhurried."
+            },
+            "fontId": "crimson-pro",
+            "variant": 3,
+            "id": "sylanar|S IH L AA N AA R|crimson-pro|#F5EBE0#582F0E#D5BDAF#582F0E#582F0E#D6CCC2#582F0E",
+            "createdAt": 1795921443070
+          }
+        },
+        {
+          "name": "Thonara",
+          "phones": [
+            "TH",
+            "OW",
+            "N",
+            "AA",
+            "R",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "thonara.com",
+            "status": "possibly available",
+            "checkedAt": 1795920844716,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Thonara",
+            "phones": [
+              "TH",
+              "OW",
+              "N",
+              "AA",
+              "R",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8366851750000001,
+              "airy": 0.573952451923077,
+              "lyrical": 0.8022548166666668,
+              "playful": 0.37758413461538454,
+              "bold": 0.2492964333333333,
+              "grounded": 0.5236975,
+              "crisp": 0.18754225448717946,
+              "round": 0.773226325,
+              "mystic": 0.5329596153846154,
+              "future": 0.24861652499999995
+            },
+            "palette": {
+              "canvas": "#F7E1D7",
+              "ink": "#4A5759",
+              "accent": "#EDAFB8",
+              "accentText": "#4A5759",
+              "onAccent": "#000000",
+              "support": "#B0C4B1",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Rose paper: Dusty rose and sage soften warm paper without becoming sugary."
+            },
+            "fontId": "newsreader",
+            "variant": 0,
+            "id": "thonara|TH OW N AA R AA|newsreader|#F7E1D7#4A5759#EDAFB8#4A5759#000000#B0C4B1#000000",
+            "createdAt": 1795921443071
+          }
+        },
+        {
+          "name": "Mevolan",
+          "phones": [
+            "M",
+            "EH",
+            "V",
+            "OW",
+            "L",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "mevolan.com",
+            "status": "possibly available",
+            "checkedAt": 1795920844862,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Mevolan",
+            "phones": [
+              "M",
+              "EH",
+              "V",
+              "OW",
+              "L",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7383913785714286,
+              "airy": 0.6098988928571429,
+              "lyrical": 0.7218805285714285,
+              "playful": 0.4383515,
+              "bold": 0.30824911428571433,
+              "grounded": 0.4718257142857143,
+              "crisp": 0.3369689071428572,
+              "round": 0.632493907142857,
+              "mystic": 0.5187152857142858,
+              "future": 0.34594277857142863
+            },
+            "palette": {
+              "canvas": "#F9EAE1",
+              "ink": "#7D4F50",
+              "accent": "#CC8B86",
+              "accentText": "#7D4F50",
+              "onAccent": "#000000",
+              "support": "#D1BE9C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Antique rose: Blush, antique rose and muted gold give a gentle, lyrical warmth."
+            },
+            "fontId": "literata",
+            "variant": 0,
+            "id": "mevolan|M EH V OW L AA N|literata|#F9EAE1#7D4F50#CC8B86#7D4F50#000000#D1BE9C#000000",
+            "createdAt": 1795921443071
+          }
+        },
+        {
+          "name": "Lovanyn",
+          "phones": [
+            "L",
+            "OW",
+            "V",
+            "AA",
+            "N",
+            "IH",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lovanyn.com",
+            "status": "possibly available",
+            "checkedAt": 1795920844963,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Lovanyn",
+            "phones": [
+              "L",
+              "OW",
+              "V",
+              "AA",
+              "N",
+              "IH",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7383913785714286,
+              "airy": 0.620842892857143,
+              "lyrical": 0.7218805285714285,
+              "playful": 0.4612535,
+              "bold": 0.30824911428571433,
+              "grounded": 0.4668257142857143,
+              "crisp": 0.3506489071428572,
+              "round": 0.632493907142857,
+              "mystic": 0.5108132857142857,
+              "future": 0.3571927785714286
+            },
+            "palette": {
+              "canvas": "#FFE1A8",
+              "ink": "#472D30",
+              "accent": "#C9CBA3",
+              "accentText": "#472D30",
+              "onAccent": "#472D30",
+              "support": "#E26D5C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 5,
+              "note": "Apricot sage: Soft apricot and sage keep a warm coral note relaxed and friendly."
+            },
+            "fontId": "eb-garamond",
+            "variant": 5,
+            "id": "lovanyn|L OW V AA N IH N|eb-garamond|#FFE1A8#472D30#C9CBA3#472D30#472D30#E26D5C#000000",
+            "createdAt": 1795921443072
+          }
+        },
+        {
+          "name": "Nurvila",
+          "phones": [
+            "N",
+            "UW",
+            "R",
+            "V",
+            "IH",
+            "L",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "nurvila.com",
+            "status": "possibly available",
+            "checkedAt": 1795920845069,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Nurvila",
+            "phones": [
+              "N",
+              "UW",
+              "R",
+              "V",
+              "IH",
+              "L",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.6570913785714286,
+              "airy": 0.563630892857143,
+              "lyrical": 0.6742805285714285,
+              "playful": 0.46920749999999994,
+              "bold": 0.38384911428571433,
+              "grounded": 0.5005257142857144,
+              "crisp": 0.35890890714285717,
+              "round": 0.634393907142857,
+              "mystic": 0.4978592857142857,
+              "future": 0.3781427785714286
+            },
+            "palette": {
+              "canvas": "#FEFAE0",
+              "ink": "#283618",
+              "accent": "#606C38",
+              "accentText": "#606C38",
+              "onAccent": "#FFFFFF",
+              "support": "#DDA15E",
+              "onSupport": "#283618",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 1,
+              "note": "Olive cream: Cream, olive and a restrained ochre feel warm, tactile and settled."
+            },
+            "fontId": "organic",
+            "variant": 1,
+            "id": "nurvila|N UW R V IH L AA|organic|#FEFAE0#283618#606C38#606C38#FFFFFF#DDA15E#283618",
+            "createdAt": 1795921443073
+          }
+        },
+        {
+          "name": "Synelar",
+          "phones": [
+            "S",
+            "IH",
+            "N",
+            "EH",
+            "L",
+            "AA",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "synelar.com",
+            "status": "possibly available",
+            "checkedAt": 1795920845218,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Synelar",
+            "phones": [
+              "S",
+              "IH",
+              "N",
+              "EH",
+              "L",
+              "AA",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7428655464285715,
+              "airy": 0.7631354642857143,
+              "lyrical": 0.7547017999999999,
+              "playful": 0.5318704999999999,
+              "bold": 0.24979069999999998,
+              "grounded": 0.3729435714285714,
+              "crisp": 0.39078263214285713,
+              "round": 0.5874055785714286,
+              "mystic": 0.44058842857142855,
+              "future": 0.3305905142857143
+            },
+            "palette": {
+              "canvas": "#F2E9E4",
+              "ink": "#22223B",
+              "accent": "#9A8C98",
+              "accentText": "#22223B",
+              "onAccent": "#22223B",
+              "support": "#C9ADA7",
+              "onSupport": "#22223B",
+              "feelings": [
+                "airy",
+                "lyrical",
+                "calm"
+              ],
+              "variant": 1,
+              "note": "Lavender stone: Smoky mauve, rose and warm white feel quiet and slightly wistful."
+            },
+            "fontId": "quicksand",
+            "variant": 1,
+            "id": "synelar|S IH N EH L AA R|quicksand|#F2E9E4#22223B#9A8C98#22223B#22223B#C9ADA7#22223B",
+            "createdAt": 1795921443073
+          }
+        },
+        {
+          "name": "Lovonar",
+          "phones": [
+            "L",
+            "OW",
+            "V",
+            "OW",
+            "N",
+            "AA",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lovonar.com",
+            "status": "possibly available",
+            "checkedAt": 1795920845500,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Lovonar",
+            "phones": [
+              "L",
+              "OW",
+              "V",
+              "OW",
+              "N",
+              "AA",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7972800928571429,
+              "airy": 0.5427475357142858,
+              "lyrical": 0.7483938142857144,
+              "playful": 0.3724170714285714,
+              "bold": 0.29096511428571425,
+              "grounded": 0.534185,
+              "crisp": 0.25502590714285717,
+              "round": 0.7094441214285714,
+              "mystic": 0.5466032857142857,
+              "future": 0.29874356428571436
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 3,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "alegreya",
+            "variant": 3,
+            "id": "lovonar|L OW V OW N AA R|alegreya|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795921443074
+          }
+        },
+        {
+          "name": "Saluner",
+          "phones": [
+            "S",
+            "AA",
+            "L",
+            "UW",
+            "N",
+            "EH",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "saluner.com",
+            "status": "possibly available",
+            "checkedAt": 1795920845537,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Saluner",
+            "phones": [
+              "S",
+              "AA",
+              "L",
+              "UW",
+              "N",
+              "EH",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8017542607142856,
+              "airy": 0.6812001071428571,
+              "lyrical": 0.7812150857142857,
+              "playful": 0.4400640714285714,
+              "bold": 0.2325067,
+              "grounded": 0.4353028571428571,
+              "crisp": 0.29035963214285715,
+              "round": 0.6643557928571429,
+              "mystic": 0.4943484285714286,
+              "future": 0.2833913
+            },
+            "palette": {
+              "canvas": "#F5EBE0",
+              "ink": "#582F0E",
+              "accent": "#D5BDAF",
+              "accentText": "#582F0E",
+              "onAccent": "#582F0E",
+              "support": "#D6CCC2",
+              "onSupport": "#582F0E",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 3,
+              "note": "Sandstone: Warm neutrals and small tonal steps keep the identity soft and unhurried."
+            },
+            "fontId": "crimson-pro",
+            "variant": 3,
+            "id": "saluner|S AA L UW N EH R|crimson-pro|#F5EBE0#582F0E#D5BDAF#582F0E#582F0E#D6CCC2#582F0E",
+            "createdAt": 1795921443075
+          }
+        },
+        {
+          "name": "Ryvelos",
+          "phones": [
+            "R",
+            "IH",
+            "V",
+            "EH",
+            "L",
+            "OW",
+            "S"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "ryvelos.com",
+            "status": "possibly available",
+            "checkedAt": 1795920845552,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Ryvelos",
+            "phones": [
+              "R",
+              "IH",
+              "V",
+              "EH",
+              "L",
+              "OW",
+              "S"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.5869826964285715,
+              "airy": 0.6578620357142857,
+              "lyrical": 0.6037144285714285,
+              "playful": 0.551276642857143,
+              "bold": 0.3912359285714286,
+              "grounded": 0.4041896428571428,
+              "crisp": 0.5016781964285714,
+              "round": 0.4922620357142857,
+              "mystic": 0.4708151428571429,
+              "future": 0.4609783571428572
+            },
+            "palette": {
+              "canvas": "#F1FAEE",
+              "ink": "#1D3557",
+              "accent": "#E63946",
+              "accentText": "#1D3557",
+              "onAccent": "#000000",
+              "support": "#A8DADC",
+              "onSupport": "#1D3557",
+              "feelings": [
+                "airy",
+                "lyrical",
+                "calm"
+              ],
+              "variant": 0,
+              "note": "Salt & coral: A clear coral accent gives pale sea green a small, lively interruption."
+            },
+            "fontId": "dm-sans",
+            "variant": 0,
+            "id": "ryvelos|R IH V EH L OW S|dm-sans|#F1FAEE#1D3557#E63946#1D3557#000000#A8DADC#1D3557",
+            "createdAt": 1795921443075
+          }
+        },
+        {
+          "name": "Vimalon",
+          "phones": [
+            "V",
+            "IH",
+            "M",
+            "AA",
+            "L",
+            "OW",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "vimalon.com",
+            "status": "possibly available",
+            "checkedAt": 1795920845758,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Vimalon",
+            "phones": [
+              "V",
+              "IH",
+              "M",
+              "AA",
+              "L",
+              "OW",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7383913785714286,
+              "airy": 0.6182508928571429,
+              "lyrical": 0.7218805285714285,
+              "playful": 0.45296749999999997,
+              "bold": 0.30824911428571433,
+              "grounded": 0.4718257142857143,
+              "crisp": 0.34740890714285716,
+              "round": 0.632493907142857,
+              "mystic": 0.5040992857142856,
+              "future": 0.34594277857142863
+            },
+            "palette": {
+              "canvas": "#F9EAE1",
+              "ink": "#7D4F50",
+              "accent": "#CC8B86",
+              "accentText": "#7D4F50",
+              "onAccent": "#000000",
+              "support": "#D1BE9C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Antique rose: Blush, antique rose and muted gold give a gentle, lyrical warmth."
+            },
+            "fontId": "lora",
+            "variant": 0,
+            "id": "vimalon|V IH M AA L OW N|lora|#F9EAE1#7D4F50#CC8B86#7D4F50#000000#D1BE9C#000000",
+            "createdAt": 1795921443076
+          }
+        },
+        {
+          "name": "Vollyna",
+          "phones": [
+            "V",
+            "OW",
+            "L",
+            "IH",
+            "N",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "vollyna.com",
+            "status": "possibly available",
+            "checkedAt": 1795920845834,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Vollyna",
+            "phones": [
+              "V",
+              "OW",
+              "L",
+              "IH",
+              "N",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.6940583124999999,
+              "airy": 0.5802887980769231,
+              "lyrical": 0.702099,
+              "playful": 0.47207086538461535,
+              "bold": 0.35782725000000004,
+              "grounded": 0.4935550000000001,
+              "crisp": 0.35149221634615385,
+              "round": 0.646278875,
+              "mystic": 0.5092903846153847,
+              "future": 0.37665899999999997
+            },
+            "palette": {
+              "canvas": "#FFE1A8",
+              "ink": "#472D30",
+              "accent": "#C9CBA3",
+              "accentText": "#472D30",
+              "onAccent": "#472D30",
+              "support": "#E26D5C",
+              "onSupport": "#000000",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 5,
+              "note": "Apricot sage: Soft apricot and sage keep a warm coral note relaxed and friendly."
+            },
+            "fontId": "libre-baskerville",
+            "variant": 5,
+            "id": "vollyna|V OW L IH N AA|libre-baskerville|#FFE1A8#472D30#C9CBA3#472D30#472D30#E26D5C#000000",
+            "createdAt": 1795921443076
+          }
+        },
+        {
+          "name": "Lavysor",
+          "phones": [
+            "L",
+            "AA",
+            "V",
+            "IH",
+            "S",
+            "OW",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lavysor.com",
+            "status": "possibly available",
+            "checkedAt": 1795920845964,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Lavysor",
+            "phones": [
+              "L",
+              "AA",
+              "V",
+              "IH",
+              "S",
+              "OW",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.6458714107142856,
+              "airy": 0.5968546785714286,
+              "lyrical": 0.6302277142857142,
+              "playful": 0.49609421428571426,
+              "bold": 0.3739519285714286,
+              "grounded": 0.46654892857142855,
+              "crisp": 0.42741519642857145,
+              "round": 0.56921225,
+              "mystic": 0.4879511428571429,
+              "future": 0.4137791428571429
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 6,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            },
+            "fontId": "karla",
+            "variant": 6,
+            "id": "lavysor|L AA V IH S OW R|karla|#EFF6E0#124559#598392#124559#000000#AEC3B0#124559",
+            "createdAt": 1795921443077
+          }
+        },
+        {
+          "name": "Lovuryn",
+          "phones": [
+            "L",
+            "OW",
+            "V",
+            "UW",
+            "R",
+            "IH",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lovuryn.com",
+            "status": "possibly available",
+            "checkedAt": 1795920846152,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Lovuryn",
+            "phones": [
+              "L",
+              "OW",
+              "V",
+              "UW",
+              "R",
+              "IH",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7383913785714286,
+              "airy": 0.6074028928571429,
+              "lyrical": 0.7218805285714285,
+              "playful": 0.43398349999999997,
+              "bold": 0.30824911428571433,
+              "grounded": 0.4718257142857143,
+              "crisp": 0.3338489071428572,
+              "round": 0.632493907142857,
+              "mystic": 0.5230832857142858,
+              "future": 0.34594277857142863
+            },
+            "palette": {
+              "canvas": "#F7E1D7",
+              "ink": "#4A5759",
+              "accent": "#EDAFB8",
+              "accentText": "#4A5759",
+              "onAccent": "#000000",
+              "support": "#B0C4B1",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 1,
+              "note": "Rose paper: Dusty rose and sage soften warm paper without becoming sugary."
+            },
+            "fontId": "literata",
+            "variant": 1,
+            "id": "lovuryn|L OW V UW R IH N|literata|#F7E1D7#4A5759#EDAFB8#4A5759#000000#B0C4B1#000000",
+            "createdAt": 1795921443078
+          }
+        },
+        {
+          "name": "Myralen",
+          "phones": [
+            "M",
+            "IH",
+            "R",
+            "AA",
+            "L",
+            "EH",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "myralen.com",
+            "status": "possibly available",
+            "checkedAt": 1795920846223,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Myralen",
+            "phones": [
+              "M",
+              "IH",
+              "R",
+              "AA",
+              "L",
+              "EH",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8353855142857143,
+              "airy": 0.7825156785714287,
+              "lyrical": 0.8463546142857143,
+              "playful": 0.4852157857142857,
+              "bold": 0.18408788571428572,
+              "grounded": 0.3782203571428571,
+              "crisp": 0.3082563428571429,
+              "round": 0.6506872357142858,
+              "mystic": 0.4602645714285714,
+              "future": 0.26275415
+            },
+            "palette": {
+              "canvas": "#F2E9E4",
+              "ink": "#22223B",
+              "accent": "#9A8C98",
+              "accentText": "#22223B",
+              "onAccent": "#22223B",
+              "support": "#C9ADA7",
+              "onSupport": "#22223B",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "airy"
+              ],
+              "variant": 1,
+              "note": "Lavender stone: Smoky mauve, rose and warm white feel quiet and slightly wistful."
+            },
+            "fontId": "eb-garamond",
+            "variant": 1,
+            "id": "myralen|M IH R AA L EH N|eb-garamond|#F2E9E4#22223B#9A8C98#22223B#22223B#C9ADA7#22223B",
+            "createdAt": 1795921443078
+          }
+        },
+        {
+          "name": "Losanar",
+          "phones": [
+            "L",
+            "OW",
+            "S",
+            "AA",
+            "N",
+            "AA",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "losanar.com",
+            "status": "possibly available",
+            "checkedAt": 1795920846365,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Losanar",
+            "phones": [
+              "L",
+              "OW",
+              "S",
+              "AA",
+              "N",
+              "AA",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.860642975,
+              "airy": 0.62288075,
+              "lyrical": 0.8077283714285713,
+              "playful": 0.3895856428571428,
+              "bold": 0.21522270000000002,
+              "grounded": 0.49766214285714283,
+              "crisp": 0.21945663214285716,
+              "round": 0.741306007142857,
+              "mystic": 0.5067804285714286,
+              "future": 0.2361920857142857
+            },
+            "palette": {
+              "canvas": "#F5EBE0",
+              "ink": "#582F0E",
+              "accent": "#D5BDAF",
+              "accentText": "#582F0E",
+              "onAccent": "#582F0E",
+              "support": "#D6CCC2",
+              "onSupport": "#582F0E",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 3,
+              "note": "Sandstone: Warm neutrals and small tonal steps keep the identity soft and unhurried."
+            },
+            "fontId": "newsreader",
+            "variant": 3,
+            "id": "losanar|L OW S AA N AA R|newsreader|#F5EBE0#582F0E#D5BDAF#582F0E#582F0E#D6CCC2#582F0E",
+            "createdAt": 1795921443079
+          }
+        },
+        {
+          "name": "Varonal",
+          "phones": [
+            "V",
+            "AA",
+            "R",
+            "OW",
+            "N",
+            "AA",
+            "L"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "varonal.com",
+            "status": "possibly available",
+            "checkedAt": 1795920846532,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Varonal",
+            "phones": [
+              "V",
+              "AA",
+              "R",
+              "OW",
+              "N",
+              "AA",
+              "L"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7972800928571429,
+              "airy": 0.5519635357142858,
+              "lyrical": 0.7483938142857144,
+              "playful": 0.3885450714285714,
+              "bold": 0.29096511428571425,
+              "grounded": 0.534185,
+              "crisp": 0.2665459071428572,
+              "round": 0.7094441214285714,
+              "mystic": 0.5304752857142858,
+              "future": 0.29874356428571436
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 3,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "alegreya",
+            "variant": 3,
+            "id": "varonal|V AA R OW N AA L|alegreya|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795921443080
+          }
+        },
+        {
+          "name": "Fulovas",
+          "phones": [
+            "F",
+            "UW",
+            "L",
+            "OW",
+            "V",
+            "AA",
+            "S"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "fulovas.com",
+            "status": "possibly available",
+            "checkedAt": 1795920846573,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Fulovas",
+            "phones": [
+              "F",
+              "UW",
+              "L",
+              "OW",
+              "V",
+              "AA",
+              "S"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.6122401571428571,
+              "airy": 0.49054710714285715,
+              "lyrical": 0.5650881857142857,
+              "playful": 0.4422065,
+              "bold": 0.4223707428571429,
+              "grounded": 0.5236314285714285,
+              "crisp": 0.40327848571428576,
+              "round": 0.5828808071428572,
+              "mystic": 0.530771,
+              "future": 0.4344162928571429
+            },
+            "palette": {
+              "canvas": "#01161E",
+              "ink": "#EFF6E0",
+              "accent": "#AEC3B0",
+              "accentText": "#AEC3B0",
+              "onAccent": "#000000",
+              "support": "#598392",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "round",
+                "lyrical"
+              ],
+              "variant": 2,
+              "note": "Forest after dark: Deep teal and misty green create a quiet, shaded atmosphere."
+            },
+            "fontId": "karla",
+            "variant": 2,
+            "id": "fulovas|F UW L OW V AA S|karla|#01161E#EFF6E0#AEC3B0#AEC3B0#000000#598392#000000",
+            "createdAt": 1795921443080
+          }
+        },
+        {
+          "name": "Jolaran",
+          "phones": [
+            "JH",
+            "OW",
+            "L",
+            "AA",
+            "R",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "jolaran.com",
+            "status": "possibly available",
+            "checkedAt": 1795920846841,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Jolaran",
+            "phones": [
+              "JH",
+              "OW",
+              "L",
+              "AA",
+              "R",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.6954339999999999,
+              "airy": 0.490832,
+              "lyrical": 0.6905279999999999,
+              "playful": 0.412304,
+              "bold": 0.388344,
+              "grounded": 0.567644,
+              "crisp": 0.30239800000000006,
+              "round": 0.693728,
+              "mystic": 0.519792,
+              "future": 0.346148
+            },
+            "palette": {
+              "canvas": "#22223B",
+              "ink": "#F2E9E4",
+              "accent": "#C9ADA7",
+              "accentText": "#C9ADA7",
+              "onAccent": "#000000",
+              "support": "#4A4E69",
+              "onSupport": "#F2E9E4",
+              "feelings": [
+                "calm",
+                "round",
+                "lyrical"
+              ],
+              "variant": 7,
+              "note": "Plum dusk: Ink plum, dusty rose and smoky violet create depth without neon."
+            },
+            "fontId": "lora",
+            "variant": 7,
+            "id": "jolaran|JH OW L AA R AA N|lora|#22223B#F2E9E4#C9ADA7#C9ADA7#000000#4A4E69#F2E9E4",
+            "createdAt": 1795921443081
+          }
+        },
+        {
+          "name": "Solavur",
+          "phones": [
+            "S",
+            "OW",
+            "L",
+            "AA",
+            "V",
+            "UW",
+            "R"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "solavur.com",
+            "status": "possibly available",
+            "checkedAt": 1795920847096,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "name": "Solavur",
+            "phones": [
+              "S",
+              "OW",
+              "L",
+              "AA",
+              "V",
+              "UW",
+              "R"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.704760125,
+              "airy": 0.5162633214285715,
+              "lyrical": 0.656741,
+              "playful": 0.4066397857142857,
+              "bold": 0.3566679285714286,
+              "grounded": 0.5289082142857142,
+              "crisp": 0.32867219642857143,
+              "round": 0.6461624642857142,
+              "mystic": 0.5393591428571429,
+              "future": 0.3665799285714285
+            },
+            "palette": {
+              "canvas": "#FEFAE0",
+              "ink": "#283618",
+              "accent": "#606C38",
+              "accentText": "#606C38",
+              "onAccent": "#FFFFFF",
+              "support": "#DDA15E",
+              "onSupport": "#283618",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 2,
+              "note": "Olive cream: Cream, olive and a restrained ochre feel warm, tactile and settled."
+            },
+            "fontId": "libre-baskerville",
+            "variant": 2,
+            "id": "solavur|S OW L AA V UW R|libre-baskerville|#FEFAE0#283618#606C38#606C38#FFFFFF#DDA15E#283618",
+            "createdAt": 1795921443082
+          }
+        }
+      ],
+      "settings": {
+        "mood": "mystic",
+        "blend": "lyrical:0.41935483870967744",
+        "feelingTarget": {
+          "mystic": 0.9,
+          "lyrical": 0.65
+        },
+        "length": 7,
+        "seed": 3345153029
+      },
+      "page": 1,
+      "count": 24,
+      "checked": true,
+      "exhausted": false
+    }
+  ]
+}

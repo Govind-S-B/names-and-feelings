@@ -4,8 +4,9 @@ import {
   type FeelingMix,
   type Impression,
 } from "./feelings";
+import { visualFit } from "./visual-fit";
 import fontLibrary from "./font-library.json";
-import { paletteFor, paletteChecks, type Palette } from "./palette";
+import { paletteFor, paletteChecks, paletteRecommendations, type Palette } from "./palette";
 import { validatePhones } from "./pronunciation";
 import { feedbackFor, learnTaste, tasteKey, type FeedbackMap } from "./taste";
 
@@ -21,14 +22,14 @@ export interface FontPair {
 export const FONT_PAIRS: FontPair[] = fontLibrary as FontPair[];
 export const fontLabel = (pair: FontPair) =>
   `${pair.display === "Funnel" ? "Funnel Display" : pair.display} + ${pair.body}`;
+function fontFit(feelings: FeelingMix, font: FontPair) {
+  return visualFit(feelings, font.matches) -
+    (font.tags[0] === "Handwritten" && (feelings.playful ?? 0.5) < 0.65 ? 0.06 : 0) -
+    (font.tags[0] === "Condensed" && (feelings.bold ?? 0.5) < 0.65 ? 0.06 : 0);
+}
 export function fontRecommendations(feelings: FeelingMix): FontPair[] {
   validateMix(feelings);
-  const score = (p: FontPair) =>
-    -Object.entries(feelings).reduce(
-      (s, [f, v]) => s + (v - (p.matches[f as keyof FeelingMix] ?? 0.1)) ** 2,
-      0,
-    );
-  return [...FONT_PAIRS].sort((a, b) => score(b) - score(a));
+  return [...FONT_PAIRS].sort((a, b) => fontFit(feelings, b) - fontFit(feelings, a));
 }
 export interface Identity {
   id: string;
@@ -54,7 +55,7 @@ export function identityFor(
   const ranked = fontRecommendations(feelings),
     font = fontId
       ? FONT_PAIRS.find((f) => f.id === fontId)
-      : ranked[Math.floor(variant / 3) % Math.min(12, ranked.length)];
+      : ranked[0];
   if (!font) throw new Error("Choose a supported font pairing.");
   const value = {
     version: 1 as const,
@@ -68,11 +69,27 @@ export function identityFor(
   };
   return { ...value, id: identityId(value), createdAt: Date.now() };
 }
-export function identityVariant(name: string) {
-  let hash = 0;
-  for (const c of name.toLowerCase())
-    hash = (Math.imul(hash, 31) + c.charCodeAt(0)) >>> 0;
-  return hash % 36;
+// Small score differences are not evidence that one design is uniquely right.
+// Show less-repeated alternatives only inside the same close-fit candidate pool.
+export function identityForBoard(p: Impression, previous: Identity[]): Identity {
+  const palettes = paletteRecommendations(p.feelings);
+  const paletteKey = (colors: string[]) => colors.join("|");
+  const paletteCount = (colors: string[]) => previous.filter((i) =>
+    paletteKey([i.palette.canvas, i.palette.accent, i.palette.support]) === paletteKey(colors.slice(0, 3)),
+  ).length;
+  const variant = palettes.map((palette, index) => ({
+    index,
+    score: visualFit(p.feelings, palette.matches) - Math.min(0.04, 0.012 * paletteCount(palette.colors)),
+  })).sort((a, b) => b.score - a.score)[0].index;
+  const ranked = fontRecommendations(p.feelings);
+  const best = fontFit(p.feelings, ranked[0]);
+  const font = ranked.slice(0, 6).filter((f) => fontFit(p.feelings, f) >= best - 0.012)
+    .sort((a, b) => {
+      const score = (f: FontPair) => fontFit(p.feelings, f) -
+        Math.min(0.016, 0.004 * previous.filter((i) => i.fontId === f.id).length);
+      return score(b) - score(a);
+    })[0];
+  return identityFor(p, variant, p.feelings, font.id);
 }
 export function validIdentity(value: unknown): value is Identity {
   try {

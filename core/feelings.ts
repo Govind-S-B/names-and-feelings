@@ -8,7 +8,7 @@ import {
 } from "./pronunciation";
 import { soundEvidence } from "./sound-evidence";
 
-export const FEELING_VERSION = "impressions-3-lexicon-4b0f7f9";
+export const FEELING_VERSION = "impressions-4-articulation-lexicon-4b0f7f9";
 export const FEELINGS = [
   "calm",
   "airy",
@@ -155,14 +155,13 @@ export function impression(
     repeated = consonants.length - new Set(consonants).size;
   const scale = (j: number) => clamp(0.5 + (0.72 * mean[j]) / mass);
   const axes: Axes = {
-    activity: clamp(scale(0) + 0.035 * clusters),
+    activity: scale(0),
     weight: scale(1),
     edge: clamp(scale(3) + (open ? -0.035 : 0.035)),
     flow: clamp(
       0.35 +
         (0.5 * sonorants) / Math.max(1, consonants.length) -
-        (0.22 * stops) / Math.max(1, consonants.length) -
-        0.035 * clusters +
+        (0.22 * stops) / Math.max(1, consonants.length) +
         (open ? 0.05 : 0),
     ),
     brightness: scale(5),
@@ -173,7 +172,7 @@ export function impression(
     const value = (dimension: string) =>
       research.scales.find((s) => s.dimension === dimension)!.score!;
     axes.activity = clamp(
-      0.5 - 0.75 * value("Exciting-Calming") + 0.035 * clusters,
+      0.5 - 0.75 * value("Exciting-Calming"),
     );
     axes.weight = clamp(0.5 - 0.75 * value("Heavy-Light"));
     axes.edge = clamp(
@@ -181,15 +180,33 @@ export function impression(
     );
     axes.flow = clamp(
       0.5 +
-        0.75 * value("Abrupt-Continuous") -
-        0.035 * clusters +
+        0.75 * value("Abrupt-Continuous") +
         (open ? 0.05 : 0),
     );
     axes.novelty = clamp(
       0.5 + 0.75 * value("Ordinary-Unique") + 0.025 * repeated,
     );
   }
+  // Category averages lose position: a stop cluster can remain salient inside
+  // an otherwise flowing word. This structural correction is a design heuristic,
+  // kept separate from the unchanged research projection returned below.
+  const firm = (phone: string) => /^(P|T|K|B|D|G|V|Z|CH|JH)$/.test(phone);
+  const firmClusters = phones.slice(1).filter((phone, i) =>
+    !isVowel(phone) && !isVowel(phones[i]) && (firm(phone) || firm(phones[i])),
+  ).length;
+  const firmOnset = firm(phones[0]) && !isVowel(phones[1] ?? "AA");
+  const articulation = clamp(
+    0.28 * firmClusters + 0.24 * Number(firmOnset) +
+    0.14 * Number(firm(phones.at(-1)!)) +
+    0.12 * Number(firmClusters > 0 && firm(phones[0])),
+  );
+  axes.activity = clamp(axes.activity + 0.4 * articulation);
+  axes.weight = clamp(axes.weight + 0.25 * articulation);
+  axes.edge = clamp(axes.edge + 0.3 * articulation);
+  axes.flow = clamp(axes.flow - 0.35 * articulation);
   const cues: string[] = [];
+  if (articulation)
+    cues.push("Firm consonant clusters and closures add weight and sharper attacks, even when the vowels and liquid sounds flow. This positional adjustment is a design heuristic.");
   if (sonorants)
     cues.push(
       `${consonants.filter((p) => /^(L|R|M|N|NG|W|Y)$/.test(p)).join(" · ")} add continuous, softer sound cues.`,

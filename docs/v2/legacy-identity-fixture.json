@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "Lamoben",
+  "phones": [
+    "L",
+    "AA",
+    "M",
+    "OW",
+    "B",
+    "EH",
+    "N"
+  ],
+  "readingSource": "Generator reading assumption",
+  "feelings": {
+    "calm": 0.808133407142857,
+    "airy": 0.6180636071428571,
+    "lyrical": 0.7897206142857143,
+    "playful": 0.40762207142857143,
+    "bold": 0.25730117142857145,
+    "grounded": 0.48941535714285717,
+    "crisp": 0.2514366642857143,
+    "round": 0.7106848785714285,
+    "mystic": 0.5101404285714286,
+    "future": 0.27063300714285715
+  },
+  "palette": {
+    "canvas": "#DEF7FF",
+    "ink": "#171923",
+    "accent": "#8C5196",
+    "accentText": "#864B8F",
+    "onAccent": "#FFFFFF",
+    "support": "#F5C9BB",
+    "onSupport": "#171923",
+    "feelings": [
+      "calm",
+      "lyrical",
+      "round"
+    ],
+    "variant": 16,
+    "note": "calm sets the light canvas; lyrical shapes the accent. round carries into the supporting color. These are design interpretations."
+  },
+  "fontId": "literata",
+  "variant": 16,
+  "id": "lamoben|L AA M OW B EH N|literata|#DEF7FF#171923#8C5196#864B8F#FFFFFF#F5C9BB#171923",
+  "createdAt": 1795904400708
+}

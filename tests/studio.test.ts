@@ -12,7 +12,7 @@ import {
 import { generate } from "../core/generator";
 import { soundEvidence } from "../core/sound-evidence";
 import { assumedReading } from "../core/reading";
-import { paletteFor, paletteChecks, contrast } from "../core/palette";
+import { paletteFor, paletteChecks, contrast, luminance, paletteRecommendations } from "../core/palette";
 import {
   feedbackFor,
   learnTaste,
@@ -28,6 +28,8 @@ import {
 import { sessionId } from "../lookup/store";
 import {
   identityFor,
+  identityForBoard,
+  type Identity,
   validIdentity,
   identityId,
   identityFeedback,
@@ -349,4 +351,73 @@ test("existing CSV and text lists import without claiming stale availability", (
   assert.ok(list.items.every((e) => !e.domain));
   assert.throws(() => collectionFromText(""));
   assert.throws(() => collectionFromText("<script>"));
+});
+
+test("palette families respect lightness and the whole brief without hash-driven jumps", () => {
+  const light = { airy: 1, calm: .9, bold: 0, mystic: 0 };
+  const dark = { mystic: 1, lyrical: .8, airy: 0 };
+  for (let variant = 0; variant < 36; variant++) {
+    assert.ok(luminance(paletteFor(light, variant).canvas) > .65);
+    assert.ok(luminance(paletteFor(dark, variant).canvas) < .1);
+  }
+  const playful = paletteFor({ playful: 1, round: .95 });
+  const earthy = paletteFor({ grounded: 1, bold: .8 });
+  assert.notEqual(playful.accent, earthy.accent);
+});
+
+test("palette changes hold typography; board diversity stays within close word matches", () => {
+  const p = generatedImpression("Mironan"), first = identityFor(p);
+  const board: Identity[] = [];
+  for (let n = 0; n < 24; n++) {
+    assert.equal(identityFor(p, n).fontId, first.fontId);
+    const next = identityForBoard(p, board);
+    assert.ok(validIdentity(next));
+    assert.ok(paletteRecommendations(p.feelings).some((palette) => palette.colors[0] === next.palette.canvas && palette.colors[1] === next.palette.accent));
+    assert.ok(fontRecommendations(p.feelings).slice(0, 6).some((f) => f.id === next.fontId));
+    assert.ok(!["caveat", "kalam", "patrick-hand", "pacifico"].includes(next.fontId), "calm names need playful evidence before using a handwritten face");
+    board.push(next);
+  }
+  assert.ok(new Set(board.map((i) => i.palette.canvas)).size >= 4);
+  assert.ok(new Set(board.map((i) => i.fontId)).size >= 3);
+  assert.deepEqual(identityForBoard(p, []).palette, first.palette);
+});
+
+test("legacy identity snapshots remain readable without regeneration", () => {
+  const legacy = JSON.parse(readFileSync(new URL('../docs/v2/legacy-identity-fixture.json', import.meta.url), 'utf8'));
+  assert.ok(validIdentity(legacy));
+  const restored = JSON.parse(JSON.stringify(legacy));
+  assert.deepEqual(restored, legacy);
+});
+
+test("firm clusters survive sonorant averaging without changing the research projection", () => {
+  const clustered = ["Clangar", "Krundan", "Darvalt"].map(generatedImpression);
+  const flowing = generatedImpression("Mironan");
+  for (const p of clustered) {
+    assert.ok(p.feelings.bold > flowing.feelings.bold + .3);
+    assert.ok(p.feelings.grounded > flowing.feelings.grounded + .1);
+    assert.ok(p.feelings.lyrical < flowing.feelings.lyrical - .3);
+    assert.equal(p.research.source, flowing.research.source);
+    assert.match(p.cues.join(' '), /positional adjustment/);
+    assert.ok(!/rose|lavender/i.test(identityFor(p).palette.note));
+  }
+  // Same phoneme inventory, different positions: the source average is invariant,
+  // while the designed reading retains the attack of the opening cluster.
+  const a = impression('Klana', {phones:['K','L','AA','N','AA'],source:'supplied'});
+  const b = impression('Lanak', {phones:['L','AA','N','AA','K'],source:'supplied'});
+  for (let n = 0; n < a.research.scales.length; n++)
+    assert.ok(Math.abs(a.research.scales[n].score! - b.research.scales[n].score!) < 1e-12);
+  assert.ok(a.feelings.bold > b.feelings.bold);
+});
+
+
+test("older taste vectors are refreshed from pronunciation without changing the saved vote", () => {
+  const p = generatedImpression("Darvalt"), feedback = feedbackFor(p, 1, 123);
+  const stale = {...feedback, features: Array(41).fill(0)};
+  const before = structuredClone(stale);
+  const key = tasteKey(p.word, p.phones);
+  const current = learnTaste({[key]:feedback}), restored = learnTaste({[key]:stale});
+  const candidate = generatedImpression("Clangar");
+  assert.equal(restored.score(candidate), current.score(candidate));
+  assert.equal(restored.reason(candidate), current.reason(candidate));
+  assert.deepEqual(stale, before);
 });
