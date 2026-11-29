@@ -5,7 +5,7 @@ import { impression } from '../../core/feelings.ts';
 import { identityFor, FONT_PAIRS } from '../../core/identity.ts';
 const evidence = JSON.parse(await readFile('docs/v2/live-verification.json', 'utf8'));
 const batches = evidence.batches.map(batch => ({...batch, items: batch.items.map(item => ({...item,
-  identity: identityFor(impression(item.name, {phones:item.phones,source:item.source}))}))}));
+  identity: identityFor(impression(item.name, {phones:item.phones,source:item.source}),0,undefined,undefined,batch.settings?.feelingTarget)}))}));
 const browser = await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
 try {
   const context = await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block'});

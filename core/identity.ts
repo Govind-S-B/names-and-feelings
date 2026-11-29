@@ -1,5 +1,6 @@
 import {
   FEELINGS,
+  strongest,
   impression,
   validateMix,
   type FeelingMix,
@@ -8,6 +9,7 @@ import {
 import { wordDesign, typeFit, DESIGN_VERSION, type TypeTraits, type WordDesign } from "./word-design";
 import { visualFit } from "./visual-fit";
 import { treatmentFor, treatmentPalette, TREATMENT_VERSION } from "./identity-treatment";
+import { climateTreatment, CLIMATE_VERSION, wordmarkFor, type Wordmark } from "./climate-treatment";
 import fontLibrary from "./font-library.json";
 import { validVisualReading, type VisualReading } from "./visual-reading";
 import { paletteFor, paletteChecks, paletteRecommendations, PALETTE_LIBRARY, paletteFromLibrary, type Palette } from "./palette";
@@ -44,6 +46,8 @@ export interface Identity {
   version: 1;
   designVersion?: number;
   reading?: VisualReading;
+  brief?: FeelingMix;
+  wordmark?: Wordmark;
   name: string;
   phones: string[];
   readingSource: string;
@@ -54,7 +58,7 @@ export interface Identity {
   createdAt: number;
 }
 export function identityId(identity: Omit<Identity, "id" | "createdAt">) {
-  return `${identity.name.toLowerCase()}|${identity.phones.join(" ")}|${identity.fontId}|${["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"].map((k) => identity.palette[k as keyof Palette]).join("")}`;
+  return `${identity.name.toLowerCase()}|${identity.phones.join(" ")}|${identity.fontId}|${["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"].map((k) => identity.palette[k as keyof Palette]).join("")}${identity.wordmark ? `|${identity.wordmark.casing},${identity.wordmark.layout},${identity.wordmark.size},${identity.wordmark.tracking},${identity.wordmark.accentShare}` : ""}`;
 }
 export function originalIdentityFor(
   p: Impression,
@@ -81,7 +85,7 @@ export function originalIdentityFor(
   };
   return { ...value, id: identityId(value), createdAt: Date.now() };
 }
-export function identityFor(p: Impression, variant = 0, feelings: FeelingMix = p.feelings, fontId?: string): Identity {
+export function previousIdentityFor(p: Impression, variant = 0, feelings: FeelingMix = p.feelings, fontId?: string): Identity {
   validateMix(feelings);
   // Deliberate interpretation edits retain the existing detail editor behavior.
   if (Object.entries(feelings).some(([key, value]) => value !== p.feelings[key as keyof FeelingMix]))
@@ -98,6 +102,14 @@ export function identityFor(p: Impression, variant = 0, feelings: FeelingMix = p
     palette, fontId: font.id, variant };
   return { ...value, id: identityId(value), createdAt: Date.now() };
 }
+export function identityFor(p: Impression, variant = 0, feelings: FeelingMix = p.feelings, fontId?: string, brief?: FeelingMix): Identity {
+  validateMix(feelings);
+  if (!Number.isSafeInteger(variant) || variant < 0) throw new Error("Invalid palette variation.");
+  const treatment = climateTreatment(p, brief ?? Object.fromEntries(strongest(feelings, 2)), variant, fontId);
+  const value = { version: 1 as const, designVersion: CLIMATE_VERSION, name: p.word, phones: [...p.phones],
+    readingSource: p.source, feelings: {...feelings}, ...treatment, variant };
+  return {...value, id:identityId(value), createdAt:Date.now()};
+}
 export function identityWithReading(identity: Identity, reading: VisualReading): Identity {
   if (!validVisualReading(reading) || reading.word !== identity.name || reading.phones.join(" ") !== identity.phones.join(" "))
     throw new Error("The word reading does not match this identity.");
@@ -105,6 +117,9 @@ export function identityWithReading(identity: Identity, reading: VisualReading):
     fontId: reading.fonts[0], variant: 0,
     palette: paletteFromLibrary(PALETTE_LIBRARY.find(p => p.name === reading.palettes[0])!, identity.feelings),
     createdAt: Date.now() };
+  if (next.wordmark && next.brief) next.wordmark = wordmarkFor(
+    impression(next.name, {phones:next.phones,source:next.readingSource}), next.fontId, next.brief);
+  if (next.wordmark) next.designVersion = CLIMATE_VERSION;
   next.id = identityId(next);
   return next;
 }
@@ -126,15 +141,15 @@ export function cycleIdentity(identity: Identity, part: "font" | "palette"): Ide
     next.variant = (index + 1) % palettes.length;
     next.palette = paletteFromLibrary(palettes[next.variant], identity.feelings, next.variant);
   }
-  next.designVersion = DESIGN_VERSION;
+  if (next.wordmark && next.brief) next.wordmark = wordmarkFor(p, next.fontId, next.brief);
+  next.designVersion = next.wordmark ? CLIMATE_VERSION : DESIGN_VERSION;
   next.id = identityId(next);
   next.createdAt = Date.now();
   return next;
 }
-// The same word/reading gets the same recommendation regardless of its search
-// brief or neighbours. Alternatives are explicit choices, not board-order noise.
-export function identityForBoard(p: Impression, _previous: Identity[]): Identity {
-  return identityFor(p);
+// The word and its mood brief determine the identity; seed, neighbours and order do not.
+export function identityForBoard(p: Impression, _previous: Identity[], brief?: FeelingMix): Identity {
+  return identityFor(p, 0, p.feelings, undefined, brief);
 }
 export function validIdentity(value: unknown): value is Identity {
   try {
@@ -158,6 +173,14 @@ export function validIdentity(value: unknown): value is Identity {
       return false;
     validatePhones(i.phones);
     validateMix(i.feelings);
+    if (i.brief !== undefined) validateMix(i.brief);
+    if (i.wordmark !== undefined) {
+      const w = i.wordmark;
+      if (!w || !i.brief || !["natural", "upper"].includes(w.casing) || !["open", "band", "panel"].includes(w.layout) ||
+        !Number.isFinite(w.size) || w.size < 1 || w.size > 30 ||
+        !Number.isFinite(w.tracking) || w.tracking < -.06 || w.tracking > .08 ||
+        !Number.isFinite(w.accentShare) || w.accentShare < .1 || w.accentShare > .5) return false;
+    }
     if (
       !i.palette ||
       i.palette.variant !== i.variant ||

@@ -177,7 +177,7 @@ try {
         (card) =>
           card.querySelector(".identity-blocks").getBoundingClientRect()
             .bottom <=
-          card.getBoundingClientRect().bottom - 5,
+          card.getBoundingClientRect().bottom + 1,
       ),
     ),
   );
@@ -340,7 +340,7 @@ try {
         (card) =>
           card.querySelector(".identity-blocks").getBoundingClientRect()
             .bottom <=
-          card.getBoundingClientRect().bottom - 4,
+          card.getBoundingClientRect().bottom + 1,
       ),
     ),
   );
@@ -402,6 +402,9 @@ try {
   const compareCard = checkedPage.locator("#results .pin").first();
   const appearance = (card) => card.locator(".identity-card").evaluate(el => ({
     font: el.dataset.font,
+    layout: el.dataset.layout,
+    casing: el.dataset.casing,
+    wordmark: ["--word-size", "--tracking", "--accent-share"].map(key => el.style.getPropertyValue(key)),
     colors: ["--canvas", "--ink", "--accent", "--support"].map(key => el.style.getPropertyValue(key)),
   }));
   const newAppearance = await appearance(compareCard);
@@ -437,6 +440,31 @@ try {
   await checkedPage.reload();
   await checkedPage.locator('[data-tab="collections"]').click();
   assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities), lookSnapshots);
+  // Older collections must use their own brief, even for the same word and
+  // after the user selects a different mood in Explore.
+  const oldSnapshot = lookSnapshots[0];
+  await checkedPage.evaluate(({collection, oldSnapshot}) => {
+    const state = JSON.parse(localStorage.getItem('bne.studio.v2'));
+    state.collections = ['calm', 'future'].map(mood => ({...collection, id:`climate-${mood}`,title:mood,
+      settings:{...collection.settings,feelingTarget:{[mood]:1}},
+      items:[{name:oldSnapshot.name,phones:oldSnapshot.phones,source:oldSnapshot.readingSource,identity:oldSnapshot}]}));
+    localStorage.setItem('bne.studio.v2',JSON.stringify(state));
+  },{collection:collectionBefore,oldSnapshot});
+  await checkedPage.reload();
+  await checkedPage.locator('[data-tab="collections"]').click();
+  await checkedPage.locator('#collection-select').selectOption('climate-calm');
+  await checkedPage.locator('#collection-look [data-look="new"]').click();
+  const calmLook=await appearance(checkedPage.locator('#collection-results .pin').first());
+  await checkedPage.locator('#collection-select').selectOption('climate-future');
+  const futureLook=await appearance(checkedPage.locator('#collection-results .pin').first());
+  assert.notEqual(calmLook.font,futureLook.font);
+  assert.notDeepEqual(calmLook.colors,futureLook.colors);
+  await checkedPage.locator('[data-tab="explore"]').click();
+  await checkedPage.locator('[data-feeling="future"]').click();
+  await checkedPage.locator('[data-tab="collections"]').click();
+  await checkedPage.locator('#collection-select').selectOption('climate-calm');
+  assert.deepEqual(await appearance(checkedPage.locator('#collection-results .pin').first()),calmLook);
+  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities),lookSnapshots);
   const legacy = {
     version: 1,
     saved: { "numi.com": { name: "Numi", domain: "numi.com", addedAt: 1 } },
@@ -447,7 +475,8 @@ try {
     buffer: Buffer.from(JSON.stringify(legacy)),
   });
   await checkedPage.waitForFunction(
-    () => document.querySelector("#collection-results").dataset.count === "1",
+    () => document.querySelector("#collection-results").dataset.count === "1" &&
+      document.querySelector("#collection-results .name-open")?.textContent === "Numi",
   );
   assert.equal(
     await checkedPage.locator("#collection-results .name-open").textContent(),
@@ -474,6 +503,7 @@ try {
     appLevelLookComparison: true,
     browseSwitchersRemoved: true,
     lookComparisonPreservesSavedSnapshots: true,
+    collectionClimateIndependentOfCurrentControls: true,
     fontPairingAndLoading: true,
     batchSize: 24,
     compactLayout: { desktop: desktopLayout, tuneDismissal: true, mobileTuneOverflow: false },

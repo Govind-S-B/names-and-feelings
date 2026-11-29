@@ -26,7 +26,7 @@ try {
  await page.locator('#collection-results .pin').first().locator('[data-save-identity]').click();
  const afterCycle=await page.evaluate(()=>JSON.parse(localStorage.getItem('bne.studio.v2')));
  assert.deepEqual(afterCycle.savedIdentities.find(i=>i.id===saved.id),saved);
- assert.ok(afterCycle.savedIdentities.some(i=>i.id!==saved.id && i.name===saved.name && i.designVersion===5));
+ assert.ok(afterCycle.savedIdentities.some(i=>i.id!==saved.id && i.name===saved.name && i.designVersion===6));
  await page.locator('[data-tab=read]').click();
  await page.locator('#read-form details').evaluate(e=>e.open=true);
  await page.locator('#reading-mode').selectOption('phones');

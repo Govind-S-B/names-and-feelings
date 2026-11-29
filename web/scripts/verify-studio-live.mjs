@@ -30,6 +30,7 @@ try {
     { grounded: 0.9, bold: 0.55 },
     { crisp: 0.8, airy: 0.65 },
     { mystic: 0.9, lyrical: 0.65 },
+    { future: 1 },
   ];
   for (const mix of (process.env.LIVE_CALM_ONLY ? mixes.slice(0, 1) : mixes)) {
     await page.locator('[data-tab="explore"]').click();

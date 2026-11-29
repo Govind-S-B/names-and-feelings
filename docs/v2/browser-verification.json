@@ -4,6 +4,7 @@
   "appLevelLookComparison": true,
   "browseSwitchersRemoved": true,
   "lookComparisonPreservesSavedSnapshots": true,
+  "collectionClimateIndependentOfCurrentControls": true,
   "fontPairingAndLoading": true,
   "batchSize": 24,
   "compactLayout": {
@@ -24,8 +25,8 @@
   "meaningNotes": true,
   "availabilityFilter": {
     "fixture": true,
-    "rdapCalls": 194,
-    "registeredHidden": 74,
+    "rdapCalls": 170,
+    "registeredHidden": 50,
     "enabledThroughout": true
   },
   "legacyImport": true,

@@ -223,3 +223,20 @@ th {font-weight:600}
 .look-switch button[aria-pressed=true] {background:#292b29;color:#fff}
 .list-tools > p {margin-right:auto}
 @media(max-width:700px) {.list-tools{flex-wrap:wrap}.list-tools > p{font-size:10px}.look-switch button{padding:7px 9px}}
+
+/* Same card frame; the word determines the scale and color proportions inside it. */
+.identity-card:not([data-layout="legacy"]) .identity-copy {padding:24px 20px;gap:0}
+.identity-card:not([data-layout="legacy"]) .identity-copy strong {font-size:var(--word-size);letter-spacing:var(--tracking);line-height:1.25}
+.identity-card[data-casing="upper"] .identity-copy strong {text-transform:uppercase}
+.identity-card[data-layout="open"] .identity-blocks {height:7px;width:40%;margin:0 auto 24px;gap:0;opacity:.9}
+.identity-card[data-layout="open"] .identity-blocks span {border-radius:0}
+.identity-card[data-layout="band"] .identity-blocks {height:var(--accent-share);margin:0;gap:0}
+.identity-card[data-layout="band"] .identity-blocks span {border-radius:0}
+.identity-card[data-layout="band"] .accent-block {flex:7}
+.identity-card[data-layout="band"] .support-block {flex:3}
+.identity-card[data-layout="band"] .ink-block {display:none}
+.identity-card[data-layout="panel"] {background:linear-gradient(to right,var(--canvas) 84%,var(--accent) 84%)}
+.identity-card[data-layout="panel"] .identity-copy {padding:24px 6px;width:84%}
+.identity-card[data-layout="panel"] .identity-blocks {height:10px;width:32%;margin:0 0 24px 26%;gap:0}
+.identity-card[data-layout="panel"] .identity-blocks span {border-radius:0}
+.identity-card[data-layout="panel"] .accent-block {display:none}

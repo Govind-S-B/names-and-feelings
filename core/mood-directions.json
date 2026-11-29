@@ -1,0 +1,233 @@
+{
+  "calm": {
+    "palettes": [
+      "Sage linen",
+      "Sea glass",
+      "Lavender stone",
+      "Clear sky",
+      "Sandstone",
+      "Forest ink",
+      "Plum dusk"
+    ],
+    "fonts": [
+      "dm-sans",
+      "figtree",
+      "source-sans-3",
+      "cabin",
+      "plus-jakarta-sans",
+      "newsreader",
+      "literata",
+      "crimson-pro",
+      "lora"
+    ],
+    "direction": "Still water. Low chroma and small tonal steps, with unhurried humanist sans or quiet reading serifs. Ranges from overcast linen to clear morning; the dark variants read as dusk, never night."
+  },
+  "airy": {
+    "palettes": [
+      "Glacier",
+      "Clear sky",
+      "Salt & coral",
+      "Sea glass",
+      "Pink lemonade",
+      "Electric blue"
+    ],
+    "fonts": [
+      "raleway",
+      "urbanist",
+      "sora",
+      "plus-jakarta-sans",
+      "lato",
+      "open",
+      "quicksand",
+      "cormorant-garamond"
+    ],
+    "direction": "High pale sky. Near-white canvases, light-to-medium weights, open counters, wide spacing, and one bright accent like a kite. The Electric blue variant is a stratosphere: thin and luminous."
+  },
+  "lyrical": {
+    "palettes": [
+      "Antique rose",
+      "Lavender stone",
+      "Apricot sage",
+      "Plum dusk",
+      "Burgundy silk",
+      "Violet night"
+    ],
+    "fonts": [
+      "eb-garamond",
+      "cormorant-garamond",
+      "alegreya",
+      "spectral",
+      "playfair-display",
+      "yeseva-one",
+      "editorial",
+      "organic",
+      "caveat"
+    ],
+    "direction": "Song and ink. Literary, calligraphic or display serifs, with handwriting as a rare grace note. Warm paper by day; wine, plum and dusk by night. The day/night split should be real, not blush everywhere."
+  },
+  "playful": {
+    "palettes": [
+      "Sorbet",
+      "Pink lemonade",
+      "Poolside",
+      "Apricot sage",
+      "Salt & coral",
+      "Meadow",
+      "Violet glow"
+    ],
+    "fonts": [
+      "fredoka",
+      "bricolage-grotesque",
+      "righteous",
+      "comfortaa",
+      "curious",
+      "space-mono",
+      "kalam",
+      "patrick-hand",
+      "pacifico"
+    ],
+    "direction": "Fair-weather fun. Saturated candy canvases, plump, quirky or hand-drawn forms, and cheeky accents. Restraint is the failure here."
+  },
+  "bold": {
+    "palettes": [
+      "Midnight gold",
+      "Cobalt yellow",
+      "Burgundy silk",
+      "Forest ink",
+      "Brick & parchment",
+      "Violet glow",
+      "Salt & coral"
+    ],
+    "fonts": [
+      "anton",
+      "bebas-neue",
+      "oswald",
+      "archivo-narrow",
+      "league-spartan",
+      "montserrat",
+      "unbounded",
+      "playfair-display",
+      "bodoni-moda"
+    ],
+    "direction": "Storm front. Deep or high-contrast fields, heavy condensed or fat-face display, and one loud accent. A poster, not a page. Fat-face serifs are the elegant-bold option, condensed faces the athletic one."
+  },
+  "grounded": {
+    "palettes": [
+      "Olive cream",
+      "Ochre field",
+      "Forest red",
+      "Sage linen",
+      "Sandstone",
+      "Burgundy silk",
+      "Forest ink",
+      "Forest after dark"
+    ],
+    "fonts": [
+      "bitter",
+      "zilla-slab",
+      "roboto-slab",
+      "arvo",
+      "eczar",
+      "organic",
+      "literata",
+      "work-sans",
+      "cabin",
+      "archivo-narrow"
+    ],
+    "direction": "Earth and timber. Warm neutrals, olive, ochre and brick; slabs and sturdy serifs. Matte and crafted, with the weight sitting low. Dark variants are forest floor, not night sky."
+  },
+  "crisp": {
+    "palettes": [
+      "Salt & coral",
+      "Clear sky",
+      "Glacier",
+      "Brick & parchment",
+      "Sea glass",
+      "Electric blue",
+      "Cobalt yellow"
+    ],
+    "fonts": [
+      "precise",
+      "ibm-plex-mono",
+      "jetbrains-mono",
+      "dm-sans",
+      "karla",
+      "outfit",
+      "sora",
+      "spectral",
+      "bodoni-moda"
+    ],
+    "direction": "Frosty clear morning. Cool whites, sharp terminals, tight spacing, one clean signal colour. Precise rather than cold. Hairline serifs are allowed only when they're the sharp kind."
+  },
+  "round": {
+    "palettes": [
+      "Apricot sage",
+      "Pink lemonade",
+      "Sorbet",
+      "Olive cream",
+      "Sea glass",
+      "Poolside",
+      "Plum dusk"
+    ],
+    "fonts": [
+      "fredoka",
+      "quicksand",
+      "comfortaa",
+      "soft",
+      "poppins",
+      "outfit",
+      "dosis",
+      "righteous",
+      "zilla-slab",
+      "yeseva-one"
+    ],
+    "direction": "Soft warm front. Plump geometry, round terminals, warm pastels. Dark variants are velvety, never sharp. Rounded slabs and ball-terminal serifs keep the mood from being only sans."
+  },
+  "mystic": {
+    "palettes": [
+      "Violet night",
+      "Plum dusk",
+      "Forest after dark",
+      "Burgundy silk",
+      "Electric blue",
+      "Violet glow",
+      "Lavender stone"
+    ],
+    "fonts": [
+      "cormorant-garamond",
+      "yeseva-one",
+      "editorial",
+      "bodoni-moda",
+      "eczar",
+      "syne",
+      "organic",
+      "playfair-display"
+    ],
+    "direction": "Fog and starlight. Mostly deep canvases with luminous pale ink, and high-contrast or slightly uncanny display faces. The light variant is pale mist (Lavender stone), not blush. Interpretations run from occult serif to strange modern (Syne)."
+  },
+  "future": {
+    "palettes": [
+      "Electric blue",
+      "Cobalt yellow",
+      "Midnight gold",
+      "Violet glow",
+      "Glacier",
+      "Forest after dark",
+      "Salt & coral"
+    ],
+    "fonts": [
+      "audiowide",
+      "unbounded",
+      "syne",
+      "sora",
+      "outfit",
+      "precise",
+      "space-mono",
+      "ibm-plex-mono",
+      "jetbrains-mono",
+      "league-spartan",
+      "bebas-neue"
+    ],
+    "direction": "No reading serifs. Four interpretations: clinical (Glacier or Salt & coral with sora, outfit or ibm-plex-mono), electric (Electric blue or Violet glow with audiowide or unbounded), sculptural (Midnight gold or Forest after dark with syne or league-spartan), industrial (Cobalt yellow with bebas-neue or jetbrains-mono)."
+  }
+}
