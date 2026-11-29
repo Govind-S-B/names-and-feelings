@@ -1,0 +1,334 @@
+{
+  "at": "2026-11-29T12:51:15.950Z",
+  "manifest": "dd6c2f128c079d07dabfde786dbd0b6d23d0b3096b14f9a949d830daec6afd05",
+  "pairManifest": "d69f6df4333f7c3a179c16d416155df0a6bc9981275fedf3b5e425c52a02e8d6",
+  "review": "5d79e969ebbcc52e0801eb6f3b41f0e451c96abacc6d161f6cf75b464c3fa609",
+  "interpretation": "Blind model preference for controlled treatments versus the current app on this development sample. Not a trained selector, human study, or generalization estimate.",
+  "controls": [
+    {
+      "id": "S01",
+      "choice": "equal",
+      "confidence": "high",
+      "reason": "A and B look identical: both names are in rounded bold type on the cream/orange treatment.",
+      "scope": "within",
+      "identical": true,
+      "outcome": "equal"
+    },
+    {
+      "id": "S02",
+      "choice": "equal",
+      "confidence": "high",
+      "reason": "A and B look identical: both names are in the same serif on cream/orange.",
+      "scope": "within",
+      "identical": true,
+      "outcome": "equal"
+    },
+    {
+      "id": "S04",
+      "choice": "equal",
+      "confidence": "high",
+      "reason": "A and B look identical: both names are in mono type on cream/orange.",
+      "scope": "within",
+      "identical": true,
+      "outcome": "equal"
+    }
+  ],
+  "distinctSwaps": {
+    "proposal": 7,
+    "equal": 1,
+    "other": 1
+  },
+  "withinSwaps": {
+    "proposal": 2,
+    "equal": 1
+  },
+  "acrossSwaps": {
+    "proposal": 5,
+    "other": 1
+  },
+  "baselineComparison": {
+    "proposal": 14,
+    "equal": 7,
+    "other": 3
+  },
+  "swaps": [
+    {
+      "id": "S01",
+      "choice": "equal",
+      "confidence": "high",
+      "reason": "A and B look identical: both names are in rounded bold type on the cream/orange treatment.",
+      "scope": "within",
+      "identical": true,
+      "outcome": "equal"
+    },
+    {
+      "id": "S02",
+      "choice": "equal",
+      "confidence": "high",
+      "reason": "A and B look identical: both names are in the same serif on cream/orange.",
+      "scope": "within",
+      "identical": true,
+      "outcome": "equal"
+    },
+    {
+      "id": "S03",
+      "choice": "A",
+      "confidence": "low",
+      "reason": "The condensed face suits the blunt Vomard and the rounded face suits Zumban's bounce, though both pairings are plausible.",
+      "scope": "within",
+      "identical": false,
+      "outcome": "proposal"
+    },
+    {
+      "id": "S04",
+      "choice": "equal",
+      "confidence": "high",
+      "reason": "A and B look identical: both names are in mono type on cream/orange.",
+      "scope": "within",
+      "identical": true,
+      "outcome": "equal"
+    },
+    {
+      "id": "S05",
+      "choice": "A",
+      "confidence": "low",
+      "reason": "The soft round type suits the open vowels of Ovulan, and the serif suits Orovys.",
+      "scope": "within",
+      "identical": false,
+      "outcome": "proposal"
+    },
+    {
+      "id": "S06",
+      "choice": "equal",
+      "confidence": "low",
+      "reason": "Both pairings use the same serif with one name dark and one light, and neither is clearly better.",
+      "scope": "within",
+      "identical": false,
+      "outcome": "equal"
+    },
+    {
+      "id": "S07",
+      "choice": "A",
+      "confidence": "low",
+      "reason": "The soft, light, rounded look suits Ludimola, and the dark condensed look suits the harder Stagren.",
+      "scope": "across",
+      "identical": false,
+      "outcome": "proposal"
+    },
+    {
+      "id": "S08",
+      "choice": "B",
+      "confidence": "low",
+      "reason": "The dark condensed treatment feels right for the hard 'Zap-' sound, and the light serif suits Farenulo.",
+      "scope": "across",
+      "identical": false,
+      "outcome": "proposal"
+    },
+    {
+      "id": "S09",
+      "choice": "B",
+      "confidence": "low",
+      "reason": "The sturdy dark condensed look fits Dovevan, and the warm light serif fits the softer Caftena.",
+      "scope": "across",
+      "identical": false,
+      "outcome": "other"
+    },
+    {
+      "id": "S10",
+      "choice": "B",
+      "confidence": "low",
+      "reason": "The heavy dark condensed treatment suits the weighty Gonvardo, and the light one suits Stesani.",
+      "scope": "across",
+      "identical": false,
+      "outcome": "proposal"
+    },
+    {
+      "id": "S11",
+      "choice": "A",
+      "confidence": "low",
+      "reason": "The mono type is a slightly better fit for Lisicato, and the round type is a good fit for Subaroly.",
+      "scope": "across",
+      "identical": false,
+      "outcome": "proposal"
+    },
+    {
+      "id": "S12",
+      "choice": "B",
+      "confidence": "medium",
+      "reason": "The navy serif suits the moon-like Molunary, and the condensed warm treatment suits Trifisha.",
+      "scope": "across",
+      "identical": false,
+      "outcome": "proposal"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "C01",
+      "choice": "B",
+      "confidence": "low",
+      "reason": "The warm, rounded bold type suits Wurona better than the green sans, which looks generic.",
+      "outcome": "proposal"
+    },
+    {
+      "id": "C02",
+      "choice": "A",
+      "confidence": "high",
+      "reason": "B has black text on ochre and a mismatched cream and olive footer that look muddy and clash. A is clean and coherent.",
+      "outcome": "proposal"
+    },
+    {
+      "id": "C03",
+      "choice": "B",
+      "confidence": "low",
+      "reason": "The warm serif looks more refined, while the green sans looks a bit flat.",
+      "outcome": "proposal"
+    },
+    {
+      "id": "C04",
+      "choice": "A",
+      "confidence": "low",
+      "reason": "The warm serif on cream fits Mersulo, and the green version is also fine but less distinctive.",
+      "outcome": "proposal"
+    },
+    {
+      "id": "C05",
+      "choice": "B",
+      "confidence": "medium",
+      "reason": "The rounded bold type suits the soft Ludimola, while the grey serif on blush looks dull.",
+      "outcome": "proposal"
+    },
+    {
+      "id": "C06",
+      "choice": "A",
+      "confidence": "low",
+      "reason": "The warm serif looks natural, and the grey on pink in B feels mismatched.",
+      "outcome": "proposal"
+    },
+    {
+      "id": "C07",
+      "choice": "B",
+      "confidence": "low",
+      "reason": "The bold condensed type on dark brown is solid and fits Vomard, and the navy and mint slab is a bit gimmicky.",
+      "outcome": "proposal"
+    },
+    {
+      "id": "C08",
+      "choice": "A",
+      "confidence": "medium",
+      "reason": "The chunky rounded type matches Zumban's bounce, and the navy and mint version reads less natural.",
+      "outcome": "proposal"
+    },
+    {
+      "id": "C09",
+      "choice": "B",
+      "confidence": "low",
+      "reason": "The sturdy warm serif suits Dovevan, and the green bold sans is acceptable but less distinctive.",
+      "outcome": "proposal"
+    },
+    {
+      "id": "C10",
+      "choice": "equal",
+      "confidence": "low",
+      "reason": "Both use the same condensed type, one on brown and one on forest green, and both feel appropriate.",
+      "outcome": "equal"
+    },
+    {
+      "id": "C11",
+      "choice": "A",
+      "confidence": "low",
+      "reason": "The heavy slab on dark green suits the strong sound of Zaproban, though B is also workable.",
+      "outcome": "other"
+    },
+    {
+      "id": "C12",
+      "choice": "equal",
+      "confidence": "low",
+      "reason": "The brown condensed and green slab versions both convey weight for Gonvardo.",
+      "outcome": "equal"
+    },
+    {
+      "id": "C13",
+      "choice": "equal",
+      "confidence": "low",
+      "reason": "The teal sans and the brown mono both feel plausible for Seflic.",
+      "outcome": "equal"
+    },
+    {
+      "id": "C14",
+      "choice": "equal",
+      "confidence": "low",
+      "reason": "The brown mono and the cyan sans both work for Tivebi, with no clear winner.",
+      "outcome": "equal"
+    },
+    {
+      "id": "C15",
+      "choice": "A",
+      "confidence": "low",
+      "reason": "The soft teal sans suits Caftena better than the dark condensed treatment.",
+      "outcome": "other"
+    },
+    {
+      "id": "C16",
+      "choice": "equal",
+      "confidence": "low",
+      "reason": "The brown condensed and teal sans versions are both acceptable for Stesani.",
+      "outcome": "equal"
+    },
+    {
+      "id": "C17",
+      "choice": "equal",
+      "confidence": "low",
+      "reason": "The blue sans and the brown mono both fit Lisicato about equally well.",
+      "outcome": "equal"
+    },
+    {
+      "id": "C18",
+      "choice": "B",
+      "confidence": "low",
+      "reason": "The teal sans looks lighter and fits the airy sound of Trifisha, while the condensed brown is heavy.",
+      "outcome": "other"
+    },
+    {
+      "id": "C19",
+      "choice": "B",
+      "confidence": "medium",
+      "reason": "The rounded bold type suits the round shape of Ovulan, and the green serif feels off.",
+      "outcome": "proposal"
+    },
+    {
+      "id": "C20",
+      "choice": "A",
+      "confidence": "low",
+      "reason": "The warm serif on cream is calmer, while the yellow and coral in B is loud for Orovys.",
+      "outcome": "proposal"
+    },
+    {
+      "id": "C21",
+      "choice": "B",
+      "confidence": "low",
+      "reason": "The cream serif on dark brown looks elegant for Vathira, while the teal sans is generic.",
+      "outcome": "proposal"
+    },
+    {
+      "id": "C22",
+      "choice": "equal",
+      "confidence": "low",
+      "reason": "The brown serif and the green serif are both fine for Larasen.",
+      "outcome": "equal"
+    },
+    {
+      "id": "C23",
+      "choice": "B",
+      "confidence": "medium",
+      "reason": "The rounded bold type is a playful fit for Subaroly, and the grey serif on pink looks dull.",
+      "outcome": "proposal"
+    },
+    {
+      "id": "C24",
+      "choice": "A",
+      "confidence": "medium",
+      "reason": "The light serif on navy has a moonlike feel for Molunary, while the muted mauve in B is weaker.",
+      "outcome": "proposal"
+    }
+  ]
+}

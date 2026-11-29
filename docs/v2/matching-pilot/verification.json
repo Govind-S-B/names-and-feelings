@@ -1,0 +1,127 @@
+{
+  "at": "2026-11-29T12:57:52.525Z",
+  "manifest": "dd6c2f128c079d07dabfde786dbd0b6d23d0b3096b14f9a949d830daec6afd05",
+  "catalogue": "86192621661f9434a57e042ad5bef5a4447dc09e804aab2570093cfea9a4194a",
+  "contrastPassed": true,
+  "matchedHueCoordinates": true,
+  "desktopMobile": true,
+  "persistedChoice": true,
+  "exportedChoice": true,
+  "axeViolations": [],
+  "network": [],
+  "loaded": [
+    {
+      "font": "Fredoka",
+      "loaded": true
+    },
+    {
+      "font": "Barlow Condensed",
+      "loaded": true
+    },
+    {
+      "font": "EB Garamond",
+      "loaded": true
+    },
+    {
+      "font": "IBM Plex Mono",
+      "loaded": true
+    },
+    {
+      "font": "Lato",
+      "loaded": true
+    },
+    {
+      "font": "Cabin",
+      "loaded": true
+    },
+    {
+      "font": "Lato",
+      "loaded": true
+    },
+    {
+      "font": "Lato",
+      "loaded": true
+    },
+    {
+      "font": "Newsreader",
+      "loaded": true
+    },
+    {
+      "font": "Newsreader",
+      "loaded": true
+    },
+    {
+      "font": "Bitter",
+      "loaded": true
+    },
+    {
+      "font": "Anton",
+      "loaded": true
+    },
+    {
+      "font": "Work Sans",
+      "loaded": true
+    },
+    {
+      "font": "Oswald",
+      "loaded": true
+    },
+    {
+      "font": "Arvo",
+      "loaded": true
+    },
+    {
+      "font": "Arvo",
+      "loaded": true
+    },
+    {
+      "font": "Plus Jakarta Sans",
+      "loaded": true
+    },
+    {
+      "font": "Urbanist",
+      "loaded": true
+    },
+    {
+      "font": "Work Sans",
+      "loaded": true
+    },
+    {
+      "font": "Plus Jakarta Sans",
+      "loaded": true
+    },
+    {
+      "font": "Source Sans 3",
+      "loaded": true
+    },
+    {
+      "font": "Manrope",
+      "loaded": true
+    },
+    {
+      "font": "Literata",
+      "loaded": true
+    },
+    {
+      "font": "Lora",
+      "loaded": true
+    },
+    {
+      "font": "Open Sans",
+      "loaded": true
+    },
+    {
+      "font": "Literata",
+      "loaded": true
+    },
+    {
+      "font": "Newsreader",
+      "loaded": true
+    },
+    {
+      "font": "Newsreader",
+      "loaded": true
+    }
+  ],
+  "errors": []
+}

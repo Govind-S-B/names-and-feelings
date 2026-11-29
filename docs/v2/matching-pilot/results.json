@@ -1,0 +1,1116 @@
+{
+  "at": "2026-11-29T12:51:15.947Z",
+  "manifest": "dd6c2f128c079d07dabfde786dbd0b6d23d0b3096b14f9a949d830daec6afd05",
+  "catalogue": "86192621661f9434a57e042ad5bef5a4447dc09e804aab2570093cfea9a4194a",
+  "predictions": "4b7da5a517cf7bbcf2dc13018641f9a5559ae6a7096d92207621400367e30bd7",
+  "rawBlindReview": "71a9ea458b0d0c30dfbbc1b0c5f771f0fda4414b620182f0d6dfbe7fbdd90b2a",
+  "correction": "5d7464b842653ebbb269716e3c8eb5a0ba0f546c025052768d151e32b452a386",
+  "blindReview": "bf47c6f4d36d82293d8168ec9cfc23f957d796146ffaf690ef9bd2ea28296814",
+  "interpretation": "Agreement between a text proposer and one blind image reviewer from the same model family. Not human validation, not a trained matcher, and not a holdout accuracy claim. Repeats diagnose inconsistency but cannot separate memory from position effects.",
+  "factors": {
+    "type": {
+      "reviewed": 24,
+      "noFit": 0,
+      "predictionTies": 13,
+      "reviewTies": 1,
+      "fractionalAgreement": 0.5208333333333334,
+      "uniformBaseline": 0.25,
+      "popularityBaseline": 0.4375,
+      "shuffledBaseline": 0.2925347222222222,
+      "bothDecisive": 10,
+      "decisiveAgreement": 6,
+      "reviewedChoiceCounts": {
+        "R": 10.5,
+        "S": 9.5,
+        "G": 4
+      }
+    },
+    "structure": {
+      "reviewed": 24,
+      "noFit": 0,
+      "predictionTies": 1,
+      "reviewTies": 5,
+      "fractionalAgreement": 0.7083333333333334,
+      "uniformBaseline": 0.5,
+      "popularityBaseline": 0.5625,
+      "shuffledBaseline": 0.4817708333333333,
+      "bothDecisive": 18,
+      "decisiveAgreement": 14,
+      "reviewedChoiceCounts": {
+        "D": 13.5,
+        "L": 10.5
+      }
+    },
+    "hue": {
+      "reviewed": 24,
+      "noFit": 0,
+      "predictionTies": 22,
+      "reviewTies": 7,
+      "fractionalAgreement": 0.5416666666666666,
+      "uniformBaseline": 0.5,
+      "popularityBaseline": 0.5625,
+      "shuffledBaseline": 0.5,
+      "bothDecisive": 2,
+      "decisiveAgreement": 2,
+      "reviewedChoiceCounts": {
+        "O": 13.5,
+        "B": 10.5
+      }
+    }
+  },
+  "repeated": [
+    {
+      "name": "Maloten",
+      "factor": "type",
+      "initial": [
+        "S"
+      ],
+      "repeated": [
+        "S"
+      ],
+      "exactSame": true
+    },
+    {
+      "name": "Zaproban",
+      "factor": "type",
+      "initial": [
+        "G"
+      ],
+      "repeated": [
+        "G"
+      ],
+      "exactSame": true
+    },
+    {
+      "name": "Stesani",
+      "factor": "palette",
+      "initial": [
+        "LO"
+      ],
+      "repeated": [
+        "LO"
+      ],
+      "exactSame": true
+    },
+    {
+      "name": "Larasen",
+      "factor": "palette",
+      "initial": [
+        "DB",
+        "DO",
+        "LB",
+        "LO"
+      ],
+      "repeated": [
+        "DB",
+        "DO",
+        "LB",
+        "LO"
+      ],
+      "exactSame": true
+    }
+  ],
+  "decoded": [
+    {
+      "id": "N01",
+      "name": "Wurona",
+      "predicted": {
+        "id": "N01",
+        "type": [
+          "R",
+          "S"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "medium",
+        "cue": "All sonorants and back vowels (w-u-r-o) make it soft and round; rhymes with 'corona', which may matter."
+      },
+      "reviewed": {
+        "type": [
+          "R"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "O"
+        ],
+        "palette": [
+          "DO"
+        ],
+        "confidence": "low",
+        "reason": "The W-u-r-o rolls softly, which the rounded heavy sans (D) echoes, and the earthy brown (B) suits the round 'o' and 'u'."
+      },
+      "agreement": {
+        "type": 0.5,
+        "structure": 0,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N02",
+      "name": "Dumuna",
+      "predicted": {
+        "id": "N02",
+        "type": [
+          "R"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "high",
+        "cue": "Repeated 'u' and soft m/n give a plump, cuddly shape that suits rounded type."
+      },
+      "reviewed": {
+        "type": [
+          "R"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "O"
+        ],
+        "palette": [
+          "DO"
+        ],
+        "confidence": "low",
+        "reason": "The repeated 'u' and 'm' read as soft and round, so the rounded face (D) and warm brown (B) fit."
+      },
+      "agreement": {
+        "type": 1,
+        "structure": 0,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N03",
+      "name": "Maloten",
+      "predicted": {
+        "id": "N03",
+        "type": [
+          "S",
+          "G"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "low",
+        "cue": "Liquid 'Malo-' start meets a closed '-ten' ending, so it sits between flowing and plain."
+      },
+      "reviewed": {
+        "type": [
+          "S"
+        ],
+        "structure": [
+          "D",
+          "L"
+        ],
+        "hue": [
+          "O"
+        ],
+        "palette": [
+          "DO",
+          "LO"
+        ],
+        "confidence": "low",
+        "reason": "The mellow 'mal-o-ten' sounds like a book or café word, so the serif (A) and the warm brown or peach (A, C) fit."
+      },
+      "agreement": {
+        "type": 0.5,
+        "structure": 0.5,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N04",
+      "name": "Mersulo",
+      "predicted": {
+        "id": "N04",
+        "type": [
+          "S"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "medium",
+        "cue": "m-r-s-l runs smoothly into an open '-lo', which reads as flowing and traditional."
+      },
+      "reviewed": {
+        "type": [
+          "S"
+        ],
+        "structure": [
+          "D",
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "palette": [
+          "DO",
+          "LB",
+          "LO",
+          "DB"
+        ],
+        "confidence": "low",
+        "reason": "The smooth m-s-l-o flow suits the serif (A), but no single color stands out."
+      },
+      "agreement": {
+        "type": 1,
+        "structure": 0.5,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N05",
+      "name": "Ludimola",
+      "predicted": {
+        "id": "N05",
+        "type": [
+          "R",
+          "S"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "medium",
+        "cue": "Four light liquid syllables with a bouncy 'Ludi-' start: playful but smooth."
+      },
+      "reviewed": {
+        "type": [
+          "R"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O"
+        ],
+        "palette": [
+          "LO"
+        ],
+        "confidence": "medium",
+        "reason": "The bouncy 'lu-di-mo-la' reads playful, which the chunky rounded face (A) and the light peach (A) match."
+      },
+      "agreement": {
+        "type": 0.5,
+        "structure": 1,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N06",
+      "name": "Farenulo",
+      "predicted": {
+        "id": "N06",
+        "type": [
+          "S"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "medium",
+        "cue": "Soft 'F' and a long liquid run (r-n-l) give a flowing, unhurried shape; faint 'Fahrenheit' echo."
+      },
+      "reviewed": {
+        "type": [
+          "S",
+          "R"
+        ],
+        "structure": [
+          "L",
+          "D"
+        ],
+        "hue": [
+          "B",
+          "O"
+        ],
+        "palette": [
+          "LB",
+          "DO",
+          "DB",
+          "LO"
+        ],
+        "confidence": "low",
+        "reason": "The flowing syllables could take either the serif (B) or the rounded face (D), and no color is distinctive."
+      },
+      "agreement": {
+        "type": 0.5,
+        "structure": 0.5,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N07",
+      "name": "Vomard",
+      "predicted": {
+        "id": "N07",
+        "type": [
+          "G"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "low",
+        "cue": "Heavy closed '-ard' wants compact, sturdy type, but 'Vom-' strongly suggests 'vomit'; flag before use."
+      },
+      "reviewed": {
+        "type": [
+          "G"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "B"
+        ],
+        "palette": [
+          "DB"
+        ],
+        "confidence": "medium",
+        "reason": "The hard 'V' and 'd' ending feel sharp and sturdy, so the tall condensed face (A) and deep navy (C) fit."
+      },
+      "agreement": {
+        "type": 1,
+        "structure": 1,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N08",
+      "name": "Zumban",
+      "predicted": {
+        "id": "N08",
+        "type": [
+          "R",
+          "G"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "low",
+        "cue": "Buzzing 'Z' plus bouncy 'mb' is energetic and plump; very close to the fitness brand 'Zumba'."
+      },
+      "reviewed": {
+        "type": [
+          "R"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O"
+        ],
+        "palette": [
+          "LO"
+        ],
+        "confidence": "low",
+        "reason": "The buzzy 'zum-ban' suits a chunky rounded face (A or B), and the bright peach (B) feels lively."
+      },
+      "agreement": {
+        "type": 0.5,
+        "structure": 0,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N09",
+      "name": "Dovevan",
+      "predicted": {
+        "id": "N09",
+        "type": [
+          "S"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "low",
+        "cue": "Doubled soft 'v' sounds feel gentle and smooth; splits visibly into 'dove' + 'van'."
+      },
+      "reviewed": {
+        "type": [
+          "R"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "O"
+        ],
+        "palette": [
+          "DO"
+        ],
+        "confidence": "low",
+        "reason": "The heavy 'dove-van' fits the bold rounded face (A), and the dark brown (C) feels weighty."
+      },
+      "agreement": {
+        "type": 0,
+        "structure": 0,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N10",
+      "name": "Stagren",
+      "predicted": {
+        "id": "N10",
+        "type": [
+          "G"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "high",
+        "cue": "'St-' cluster, hard 'g-r' and a closed ending: compact, sturdy, no-nonsense; 'stag' is visible."
+      },
+      "reviewed": {
+        "type": [
+          "G"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "B"
+        ],
+        "palette": [
+          "DB"
+        ],
+        "confidence": "medium",
+        "reason": "The clipped 'stag-ren' fits the condensed face (D), and navy (B) feels crisp."
+      },
+      "agreement": {
+        "type": 1,
+        "structure": 1,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N11",
+      "name": "Zaproban",
+      "predicted": {
+        "id": "N11",
+        "type": [
+          "G",
+          "M"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "medium",
+        "cue": "'Zap-' opening and stacked plosives (p, b) feel quick and mechanical, ending in a closed '-an'."
+      },
+      "reviewed": {
+        "type": [
+          "G"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "palette": [
+          "DO",
+          "DB"
+        ],
+        "confidence": "low",
+        "reason": "The 'zap' start feels punchy, which suits the condensed face (D), and the dark brown or navy (A, B) fit that energy."
+      },
+      "agreement": {
+        "type": 0.5,
+        "structure": 1,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N12",
+      "name": "Gonvardo",
+      "predicted": {
+        "id": "N12",
+        "type": [
+          "G"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "medium",
+        "cue": "Voiced, heavy g/v/d with back vowels gives a weighty, solid shape; mild 'Leonardo'-style echo."
+      },
+      "reviewed": {
+        "type": [
+          "S"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "O"
+        ],
+        "palette": [
+          "DO"
+        ],
+        "confidence": "low",
+        "reason": "The Romance-sounding '-vardo' ending fits the formal serif (D), and the dark brown (D) feels rich."
+      },
+      "agreement": {
+        "type": 0,
+        "structure": 1,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N13",
+      "name": "Seflic",
+      "predicted": {
+        "id": "N13",
+        "type": [
+          "M",
+          "G"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "medium",
+        "cue": "Hissing s/f, front vowels and a clipped '-ic' read as crisp and technical."
+      },
+      "reviewed": {
+        "type": [
+          "G"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "B"
+        ],
+        "palette": [
+          "LB"
+        ],
+        "confidence": "medium",
+        "reason": "The short, crisp 'sef-lic' suits the tight condensed face (C), and the pale blue (C) feels light and quick."
+      },
+      "agreement": {
+        "type": 0.5,
+        "structure": 1,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N14",
+      "name": "Tivebi",
+      "predicted": {
+        "id": "N14",
+        "type": [
+          "M",
+          "R"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "low",
+        "cue": "Front vowels (i-e-i) with light stops feel small and perky; 'Tive' can read as 'TV'."
+      },
+      "reviewed": {
+        "type": [
+          "R"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "B",
+          "O"
+        ],
+        "palette": [
+          "LB",
+          "LO"
+        ],
+        "confidence": "medium",
+        "reason": "The bright 'ti-ve-bi' sounds bouncy, so the rounded face (D) fits, and the light blue or peach (A, D) feel airy."
+      },
+      "agreement": {
+        "type": 0.5,
+        "structure": 1,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N15",
+      "name": "Caftena",
+      "predicted": {
+        "id": "N15",
+        "type": [
+          "G"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "O"
+        ],
+        "confidence": "medium",
+        "cue": "Hard k/f/t is compact and dry; 'Caf-' evokes caffeine or a caftan, which gives a credible warm-brown association."
+      },
+      "reviewed": {
+        "type": [
+          "S"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "O"
+        ],
+        "palette": [
+          "DO"
+        ],
+        "confidence": "medium",
+        "reason": "The word reads like 'café' to me, so the serif (A) and the coffee-like brown (A) fit."
+      },
+      "agreement": {
+        "type": 0,
+        "structure": 1,
+        "hue": 1
+      }
+    },
+    {
+      "id": "N16",
+      "name": "Stesani",
+      "predicted": {
+        "id": "N16",
+        "type": [
+          "G",
+          "M"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "low",
+        "cue": "Repeated s/t sibilants feel clean and crisp, softened by an open '-i' ending."
+      },
+      "reviewed": {
+        "type": [
+          "S"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O"
+        ],
+        "palette": [
+          "LO"
+        ],
+        "confidence": "low",
+        "reason": "The Italian-sounding 'sani' ending suits the serif (A), and warm peach (C) feels gentle."
+      },
+      "agreement": {
+        "type": 0,
+        "structure": 1,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N17",
+      "name": "Lisicato",
+      "predicted": {
+        "id": "N17",
+        "type": [
+          "M",
+          "S"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "low",
+        "cue": "Light ticking s/k/t over four syllables; '-cato' recalls staccato/pizzicato, which is precise but musical."
+      },
+      "reviewed": {
+        "type": [
+          "S"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O"
+        ],
+        "palette": [
+          "LO"
+        ],
+        "confidence": "low",
+        "reason": "The 'lisi-cato' sounds musical, so the serif (C) fits, and the light peach (A) is a mild match."
+      },
+      "agreement": {
+        "type": 0.5,
+        "structure": 1,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N18",
+      "name": "Trifisha",
+      "predicted": {
+        "id": "N18",
+        "type": [
+          "G",
+          "R"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "low",
+        "cue": "Crisp 'Tr-' start turns swishy with f/sh; 'fish' is visible and may read as playful."
+      },
+      "reviewed": {
+        "type": [
+          "R"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "B"
+        ],
+        "palette": [
+          "LB"
+        ],
+        "confidence": "low",
+        "reason": "The 'fisha' ending is playful, which the rounded face (D) and the light blue (A) match."
+      },
+      "agreement": {
+        "type": 0.5,
+        "structure": 1,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N19",
+      "name": "Ovulan",
+      "predicted": {
+        "id": "N19",
+        "type": [
+          "R",
+          "S"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "low",
+        "cue": "Round vowels and soft v/l suit soft type, but 'Ovul-' strongly suggests ovulation; flag."
+      },
+      "reviewed": {
+        "type": [
+          "R"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "B"
+        ],
+        "palette": [
+          "LB"
+        ],
+        "confidence": "low",
+        "reason": "The round 'o' and 'u' shapes echo the rounded face (B), and the pale blue (A) feels clean."
+      },
+      "agreement": {
+        "type": 0.5,
+        "structure": 1,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N20",
+      "name": "Orovys",
+      "predicted": {
+        "id": "N20",
+        "type": [
+          "S"
+        ],
+        "structure": [
+          "L",
+          "D"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "low",
+        "cue": "Two round 'o's with a fantasy-styled '-ys' spelling read as smooth and slightly mythic."
+      },
+      "reviewed": {
+        "type": [
+          "R"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "B",
+          "O"
+        ],
+        "palette": [
+          "DB",
+          "DO"
+        ],
+        "confidence": "low",
+        "reason": "The repeated round 'o' letters match the rounded face (B), and the dark navy or brown (A, D) give a night-like feel."
+      },
+      "agreement": {
+        "type": 0,
+        "structure": 0.5,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N21",
+      "name": "Vathira",
+      "predicted": {
+        "id": "N21",
+        "type": [
+          "S"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "medium",
+        "cue": "Soft 'th' and open vowels give a breathy, fantasy-name quality that suits a deep, quiet canvas."
+      },
+      "reviewed": {
+        "type": [
+          "S"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "B"
+        ],
+        "palette": [
+          "DB"
+        ],
+        "confidence": "low",
+        "reason": "The 'th-ira' ending feels elegant, so the serif (C) fits, and the deep navy (D) suits it."
+      },
+      "agreement": {
+        "type": 1,
+        "structure": 1,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N22",
+      "name": "Larasen",
+      "predicted": {
+        "id": "N22",
+        "type": [
+          "S",
+          "G"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "medium",
+        "cue": "Liquid l-r and an easy rhythm read gently; close to the surname 'Larsen', so it may feel ordinary."
+      },
+      "reviewed": {
+        "type": [
+          "S"
+        ],
+        "structure": [
+          "L",
+          "D"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "palette": [
+          "LO",
+          "DB",
+          "DO",
+          "LB"
+        ],
+        "confidence": "low",
+        "reason": "The calm 'la-ra-sen' suits the serif (C), but no color treatment clearly fits."
+      },
+      "agreement": {
+        "type": 0.5,
+        "structure": 0.5,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N23",
+      "name": "Subaroly",
+      "predicted": {
+        "id": "N23",
+        "type": [
+          "R"
+        ],
+        "structure": [
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "confidence": "low",
+        "cue": "Bouncy b-r-l with round vowels suits plump type, but 'Subaro' strongly echoes Subaru."
+      },
+      "reviewed": {
+        "type": [
+          "R"
+        ],
+        "structure": [
+          "D",
+          "L"
+        ],
+        "hue": [
+          "O",
+          "B"
+        ],
+        "palette": [
+          "DO",
+          "DB",
+          "LO",
+          "LB"
+        ],
+        "confidence": "low",
+        "reason": "The bouncy 'su-ba-ro-ly' fits the chunky rounded face (C), but I see no color preference."
+      },
+      "agreement": {
+        "type": 1,
+        "structure": 0.5,
+        "hue": 0.5
+      }
+    },
+    {
+      "id": "N24",
+      "name": "Molunary",
+      "predicted": {
+        "id": "N24",
+        "type": [
+          "S",
+          "R"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "B"
+        ],
+        "confidence": "medium",
+        "cue": "Only soft sonorants (m-l-n-r), and 'lunar' is plainly visible: a night or indigo reading is credible."
+      },
+      "reviewed": {
+        "type": [
+          "S"
+        ],
+        "structure": [
+          "D"
+        ],
+        "hue": [
+          "B"
+        ],
+        "palette": [
+          "DB"
+        ],
+        "confidence": "low",
+        "reason": "The 'lun' in the middle reads as 'lunar', so the serif (D) and the night-navy (A) fit."
+      },
+      "agreement": {
+        "type": 0.5,
+        "structure": 1,
+        "hue": 1
+      }
+    }
+  ]
+}

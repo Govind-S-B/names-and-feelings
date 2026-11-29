@@ -1,0 +1,6264 @@
+[
+  {
+    "id": "N01",
+    "name": "Wurona",
+    "phones": [
+      "W",
+      "UW",
+      "R",
+      "OW",
+      "N",
+      "AA"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 3,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 0,
+      "voicedStops": 0,
+      "voicelessStops": 0,
+      "frontMinusBack": -3,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "w",
+        "position": "o",
+        "sounds": [
+          "w"
+        ],
+        "tags": []
+      },
+      {
+        "text": "u",
+        "position": "n",
+        "sounds": [
+          "u"
+        ],
+        "tags": []
+      },
+      {
+        "text": "r",
+        "position": "m",
+        "sounds": [
+          "r"
+        ],
+        "tags": []
+      },
+      {
+        "text": "o",
+        "position": "n",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      },
+      {
+        "text": "n",
+        "position": "m",
+        "sounds": [
+          "n"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "f",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 0,
+      "echoC": 0,
+      "echoV": 0,
+      "maxC": 1,
+      "maxV": 1,
+      "redup": 0,
+      "manners": 3,
+      "inward": 1,
+      "uh": 0,
+      "sibilants": 0,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 6,
+      "openEnding": true,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.425,
+          "leans": "continuous"
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.1915,
+          "leans": "beautiful"
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": -0.10349999999999998
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.2779,
+          "leans": "safe"
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.45249999999999996,
+          "leans": "delicate"
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.60735,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.6178999999999999,
+          "leans": "slow"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.20614999999999997,
+          "leans": "sad"
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.44449999999999995,
+          "leans": "soft"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.4491,
+          "leans": "mellow"
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.13215000000000002
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.2608,
+          "leans": "free"
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.131035
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.17299999999999996,
+          "leans": "ordinary"
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.47745,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.1372
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.7577449999999999,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.37559000000000003,
+          "leans": "simple"
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.3705,
+          "leans": "nonsolid"
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.31795,
+          "leans": "weak"
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.33155,
+          "leans": "relaxed"
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "W",
+        "UW",
+        "R"
+      ],
+      "coverage": 0.5,
+      "note": "Class extrapolation for W, UW, R; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N02",
+    "name": "Dumuna",
+    "phones": [
+      "D",
+      "UW",
+      "M",
+      "UW",
+      "N",
+      "AA"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 2,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 0,
+      "voicedStops": 1,
+      "voicelessStops": 0,
+      "frontMinusBack": -3,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "d",
+        "position": "o",
+        "sounds": [
+          "d"
+        ],
+        "tags": []
+      },
+      {
+        "text": "u",
+        "position": "n",
+        "sounds": [
+          "u"
+        ],
+        "tags": []
+      },
+      {
+        "text": "m",
+        "position": "m",
+        "sounds": [
+          "m"
+        ],
+        "tags": []
+      },
+      {
+        "text": "u",
+        "position": "n",
+        "sounds": [
+          "u"
+        ],
+        "tags": []
+      },
+      {
+        "text": "n",
+        "position": "m",
+        "sounds": [
+          "n"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "f",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 0,
+      "echoC": 0,
+      "echoV": 1,
+      "maxC": 1,
+      "maxV": 2,
+      "redup": 0,
+      "manners": 2,
+      "inward": 0,
+      "uh": 0,
+      "sibilants": 0,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 6,
+      "openEnding": true,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.2833333333333333,
+          "leans": "continuous"
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.06221666666666667
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": -0.2531666666666666,
+          "leans": "big"
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.18526666666666666,
+          "leans": "safe"
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.3016666666666667,
+          "leans": "delicate"
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.4626833333333334,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.4963499999999999,
+          "leans": "slow"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.20614999999999997,
+          "leans": "sad"
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.29633333333333334,
+          "leans": "soft"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.2994,
+          "leans": "mellow"
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": -0.035850000000000014
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.17386666666666664,
+          "leans": "free"
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0.04496666666666666
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": -0.06413166666666667
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.11533333333333333
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.36910000000000004,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.1372
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.6671283333333333,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.2503933333333333,
+          "leans": "simple"
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.247,
+          "leans": "nonsolid"
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.21196666666666666,
+          "leans": "weak"
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.22103333333333333,
+          "leans": "relaxed"
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "UW"
+      ],
+      "coverage": 0.6666666666666666,
+      "note": "Class extrapolation for UW; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N03",
+    "name": "Maloten",
+    "phones": [
+      "M",
+      "AA",
+      "L",
+      "OW",
+      "T",
+      "EH",
+      "N"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 3,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 0,
+      "voicedStops": 0,
+      "voicelessStops": 1,
+      "frontMinusBack": -1,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "m",
+        "position": "o",
+        "sounds": [
+          "m"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "l",
+        "position": "m",
+        "sounds": [
+          "l"
+        ],
+        "tags": []
+      },
+      {
+        "text": "o",
+        "position": "n",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      },
+      {
+        "text": "t",
+        "position": "m",
+        "sounds": [
+          "t"
+        ],
+        "tags": []
+      },
+      {
+        "text": "e",
+        "position": "n",
+        "sounds": [
+          "e"
+        ],
+        "tags": []
+      },
+      {
+        "text": "n",
+        "position": "c",
+        "sounds": [
+          "n"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 0,
+      "echoC": 0,
+      "echoV": 0,
+      "maxC": 1,
+      "maxV": 1,
+      "redup": 0,
+      "manners": 3,
+      "inward": 1,
+      "uh": 0,
+      "sibilants": 0,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 7,
+      "openEnding": false,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.29414285714285715,
+          "leans": "continuous"
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.16414285714285715
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": 0.11848571428571429
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.18455714285714286,
+          "leans": "safe"
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.31928571428571434,
+          "leans": "delicate"
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.3621571428571429,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.3290428571428571,
+          "leans": "slow"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.0589
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.2968571428571429,
+          "leans": "soft"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.3156857142857143,
+          "leans": "mellow"
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.21832857142857143,
+          "leans": "light"
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.1649
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.14886714285714286
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.14828571428571427
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.32215714285714286,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": -0.010277142857142858
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.4098214285714285,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.32193428571428573,
+          "leans": "simple"
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.25885714285714284,
+          "leans": "nonsolid"
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.23975714285714286,
+          "leans": "weak"
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.2131,
+          "leans": "relaxed"
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "EH"
+      ],
+      "coverage": 0.8571428571428571,
+      "note": "Class extrapolation for EH; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N04",
+    "name": "Mersulo",
+    "phones": [
+      "M",
+      "EH",
+      "R",
+      "S",
+      "UW",
+      "L",
+      "OW"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 3,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 1,
+      "voicedStops": 0,
+      "voicelessStops": 0,
+      "frontMinusBack": -1,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "m",
+        "position": "o",
+        "sounds": [
+          "m"
+        ],
+        "tags": []
+      },
+      {
+        "text": "e",
+        "position": "n",
+        "sounds": [
+          "e"
+        ],
+        "tags": []
+      },
+      {
+        "text": "rs",
+        "position": "m",
+        "sounds": [
+          "r",
+          "s"
+        ],
+        "tags": []
+      },
+      {
+        "text": "u",
+        "position": "n",
+        "sounds": [
+          "u"
+        ],
+        "tags": []
+      },
+      {
+        "text": "l",
+        "position": "m",
+        "sounds": [
+          "l"
+        ],
+        "tags": []
+      },
+      {
+        "text": "o",
+        "position": "f",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 1,
+      "echoC": 0,
+      "echoV": 0,
+      "maxC": 1,
+      "maxV": 1,
+      "redup": 0,
+      "manners": 3,
+      "inward": 1,
+      "uh": 0,
+      "sibilants": 1,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 7,
+      "openEnding": true,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.36428571428571427,
+          "leans": "continuous"
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.21125714285714287,
+          "leans": "beautiful"
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": 0.16337142857142853
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.23819999999999997,
+          "leans": "safe"
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.38785714285714284,
+          "leans": "delicate"
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.4215285714285715,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.3849142857142857,
+          "leans": "slow"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.0589
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.4355714285714286,
+          "leans": "soft"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.38494285714285714,
+          "leans": "mellow"
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.2756142857142857,
+          "leans": "light"
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.22354285714285713,
+          "leans": "free"
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.34286714285714276,
+          "leans": "feminine"
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.14828571428571427
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.32215714285714286,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.0392
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.5026957142857142,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.32193428571428573,
+          "leans": "simple"
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.31757142857142856,
+          "leans": "nonsolid"
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.27252857142857145,
+          "leans": "weak"
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.2841857142857143,
+          "leans": "relaxed"
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "EH",
+        "R",
+        "UW"
+      ],
+      "coverage": 0.5714285714285714,
+      "note": "Class extrapolation for EH, R, UW; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N05",
+    "name": "Ludimola",
+    "phones": [
+      "L",
+      "UW",
+      "D",
+      "IH",
+      "M",
+      "OW",
+      "L",
+      "AA"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 3,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 0,
+      "voicedStops": 1,
+      "voicelessStops": 0,
+      "frontMinusBack": -2,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "l",
+        "position": "o",
+        "sounds": [
+          "l"
+        ],
+        "tags": []
+      },
+      {
+        "text": "u",
+        "position": "n",
+        "sounds": [
+          "u"
+        ],
+        "tags": []
+      },
+      {
+        "text": "d",
+        "position": "m",
+        "sounds": [
+          "d"
+        ],
+        "tags": []
+      },
+      {
+        "text": "i",
+        "position": "n",
+        "sounds": [
+          "i"
+        ],
+        "tags": []
+      },
+      {
+        "text": "m",
+        "position": "m",
+        "sounds": [
+          "m"
+        ],
+        "tags": []
+      },
+      {
+        "text": "o",
+        "position": "n",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      },
+      {
+        "text": "l",
+        "position": "m",
+        "sounds": [
+          "l"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "f",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 0,
+      "echoC": 1,
+      "echoV": 0,
+      "maxC": 2,
+      "maxV": 1,
+      "redup": 0,
+      "manners": 3,
+      "inward": 0,
+      "uh": 0,
+      "sibilants": 0,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 4,
+      "length": 8,
+      "openEnding": true,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.31875,
+          "leans": "continuous"
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.0945375
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": -0.034449999999999995
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.20842499999999997,
+          "leans": "safe"
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.339375,
+          "leans": "delicate"
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.41217499999999996,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.4001124999999999,
+          "leans": "slow"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.103075
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.333375,
+          "leans": "soft"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.336825,
+          "leans": "mellow"
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.09807499999999998
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.1956,
+          "leans": "free"
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0.033725
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.1011425
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.12974999999999998
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.31998750000000004,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.0686
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.5613324999999999,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.2816925,
+          "leans": "simple"
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.277875,
+          "leans": "nonsolid"
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.23846250000000002,
+          "leans": "weak"
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.2486625,
+          "leans": "relaxed"
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "UW",
+        "IH"
+      ],
+      "coverage": 0.75,
+      "note": "Class extrapolation for UW, IH; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N06",
+    "name": "Farenulo",
+    "phones": [
+      "F",
+      "AA",
+      "R",
+      "EH",
+      "N",
+      "UW",
+      "L",
+      "OW"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 3,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 1,
+      "voicedStops": 0,
+      "voicelessStops": 0,
+      "frontMinusBack": -2,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "f",
+        "position": "o",
+        "sounds": [
+          "f"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "r",
+        "position": "m",
+        "sounds": [
+          "r"
+        ],
+        "tags": []
+      },
+      {
+        "text": "e",
+        "position": "n",
+        "sounds": [
+          "e"
+        ],
+        "tags": []
+      },
+      {
+        "text": "n",
+        "position": "m",
+        "sounds": [
+          "n"
+        ],
+        "tags": []
+      },
+      {
+        "text": "u",
+        "position": "n",
+        "sounds": [
+          "u"
+        ],
+        "tags": []
+      },
+      {
+        "text": "l",
+        "position": "m",
+        "sounds": [
+          "l"
+        ],
+        "tags": []
+      },
+      {
+        "text": "o",
+        "position": "f",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 0,
+      "echoC": 0,
+      "echoV": 0,
+      "maxC": 1,
+      "maxV": 1,
+      "redup": 0,
+      "manners": 3,
+      "inward": 1,
+      "uh": 0,
+      "sibilants": 0,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 4,
+      "length": 8,
+      "openEnding": true,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.31875,
+          "leans": "continuous"
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.18485000000000001,
+          "leans": "beautiful"
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": 0.05230000000000003
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.20842499999999997,
+          "leans": "safe"
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.339375,
+          "leans": "delicate"
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.41217499999999996,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.4001124999999999,
+          "leans": "slow"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.103075
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.38112500000000005,
+          "leans": "soft"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.336825,
+          "leans": "mellow"
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.19519999999999998,
+          "leans": "light"
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.1956,
+          "leans": "free"
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.2417675,
+          "leans": "feminine"
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.12974999999999998
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.31998750000000004,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.0686
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.5040837499999999,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.2816925,
+          "leans": "simple"
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.277875,
+          "leans": "nonsolid"
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.23846250000000002,
+          "leans": "weak"
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.2486625,
+          "leans": "relaxed"
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "R",
+        "EH",
+        "UW"
+      ],
+      "coverage": 0.625,
+      "note": "Class extrapolation for R, EH, UW; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N07",
+    "name": "Vomard",
+    "phones": [
+      "V",
+      "OW",
+      "M",
+      "AA",
+      "R",
+      "D"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 2,
+      "voicedFricatives": 1,
+      "voicelessFricatives": 0,
+      "voicedStops": 1,
+      "voicelessStops": 0,
+      "frontMinusBack": -2,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "v",
+        "position": "o",
+        "sounds": [
+          "v"
+        ],
+        "tags": []
+      },
+      {
+        "text": "o",
+        "position": "n",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      },
+      {
+        "text": "m",
+        "position": "m",
+        "sounds": [
+          "m"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "rd",
+        "position": "c",
+        "sounds": [
+          "r",
+          "d"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 1,
+      "echoC": 0,
+      "echoV": 0,
+      "maxC": 1,
+      "maxV": 1,
+      "redup": 0,
+      "manners": 3,
+      "inward": 1,
+      "uh": 0,
+      "sibilants": 0,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 2,
+      "length": 6,
+      "openEnding": false,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.1995,
+          "leans": "continuous"
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.06221666666666667
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": -0.21280000000000002,
+          "leans": "big"
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.11646666666666665
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.2326666666666667,
+          "leans": "delicate"
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.3051,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.3249666666666666,
+          "leans": "slow"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.13743333333333332
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.209,
+          "leans": "soft"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.20963333333333334,
+          "leans": "mellow"
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": -0.043399999999999994
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.17386666666666664,
+          "leans": "free"
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": -0.0032666666666666677
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.013523333333333323
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.033333333333333326
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.23175,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.160345
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.44514000000000004,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.11788333333333333
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.247,
+          "leans": "nonsolid"
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.14015
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.22103333333333333,
+          "leans": "relaxed"
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "R"
+      ],
+      "coverage": 0.8333333333333334,
+      "note": "Class extrapolation for R; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N08",
+    "name": "Zumban",
+    "phones": [
+      "Z",
+      "UW",
+      "M",
+      "B",
+      "AA",
+      "N"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 2,
+      "voicedFricatives": 1,
+      "voicelessFricatives": 0,
+      "voicedStops": 1,
+      "voicelessStops": 0,
+      "frontMinusBack": -2,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "z",
+        "position": "o",
+        "sounds": [
+          "z"
+        ],
+        "tags": []
+      },
+      {
+        "text": "u",
+        "position": "n",
+        "sounds": [
+          "u"
+        ],
+        "tags": []
+      },
+      {
+        "text": "mb",
+        "position": "m",
+        "sounds": [
+          "m",
+          "b"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "n",
+        "position": "c",
+        "sounds": [
+          "n"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 1,
+      "echoC": 0,
+      "echoV": 0,
+      "maxC": 1,
+      "maxV": 1,
+      "redup": 0,
+      "manners": 3,
+      "inward": 0,
+      "uh": 1,
+      "sibilants": 1,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 2,
+      "length": 6,
+      "openEnding": false,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.1995,
+          "leans": "continuous"
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.06221666666666667
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": -0.2128,
+          "leans": "big"
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.11646666666666665
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.2326666666666667,
+          "leans": "delicate"
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.3051,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.3249666666666666,
+          "leans": "slow"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.13743333333333332
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.209,
+          "leans": "soft"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.20963333333333334,
+          "leans": "mellow"
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": -0.043399999999999994
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.17386666666666664,
+          "leans": "free"
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": -0.0032666666666666677
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.013523333333333332
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.033333333333333326
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.23175,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.160345
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.44514000000000004,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.11788333333333333
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.247,
+          "leans": "nonsolid"
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.14015
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.22103333333333333,
+          "leans": "relaxed"
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "UW"
+      ],
+      "coverage": 0.8333333333333334,
+      "note": "Class extrapolation for UW; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N09",
+    "name": "Dovevan",
+    "phones": [
+      "D",
+      "OW",
+      "V",
+      "EH",
+      "V",
+      "AA",
+      "N"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 1,
+      "voicedFricatives": 2,
+      "voicelessFricatives": 0,
+      "voicedStops": 1,
+      "voicelessStops": 0,
+      "frontMinusBack": -1,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "d",
+        "position": "o",
+        "sounds": [
+          "d"
+        ],
+        "tags": []
+      },
+      {
+        "text": "o",
+        "position": "n",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      },
+      {
+        "text": "v",
+        "position": "m",
+        "sounds": [
+          "v"
+        ],
+        "tags": []
+      },
+      {
+        "text": "e",
+        "position": "n",
+        "sounds": [
+          "e"
+        ],
+        "tags": []
+      },
+      {
+        "text": "v",
+        "position": "m",
+        "sounds": [
+          "v"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "n",
+        "position": "c",
+        "sounds": [
+          "n"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 0,
+      "echoC": 1,
+      "echoV": 0,
+      "maxC": 2,
+      "maxV": 1,
+      "redup": 0,
+      "manners": 3,
+      "inward": 0,
+      "uh": 0,
+      "sibilants": 0,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 7,
+      "openEnding": false,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": -0.02228571428571429
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": 0.0013857142857142837
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": -0.22182857142857146,
+          "leans": "big"
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": -0.03854285714285715
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.01100000000000001
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.0024428571428571433
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.02745714285714283
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.0589
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": -0.022714285714285718
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": -0.02557142857142856
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": -0.13395714285714286
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.07451428571428571
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": -0.04414285714285714
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": -0.025847142857142864
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": 0.09114285714285715
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": 0.011957142857142857
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.15727714285714287
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.048174285714285725
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": 0.11984857142857143
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.10585714285714286
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": -0.03227142857142857
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.09472857142857143
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "EH"
+      ],
+      "coverage": 0.8571428571428571,
+      "note": "Class extrapolation for EH; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N10",
+    "name": "Stagren",
+    "phones": [
+      "S",
+      "T",
+      "AA",
+      "G",
+      "R",
+      "EH",
+      "N"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 2,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 1,
+      "voicedStops": 1,
+      "voicelessStops": 1,
+      "frontMinusBack": 0,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "st",
+        "position": "o",
+        "sounds": [
+          "s",
+          "t"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "gr",
+        "position": "m",
+        "sounds": [
+          "g",
+          "r"
+        ],
+        "tags": []
+      },
+      {
+        "text": "e",
+        "position": "n",
+        "sounds": [
+          "e"
+        ],
+        "tags": []
+      },
+      {
+        "text": "n",
+        "position": "c",
+        "sounds": [
+          "n"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 2,
+      "echoC": 0,
+      "echoV": 0,
+      "maxC": 1,
+      "maxV": 1,
+      "redup": 0,
+      "manners": 3,
+      "inward": 0,
+      "uh": 0,
+      "sibilants": 1,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 2,
+      "length": 7,
+      "openEnding": false,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.17271428571428574,
+          "leans": "continuous"
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.10044285714285715
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": 0.13868571428571427
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.10515714285714285
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.19,
+          "leans": "delicate"
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.1886285714285714,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.1525
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.22442857142857145,
+          "leans": "soft"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.18737142857142855,
+          "leans": "mellow"
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.18414285714285716,
+          "leans": "light"
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.09038571428571428
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0.03854285714285714
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.14557142857142855
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.09885714285714285
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.18574285714285718,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": -0.04947714285714285
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.25875,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.21462285714285714,
+          "leans": "simple"
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.153
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.14891428571428572
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.11837142857142857
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "R",
+        "EH"
+      ],
+      "coverage": 0.7142857142857143,
+      "note": "Class extrapolation for R, EH; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N11",
+    "name": "Zaproban",
+    "phones": [
+      "Z",
+      "AA",
+      "P",
+      "R",
+      "OW",
+      "B",
+      "AA",
+      "N"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 2,
+      "voicedFricatives": 1,
+      "voicelessFricatives": 0,
+      "voicedStops": 1,
+      "voicelessStops": 1,
+      "frontMinusBack": -3,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "z",
+        "position": "o",
+        "sounds": [
+          "z"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "pr",
+        "position": "m",
+        "sounds": [
+          "p",
+          "r"
+        ],
+        "tags": []
+      },
+      {
+        "text": "o",
+        "position": "n",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      },
+      {
+        "text": "b",
+        "position": "m",
+        "sounds": [
+          "b"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "n",
+        "position": "c",
+        "sounds": [
+          "n"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 1,
+      "echoC": 0,
+      "echoV": 1,
+      "maxC": 1,
+      "maxV": 2,
+      "redup": 0,
+      "manners": 3,
+      "inward": 0,
+      "uh": 0,
+      "sibilants": 1,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 8,
+      "openEnding": false,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.08825
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.0466625
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": -0.25025,
+          "leans": "big"
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.04041249999999999
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.11450000000000002
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.2202125,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.25814999999999994,
+          "leans": "slow"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.15461249999999999
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.083125
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.09662499999999999
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": -0.0785125
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.07908749999999999
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": -0.002450000000000001
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": -0.13259875000000002
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.024999999999999994
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.2119125,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.11126625
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.31681499999999996,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.08841249999999999
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.133875
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.0764375
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.103575
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "R"
+      ],
+      "coverage": 0.875,
+      "note": "Class extrapolation for R; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N12",
+    "name": "Gonvardo",
+    "phones": [
+      "G",
+      "OW",
+      "N",
+      "V",
+      "AA",
+      "R",
+      "D",
+      "OW"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 2,
+      "voicedFricatives": 1,
+      "voicelessFricatives": 0,
+      "voicedStops": 2,
+      "voicelessStops": 0,
+      "frontMinusBack": -3,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "g",
+        "position": "o",
+        "sounds": [
+          "g"
+        ],
+        "tags": []
+      },
+      {
+        "text": "o",
+        "position": "n",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      },
+      {
+        "text": "nv",
+        "position": "m",
+        "sounds": [
+          "n",
+          "v"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "rd",
+        "position": "m",
+        "sounds": [
+          "r",
+          "d"
+        ],
+        "tags": []
+      },
+      {
+        "text": "o",
+        "position": "f",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 2,
+      "echoC": 0,
+      "echoV": 1,
+      "maxC": 1,
+      "maxV": 2,
+      "redup": 0,
+      "manners": 3,
+      "inward": -1,
+      "uh": 0,
+      "sibilants": 0,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 8,
+      "openEnding": true,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.149625
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": 0.0024249999999999966
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": -0.297725,
+          "leans": "big"
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.08734999999999998
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.17450000000000002,
+          "leans": "delicate"
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.2721625,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.30703749999999996,
+          "leans": "slow"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.15461249999999999
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.15675
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.157225
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": -0.1255125
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.1304
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0.031275
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": -0.10347375
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.024999999999999994
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.21191250000000003,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.15455875
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.45532875000000006,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.08841249999999999
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.18525,
+          "leans": "nonsolid"
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.1051125
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.165775
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "R"
+      ],
+      "coverage": 0.875,
+      "note": "Class extrapolation for R; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N13",
+    "name": "Seflic",
+    "phones": [
+      "S",
+      "EH",
+      "F",
+      "L",
+      "IH",
+      "K"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 1,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 2,
+      "voicedStops": 0,
+      "voicelessStops": 1,
+      "frontMinusBack": 2,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "s",
+        "position": "o",
+        "sounds": [
+          "s"
+        ],
+        "tags": []
+      },
+      {
+        "text": "e",
+        "position": "n",
+        "sounds": [
+          "e"
+        ],
+        "tags": []
+      },
+      {
+        "text": "fl",
+        "position": "m",
+        "sounds": [
+          "f",
+          "l"
+        ],
+        "tags": []
+      },
+      {
+        "text": "i",
+        "position": "n",
+        "sounds": [
+          "i"
+        ],
+        "tags": []
+      },
+      {
+        "text": "c",
+        "position": "c",
+        "sounds": [
+          "k"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 1,
+      "echoC": 0,
+      "echoV": 0,
+      "maxC": 1,
+      "maxV": 1,
+      "redup": 0,
+      "manners": 3,
+      "inward": 0,
+      "uh": 0,
+      "sibilants": 1,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 2,
+      "length": 6,
+      "openEnding": false,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.05983333333333333
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.17376666666666665,
+          "leans": "beautiful"
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": 0.43283333333333335,
+          "leans": "small"
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.030049999999999993
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.07083333333333335
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": -0.04016666666666668
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": -0.11246666666666666
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": -0.13743333333333332
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.17733333333333334,
+          "leans": "soft"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.0689
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.36156666666666676,
+          "leans": "light"
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.018516666666666664
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.39131,
+          "leans": "feminine"
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.057666666666666665
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.0067499999999999965
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": -0.14919
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": -0.11267166666666668
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.12519666666666665
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.055
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.06775
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.027583333333333338
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "EH",
+        "IH"
+      ],
+      "coverage": 0.6666666666666666,
+      "note": "Class extrapolation for EH, IH; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N14",
+    "name": "Tivebi",
+    "phones": [
+      "T",
+      "IH",
+      "V",
+      "EH",
+      "B",
+      "IH"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 0,
+      "voicedFricatives": 1,
+      "voicelessFricatives": 0,
+      "voicedStops": 1,
+      "voicelessStops": 1,
+      "frontMinusBack": 3,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "t",
+        "position": "o",
+        "sounds": [
+          "t"
+        ],
+        "tags": []
+      },
+      {
+        "text": "i",
+        "position": "n",
+        "sounds": [
+          "i"
+        ],
+        "tags": []
+      },
+      {
+        "text": "v",
+        "position": "m",
+        "sounds": [
+          "v"
+        ],
+        "tags": []
+      },
+      {
+        "text": "e",
+        "position": "n",
+        "sounds": [
+          "e"
+        ],
+        "tags": []
+      },
+      {
+        "text": "b",
+        "position": "m",
+        "sounds": [
+          "b"
+        ],
+        "tags": []
+      },
+      {
+        "text": "i",
+        "position": "f",
+        "sounds": [
+          "i"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 0,
+      "echoC": 0,
+      "echoV": 1,
+      "maxC": 1,
+      "maxV": 2,
+      "redup": 0,
+      "manners": 2,
+      "inward": -1,
+      "uh": 0,
+      "sibilants": 0,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 6,
+      "openEnding": true,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": -0.16566666666666666
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": 0.06545
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": 0.21879999999999997,
+          "leans": "small"
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": -0.13138333333333332
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": 0.149
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": -0.34241666666666665,
+          "leans": "exciting"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": -0.4054,
+          "leans": "fast"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": -0.20614999999999997,
+          "leans": "happy"
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": -0.1855,
+          "leans": "hard"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": -0.17056666666666667
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.052350000000000015
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": -0.06841666666666667
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": -0.0032666666666666677
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.046465
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": 0.082
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": 0.23895,
+          "leans": "active"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": -0.126045
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": -0.4252766666666667,
+          "leans": "sharp"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": 0.13251
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": -0.06849999999999999
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": -0.11005
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": -0.08293333333333333
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "IH",
+        "EH"
+      ],
+      "coverage": 0.5,
+      "note": "Class extrapolation for IH, EH; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N15",
+    "name": "Caftena",
+    "phones": [
+      "K",
+      "AA",
+      "F",
+      "T",
+      "EH",
+      "N",
+      "AA"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 1,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 1,
+      "voicedStops": 0,
+      "voicelessStops": 2,
+      "frontMinusBack": -1,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "c",
+        "position": "o",
+        "sounds": [
+          "k"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "ft",
+        "position": "m",
+        "sounds": [
+          "f",
+          "t"
+        ],
+        "tags": []
+      },
+      {
+        "text": "e",
+        "position": "n",
+        "sounds": [
+          "e"
+        ],
+        "tags": []
+      },
+      {
+        "text": "n",
+        "position": "m",
+        "sounds": [
+          "n"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "f",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 1,
+      "echoC": 0,
+      "echoV": 1,
+      "maxC": 1,
+      "maxV": 2,
+      "redup": 0,
+      "manners": 3,
+      "inward": 0,
+      "uh": 0,
+      "sibilants": 0,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 7,
+      "openEnding": true,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": -0.018857142857142857
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.10182857142857142
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": 0.015314285714285725
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": -0.02788571428571429
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": 0.007857142857142849
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.05478571428571428
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.06479999999999998
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.0589
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.013285714285714298
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": -0.010200000000000002
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.09504285714285712
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": -0.04277142857142857
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": -0.05827571428571431
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.049428571428571426
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.13641428571428574
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": -0.05975428571428571
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.030749999999999993
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.10731142857142857
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": -0.011571428571428566
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.025300000000000007
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": -0.047442857142857134
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "EH"
+      ],
+      "coverage": 0.8571428571428571,
+      "note": "Class extrapolation for EH; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N16",
+    "name": "Stesani",
+    "phones": [
+      "S",
+      "T",
+      "EH",
+      "S",
+      "AA",
+      "N",
+      "IH"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 1,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 2,
+      "voicedStops": 0,
+      "voicelessStops": 1,
+      "frontMinusBack": 1,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "st",
+        "position": "o",
+        "sounds": [
+          "s",
+          "t"
+        ],
+        "tags": []
+      },
+      {
+        "text": "e",
+        "position": "n",
+        "sounds": [
+          "e"
+        ],
+        "tags": []
+      },
+      {
+        "text": "s",
+        "position": "m",
+        "sounds": [
+          "s"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "n",
+        "position": "m",
+        "sounds": [
+          "n"
+        ],
+        "tags": []
+      },
+      {
+        "text": "i",
+        "position": "f",
+        "sounds": [
+          "i"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 1,
+      "echoC": 1,
+      "echoV": 0,
+      "maxC": 2,
+      "maxV": 1,
+      "redup": 0,
+      "manners": 3,
+      "inward": 0,
+      "uh": 0,
+      "sibilants": 2,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 7,
+      "openEnding": true,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.05128571428571428
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.14894285714285713
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": 0.26739999999999997,
+          "leans": "small"
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.02575714285714285
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.06071428571428572
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.015100000000000002
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": -0.024042857142857144
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": -0.0589
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.152
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.05905714285714286
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.25738571428571433,
+          "leans": "light"
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.015871428571428568
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.2688471428571429,
+          "leans": "feminine"
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.049428571428571426
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.04932857142857143
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": -0.08867714285714286
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": -0.0231757142857143
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.10731142857142857
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.047142857142857146
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.05807142857142857
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.02364285714285715
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "EH",
+        "IH"
+      ],
+      "coverage": 0.7142857142857143,
+      "note": "Class extrapolation for EH, IH; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N17",
+    "name": "Lisicato",
+    "phones": [
+      "L",
+      "IH",
+      "S",
+      "IH",
+      "K",
+      "AA",
+      "T",
+      "OW"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 1,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 1,
+      "voicedStops": 0,
+      "voicelessStops": 2,
+      "frontMinusBack": 0,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "l",
+        "position": "o",
+        "sounds": [
+          "l"
+        ],
+        "tags": []
+      },
+      {
+        "text": "i",
+        "position": "n",
+        "sounds": [
+          "i"
+        ],
+        "tags": []
+      },
+      {
+        "text": "s",
+        "position": "m",
+        "sounds": [
+          "s"
+        ],
+        "tags": []
+      },
+      {
+        "text": "i",
+        "position": "n",
+        "sounds": [
+          "i"
+        ],
+        "tags": []
+      },
+      {
+        "text": "c",
+        "position": "m",
+        "sounds": [
+          "k"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "t",
+        "position": "m",
+        "sounds": [
+          "t"
+        ],
+        "tags": []
+      },
+      {
+        "text": "o",
+        "position": "f",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 0,
+      "echoC": 0,
+      "echoV": 1,
+      "maxC": 1,
+      "maxV": 2,
+      "redup": 0,
+      "manners": 3,
+      "inward": 0,
+      "uh": 0,
+      "sibilants": 1,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 4,
+      "length": 8,
+      "openEnding": true,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": -0.0165
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.0891
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": 0.10404999999999999
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": -0.024400000000000005
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": 0.006874999999999992
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.004599999999999993
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": -0.006612500000000007
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.011624999999999996
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": -0.008925000000000002
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.129125
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": -0.037425
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.007249999999999986
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.04325
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.0812625
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": -0.086585
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": -0.03731875000000001
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.0938975
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": -0.010124999999999995
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.022137500000000004
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": -0.041512499999999994
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "IH"
+      ],
+      "coverage": 0.75,
+      "note": "Class extrapolation for IH; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N18",
+    "name": "Trifisha",
+    "phones": [
+      "T",
+      "R",
+      "IH",
+      "F",
+      "IH",
+      "SH",
+      "AA"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 1,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 2,
+      "voicedStops": 0,
+      "voicelessStops": 1,
+      "frontMinusBack": 1,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "tr",
+        "position": "o",
+        "sounds": [
+          "t",
+          "r"
+        ],
+        "tags": []
+      },
+      {
+        "text": "i",
+        "position": "n",
+        "sounds": [
+          "i"
+        ],
+        "tags": []
+      },
+      {
+        "text": "f",
+        "position": "m",
+        "sounds": [
+          "f"
+        ],
+        "tags": []
+      },
+      {
+        "text": "i",
+        "position": "n",
+        "sounds": [
+          "i"
+        ],
+        "tags": []
+      },
+      {
+        "text": "sh",
+        "position": "m",
+        "sounds": [
+          "sh"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "f",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 1.5,
+      "echoC": 0,
+      "echoV": 1,
+      "maxC": 1,
+      "maxV": 2,
+      "redup": 0,
+      "manners": 3,
+      "inward": 0,
+      "uh": 0,
+      "sibilants": 1,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 8,
+      "openEnding": true,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.05128571428571428
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.14894285714285713
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": 0.26739999999999997,
+          "leans": "small"
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.02575714285714285
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.06071428571428572
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.015099999999999994
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": -0.024042857142857144
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": -0.0589
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.152
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.05905714285714286
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.25738571428571433,
+          "leans": "light"
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.015871428571428568
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.2688471428571429,
+          "leans": "feminine"
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.049428571428571426
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.04932857142857143
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": -0.08867714285714286
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": -0.0231757142857143
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.10731142857142857
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.047142857142857146
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.05807142857142857
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.02364285714285715
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "R",
+        "IH"
+      ],
+      "coverage": 0.5714285714285714,
+      "note": "Class extrapolation for R, IH; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N19",
+    "name": "Ovulan",
+    "phones": [
+      "OW",
+      "V",
+      "UW",
+      "L",
+      "AA",
+      "N"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 2,
+      "voicedFricatives": 1,
+      "voicelessFricatives": 0,
+      "voicedStops": 0,
+      "voicelessStops": 0,
+      "frontMinusBack": -3,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "o",
+        "position": "i",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      },
+      {
+        "text": "v",
+        "position": "m",
+        "sounds": [
+          "v"
+        ],
+        "tags": []
+      },
+      {
+        "text": "u",
+        "position": "n",
+        "sounds": [
+          "u"
+        ],
+        "tags": []
+      },
+      {
+        "text": "l",
+        "position": "m",
+        "sounds": [
+          "l"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "n",
+        "position": "c",
+        "sounds": [
+          "n"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 0,
+      "echoC": 0,
+      "echoV": 0,
+      "maxC": 1,
+      "maxV": 1,
+      "redup": 0,
+      "manners": 3,
+      "inward": 1,
+      "uh": 0,
+      "sibilants": 0,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 6,
+      "openEnding": false,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.1995,
+          "leans": "continuous"
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.12766666666666668
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": -0.2703666666666666,
+          "leans": "big"
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.11646666666666665
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.2326666666666667,
+          "leans": "delicate"
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.3628833333333333,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.40938333333333327,
+          "leans": "slow"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.20614999999999997,
+          "leans": "sad"
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.209,
+          "leans": "soft"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.20963333333333334,
+          "leans": "mellow"
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": -0.04201666666666668
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.17386666666666664,
+          "leans": "free"
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": -0.04823333333333333
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.009701666666666645
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.033333333333333326
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.28255,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.20607833333333334,
+          "leans": "fantastical"
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.4544416666666667,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.11788333333333333
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.247,
+          "leans": "nonsolid"
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.14015
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.22103333333333333,
+          "leans": "relaxed"
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "UW"
+      ],
+      "coverage": 0.8333333333333334,
+      "note": "Class extrapolation for UW; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N20",
+    "name": "Orovys",
+    "phones": [
+      "OW",
+      "R",
+      "OW",
+      "V",
+      "IH",
+      "S"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 1,
+      "voicedFricatives": 1,
+      "voicelessFricatives": 1,
+      "voicedStops": 0,
+      "voicelessStops": 0,
+      "frontMinusBack": -1,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "o",
+        "position": "i",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      },
+      {
+        "text": "r",
+        "position": "m",
+        "sounds": [
+          "r"
+        ],
+        "tags": []
+      },
+      {
+        "text": "o",
+        "position": "n",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      },
+      {
+        "text": "v",
+        "position": "m",
+        "sounds": [
+          "v"
+        ],
+        "tags": []
+      },
+      {
+        "text": "y",
+        "position": "n",
+        "sounds": [
+          "i"
+        ],
+        "tags": [
+          "y"
+        ]
+      },
+      {
+        "text": "s",
+        "position": "c",
+        "sounds": [
+          "s"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 0,
+      "echoC": 0,
+      "echoV": 1,
+      "maxC": 1,
+      "maxV": 2,
+      "redup": 0,
+      "manners": 2,
+      "inward": 0,
+      "uh": 0,
+      "sibilants": 1,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 6,
+      "openEnding": false,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.05783333333333333
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.1188
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": -0.06263333333333335
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.023833333333333328
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.08183333333333334
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.10265000000000002
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.11899999999999995
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.06871666666666666
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.1245
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.05993333333333334
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.04205000000000001
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.08693333333333332
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": -0.04823333333333333
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.15734499999999998
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": 0.024333333333333335
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.07260000000000001
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.11461166666666667
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.11622666666666666
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": 0.007313333333333338
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.1235
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.03416666666666667
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.11051666666666667
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "R",
+        "IH"
+      ],
+      "coverage": 0.6666666666666666,
+      "note": "Class extrapolation for R, IH; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N21",
+    "name": "Vathira",
+    "phones": [
+      "V",
+      "AA",
+      "TH",
+      "IH",
+      "R",
+      "AA"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 1,
+      "voicedFricatives": 1,
+      "voicelessFricatives": 1,
+      "voicedStops": 0,
+      "voicelessStops": 0,
+      "frontMinusBack": -1,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "v",
+        "position": "o",
+        "sounds": [
+          "v"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "th",
+        "position": "m",
+        "sounds": [
+          "th"
+        ],
+        "tags": []
+      },
+      {
+        "text": "i",
+        "position": "n",
+        "sounds": [
+          "i"
+        ],
+        "tags": []
+      },
+      {
+        "text": "r",
+        "position": "m",
+        "sounds": [
+          "r"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "f",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 0.5,
+      "echoC": 0,
+      "echoV": 1,
+      "maxC": 1,
+      "maxV": 2,
+      "redup": 0,
+      "manners": 2,
+      "inward": 1,
+      "uh": 0,
+      "sibilants": 0,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 7,
+      "openEnding": true,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.05783333333333333
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.1188
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": -0.06263333333333332
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.023833333333333328
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.08183333333333334
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.10265
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.11899999999999998
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.06871666666666666
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.1245
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.05993333333333334
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.04205000000000001
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.08693333333333332
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": -0.04823333333333333
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.15734500000000004
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": 0.024333333333333335
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.07260000000000001
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.11461166666666667
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.11622666666666666
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": 0.007313333333333338
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.1235
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.03416666666666667
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.11051666666666667
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "TH",
+        "IH",
+        "R"
+      ],
+      "coverage": 0.5,
+      "note": "Class extrapolation for TH, IH, R; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N22",
+    "name": "Larasen",
+    "phones": [
+      "L",
+      "AA",
+      "R",
+      "AA",
+      "S",
+      "EH",
+      "N"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 3,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 1,
+      "voicedStops": 0,
+      "voicelessStops": 0,
+      "frontMinusBack": -1,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "l",
+        "position": "o",
+        "sounds": [
+          "l"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "r",
+        "position": "m",
+        "sounds": [
+          "r"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "s",
+        "position": "m",
+        "sounds": [
+          "s"
+        ],
+        "tags": []
+      },
+      {
+        "text": "e",
+        "position": "n",
+        "sounds": [
+          "e"
+        ],
+        "tags": []
+      },
+      {
+        "text": "n",
+        "position": "c",
+        "sounds": [
+          "n"
+        ],
+        "tags": []
+      }
+    ],
+    "shape": {
+      "complexity": 0,
+      "echoC": 0,
+      "echoV": 1,
+      "maxC": 1,
+      "maxV": 2,
+      "redup": 0,
+      "manners": 3,
+      "inward": 0,
+      "uh": 0,
+      "sibilants": 1,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 3,
+      "length": 7,
+      "openEnding": false,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.36428571428571427,
+          "leans": "continuous"
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.21125714285714287,
+          "leans": "beautiful"
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": 0.16337142857142856
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.23819999999999997,
+          "leans": "safe"
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.38785714285714284,
+          "leans": "delicate"
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.4215285714285714,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.38491428571428565,
+          "leans": "slow"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.0589
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.4355714285714286,
+          "leans": "soft"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.38494285714285714,
+          "leans": "mellow"
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.2756142857142857,
+          "leans": "light"
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.22354285714285713,
+          "leans": "free"
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.34286714285714287,
+          "leans": "feminine"
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.14828571428571427
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.32215714285714286,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.0392
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.5026957142857142,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.32193428571428573,
+          "leans": "simple"
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.31757142857142856,
+          "leans": "nonsolid"
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.27252857142857145,
+          "leans": "weak"
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.2841857142857143,
+          "leans": "relaxed"
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "R",
+        "EH"
+      ],
+      "coverage": 0.7142857142857143,
+      "note": "Class extrapolation for R, EH; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N23",
+    "name": "Subaroly",
+    "phones": [
+      "S",
+      "UW",
+      "B",
+      "AA",
+      "R",
+      "OW",
+      "L",
+      "IH"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 2,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 1,
+      "voicedStops": 1,
+      "voicelessStops": 0,
+      "frontMinusBack": -2,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "s",
+        "position": "o",
+        "sounds": [
+          "s"
+        ],
+        "tags": []
+      },
+      {
+        "text": "u",
+        "position": "n",
+        "sounds": [
+          "u"
+        ],
+        "tags": []
+      },
+      {
+        "text": "b",
+        "position": "m",
+        "sounds": [
+          "b"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "r",
+        "position": "m",
+        "sounds": [
+          "r"
+        ],
+        "tags": []
+      },
+      {
+        "text": "o",
+        "position": "n",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      },
+      {
+        "text": "l",
+        "position": "m",
+        "sounds": [
+          "l"
+        ],
+        "tags": []
+      },
+      {
+        "text": "y",
+        "position": "f",
+        "sounds": [
+          "i"
+        ],
+        "tags": [
+          "y"
+        ]
+      }
+    ],
+    "shape": {
+      "complexity": 0,
+      "echoC": 0,
+      "echoV": 0,
+      "maxC": 1,
+      "maxV": 1,
+      "redup": 0,
+      "manners": 3,
+      "inward": 0,
+      "uh": 0,
+      "sibilants": 1,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 4,
+      "length": 8,
+      "openEnding": true,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.2125,
+          "leans": "continuous"
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.08788750000000001
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": -0.05994999999999999
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.13895
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.22625,
+          "leans": "delicate"
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.30367500000000003,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.30894999999999995,
+          "leans": "slow"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.10307499999999999
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.27,
+          "leans": "soft"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.22455,
+          "leans": "mellow"
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.0692
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.1304
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0.033725
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.09539249999999999
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.0865
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.238725,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.0686
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.43612125,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.187795,
+          "leans": "simple"
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.18525,
+          "leans": "nonsolid"
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.158975
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.165775
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "UW",
+        "R",
+        "IH"
+      ],
+      "coverage": 0.625,
+      "note": "Class extrapolation for UW, R, IH; not a directly studied phoneme set."
+    }
+  },
+  {
+    "id": "N24",
+    "name": "Molunary",
+    "phones": [
+      "M",
+      "OW",
+      "L",
+      "UW",
+      "N",
+      "AA",
+      "R",
+      "IH"
+    ],
+    "pronunciationSource": "Generator reading assumption",
+    "stressKnown": false,
+    "sounds": {
+      "sonorants": 4,
+      "voicedFricatives": 0,
+      "voicelessFricatives": 0,
+      "voicedStops": 0,
+      "voicelessStops": 0,
+      "frontMinusBack": -2,
+      "other": 0
+    },
+    "sequence": [
+      {
+        "text": "m",
+        "position": "o",
+        "sounds": [
+          "m"
+        ],
+        "tags": []
+      },
+      {
+        "text": "o",
+        "position": "n",
+        "sounds": [
+          "o"
+        ],
+        "tags": []
+      },
+      {
+        "text": "l",
+        "position": "m",
+        "sounds": [
+          "l"
+        ],
+        "tags": []
+      },
+      {
+        "text": "u",
+        "position": "n",
+        "sounds": [
+          "u"
+        ],
+        "tags": []
+      },
+      {
+        "text": "n",
+        "position": "m",
+        "sounds": [
+          "n"
+        ],
+        "tags": []
+      },
+      {
+        "text": "a",
+        "position": "n",
+        "sounds": [
+          "a"
+        ],
+        "tags": []
+      },
+      {
+        "text": "r",
+        "position": "m",
+        "sounds": [
+          "r"
+        ],
+        "tags": []
+      },
+      {
+        "text": "y",
+        "position": "f",
+        "sounds": [
+          "i"
+        ],
+        "tags": [
+          "y"
+        ]
+      }
+    ],
+    "shape": {
+      "complexity": 0,
+      "echoC": 0,
+      "echoV": 0,
+      "maxC": 1,
+      "maxV": 1,
+      "redup": 0,
+      "manners": 2,
+      "inward": 1,
+      "uh": 0,
+      "sibilants": 0,
+      "doubleAfterLong": false,
+      "digraphs": 0,
+      "syllables": 4,
+      "length": 8,
+      "openEnding": true,
+      "doubledLetters": []
+    },
+    "research": {
+      "source": "LEX-ICON / Sidhu et al. (2022)",
+      "scales": [
+        {
+          "dimension": "Abrupt-Continuous",
+          "left": "abrupt",
+          "right": "continuous",
+          "score": 0.425,
+          "leans": "continuous"
+        },
+        {
+          "dimension": "Beautiful-Ugly",
+          "left": "beautiful",
+          "right": "ugly",
+          "score": -0.1915,
+          "leans": "beautiful"
+        },
+        {
+          "dimension": "Big-Small",
+          "left": "big",
+          "right": "small",
+          "score": 0.07780000000000001
+        },
+        {
+          "dimension": "Dangerous-Safe",
+          "left": "dangerous",
+          "right": "safe",
+          "score": 0.2779,
+          "leans": "safe"
+        },
+        {
+          "dimension": "Delicate-Rugged",
+          "left": "delicate",
+          "right": "rugged",
+          "score": -0.4525,
+          "leans": "delicate"
+        },
+        {
+          "dimension": "Exciting-Calming",
+          "left": "exciting",
+          "right": "calming",
+          "score": 0.520675,
+          "leans": "calming"
+        },
+        {
+          "dimension": "Fast-Slow",
+          "left": "fast",
+          "right": "slow",
+          "score": 0.4912749999999999,
+          "leans": "slow"
+        },
+        {
+          "dimension": "Good-Bad",
+          "left": "good",
+          "right": "bad",
+          "score": 0
+        },
+        {
+          "dimension": "Happy-Sad",
+          "left": "happy",
+          "right": "sad",
+          "score": 0.10307499999999999
+        },
+        {
+          "dimension": "Hard-Soft",
+          "left": "hard",
+          "right": "soft",
+          "score": 0.4445,
+          "leans": "soft"
+        },
+        {
+          "dimension": "Harsh-Mellow",
+          "left": "harsh",
+          "right": "mellow",
+          "score": 0.4491,
+          "leans": "mellow"
+        },
+        {
+          "dimension": "Heavy-Light",
+          "left": "heavy",
+          "right": "light",
+          "score": 0.22407500000000002,
+          "leans": "light"
+        },
+        {
+          "dimension": "Inhibited-Free",
+          "left": "inhibited",
+          "right": "free",
+          "score": 0.2608,
+          "leans": "free"
+        },
+        {
+          "dimension": "Interesting-Uninteresting",
+          "left": "interesting",
+          "right": "uninteresting",
+          "score": 0
+        },
+        {
+          "dimension": "Masculine-Feminine",
+          "left": "masculine",
+          "right": "feminine",
+          "score": 0.2475175,
+          "leans": "feminine"
+        },
+        {
+          "dimension": "Ordinary-Unique",
+          "left": "ordinary",
+          "right": "unique",
+          "score": -0.173,
+          "leans": "ordinary"
+        },
+        {
+          "dimension": "Passive-Active",
+          "left": "passive",
+          "right": "active",
+          "score": -0.40125,
+          "leans": "passive"
+        },
+        {
+          "dimension": "Pleasant-Unpleasant",
+          "left": "pleasant",
+          "right": "unpleasant",
+          "score": 0
+        },
+        {
+          "dimension": "Realistic-Fantastical",
+          "left": "realistic",
+          "right": "fantastical",
+          "score": 0.0686
+        },
+        {
+          "dimension": "Sharp-Round",
+          "left": "sharp",
+          "right": "round",
+          "score": 0.6292949999999999,
+          "leans": "round"
+        },
+        {
+          "dimension": "Simple-Complex",
+          "left": "simple",
+          "right": "complex",
+          "score": -0.37559,
+          "leans": "simple"
+        },
+        {
+          "dimension": "Solid-NonSolid",
+          "left": "solid",
+          "right": "nonsolid",
+          "score": 0.3705,
+          "leans": "nonsolid"
+        },
+        {
+          "dimension": "Strong-Weak",
+          "left": "strong",
+          "right": "weak",
+          "score": 0.31795,
+          "leans": "weak"
+        },
+        {
+          "dimension": "Tense-Relaxed",
+          "left": "tense",
+          "right": "relaxed",
+          "score": 0.33155,
+          "leans": "relaxed"
+        }
+      ],
+      "gaps": [],
+      "extended": [
+        "UW",
+        "R",
+        "IH"
+      ],
+      "coverage": 0.625,
+      "note": "Class extrapolation for UW, R, IH; not a directly studied phoneme set."
+    }
+  }
+]

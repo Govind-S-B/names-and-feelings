@@ -1,0 +1,71 @@
+{
+  "palette_corrections": [
+    {
+      "name": "Mersulo",
+      "palette": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "meaning": "a",
+      "explanation": "I saw no distinguishing preference among the four. I did not judge any of them a poor fit."
+    },
+    {
+      "name": "Farenulo",
+      "palette": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "meaning": "a",
+      "explanation": "Same as Mersulo: indifferent across all four, not 'none fit'."
+    },
+    {
+      "name": "Subaroly",
+      "palette": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "meaning": "a",
+      "explanation": "Same as Mersulo: indifferent across all four. My reason said 'no color preference', and I meant that literally."
+    },
+    {
+      "name": "Larasen",
+      "palette": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "meaning": "a",
+      "explanation": "My first-pass reason said 'no color treatment clearly fits', which was ambiguous wording. What I meant was that I couldn't separate them. I have no evidence any of the four is a poor fit."
+    }
+  ],
+  "larasen_repeat": {
+    "name": "Larasen",
+    "factor": "palette",
+    "choices": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "meaning": "a",
+    "explanation": "Same reading as the first pass: all four equally plausible. The repeat is consistent, and it is a tie, not a rejection."
+  },
+  "zumban_type": {
+    "previous": [
+      "A",
+      "B"
+    ],
+    "corrected": [
+      "B"
+    ],
+    "error_type": "reading error",
+    "explanation": "I re-opened only the Zumban row in type-2.png. A is a monospaced-style treatment with even letter spacing, and B is the heavy rounded sans. My 'rounded' description of A was wrong. The pull I felt toward the soft, buzzy 'zum-ban' applies to B only. A mono face doesn't add anything for me here, so the intended preference is B alone, at low confidence."
+  }
+}

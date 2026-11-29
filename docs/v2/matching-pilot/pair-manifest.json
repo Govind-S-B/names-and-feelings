@@ -1,0 +1,4449 @@
+{
+  "manifest": "dd6c2f128c079d07dabfde786dbd0b6d23d0b3096b14f9a949d830daec6afd05",
+  "catalogue": "86192621661f9434a57e042ad5bef5a4447dc09e804aab2570093cfea9a4194a",
+  "predictions": "4b7da5a517cf7bbcf2dc13018641f9a5559ae6a7096d92207621400367e30bd7",
+  "swaps": [
+    {
+      "id": "S01",
+      "scope": "within",
+      "identical": true,
+      "intendedSide": "A",
+      "names": [
+        "N01",
+        "N02"
+      ],
+      "sides": [
+        [
+          {
+            "name": "Wurona",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Dumuna",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Wurona",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Dumuna",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "S02",
+      "scope": "within",
+      "identical": true,
+      "intendedSide": "B",
+      "names": [
+        "N03",
+        "N04"
+      ],
+      "sides": [
+        [
+          {
+            "name": "Maloten",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Mersulo",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Maloten",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Mersulo",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "S03",
+      "scope": "within",
+      "identical": false,
+      "intendedSide": "A",
+      "names": [
+        "N07",
+        "N08"
+      ],
+      "sides": [
+        [
+          {
+            "name": "Vomard",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          },
+          {
+            "name": "Zumban",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Vomard",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          },
+          {
+            "name": "Zumban",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "S04",
+      "scope": "within",
+      "identical": true,
+      "intendedSide": "B",
+      "names": [
+        "N13",
+        "N14"
+      ],
+      "sides": [
+        [
+          {
+            "name": "Seflic",
+            "font": {
+              "id": "ibm-plex-mono",
+              "display": "IBM Plex Mono",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Technical fixed-width rhythm with distinctive humanist details.",
+              "matches": {
+                "crisp": 1,
+                "future": 0.9,
+                "grounded": 0.65,
+                "bold": 0.5,
+                "playful": 0.4
+              },
+              "tags": [
+                "Monospace",
+                "crisp",
+                "future",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.75,
+                "weight": 0.45,
+                "flow": 0.1,
+                "bounce": 0.2,
+                "flourish": 0.1,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Tivebi",
+            "font": {
+              "id": "ibm-plex-mono",
+              "display": "IBM Plex Mono",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Technical fixed-width rhythm with distinctive humanist details.",
+              "matches": {
+                "crisp": 1,
+                "future": 0.9,
+                "grounded": 0.65,
+                "bold": 0.5,
+                "playful": 0.4
+              },
+              "tags": [
+                "Monospace",
+                "crisp",
+                "future",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.75,
+                "weight": 0.45,
+                "flow": 0.1,
+                "bounce": 0.2,
+                "flourish": 0.1,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Seflic",
+            "font": {
+              "id": "ibm-plex-mono",
+              "display": "IBM Plex Mono",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Technical fixed-width rhythm with distinctive humanist details.",
+              "matches": {
+                "crisp": 1,
+                "future": 0.9,
+                "grounded": 0.65,
+                "bold": 0.5,
+                "playful": 0.4
+              },
+              "tags": [
+                "Monospace",
+                "crisp",
+                "future",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.75,
+                "weight": 0.45,
+                "flow": 0.1,
+                "bounce": 0.2,
+                "flourish": 0.1,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Tivebi",
+            "font": {
+              "id": "ibm-plex-mono",
+              "display": "IBM Plex Mono",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Technical fixed-width rhythm with distinctive humanist details.",
+              "matches": {
+                "crisp": 1,
+                "future": 0.9,
+                "grounded": 0.65,
+                "bold": 0.5,
+                "playful": 0.4
+              },
+              "tags": [
+                "Monospace",
+                "crisp",
+                "future",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.75,
+                "weight": 0.45,
+                "flow": 0.1,
+                "bounce": 0.2,
+                "flourish": 0.1,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "S05",
+      "scope": "within",
+      "identical": false,
+      "intendedSide": "A",
+      "names": [
+        "N19",
+        "N20"
+      ],
+      "sides": [
+        [
+          {
+            "name": "Ovulan",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Orovys",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Ovulan",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Orovys",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "S06",
+      "scope": "within",
+      "identical": false,
+      "intendedSide": "B",
+      "names": [
+        "N21",
+        "N22"
+      ],
+      "sides": [
+        [
+          {
+            "name": "Vathira",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Larasen",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Vathira",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          },
+          {
+            "name": "Larasen",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "S07",
+      "scope": "across",
+      "identical": false,
+      "intendedSide": "A",
+      "names": [
+        "N05",
+        "N10"
+      ],
+      "sides": [
+        [
+          {
+            "name": "Ludimola",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Stagren",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Ludimola",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          },
+          {
+            "name": "Stagren",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "S08",
+      "scope": "across",
+      "identical": false,
+      "intendedSide": "B",
+      "names": [
+        "N06",
+        "N11"
+      ],
+      "sides": [
+        [
+          {
+            "name": "Farenulo",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          },
+          {
+            "name": "Zaproban",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Farenulo",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Zaproban",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "S09",
+      "scope": "across",
+      "identical": false,
+      "intendedSide": "A",
+      "names": [
+        "N09",
+        "N15"
+      ],
+      "sides": [
+        [
+          {
+            "name": "Dovevan",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Caftena",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Dovevan",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          },
+          {
+            "name": "Caftena",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "S10",
+      "scope": "across",
+      "identical": false,
+      "intendedSide": "B",
+      "names": [
+        "N12",
+        "N16"
+      ],
+      "sides": [
+        [
+          {
+            "name": "Gonvardo",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Stesani",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Gonvardo",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          },
+          {
+            "name": "Stesani",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "S11",
+      "scope": "across",
+      "identical": false,
+      "intendedSide": "A",
+      "names": [
+        "N17",
+        "N23"
+      ],
+      "sides": [
+        [
+          {
+            "name": "Lisicato",
+            "font": {
+              "id": "ibm-plex-mono",
+              "display": "IBM Plex Mono",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Technical fixed-width rhythm with distinctive humanist details.",
+              "matches": {
+                "crisp": 1,
+                "future": 0.9,
+                "grounded": 0.65,
+                "bold": 0.5,
+                "playful": 0.4
+              },
+              "tags": [
+                "Monospace",
+                "crisp",
+                "future",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.75,
+                "weight": 0.45,
+                "flow": 0.1,
+                "bounce": 0.2,
+                "flourish": 0.1,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Subaroly",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Lisicato",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Subaroly",
+            "font": {
+              "id": "ibm-plex-mono",
+              "display": "IBM Plex Mono",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Technical fixed-width rhythm with distinctive humanist details.",
+              "matches": {
+                "crisp": 1,
+                "future": 0.9,
+                "grounded": 0.65,
+                "bold": 0.5,
+                "playful": 0.4
+              },
+              "tags": [
+                "Monospace",
+                "crisp",
+                "future",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.75,
+                "weight": 0.45,
+                "flow": 0.1,
+                "bounce": 0.2,
+                "flourish": 0.1,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "S12",
+      "scope": "across",
+      "identical": false,
+      "intendedSide": "B",
+      "names": [
+        "N18",
+        "N24"
+      ],
+      "sides": [
+        [
+          {
+            "name": "Trifisha",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#1E2B42",
+              "ink": "#EDF4FF",
+              "accent": "#78A5EF",
+              "support": "#3B4E6B",
+              "onAccent": "#1E2B42",
+              "onSupport": "#EDF4FF"
+            }
+          },
+          {
+            "name": "Molunary",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Trifisha",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          },
+          {
+            "name": "Molunary",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#1E2B42",
+              "ink": "#EDF4FF",
+              "accent": "#78A5EF",
+              "support": "#3B4E6B",
+              "onAccent": "#1E2B42",
+              "onSupport": "#EDF4FF"
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "C01",
+      "nameId": "N01",
+      "proposalSide": "B",
+      "sides": [
+        [
+          {
+            "name": "Wurona",
+            "font": {
+              "id": "lato",
+              "display": "Lato",
+              "body": "Source Sans 3",
+              "weight": 700,
+              "character": "Warm curves and firm upright structure balance ease and clarity.",
+              "matches": {
+                "calm": 0.9,
+                "airy": 0.75,
+                "grounded": 0.65,
+                "crisp": 0.7,
+                "round": 0.7,
+                "lyrical": 0.4
+              },
+              "tags": [
+                "Humanist sans",
+                "calm",
+                "airy",
+                "crisp"
+              ],
+              "visual": {
+                "edge": 0.25,
+                "weight": 0.35,
+                "flow": 0.5,
+                "bounce": 0.25,
+                "flourish": 0.25,
+                "openness": 0.65
+              }
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            }
+          }
+        ],
+        [
+          {
+            "name": "Wurona",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C02",
+      "nameId": "N02",
+      "proposalSide": "A",
+      "sides": [
+        [
+          {
+            "name": "Dumuna",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Dumuna",
+            "font": {
+              "id": "cabin",
+              "display": "Cabin",
+              "body": "Source Sans 3",
+              "weight": 600,
+              "character": "Rounded terminals and compact forms feel friendly and practical.",
+              "matches": {
+                "calm": 0.8,
+                "airy": 0.75,
+                "grounded": 0.8,
+                "crisp": 0.7,
+                "round": 0.75,
+                "lyrical": 0.4
+              },
+              "tags": [
+                "Humanist sans",
+                "calm",
+                "grounded",
+                "airy"
+              ],
+              "visual": {
+                "edge": 0.25,
+                "weight": 0.35,
+                "flow": 0.5,
+                "bounce": 0.25,
+                "flourish": 0.25,
+                "openness": 0.65
+              }
+            },
+            "palette": {
+              "canvas": "#BC6C25",
+              "ink": "#000000",
+              "accent": "#FEFAE0",
+              "accentText": "#000000",
+              "onAccent": "#000000",
+              "support": "#606C38",
+              "onSupport": "#FFFFFF",
+              "feelings": [
+                "calm",
+                "round",
+                "lyrical"
+              ],
+              "variant": 0,
+              "note": "Terracotta studio: Warm terracotta carries the composition; cream and olive provide relief."
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C03",
+      "nameId": "N03",
+      "proposalSide": "B",
+      "sides": [
+        [
+          {
+            "name": "Maloten",
+            "font": {
+              "id": "lato",
+              "display": "Lato",
+              "body": "Source Sans 3",
+              "weight": 700,
+              "character": "Warm curves and firm upright structure balance ease and clarity.",
+              "matches": {
+                "calm": 0.9,
+                "airy": 0.75,
+                "grounded": 0.65,
+                "crisp": 0.7,
+                "round": 0.7,
+                "lyrical": 0.4
+              },
+              "tags": [
+                "Humanist sans",
+                "calm",
+                "airy",
+                "crisp"
+              ],
+              "visual": {
+                "edge": 0.25,
+                "weight": 0.35,
+                "flow": 0.5,
+                "bounce": 0.25,
+                "flourish": 0.25,
+                "openness": 0.65
+              }
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            }
+          }
+        ],
+        [
+          {
+            "name": "Maloten",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C04",
+      "nameId": "N04",
+      "proposalSide": "A",
+      "sides": [
+        [
+          {
+            "name": "Mersulo",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Mersulo",
+            "font": {
+              "id": "lato",
+              "display": "Lato",
+              "body": "Source Sans 3",
+              "weight": 700,
+              "character": "Warm curves and firm upright structure balance ease and clarity.",
+              "matches": {
+                "calm": 0.9,
+                "airy": 0.75,
+                "grounded": 0.65,
+                "crisp": 0.7,
+                "round": 0.7,
+                "lyrical": 0.4
+              },
+              "tags": [
+                "Humanist sans",
+                "calm",
+                "airy",
+                "crisp"
+              ],
+              "visual": {
+                "edge": 0.25,
+                "weight": 0.35,
+                "flow": 0.5,
+                "bounce": 0.25,
+                "flourish": 0.25,
+                "openness": 0.65
+              }
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C05",
+      "nameId": "N05",
+      "proposalSide": "B",
+      "sides": [
+        [
+          {
+            "name": "Ludimola",
+            "font": {
+              "id": "newsreader",
+              "display": "Newsreader",
+              "body": "DM Sans",
+              "weight": 600,
+              "character": "Soft editorial curves and a readable rhythm feel conversational.",
+              "matches": {
+                "lyrical": 0.9,
+                "grounded": 0.8,
+                "calm": 0.9,
+                "round": 0.65,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.6,
+                "bounce": 0.05,
+                "flourish": 0.45,
+                "openness": 0.6
+              }
+            },
+            "palette": {
+              "canvas": "#F7E1D7",
+              "ink": "#4A5759",
+              "accent": "#EDAFB8",
+              "accentText": "#4A5759",
+              "onAccent": "#000000",
+              "support": "#B0C4B1",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Rose paper: Dusty rose and sage soften warm paper without becoming sugary."
+            }
+          }
+        ],
+        [
+          {
+            "name": "Ludimola",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C06",
+      "nameId": "N06",
+      "proposalSide": "A",
+      "sides": [
+        [
+          {
+            "name": "Farenulo",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Farenulo",
+            "font": {
+              "id": "newsreader",
+              "display": "Newsreader",
+              "body": "DM Sans",
+              "weight": 600,
+              "character": "Soft editorial curves and a readable rhythm feel conversational.",
+              "matches": {
+                "lyrical": 0.9,
+                "grounded": 0.8,
+                "calm": 0.9,
+                "round": 0.65,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.6,
+                "bounce": 0.05,
+                "flourish": 0.45,
+                "openness": 0.6
+              }
+            },
+            "palette": {
+              "canvas": "#F7E1D7",
+              "ink": "#4A5759",
+              "accent": "#EDAFB8",
+              "accentText": "#4A5759",
+              "onAccent": "#000000",
+              "support": "#B0C4B1",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Rose paper: Dusty rose and sage soften warm paper without becoming sugary."
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C07",
+      "nameId": "N07",
+      "proposalSide": "B",
+      "sides": [
+        [
+          {
+            "name": "Vomard",
+            "font": {
+              "id": "bitter",
+              "display": "Bitter",
+              "body": "Work Sans",
+              "weight": 600,
+              "character": "Strong serifs and generous counters feel substantial and readable.",
+              "matches": {
+                "grounded": 1,
+                "bold": 0.8,
+                "round": 0.55,
+                "crisp": 0.6,
+                "calm": 0.65
+              },
+              "tags": [
+                "Slab serif",
+                "grounded",
+                "bold",
+                "calm"
+              ],
+              "visual": {
+                "edge": 0.55,
+                "weight": 0.75,
+                "flow": 0.2,
+                "bounce": 0.2,
+                "flourish": 0.25,
+                "openness": 0.3
+              }
+            },
+            "palette": {
+              "canvas": "#01161E",
+              "ink": "#EFF6E0",
+              "accent": "#AEC3B0",
+              "accentText": "#AEC3B0",
+              "onAccent": "#000000",
+              "support": "#598392",
+              "onSupport": "#000000",
+              "feelings": [
+                "grounded",
+                "round",
+                "bold"
+              ],
+              "variant": 0,
+              "note": "Forest after dark: Deep teal and misty green create a quiet, shaded atmosphere."
+            }
+          }
+        ],
+        [
+          {
+            "name": "Vomard",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C08",
+      "nameId": "N08",
+      "proposalSide": "A",
+      "sides": [
+        [
+          {
+            "name": "Zumban",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Zumban",
+            "font": {
+              "id": "anton",
+              "display": "Anton",
+              "body": "Work Sans",
+              "weight": 400,
+              "character": "Very heavy condensed strokes have a loud, poster-like presence.",
+              "matches": {
+                "bold": 1,
+                "grounded": 0.95,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.1
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "grounded",
+                "crisp"
+              ],
+              "visual": {
+                "edge": 0.65,
+                "weight": 0.95,
+                "flow": 0.05,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.1
+              }
+            },
+            "palette": {
+              "canvas": "#01161E",
+              "ink": "#EFF6E0",
+              "accent": "#AEC3B0",
+              "accentText": "#AEC3B0",
+              "onAccent": "#000000",
+              "support": "#598392",
+              "onSupport": "#000000",
+              "feelings": [
+                "round",
+                "grounded",
+                "calm"
+              ],
+              "variant": 0,
+              "note": "Forest after dark: Deep teal and misty green create a quiet, shaded atmosphere."
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C09",
+      "nameId": "N09",
+      "proposalSide": "B",
+      "sides": [
+        [
+          {
+            "name": "Dovevan",
+            "font": {
+              "id": "work-sans",
+              "display": "Work Sans",
+              "body": "Lora",
+              "weight": 600,
+              "character": "Practical grotesque with a slightly irregular, workmanlike rhythm.",
+              "matches": {
+                "calm": 0.8,
+                "airy": 0.75,
+                "grounded": 0.85,
+                "crisp": 0.8,
+                "round": 0.5,
+                "lyrical": 0.4
+              },
+              "tags": [
+                "Grotesque",
+                "grounded",
+                "calm",
+                "crisp"
+              ],
+              "visual": {
+                "edge": 0.4,
+                "weight": 0.5,
+                "flow": 0.3,
+                "bounce": 0.2,
+                "flourish": 0.1,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "mystic",
+                "grounded",
+                "future"
+              ],
+              "variant": 0,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            }
+          }
+        ],
+        [
+          {
+            "name": "Dovevan",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C10",
+      "nameId": "N10",
+      "proposalSide": "A",
+      "sides": [
+        [
+          {
+            "name": "Stagren",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Stagren",
+            "font": {
+              "id": "oswald",
+              "display": "Oswald",
+              "body": "Lato",
+              "weight": 600,
+              "character": "Tall narrow strokes and strong vertical rhythm make a firm display.",
+              "matches": {
+                "bold": 1,
+                "grounded": 0.85,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "grounded",
+                "crisp"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#344E41",
+              "ink": "#FFFFFF",
+              "accent": "#DAD7CD",
+              "accentText": "#DAD7CD",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "crisp",
+                "bold",
+                "playful"
+              ],
+              "variant": 0,
+              "note": "Forest ink: Dark forest carries the weight, balanced by linen and sage."
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C11",
+      "nameId": "N11",
+      "proposalSide": "B",
+      "sides": [
+        [
+          {
+            "name": "Zaproban",
+            "font": {
+              "id": "arvo",
+              "display": "Arvo",
+              "body": "Lato",
+              "weight": 700,
+              "character": "Blocky slabs and a firm rhythm make a compact, emphatic name.",
+              "matches": {
+                "grounded": 0.95,
+                "bold": 0.95,
+                "round": 0.55,
+                "crisp": 0.8,
+                "calm": 0.5
+              },
+              "tags": [
+                "Slab serif",
+                "grounded",
+                "bold",
+                "crisp"
+              ],
+              "visual": {
+                "edge": 0.65,
+                "weight": 0.85,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.2,
+                "openness": 0.25
+              }
+            },
+            "palette": {
+              "canvas": "#344E41",
+              "ink": "#FFFFFF",
+              "accent": "#DAD7CD",
+              "accentText": "#DAD7CD",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "grounded",
+                "round",
+                "bold"
+              ],
+              "variant": 0,
+              "note": "Forest ink: Dark forest carries the weight, balanced by linen and sage."
+            }
+          }
+        ],
+        [
+          {
+            "name": "Zaproban",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C12",
+      "nameId": "N12",
+      "proposalSide": "A",
+      "sides": [
+        [
+          {
+            "name": "Gonvardo",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Gonvardo",
+            "font": {
+              "id": "arvo",
+              "display": "Arvo",
+              "body": "Lato",
+              "weight": 700,
+              "character": "Blocky slabs and a firm rhythm make a compact, emphatic name.",
+              "matches": {
+                "grounded": 0.95,
+                "bold": 0.95,
+                "round": 0.55,
+                "crisp": 0.8,
+                "calm": 0.5
+              },
+              "tags": [
+                "Slab serif",
+                "grounded",
+                "bold",
+                "crisp"
+              ],
+              "visual": {
+                "edge": 0.65,
+                "weight": 0.85,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.2,
+                "openness": 0.25
+              }
+            },
+            "palette": {
+              "canvas": "#344E41",
+              "ink": "#FFFFFF",
+              "accent": "#DAD7CD",
+              "accentText": "#DAD7CD",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "grounded",
+                "round",
+                "bold"
+              ],
+              "variant": 0,
+              "note": "Forest ink: Dark forest carries the weight, balanced by linen and sage."
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C13",
+      "nameId": "N13",
+      "proposalSide": "B",
+      "sides": [
+        [
+          {
+            "name": "Seflic",
+            "font": {
+              "id": "plus-jakarta-sans",
+              "display": "Plus Jakarta Sans",
+              "body": "Source Sans 3",
+              "weight": 600,
+              "character": "Open geometric forms with clear, restrained proportions.",
+              "matches": {
+                "crisp": 0.85,
+                "future": 0.7,
+                "bold": 0.65,
+                "airy": 0.85,
+                "calm": 0.75,
+                "round": 0.55
+              },
+              "tags": [
+                "Geometric sans",
+                "crisp",
+                "airy",
+                "calm"
+              ],
+              "visual": {
+                "edge": 0.55,
+                "weight": 0.4,
+                "flow": 0.25,
+                "bounce": 0.35,
+                "flourish": 0.1,
+                "openness": 0.65
+              }
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "airy",
+                "crisp",
+                "playful"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            }
+          }
+        ],
+        [
+          {
+            "name": "Seflic",
+            "font": {
+              "id": "ibm-plex-mono",
+              "display": "IBM Plex Mono",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Technical fixed-width rhythm with distinctive humanist details.",
+              "matches": {
+                "crisp": 1,
+                "future": 0.9,
+                "grounded": 0.65,
+                "bold": 0.5,
+                "playful": 0.4
+              },
+              "tags": [
+                "Monospace",
+                "crisp",
+                "future",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.75,
+                "weight": 0.45,
+                "flow": 0.1,
+                "bounce": 0.2,
+                "flourish": 0.1,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C14",
+      "nameId": "N14",
+      "proposalSide": "A",
+      "sides": [
+        [
+          {
+            "name": "Tivebi",
+            "font": {
+              "id": "ibm-plex-mono",
+              "display": "IBM Plex Mono",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Technical fixed-width rhythm with distinctive humanist details.",
+              "matches": {
+                "crisp": 1,
+                "future": 0.9,
+                "grounded": 0.65,
+                "bold": 0.5,
+                "playful": 0.4
+              },
+              "tags": [
+                "Monospace",
+                "crisp",
+                "future",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.75,
+                "weight": 0.45,
+                "flow": 0.1,
+                "bounce": 0.2,
+                "flourish": 0.1,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Tivebi",
+            "font": {
+              "id": "urbanist",
+              "display": "Urbanist",
+              "body": "Lato",
+              "weight": 600,
+              "character": "Clean, circular geometry with a smooth, light touch.",
+              "matches": {
+                "crisp": 0.85,
+                "future": 0.7,
+                "bold": 0.65,
+                "airy": 0.9,
+                "calm": 0.55,
+                "round": 0.8
+              },
+              "tags": [
+                "Geometric sans",
+                "airy",
+                "crisp",
+                "round"
+              ],
+              "visual": {
+                "edge": 0.45,
+                "weight": 0.3,
+                "flow": 0.4,
+                "bounce": 0.35,
+                "flourish": 0.1,
+                "openness": 0.8
+              }
+            },
+            "palette": {
+              "canvas": "#CAF0F8",
+              "ink": "#03045E",
+              "accent": "#00B4D8",
+              "accentText": "#03045E",
+              "onAccent": "#03045E",
+              "support": "#90E0EF",
+              "onSupport": "#03045E",
+              "feelings": [
+                "crisp",
+                "playful",
+                "future"
+              ],
+              "variant": 0,
+              "note": "Glacier: Icy blue and clean cyan give a sharper, brighter impression."
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C15",
+      "nameId": "N15",
+      "proposalSide": "B",
+      "sides": [
+        [
+          {
+            "name": "Caftena",
+            "font": {
+              "id": "work-sans",
+              "display": "Work Sans",
+              "body": "Lora",
+              "weight": 600,
+              "character": "Practical grotesque with a slightly irregular, workmanlike rhythm.",
+              "matches": {
+                "calm": 0.8,
+                "airy": 0.75,
+                "grounded": 0.85,
+                "crisp": 0.8,
+                "round": 0.5,
+                "lyrical": 0.4
+              },
+              "tags": [
+                "Grotesque",
+                "grounded",
+                "calm",
+                "crisp"
+              ],
+              "visual": {
+                "edge": 0.4,
+                "weight": 0.5,
+                "flow": 0.3,
+                "bounce": 0.2,
+                "flourish": 0.1,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "crisp",
+                "bold",
+                "playful"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            }
+          }
+        ],
+        [
+          {
+            "name": "Caftena",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C16",
+      "nameId": "N16",
+      "proposalSide": "A",
+      "sides": [
+        [
+          {
+            "name": "Stesani",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Stesani",
+            "font": {
+              "id": "plus-jakarta-sans",
+              "display": "Plus Jakarta Sans",
+              "body": "Source Sans 3",
+              "weight": 600,
+              "character": "Open geometric forms with clear, restrained proportions.",
+              "matches": {
+                "crisp": 0.85,
+                "future": 0.7,
+                "bold": 0.65,
+                "airy": 0.85,
+                "calm": 0.75,
+                "round": 0.55
+              },
+              "tags": [
+                "Geometric sans",
+                "crisp",
+                "airy",
+                "calm"
+              ],
+              "visual": {
+                "edge": 0.55,
+                "weight": 0.4,
+                "flow": 0.25,
+                "bounce": 0.35,
+                "flourish": 0.1,
+                "openness": 0.65
+              }
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "playful",
+                "airy",
+                "crisp"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C17",
+      "nameId": "N17",
+      "proposalSide": "B",
+      "sides": [
+        [
+          {
+            "name": "Lisicato",
+            "font": {
+              "id": "source-sans-3",
+              "display": "Source Sans 3",
+              "body": "Lora",
+              "weight": 600,
+              "character": "Open apertures and clear proportions prioritize reading.",
+              "matches": {
+                "calm": 0.8,
+                "airy": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "round": 0.5,
+                "lyrical": 0.4
+              },
+              "tags": [
+                "Humanist sans",
+                "airy",
+                "crisp",
+                "calm"
+              ],
+              "visual": {
+                "edge": 0.25,
+                "weight": 0.35,
+                "flow": 0.5,
+                "bounce": 0.25,
+                "flourish": 0.25,
+                "openness": 0.65
+              }
+            },
+            "palette": {
+              "canvas": "#E7ECEF",
+              "ink": "#274C77",
+              "accent": "#6096BA",
+              "accentText": "#274C77",
+              "onAccent": "#000000",
+              "support": "#A3CEF1",
+              "onSupport": "#274C77",
+              "feelings": [
+                "airy",
+                "playful",
+                "lyrical"
+              ],
+              "variant": 0,
+              "note": "Clear sky: Blue-grey, sky blue and navy keep the edges clear and the overall weight light."
+            }
+          }
+        ],
+        [
+          {
+            "name": "Lisicato",
+            "font": {
+              "id": "ibm-plex-mono",
+              "display": "IBM Plex Mono",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Technical fixed-width rhythm with distinctive humanist details.",
+              "matches": {
+                "crisp": 1,
+                "future": 0.9,
+                "grounded": 0.65,
+                "bold": 0.5,
+                "playful": 0.4
+              },
+              "tags": [
+                "Monospace",
+                "crisp",
+                "future",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.75,
+                "weight": 0.45,
+                "flow": 0.1,
+                "bounce": 0.2,
+                "flourish": 0.1,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C18",
+      "nameId": "N18",
+      "proposalSide": "A",
+      "sides": [
+        [
+          {
+            "name": "Trifisha",
+            "font": {
+              "id": "barlow-condensed",
+              "display": "Barlow Condensed",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Narrow, gently rounded forms keep density from becoming harsh.",
+              "matches": {
+                "bold": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.85,
+                "future": 0.5,
+                "airy": 0.2,
+                "round": 0.6
+              },
+              "tags": [
+                "Condensed",
+                "bold",
+                "crisp",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.7,
+                "weight": 0.8,
+                "flow": 0.1,
+                "bounce": 0.15,
+                "flourish": 0.05,
+                "openness": 0.2
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Trifisha",
+            "font": {
+              "id": "open",
+              "display": "Manrope",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Open, restrained and contemporary. Clarity without much ornament.",
+              "matches": {
+                "airy": 1,
+                "calm": 0.95,
+                "crisp": 0.85,
+                "grounded": 0.45
+              },
+              "tags": [
+                "Geometric sans",
+                "restrained"
+              ],
+              "visual": {
+                "edge": 0.45,
+                "weight": 0.3,
+                "flow": 0.4,
+                "bounce": 0.15,
+                "flourish": 0.1,
+                "openness": 0.8
+              }
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "crisp",
+                "playful",
+                "bold"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C19",
+      "nameId": "N19",
+      "proposalSide": "B",
+      "sides": [
+        [
+          {
+            "name": "Ovulan",
+            "font": {
+              "id": "literata",
+              "display": "Literata",
+              "body": "DM Sans",
+              "weight": 600,
+              "character": "Robust reading serifs with open forms and calm rhythm.",
+              "matches": {
+                "lyrical": 0.8,
+                "grounded": 0.9,
+                "calm": 0.9,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "grounded",
+                "calm",
+                "lyrical"
+              ],
+              "visual": {
+                "edge": 0.35,
+                "weight": 0.45,
+                "flow": 0.55,
+                "bounce": 0.1,
+                "flourish": 0.55,
+                "openness": 0.4
+              }
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "round",
+                "lyrical"
+              ],
+              "variant": 0,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            }
+          }
+        ],
+        [
+          {
+            "name": "Ovulan",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C20",
+      "nameId": "N20",
+      "proposalSide": "A",
+      "sides": [
+        [
+          {
+            "name": "Orovys",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Orovys",
+            "font": {
+              "id": "lora",
+              "display": "Lora",
+              "body": "Source Sans 3",
+              "weight": 600,
+              "character": "Brushed curves and moderate contrast mix literary warmth with clarity.",
+              "matches": {
+                "lyrical": 0.9,
+                "grounded": 0.8,
+                "calm": 0.75,
+                "round": 0.65,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "grounded",
+                "calm"
+              ],
+              "visual": {
+                "edge": 0.35,
+                "weight": 0.45,
+                "flow": 0.55,
+                "bounce": 0.1,
+                "flourish": 0.55,
+                "openness": 0.4
+              }
+            },
+            "palette": {
+              "canvas": "#FFE1A8",
+              "ink": "#472D30",
+              "accent": "#C9CBA3",
+              "accentText": "#472D30",
+              "onAccent": "#472D30",
+              "support": "#E26D5C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Apricot sage: Soft apricot and sage keep a warm coral note relaxed and friendly."
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C21",
+      "nameId": "N21",
+      "proposalSide": "B",
+      "sides": [
+        [
+          {
+            "name": "Vathira",
+            "font": {
+              "id": "open-sans",
+              "display": "Open Sans",
+              "body": "Literata",
+              "weight": 600,
+              "character": "Open, familiar humanist shapes; readable but intentionally quiet.",
+              "matches": {
+                "calm": 0.9,
+                "airy": 0.85,
+                "grounded": 0.65,
+                "crisp": 0.7,
+                "round": 0.5,
+                "lyrical": 0.4
+              },
+              "tags": [
+                "Humanist sans",
+                "calm",
+                "airy",
+                "crisp"
+              ],
+              "visual": {
+                "edge": 0.25,
+                "weight": 0.35,
+                "flow": 0.5,
+                "bounce": 0.25,
+                "flourish": 0.25,
+                "openness": 0.65
+              }
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            }
+          }
+        ],
+        [
+          {
+            "name": "Vathira",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#3D2416",
+              "ink": "#FDF1EA",
+              "accent": "#E08D5D",
+              "support": "#664431",
+              "onAccent": "#3D2416",
+              "onSupport": "#FDF1EA"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C22",
+      "nameId": "N22",
+      "proposalSide": "A",
+      "sides": [
+        [
+          {
+            "name": "Larasen",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Larasen",
+            "font": {
+              "id": "literata",
+              "display": "Literata",
+              "body": "DM Sans",
+              "weight": 600,
+              "character": "Robust reading serifs with open forms and calm rhythm.",
+              "matches": {
+                "lyrical": 0.8,
+                "grounded": 0.9,
+                "calm": 0.9,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "grounded",
+                "calm",
+                "lyrical"
+              ],
+              "visual": {
+                "edge": 0.35,
+                "weight": 0.45,
+                "flow": 0.55,
+                "bounce": 0.1,
+                "flourish": 0.55,
+                "openness": 0.4
+              }
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C23",
+      "nameId": "N23",
+      "proposalSide": "B",
+      "sides": [
+        [
+          {
+            "name": "Subaroly",
+            "font": {
+              "id": "newsreader",
+              "display": "Newsreader",
+              "body": "DM Sans",
+              "weight": 600,
+              "character": "Soft editorial curves and a readable rhythm feel conversational.",
+              "matches": {
+                "lyrical": 0.9,
+                "grounded": 0.8,
+                "calm": 0.9,
+                "round": 0.65,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.6,
+                "bounce": 0.05,
+                "flourish": 0.45,
+                "openness": 0.6
+              }
+            },
+            "palette": {
+              "canvas": "#F7E1D7",
+              "ink": "#4A5759",
+              "accent": "#EDAFB8",
+              "accentText": "#4A5759",
+              "onAccent": "#000000",
+              "support": "#B0C4B1",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Rose paper: Dusty rose and sage soften warm paper without becoming sugary."
+            }
+          }
+        ],
+        [
+          {
+            "name": "Subaroly",
+            "font": {
+              "id": "fredoka",
+              "display": "Fredoka",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Full, inflated curves make an overtly playful display voice.",
+              "matches": {
+                "round": 1,
+                "playful": 1,
+                "calm": 0.7,
+                "airy": 0.7,
+                "lyrical": 0.55,
+                "bold": 0.75
+              },
+              "tags": [
+                "Rounded sans",
+                "round",
+                "playful",
+                "bold"
+              ],
+              "visual": {
+                "edge": 0.05,
+                "weight": 0.7,
+                "flow": 0.4,
+                "bounce": 0.9,
+                "flourish": 0.15,
+                "openness": 0.45
+              }
+            },
+            "palette": {
+              "canvas": "#FDF1EA",
+              "ink": "#3D2416",
+              "accent": "#E08D5D",
+              "support": "#EECCBA",
+              "onAccent": "#3D2416",
+              "onSupport": "#3D2416"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "C24",
+      "nameId": "N24",
+      "proposalSide": "A",
+      "sides": [
+        [
+          {
+            "name": "Molunary",
+            "font": {
+              "id": "eb-garamond",
+              "display": "EB Garamond",
+              "body": "Inter",
+              "weight": 600,
+              "character": "Old-style curves and lively stroke rhythm feel literary and familiar.",
+              "matches": {
+                "lyrical": 0.95,
+                "grounded": 0.8,
+                "calm": 0.85,
+                "round": 0.5,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.65,
+                "bounce": 0.05,
+                "flourish": 0.65,
+                "openness": 0.5
+              }
+            },
+            "palette": {
+              "canvas": "#1E2B42",
+              "ink": "#EDF4FF",
+              "accent": "#78A5EF",
+              "support": "#3B4E6B",
+              "onAccent": "#1E2B42",
+              "onSupport": "#EDF4FF"
+            }
+          }
+        ],
+        [
+          {
+            "name": "Molunary",
+            "font": {
+              "id": "newsreader",
+              "display": "Newsreader",
+              "body": "DM Sans",
+              "weight": 600,
+              "character": "Soft editorial curves and a readable rhythm feel conversational.",
+              "matches": {
+                "lyrical": 0.9,
+                "grounded": 0.8,
+                "calm": 0.9,
+                "round": 0.65,
+                "mystic": 0.45
+              },
+              "tags": [
+                "Reading serif",
+                "lyrical",
+                "calm",
+                "grounded"
+              ],
+              "visual": {
+                "edge": 0.3,
+                "weight": 0.3,
+                "flow": 0.6,
+                "bounce": 0.05,
+                "flourish": 0.45,
+                "openness": 0.6
+              }
+            },
+            "palette": {
+              "canvas": "#F2E9E4",
+              "ink": "#22223B",
+              "accent": "#9A8C98",
+              "accentText": "#22223B",
+              "onAccent": "#22223B",
+              "support": "#C9ADA7",
+              "onSupport": "#22223B",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Lavender stone: Smoky mauve, rose and warm white feel quiet and slightly wistful."
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "sha256": "d69f6df4333f7c3a179c16d416155df0a6bc9981275fedf3b5e425c52a02e8d6"
+}
