@@ -23,8 +23,8 @@
   "meaningNotes": true,
   "availabilityFilter": {
     "fixture": true,
-    "rdapCalls": 172,
-    "registeredHidden": 52,
+    "rdapCalls": 169,
+    "registeredHidden": 49,
     "enabledThroughout": true
   },
   "legacyImport": true,

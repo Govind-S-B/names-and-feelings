@@ -27,7 +27,8 @@ export const FONT_PAIRS: FontPair[] = fontLibrary as FontPair[];
 export const fontLabel = (pair: FontPair) =>
   `${pair.display === "Funnel" ? "Funnel Display" : pair.display} + ${pair.body}`;
 function fontFit(feelings: FeelingMix, font: FontPair, design?: WordDesign) {
-  if (design) return .18 * visualFit(feelings, font.matches) + .82 * typeFit(design.type, font.visual);
+  if (design) return .1 * visualFit(design.paletteFeelings, font.matches) + .9 * typeFit(design.type, font.visual) -
+    (font.tags[0] === "Handwritten" && design.type.flourish < .55 ? .06 : 0);
   return visualFit(feelings, font.matches) -
     (font.tags[0] === "Handwritten" && (feelings.playful ?? 0.5) < 0.65 ? 0.06 : 0) -
     (font.tags[0] === "Condensed" && (feelings.bold ?? 0.5) < 0.65 ? 0.06 : 0);

@@ -23,8 +23,8 @@ Open <http://127.0.0.1:5188/>. Choose feelings and Explore. The .com filter is e
 npm test
 npm run build
 npm run test:studio
-# With the dev server running; mocked model, no model usage:
-npm run test:word-readings
+# With the app running; reading/editing with browser networking disabled:
+npm run test:offline
 # Explicit live registry check across four 24-name batches:
 npm run test:studio:live
 ```
@@ -33,17 +33,15 @@ npm run test:studio:live
 
 ## What the model knows
 
-The earlier reference was **[LEX-ICON](https://github.com/jjhsnail0822/sound-symbolism)**. Its constructed-word method now appears as an attributed numerical sound projection with explicit coverage and neutral results. It is separate from our provisional ten-quality design model and from meaning/context. The engine does **not** claim to extract all emotions from an arbitrary word. Twenty reference names have independent blind Claude association notes. Instant local visual matching uses pronunciation, spelling and bounded lexical cues; it is a rough design hypothesis. Optional AI refinement can add a distinct reading and ranked visual choices for every checked name.
+The earlier reference was **[LEX-ICON](https://github.com/jjhsnail0822/sound-symbolism)**. Its constructed-word method now appears as an attributed numerical sound projection with explicit coverage and neutral results. It is separate from our provisional ten-quality design model and from meaning/context. The engine does **not** claim to extract all emotions from an arbitrary word. Twenty reference names have independent blind Claude association notes. Instant local visual matching uses pronunciation, spelling and bounded lexical cues; it is a rough design hypothesis.
 
 Font and color associations are design judgments. Contrast is calculated, taste is a small similarity model, and none of these are probabilities of human preference. The instant local path needs no LLM, API key, analytics, or remote font request. Domain checks contact the existing DNS/RDAP providers when enabled.
 
-### Optional word-by-word AI refinement
+### Local and instant
 
-With a signed-in local Claude Code CLI at `~/.local/bin/claude` (or `BNE_CLAUDE_PATH`), the development app offers **Refine words · AI** on results and generated collections. A click reads up to 24 names already accepted by the .com check. Claude receives only those names, their assumed pronunciations and the curated font/palette catalogues, without the search brief. It supplies qualities, concrete cues, uncertainty and three ranked alternatives for each visual component.
+Word readings, font/palette recommendations and taste ranking run entirely in the browser. No model account, runtime AI call or inference server is used. The matcher keeps each word's distinctive cues: breathy sounds, open vowels, liquids, stop rhythms, clusters and recognizable lexical echoes. A sparse visual brief keeps broad calm/round defaults from overwhelming those differences. Saved identities and imported earlier reviews remain intact.
 
-This uses your Claude account and model usage. Each batch has a $1.50 CLI budget cap and a two-minute timeout. No inference runs automatically. Exact word/pronunciation results are cached in ignored `.cache/word-readings/`; the prompt and catalogue version participate in cache identity. Saved identities, manual card previews and changes made while a request runs are preserved. Repeated clicks move through remaining eligible names. Open **Why this pairing?** for the interpretation.
-
-The model has no tools, MCP connections or project access through this endpoint. The endpoint is local and same-origin; credentials never reach the browser. Name data is sent to the Claude provider only when requested. The static build does not include this endpoint and retains instant local matching; saved AI readings remain usable offline. The model's interpretations are not validated human perception data.
+The .com filter still uses DNS/registry requests. Local assets work offline once cached; the pronunciation dictionary is fetched from this app only when first needed. Supplied pronunciations work without the dictionary. These are editorial design rules, not measured human emotion predictions.
 
 ## Project notes
 

@@ -22,11 +22,11 @@ The new visual reading retains phoneme sequence, vowel/consonant balance, closur
 Evaluate independent of the generating brief, on the same names before/after, with .com filtering enabled. Ask for blind name and image critiques without disclosing desired feelings. Diversity alone is not success: similar names may deserve similar treatments. Preserve exact saved snapshots and the independent cycle controls. Contrast remains a separate numerical constraint.
 
 
-## Optional semantic reading
+## Historical semantic-reading experiment
 
-A narrow Claude Sonnet reading sees each name and its ARPABET pronunciation, together with the curated catalogues. It does not see the generator's search feelings or a target aesthetic. It returns overlapping qualities, concrete cues, a caveat and three alternatives each for font pairing and complete palette. Local contrast code assigns text roles afterward; the model cannot invent colors, fonts or contrast numbers.
+The earlier prototype used a narrow Claude Sonnet reading that saw each name and its ARPABET pronunciation, together with the curated catalogues. It did not see the generator's search feelings or a target aesthetic. It returned overlapping qualities, concrete cues, a caveat and three alternatives each for font pairing and complete palette. Local contrast code assigns text roles afterward; the model cannot invent colors, fonts or contrast numbers.
 
-The instant heuristic alone still groups many soft names into similar palettes. This remains a limitation, not evidence of universal associations. The optional model layer handles subtler ordinary-word echoes and internal tensions, but can also overinterpret them. Prompt guidance explicitly distinguishes written doubling from spoken phoneme repetition, avoids assuming a trilled R, and forbids invented etymology or cultural certainty. All readings remain provisional.
+The instant heuristic alone still groups many soft names into similar palettes. This remains a limitation, not evidence of universal associations. That prototype model layer handled subtler ordinary-word echoes and internal tensions, but can also overinterpret them. Prompt guidance explicitly distinguishes written doubling from spoken phoneme repetition, avoids assuming a trilled R, and forbids invented etymology or cultural certainty. All readings remain provisional.
 
 The 24-name visual evaluation uses six names from each of four earlier live .com-filtered batches. `word-design-review.json` preserves the original availability evidence/time, each complete identity and its actual model reading. `screenshots/word-design-*.png` hide quality captions for blind inspection. This is model-based design review, not a listener study or a fresh availability check.
 
@@ -35,3 +35,16 @@ The 24-name visual evaluation uses six names from each of four earlier live .com
 The first blind image review preferred the rounded, bouncy Moppura, technical Tikeris and fine-serif Tharula treatments. It flagged a too-heavy Sholoma, a stern Senalor, and blunt sans faces on smooth Sularon/Savenar. A second intermediate review found Sholoma and Senalor improved, Savenar partly improved, and Sularon still too compact. These were opinions about those renders; they are not a score for the whole system.
 
 The concrete general fix was to include **actual display weights and color-role order** in the model's catalogue, and loosen the blanket tight wordmark tracking. The final recorded batch uses that catalogue. It gives Sularon a reading serif, Savenar a humanist sans, and keeps distinctly rounded, geometric, slab, mono and calligraphic voices elsewhere. No sample-name overrides were introduced. Some palette overlap remains appropriate; there is no forced diversity or promise that every first choice is optimal. Each card exposes alternatives.
+
+
+## Offline decision and calm/playful correction · 2026-11-29
+
+The user chose local, instant computation. The model endpoint, runner, prompts, probes and refinement controls were removed. Existing review snapshots remain readable; the earlier AI render artifacts above are historical, not examples of current runtime inference.
+
+A fixed 24-name calm/playful batch exposed a separate collapse in the local matcher: 12 Antique rose, 12 Rose paper; 13 Patrick Hand. All were previously accepted with the .com filter on. Broad correlated feeling targets dominated color matching, and nasal repetition inflated the bounce signal used for type.
+
+The corrected matcher creates a sparse visual brief from the individual name's salient sound/shape cues. Nasal repetition is not treated like repeated stops; written zz is distinguished from ss. Handwriting requires stronger expressive evidence. This is a general rule change, with no sample-name exceptions, random hash, neighbour penalty or palette quota at runtime. A regression guard checks the representative batch does not collapse again.
+
+`offline-design-review.json` and `screenshots/offline-design-*.png` contain current local outputs for all 96 names, preserving original registry evidence and timestamps. The calm/playful board is shown in full. This improves visual variety but does not establish a unique correct palette for each name; similar words can still share treatments, and cultural/semantic interpretation remains limited by the local rules.
+
+The unchanged 24-name comparison now yields 9 palettes (maximum 5 repeats) instead of 2 (12 repeats each); `offline-design-comparison.json` records the full counts. A separate fresh .com-filtered batch yielded 7 palettes and 11 font pairings. Neither board uses runtime AI or a repetition cap; these counts are observations, not proof of psychological fit.

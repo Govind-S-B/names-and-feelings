@@ -31,7 +31,7 @@ try {
   if (!await page.locator('#available').isChecked()) throw Error('Keep .com filter on');
   await page.locator('[data-tab=collections]').click();
   // Blank captions make the taste-review specimens blind to the estimated feelings.
-  await page.addStyleTag({content:'.identity-caption{visibility:hidden} #collection-results .pin:nth-child(n+9){display:none} .collection-toolbar,.taste-panel,.list-tools,#collection-more,footer{display:none!important}'});
+  await page.addStyleTag({content:`.identity-caption{visibility:hidden} ${process.env.REVIEW_FULL ? '' : '#collection-results .pin:nth-child(n+9){display:none}'} .collection-toolbar,.taste-panel,.list-tools,#collection-more,footer{display:none!important}`});
   for(let i=0;i<state.collections.length;i++) {
     await page.locator('#collection-select').selectOption(state.collections[i].id, {force:true});
     await page.evaluate(()=>document.fonts.ready);

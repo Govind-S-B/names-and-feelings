@@ -25,12 +25,13 @@ const batches = [];
 await mkdir("docs/v2/screenshots", { recursive: true });
 try {
   await page.goto(process.env.BASE_URL || "http://127.0.0.1:5188/");
-  for (const mix of [
+  const mixes = [
     { calm: 0.8, playful: 0.35 },
     { grounded: 0.9, bold: 0.55 },
     { crisp: 0.8, airy: 0.65 },
     { mystic: 0.9, lyrical: 0.65 },
-  ]) {
+  ];
+  for (const mix of (process.env.LIVE_CALM_ONLY ? mixes.slice(0, 1) : mixes)) {
     await page.locator('[data-tab="explore"]').click();
     await page.locator("#composer-wrap").evaluate((e) => (e.open = true));
     for (const feeling of Object.keys(mix)) {
@@ -70,7 +71,7 @@ try {
     );
     batches.push(collection);
     await writeFile(
-      "docs/v2/live-verification.json",
+      `docs/v2/${process.env.LIVE_CALM_ONLY ? "offline-live-calm" : "live-verification"}.json`,
       JSON.stringify(
         {
           checkedAt: new Date().toISOString(),
@@ -94,13 +95,13 @@ try {
     );
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
-      path: `docs/v2/screenshots/live-${Object.keys(mix).join("-")}.png`,
+      path: `docs/v2/screenshots/${process.env.LIVE_CALM_ONLY ? "offline-live" : "live"}-${Object.keys(mix).join("-")}.png`,
       fullPage: true,
     });
   }
   assert.deepEqual(errors, []);
   await writeFile(
-    "docs/v2/live-verification.json",
+    `docs/v2/${process.env.LIVE_CALM_ONLY ? "offline-live-calm" : "live-verification"}.json`,
     JSON.stringify(
       {
         checkedAt: new Date().toISOString(),

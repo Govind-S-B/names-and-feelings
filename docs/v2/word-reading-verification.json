@@ -11,5 +11,7 @@
     "reading retained on saved variant",
     "failure preserves state"
   ],
-  "errors": []
+  "errors": [],
+  "historical": true,
+  "supersededBy": "offline-verification.json"
 }

@@ -1,16 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, rm, readdir, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { impression, generatedImpression } from '../core/feelings';
 import { wordDesign, TYPE_TRAITS } from '../core/word-design';
 import { FONT_PAIRS, identityFor, identityWithReading, cycleIdentity, validIdentity } from '../core/identity';
 import { paletteChecks, PALETTE_LIBRARY } from '../core/palette';
 import { validVisualReading, type VisualReading } from '../core/visual-reading';
-import { createWordReader, validWords, type WordInput } from '../web/server/word-readings';
 const input = { word: 'Moppura', phones: ['M','AA','P','UW','R','AA'] };
-const reading = (w: WordInput = input): VisualReading => ({...w, version:1, qualities:['Bouncy','Cuddly'], summary:'The P interruption adds bounce to the rounded vowels.', caveat:'Mop is a possible echo, not an etymology.', fonts:['fredoka','soft','kalam'], palettes:['Sorbet','Pink lemonade','Apricot sage'], model:'fixture',readAt:123});
+const reading = (w: Pick<VisualReading, "word" | "phones"> = input): VisualReading => ({...w, version:1, qualities:['Bouncy','Cuddly'], summary:'The P interruption adds bounce to the rounded vowels.', caveat:'Mop is a possible echo, not an etymology.', fonts:['fredoka','soft','kalam'], palettes:['Sorbet','Pink lemonade','Apricot sage'], model:'fixture',readAt:123});
 
 test('word structure survives identical broad feelings and reacts to pronunciation', () => {
   const a=generatedImpression('Clangar'), b=generatedImpression('Moppura');
@@ -31,7 +27,7 @@ test('font traits are bounded and every complete catalog palette passes actual r
   const i=identityFor(generatedImpression(input.word));
   for(const p of PALETTE_LIBRARY) assert.ok(paletteChecks(identityWithReading(i,{...reading({word:i.name,phones:i.phones}),palettes:[p.name]}).palette).every(c=>c.pass));
 });
-test('AI selections cycle independently, preserve readings and survive saved snapshot validation', () => {
+test('previously saved review selections cycle independently, preserve readings and survive saved snapshot validation', () => {
   const original=identityFor(impression(input.word,{phones:input.phones,source:'supplied'}));
   const refined=identityWithReading(original,reading());
   const saved=structuredClone(refined), font=cycleIdentity(refined,'font'), palette=cycleIdentity(refined,'palette');
@@ -51,54 +47,21 @@ test('untrusted readings reject mismatches and unsupported metadata', () => {
   const i=identityFor(generatedImpression(input.word));
   assert.throws(()=>identityWithReading(i,{...reading(),word:'Another'}));
   assert.throws(()=>identityWithReading(i,{...reading(),phones:['B','IY']}));
-  assert.equal(validWords(Array(25).fill(input)),false);
-  assert.equal(validWords([{word:'<script>',phones:input.phones}]),false);
-});
-test('reader reuses cached word/pronunciation results, repairs corrupt cache and does no inference in cache-only mode', async () => {
-  const dir=await mkdtemp(join(tmpdir(),'word-cache-'));let calls=0;
-  const run=async(words:WordInput[])=>{calls++;return words.map(reading)};
-  try {
-    const read=createWordReader(dir,run);
-    assert.deepEqual(await read([input]),{readings:[null],missing:1});assert.equal(calls,0);
-    await read([input],true);assert.equal(calls,1);
-    const restored=await createWordReader(dir,run)([input],true);assert.equal(calls,1);assert.deepEqual(restored.readings,[reading()]);
-    await writeFile(join(dir,(await readdir(dir))[0]),'{bad');
-    await read([input],true);assert.equal(calls,2);
-    await read([{...input,phones:['M','OW','P','UW','R','AA']}],true);assert.equal(calls,3);
-  } finally {await rm(dir,{recursive:true,force:true});}
-});
-test('invalid or failed batches never poison the cache and the in-flight lock releases', async () => {
-  const dir=await mkdtemp(join(tmpdir(),'word-cache-'));let finish!:(value:VisualReading[])=>void;
-  try {
-    const read=createWordReader(dir,()=>new Promise(resolve=>{finish=resolve}));
-    const first=read([input],true);
-    while(!finish) await new Promise(r=>setTimeout(r,1));
-    await assert.rejects(read([input],true),/already running/);
-    finish([{...reading(),word:'Wrong'}]);await assert.rejects(first,/did not match/);
-    assert.equal((await readdir(dir)).length,0);
-    const second=read([input],true);
-    await new Promise(r=>setTimeout(r,10));finish([reading()]);await second;
-    assert.equal((await readdir(dir)).length,1);
-  } finally {await rm(dir,{recursive:true,force:true});}
 });
 
-test('local endpoint rejects cross-origin generation and oversized batches before inference', async () => {
-  const {createServer}=await import('node:http');
-  const {wordReadingsPlugin}=await import('../web/server/word-readings');
-  const dir=await mkdtemp(join(tmpdir(),'word-api-'));
-  let handle:any;
-  wordReadingsPlugin(dir).configureServer({middlewares:{use(m){handle=m}}});
-  const server=createServer((req,res)=>void handle(req,res,()=>{res.statusCode=404;res.end()}));
-  await new Promise<void>(r=>server.listen(0,'127.0.0.1',r));
-  const address=server.address() as {port:number};const base=`http://127.0.0.1:${address.port}`;
-  const request=(origin:string,body:object)=>fetch(base+'/api/word-readings',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
-  try {
-    assert.equal((await request('https://example.com',{words:[input],generate:true})).status,403);
-    assert.equal((await request(base,{words:Array(25).fill(input),generate:true})).status,400);
-    assert.equal((await request(base,{words:[input],generate:'yes'})).status,400);
-    assert.equal((await request(base,{words:[input],generate:false,padding:'x'.repeat(17000)})).status,413);
-    const response=await request(base,{words:[input],generate:false});
-    assert.equal(response.status,200);assert.deepEqual(await response.json(),{readings:[null],missing:1});
-    assert.equal(response.headers.get('access-control-allow-origin'),null);
-  } finally {await new Promise<void>(r=>server.close(()=>r()));await rm(dir,{recursive:true,force:true});}
+test('calm/playful names do not collapse into a shared palette or type treatment', () => {
+  const names = ['Sholoma','Pemalla','Linanno','Moppura','Lommira','Linoomo','Nosilan','Mungalo','Mushosa','Loorado','Solloma','Nulazza','Nuphoma','Nolsema','Tunomma','Nowasso','Malunon','Lamomen','Bolinno','Molusha','Melumon','Namillo','Nilammo','Chenolo'];
+  const identities = names.map(name => identityFor(generatedImpression(name)));
+  const counts = (values:string[]) => [...new Set(values)].map(v=>values.filter(x=>x===v).length);
+  assert.ok(new Set(identities.map(i=>i.palette.note)).size >= 7);
+  assert.ok(Math.max(...counts(identities.map(i=>i.palette.note))) <= 8);
+  assert.ok(new Set(identities.map(i=>FONT_PAIRS.find(f=>f.id===i.fontId)!.tags[0])).size >= 4);
+  assert.ok(Math.max(...counts(identities.map(i=>i.fontId))) <= 10);
+  for(const identity of identities) assert.ok(validIdentity(identity));
+  // Breath and repeated stop letters must yield different visual energy,
+  // while merely moving or reloading a card cannot change its recommendation.
+  const quiet=identities[0], bouncy=identities[3];
+  assert.notEqual(quiet.fontId,bouncy.fontId);
+  assert.notEqual(quiet.palette.canvas,bouncy.palette.canvas);
+  for(const name of [...names].reverse()) assert.equal(identityFor(generatedImpression(name)).id,identities.find(i=>i.name===name)!.id);
 });

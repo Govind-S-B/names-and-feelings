@@ -1,0 +1,1593 @@
+{
+  "checkedAt": "2026-11-29T11:30:17.804Z",
+  "passed": true,
+  "filterEnabledThroughout": true,
+  "calls": {
+    "rdap": 24,
+    "dns": 45
+  },
+  "batches": [
+    {
+      "id": "cdc25a82-5dbb-43b1-ac9f-ff33dacc9321",
+      "title": "Calm + Playful",
+      "createdAt": 1795951814612,
+      "items": [
+        {
+          "name": "Feloman",
+          "phones": [
+            "F",
+            "EH",
+            "L",
+            "OW",
+            "M",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "feloman.com",
+            "status": "possibly available",
+            "checkedAt": 1795951814972,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Feloman",
+            "phones": [
+              "F",
+              "EH",
+              "L",
+              "OW",
+              "M",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8017542607142856,
+              "airy": 0.6805281071428572,
+              "lyrical": 0.7812150857142857,
+              "playful": 0.43888807142857145,
+              "bold": 0.2325067,
+              "grounded": 0.4353028571428571,
+              "crisp": 0.28951963214285714,
+              "round": 0.6643557928571429,
+              "mystic": 0.49552442857142853,
+              "future": 0.2833913
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            },
+            "fontId": "open-sans",
+            "variant": 0,
+            "id": "feloman|F EH L OW M AA N|open-sans|#EFF6E0#124559#598392#124559#000000#AEC3B0#124559",
+            "createdAt": 1795951814975
+          }
+        },
+        {
+          "name": "Porrana",
+          "phones": [
+            "P",
+            "OW",
+            "R",
+            "AA",
+            "N",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "porrana.com",
+            "status": "possibly available",
+            "checkedAt": 1795951814877,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Porrana",
+            "phones": [
+              "P",
+              "OW",
+              "R",
+              "AA",
+              "N",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7796069750000001,
+              "airy": 0.5381464903846154,
+              "lyrical": 0.7400113833333334,
+              "playful": 0.3936118269230769,
+              "bold": 0.3042123666666667,
+              "grounded": 0.5484862500000001,
+              "crisp": 0.2469359608974359,
+              "round": 0.734293525,
+              "mystic": 0.5102169230769231,
+              "future": 0.282732925
+            },
+            "palette": {
+              "canvas": "#FFE1A8",
+              "ink": "#472D30",
+              "accent": "#C9CBA3",
+              "accentText": "#472D30",
+              "onAccent": "#472D30",
+              "support": "#E26D5C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Apricot sage: Soft apricot and sage keep a warm coral note relaxed and friendly."
+            },
+            "fontId": "source-sans-3",
+            "variant": 0,
+            "id": "porrana|P OW R AA N AA|source-sans-3|#FFE1A8#472D30#C9CBA3#472D30#472D30#E26D5C#000000",
+            "createdAt": 1795951814977
+          }
+        },
+        {
+          "name": "Lasommo",
+          "phones": [
+            "L",
+            "AA",
+            "S",
+            "OW",
+            "M",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lasommo.com",
+            "status": "possibly available",
+            "checkedAt": 1795951815074,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Lasommo",
+            "phones": [
+              "L",
+              "AA",
+              "S",
+              "OW",
+              "M",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8366851750000001,
+              "airy": 0.5686355288461538,
+              "lyrical": 0.8022548166666668,
+              "playful": 0.3682795192307692,
+              "bold": 0.2492964333333333,
+              "grounded": 0.5236975,
+              "crisp": 0.1808961006410256,
+              "round": 0.773226325,
+              "mystic": 0.5422642307692307,
+              "future": 0.24861652499999995
+            },
+            "palette": {
+              "canvas": "#FFE1A8",
+              "ink": "#472D30",
+              "accent": "#C9CBA3",
+              "accentText": "#472D30",
+              "onAccent": "#472D30",
+              "support": "#E26D5C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Apricot sage: Soft apricot and sage keep a warm coral note relaxed and friendly."
+            },
+            "fontId": "organic",
+            "variant": 0,
+            "id": "lasommo|L AA S OW M OW|organic|#FFE1A8#472D30#C9CBA3#472D30#472D30#E26D5C#000000",
+            "createdAt": 1795951815075
+          }
+        },
+        {
+          "name": "Lamolin",
+          "phones": [
+            "L",
+            "AA",
+            "M",
+            "OW",
+            "L",
+            "IH",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lamolin.com",
+            "status": "possibly available",
+            "checkedAt": 1795951815189,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Lamolin",
+            "phones": [
+              "L",
+              "AA",
+              "M",
+              "OW",
+              "L",
+              "IH",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8942742285714285,
+              "airy": 0.7153643214285715,
+              "lyrical": 0.8728679,
+              "playful": 0.4230313571428571,
+              "bold": 0.1668038857142857,
+              "grounded": 0.4355796428571428,
+              "crisp": 0.22631334285714286,
+              "round": 0.72763745,
+              "mystic": 0.4994025714285715,
+              "future": 0.22680493571428575
+            },
+            "palette": {
+              "canvas": "#F7E1D7",
+              "ink": "#4A5759",
+              "accent": "#EDAFB8",
+              "accentText": "#4A5759",
+              "onAccent": "#000000",
+              "support": "#B0C4B1",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Rose paper: Dusty rose and sage soften warm paper without becoming sugary."
+            },
+            "fontId": "crimson-pro",
+            "variant": 0,
+            "id": "lamolin|L AA M OW L IH N|crimson-pro|#F7E1D7#4A5759#EDAFB8#4A5759#000000#B0C4B1#000000",
+            "createdAt": 1795951815848
+          }
+        },
+        {
+          "name": "Rulemin",
+          "phones": [
+            "R",
+            "UW",
+            "L",
+            "EH",
+            "M",
+            "IH",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "rulemin.com",
+            "status": "possibly available",
+            "checkedAt": 1795951815320,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Rulemin",
+            "phones": [
+              "R",
+              "UW",
+              "L",
+              "EH",
+              "M",
+              "IH",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8353855142857143,
+              "airy": 0.7697476785714287,
+              "lyrical": 0.8463546142857143,
+              "playful": 0.46287178571428567,
+              "bold": 0.18408788571428572,
+              "grounded": 0.3782203571428571,
+              "crisp": 0.29229634285714284,
+              "round": 0.6506872357142858,
+              "mystic": 0.48260857142857144,
+              "future": 0.26275415
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            },
+            "fontId": "source-sans-3",
+            "variant": 0,
+            "id": "rulemin|R UW L EH M IH N|source-sans-3|#EFF6E0#124559#598392#124559#000000#AEC3B0#124559",
+            "createdAt": 1795951815849
+          }
+        },
+        {
+          "name": "Dannema",
+          "phones": [
+            "D",
+            "AA",
+            "N",
+            "EH",
+            "M",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "dannema.com",
+            "status": "possibly available",
+            "checkedAt": 1795951815456,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Dannema",
+            "phones": [
+              "D",
+              "AA",
+              "N",
+              "EH",
+              "M",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7754240125,
+              "airy": 0.584529375,
+              "lyrical": 0.7812457666666667,
+              "playful": 0.42697124999999997,
+              "bold": 0.2983879833333334,
+              "grounded": 0.51407625,
+              "crisp": 0.24509844583333334,
+              "round": 0.737501675,
+              "mystic": 0.508535,
+              "future": 0.2887976
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            },
+            "fontId": "figtree",
+            "variant": 0,
+            "id": "dannema|D AA N EH M AA|figtree|#EFF6E0#124559#598392#124559#000000#AEC3B0#124559",
+            "createdAt": 1795951815850
+          }
+        },
+        {
+          "name": "Lumonga",
+          "phones": [
+            "L",
+            "UW",
+            "M",
+            "OW",
+            "N",
+            "G",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lumonga.com",
+            "status": "possibly available",
+            "checkedAt": 1795951815590,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Lumonga",
+            "phones": [
+              "L",
+              "UW",
+              "M",
+              "OW",
+              "N",
+              "G",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7857221214285715,
+              "airy": 0.48726824999999996,
+              "lyrical": 0.7686339,
+              "playful": 0.3421356428571428,
+              "bold": 0.3156171714285715,
+              "grounded": 0.5804746428571429,
+              "crisp": 0.16971366428571436,
+              "round": 0.7895350928571429,
+              "mystic": 0.5475804285714285,
+              "future": 0.2556337928571429
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "round",
+                "calm",
+                "lyrical"
+              ],
+              "variant": 0,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "work-sans",
+            "variant": 0,
+            "id": "lumonga|L UW M OW N G AA|work-sans|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795951815850
+          }
+        },
+        {
+          "name": "Lulacon",
+          "phones": [
+            "L",
+            "UW",
+            "L",
+            "AA",
+            "K",
+            "OW",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lulacon.com",
+            "status": "possibly available",
+            "checkedAt": 1795951815704,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Lulacon",
+            "phones": [
+              "L",
+              "UW",
+              "L",
+              "AA",
+              "K",
+              "OW",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8117188035714284,
+              "airy": 0.5697828928571428,
+              "lyrical": 0.7543768571428572,
+              "playful": 0.36786135714285706,
+              "bold": 0.26229350000000007,
+              "grounded": 0.5139096428571429,
+              "crisp": 0.2423567321428572,
+              "round": 0.7079350357142857,
+              "mystic": 0.537749,
+              "future": 0.2766847142857143
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "crimson-pro",
+            "variant": 0,
+            "id": "lulacon|L UW L AA K OW N|crimson-pro|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795951815851
+          }
+        },
+        {
+          "name": "Femolan",
+          "phones": [
+            "F",
+            "EH",
+            "M",
+            "OW",
+            "L",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "femolan.com",
+            "status": "possibly available",
+            "checkedAt": 1795951815831,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Femolan",
+            "phones": [
+              "F",
+              "EH",
+              "M",
+              "OW",
+              "L",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8017542607142856,
+              "airy": 0.6805281071428572,
+              "lyrical": 0.7812150857142857,
+              "playful": 0.43888807142857145,
+              "bold": 0.2325067,
+              "grounded": 0.4353028571428571,
+              "crisp": 0.28951963214285714,
+              "round": 0.6643557928571429,
+              "mystic": 0.49552442857142853,
+              "future": 0.2833913
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            },
+            "fontId": "open-sans",
+            "variant": 0,
+            "id": "femolan|F EH M OW L AA N|open-sans|#EFF6E0#124559#598392#124559#000000#AEC3B0#124559",
+            "createdAt": 1795951815852
+          }
+        },
+        {
+          "name": "Nermula",
+          "phones": [
+            "N",
+            "EH",
+            "R",
+            "M",
+            "UW",
+            "L",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "nermula.com",
+            "status": "possibly available",
+            "checkedAt": 1795951815964,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Nermula",
+            "phones": [
+              "N",
+              "EH",
+              "R",
+              "M",
+              "UW",
+              "L",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.9172742285714285,
+              "airy": 0.7087523214285714,
+              "lyrical": 0.9218679000000001,
+              "playful": 0.39458535714285714,
+              "bold": 0.15280388571428577,
+              "grounded": 0.4405796428571429,
+              "crisp": 0.15817334285714285,
+              "round": 0.7771374499999999,
+              "mystic": 0.5228485714285716,
+              "future": 0.19455493571428573
+            },
+            "palette": {
+              "canvas": "#F2E9E4",
+              "ink": "#22223B",
+              "accent": "#9A8C98",
+              "accentText": "#22223B",
+              "onAccent": "#22223B",
+              "support": "#C9ADA7",
+              "onSupport": "#22223B",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Lavender stone: Smoky mauve, rose and warm white feel quiet and slightly wistful."
+            },
+            "fontId": "source-sans-3",
+            "variant": 0,
+            "id": "nermula|N EH R M UW L AA|source-sans-3|#F2E9E4#22223B#9A8C98#22223B#22223B#C9ADA7#22223B",
+            "createdAt": 1795951815965
+          }
+        },
+        {
+          "name": "Lansemo",
+          "phones": [
+            "L",
+            "AA",
+            "N",
+            "S",
+            "EH",
+            "M",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lansemo.com",
+            "status": "possibly available",
+            "checkedAt": 1795951816098,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Lansemo",
+            "phones": [
+              "L",
+              "AA",
+              "N",
+              "S",
+              "EH",
+              "M",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8247542607142857,
+              "airy": 0.6878361071428571,
+              "lyrical": 0.8302150857142856,
+              "playful": 0.4385520714285714,
+              "bold": 0.2185067,
+              "grounded": 0.4353028571428571,
+              "crisp": 0.23877963214285713,
+              "round": 0.7138557928571428,
+              "mystic": 0.5058604285714285,
+              "future": 0.2623913
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "lato",
+            "variant": 0,
+            "id": "lansemo|L AA N S EH M OW|lato|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795951816100
+          }
+        },
+        {
+          "name": "Lackino",
+          "phones": [
+            "L",
+            "AA",
+            "K",
+            "IH",
+            "N",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lackino.com",
+            "status": "possibly available",
+            "checkedAt": 1795951816219,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Lackino",
+            "phones": [
+              "L",
+              "AA",
+              "K",
+              "IH",
+              "N",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.710903475,
+              "airy": 0.6131838942307692,
+              "lyrical": 0.7090792166666666,
+              "playful": 0.4647500961538461,
+              "bold": 0.32437703333333334,
+              "grounded": 0.47573375000000007,
+              "crisp": 0.33840381987179485,
+              "round": 0.644518275,
+              "mystic": 0.4834661538461539,
+              "future": 0.33779867499999994
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            },
+            "fontId": "source-sans-3",
+            "variant": 0,
+            "id": "lackino|L AA K IH N OW|source-sans-3|#EFF6E0#124559#598392#124559#000000#AEC3B0#124559",
+            "createdAt": 1795951816220
+          }
+        },
+        {
+          "name": "Lobbana",
+          "phones": [
+            "L",
+            "OW",
+            "B",
+            "AA",
+            "N",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lobbana.com",
+            "status": "possibly available",
+            "checkedAt": 1795951816345,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Lobbana",
+            "phones": [
+              "L",
+              "OW",
+              "B",
+              "AA",
+              "N",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8441275125000001,
+              "airy": 0.509381201923077,
+              "lyrical": 0.8121779333333334,
+              "playful": 0.3556391346153846,
+              "bold": 0.27822331666666666,
+              "grounded": 0.58682875,
+              "crisp": 0.15349212532051282,
+              "round": 0.8272769249999999,
+              "mystic": 0.5354796153846153,
+              "future": 0.23373185
+            },
+            "palette": {
+              "canvas": "#FB6F92",
+              "ink": "#000000",
+              "accent": "#FFE5EC",
+              "accentText": "#000000",
+              "onAccent": "#000000",
+              "support": "#590D22",
+              "onSupport": "#FFFFFF",
+              "feelings": [
+                "calm",
+                "round",
+                "lyrical"
+              ],
+              "variant": 0,
+              "note": "Rose pop: A clear rose field with pale pink and a deep berry anchor."
+            },
+            "fontId": "fredoka",
+            "variant": 0,
+            "id": "lobbana|L OW B AA N AA|fredoka|#FB6F92#000000#FFE5EC#000000#000000#590D22#FFFFFF",
+            "createdAt": 1795951816346
+          }
+        },
+        {
+          "name": "Lubelan",
+          "phones": [
+            "L",
+            "UW",
+            "B",
+            "EH",
+            "L",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lubelan.com",
+            "status": "possibly available",
+            "checkedAt": 1795951816482,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Lubelan",
+            "phones": [
+              "L",
+              "UW",
+              "B",
+              "EH",
+              "L",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.808133407142857,
+              "airy": 0.6180636071428571,
+              "lyrical": 0.7897206142857143,
+              "playful": 0.41137207142857146,
+              "bold": 0.25730117142857145,
+              "grounded": 0.48441535714285716,
+              "crisp": 0.2514366642857143,
+              "round": 0.7106848785714285,
+              "mystic": 0.5213904285714286,
+              "future": 0.2818830071428572
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "literata",
+            "variant": 0,
+            "id": "lubelan|L UW B EH L AA N|literata|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795951816483
+          }
+        },
+        {
+          "name": "Mulivon",
+          "phones": [
+            "M",
+            "UW",
+            "L",
+            "IH",
+            "V",
+            "OW",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "mulivon.com",
+            "status": "possibly available",
+            "checkedAt": 1795951816609,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Mulivon",
+            "phones": [
+              "M",
+              "UW",
+              "L",
+              "IH",
+              "V",
+              "OW",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7383913785714286,
+              "airy": 0.604138892857143,
+              "lyrical": 0.7218805285714285,
+              "playful": 0.42827149999999997,
+              "bold": 0.30824911428571433,
+              "grounded": 0.4718257142857143,
+              "crisp": 0.32976890714285717,
+              "round": 0.632493907142857,
+              "mystic": 0.5287952857142857,
+              "future": 0.34594277857142863
+            },
+            "palette": {
+              "canvas": "#F2E9E4",
+              "ink": "#22223B",
+              "accent": "#9A8C98",
+              "accentText": "#22223B",
+              "onAccent": "#22223B",
+              "support": "#C9ADA7",
+              "onSupport": "#22223B",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Lavender stone: Smoky mauve, rose and warm white feel quiet and slightly wistful."
+            },
+            "fontId": "source-sans-3",
+            "variant": 0,
+            "id": "mulivon|M UW L IH V OW N|source-sans-3|#F2E9E4#22223B#9A8C98#22223B#22223B#C9ADA7#22223B",
+            "createdAt": 1795951816610
+          }
+        },
+        {
+          "name": "Mimelan",
+          "phones": [
+            "M",
+            "IH",
+            "M",
+            "EH",
+            "L",
+            "AA",
+            "N"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "mimelan.com",
+            "status": "possibly available",
+            "checkedAt": 1795951816736,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Mimelan",
+            "phones": [
+              "M",
+              "IH",
+              "M",
+              "EH",
+              "L",
+              "AA",
+              "N"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8353855142857143,
+              "airy": 0.7805956785714288,
+              "lyrical": 0.8463546142857143,
+              "playful": 0.4856057857142857,
+              "bold": 0.18408788571428572,
+              "grounded": 0.3732203571428571,
+              "crisp": 0.3058563428571428,
+              "round": 0.6506872357142858,
+              "mystic": 0.4748745714285715,
+              "future": 0.27400415
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            },
+            "fontId": "open-sans",
+            "variant": 0,
+            "id": "mimelan|M IH M EH L AA N|open-sans|#EFF6E0#124559#598392#124559#000000#AEC3B0#124559",
+            "createdAt": 1795951816737
+          }
+        },
+        {
+          "name": "Nalidda",
+          "phones": [
+            "N",
+            "AA",
+            "L",
+            "IH",
+            "D",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "nalidda.com",
+            "status": "possibly available",
+            "checkedAt": 1795951816857,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Nalidda",
+            "phones": [
+              "N",
+              "AA",
+              "L",
+              "IH",
+              "D",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7754240125,
+              "airy": 0.599372451923077,
+              "lyrical": 0.7812457666666668,
+              "playful": 0.4529466346153846,
+              "bold": 0.2983879833333334,
+              "grounded": 0.51407625,
+              "crisp": 0.26365229198717943,
+              "round": 0.7375016750000001,
+              "mystic": 0.4825596153846154,
+              "future": 0.2887976
+            },
+            "palette": {
+              "canvas": "#FFE1A8",
+              "ink": "#472D30",
+              "accent": "#C9CBA3",
+              "accentText": "#472D30",
+              "onAccent": "#472D30",
+              "support": "#E26D5C",
+              "onSupport": "#000000",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Apricot sage: Soft apricot and sage keep a warm coral note relaxed and friendly."
+            },
+            "fontId": "soft",
+            "variant": 0,
+            "id": "nalidda|N AA L IH D AA|soft|#FFE1A8#472D30#C9CBA3#472D30#472D30#E26D5C#000000",
+            "createdAt": 1795951816859
+          }
+        },
+        {
+          "name": "Nillomo",
+          "phones": [
+            "N",
+            "IH",
+            "L",
+            "OW",
+            "M",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "nillomo.com",
+            "status": "possibly available",
+            "checkedAt": 1795951816989,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Nillomo",
+            "phones": [
+              "N",
+              "IH",
+              "L",
+              "OW",
+              "M",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8759216375,
+              "airy": 0.6756099519230769,
+              "lyrical": 0.8782509333333334,
+              "playful": 0.40130913461538464,
+              "bold": 0.19280781666666666,
+              "grounded": 0.45710125,
+              "crisp": 0.18774175032051282,
+              "round": 0.7572796749999999,
+              "mystic": 0.5221471153846153,
+              "future": 0.22453985
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            },
+            "fontId": "source-sans-3",
+            "variant": 0,
+            "id": "nillomo|N IH L OW M OW|source-sans-3|#EFF6E0#124559#598392#124559#000000#AEC3B0#124559",
+            "createdAt": 1795951816990
+          }
+        },
+        {
+          "name": "Lootuna",
+          "phones": [
+            "L",
+            "UW",
+            "T",
+            "UW",
+            "N",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lootuna.com",
+            "status": "possibly available",
+            "checkedAt": 1795951817128,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Lootuna",
+            "phones": [
+              "L",
+              "UW",
+              "T",
+              "UW",
+              "N",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7796069750000001,
+              "airy": 0.5196480288461538,
+              "lyrical": 0.7400113833333334,
+              "playful": 0.3612395192307692,
+              "bold": 0.3042123666666667,
+              "grounded": 0.5484862500000001,
+              "crisp": 0.223812883974359,
+              "round": 0.734293525,
+              "mystic": 0.5425892307692308,
+              "future": 0.282732925
+            },
+            "palette": {
+              "canvas": "#219EBC",
+              "ink": "#000000",
+              "accent": "#FFB703",
+              "accentText": "#000000",
+              "onAccent": "#000000",
+              "support": "#8ECAE6",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Blue workshop: A clear blue field with a warm yellow interruption."
+            },
+            "fontId": "source-sans-3",
+            "variant": 0,
+            "id": "lootuna|L UW T UW N AA|source-sans-3|#219EBC#000000#FFB703#000000#000000#8ECAE6#000000",
+            "createdAt": 1795951817129
+          }
+        },
+        {
+          "name": "Nelarro",
+          "phones": [
+            "N",
+            "EH",
+            "L",
+            "AA",
+            "R",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "nelarro.com",
+            "status": "possibly available",
+            "checkedAt": 1795951817251,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Nelarro",
+            "phones": [
+              "N",
+              "EH",
+              "L",
+              "AA",
+              "R",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.8759216375,
+              "airy": 0.6800407211538462,
+              "lyrical": 0.8782509333333334,
+              "playful": 0.40906298076923076,
+              "bold": 0.19280781666666666,
+              "grounded": 0.45710125,
+              "crisp": 0.19328021185897434,
+              "round": 0.7572796749999999,
+              "mystic": 0.5143932692307693,
+              "future": 0.22453985
+            },
+            "palette": {
+              "canvas": "#F7E1D7",
+              "ink": "#4A5759",
+              "accent": "#EDAFB8",
+              "accentText": "#4A5759",
+              "onAccent": "#000000",
+              "support": "#B0C4B1",
+              "onSupport": "#000000",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Rose paper: Dusty rose and sage soften warm paper without becoming sugary."
+            },
+            "fontId": "caveat",
+            "variant": 0,
+            "id": "nelarro|N EH L AA R OW|caveat|#F7E1D7#4A5759#EDAFB8#4A5759#000000#B0C4B1#000000",
+            "createdAt": 1795951817252
+          }
+        },
+        {
+          "name": "Lommava",
+          "phones": [
+            "L",
+            "OW",
+            "M",
+            "AA",
+            "V",
+            "AA"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "lommava.com",
+            "status": "possibly available",
+            "checkedAt": 1795951817380,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Lommava",
+            "phones": [
+              "L",
+              "OW",
+              "M",
+              "AA",
+              "V",
+              "AA"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7627618125000001,
+              "airy": 0.4991590865384615,
+              "lyrical": 0.7330311666666667,
+              "playful": 0.39027105769230763,
+              "bold": 0.3376625833333333,
+              "grounded": 0.5663075000000001,
+              "crisp": 0.2524089727564103,
+              "round": 0.736054125,
+              "mystic": 0.5467026923076923,
+              "future": 0.32159325
+            },
+            "palette": {
+              "canvas": "#FFE1A8",
+              "ink": "#472D30",
+              "accent": "#C9CBA3",
+              "accentText": "#472D30",
+              "onAccent": "#472D30",
+              "support": "#E26D5C",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "round",
+                "lyrical"
+              ],
+              "variant": 0,
+              "note": "Apricot sage: Soft apricot and sage keep a warm coral note relaxed and friendly."
+            },
+            "fontId": "source-sans-3",
+            "variant": 0,
+            "id": "lommava|L OW M AA V AA|source-sans-3|#FFE1A8#472D30#C9CBA3#472D30#472D30#E26D5C#000000",
+            "createdAt": 1795951817381
+          }
+        },
+        {
+          "name": "Molanep",
+          "phones": [
+            "M",
+            "OW",
+            "L",
+            "AA",
+            "N",
+            "EH",
+            "P"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "molanep.com",
+            "status": "possibly available",
+            "checkedAt": 1795951817487,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Molanep",
+            "phones": [
+              "M",
+              "OW",
+              "L",
+              "AA",
+              "N",
+              "EH",
+              "P"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7006800892857142,
+              "airy": 0.6131702499999999,
+              "lyrical": 0.6795635714285714,
+              "playful": 0.45093378571428566,
+              "bold": 0.3243775,
+              "grounded": 0.47090035714285716,
+              "crisp": 0.36441973214285717,
+              "round": 0.6071848214285712,
+              "mystic": 0.477723,
+              "future": 0.33923392857142853
+            },
+            "palette": {
+              "canvas": "#DAD7CD",
+              "ink": "#344E41",
+              "accent": "#588157",
+              "accentText": "#344E41",
+              "onAccent": "#000000",
+              "support": "#A3B18A",
+              "onSupport": "#000000",
+              "feelings": [
+                "calm",
+                "lyrical",
+                "airy"
+              ],
+              "variant": 0,
+              "note": "Sage linen: Muted sage and warm paper keep the contrast quiet and organic."
+            },
+            "fontId": "lato",
+            "variant": 0,
+            "id": "molanep|M OW L AA N EH P|lato|#DAD7CD#344E41#588157#344E41#000000#A3B18A#000000",
+            "createdAt": 1795951817488
+          }
+        },
+        {
+          "name": "Fenullo",
+          "phones": [
+            "F",
+            "EH",
+            "N",
+            "UW",
+            "L",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "fenullo.com",
+            "status": "possibly available",
+            "checkedAt": 1795951817587,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Fenullo",
+            "phones": [
+              "F",
+              "EH",
+              "N",
+              "UW",
+              "L",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.767981675,
+              "airy": 0.6358083173076924,
+              "lyrical": 0.7713226500000001,
+              "playful": 0.4256547115384615,
+              "bold": 0.2694611,
+              "grounded": 0.45094500000000004,
+              "crisp": 0.26253319038461537,
+              "round": 0.6834510749999999,
+              "mystic": 0.5292765384615385,
+              "future": 0.303682275
+            },
+            "palette": {
+              "canvas": "#EFF6E0",
+              "ink": "#124559",
+              "accent": "#598392",
+              "accentText": "#124559",
+              "onAccent": "#000000",
+              "support": "#AEC3B0",
+              "onSupport": "#124559",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Sea glass: Pale green, desaturated blue and deep teal give calm an open, cooler voice."
+            },
+            "fontId": "open-sans",
+            "variant": 0,
+            "id": "fenullo|F EH N UW L OW|open-sans|#EFF6E0#124559#598392#124559#000000#AEC3B0#124559",
+            "createdAt": 1795951817588
+          }
+        },
+        {
+          "name": "Niladdo",
+          "phones": [
+            "N",
+            "IH",
+            "L",
+            "AA",
+            "D",
+            "OW"
+          ],
+          "source": "Generator reading assumption",
+          "domain": {
+            "domain": "niladdo.com",
+            "status": "possibly available",
+            "checkedAt": 1795951817693,
+            "source": "rdap"
+          },
+          "identity": {
+            "version": 1,
+            "designVersion": 3,
+            "name": "Niladdo",
+            "phones": [
+              "N",
+              "IH",
+              "L",
+              "AA",
+              "D",
+              "OW"
+            ],
+            "readingSource": "Generator reading assumption",
+            "feelings": {
+              "calm": 0.7754240125,
+              "airy": 0.5866339903846154,
+              "lyrical": 0.7812457666666668,
+              "playful": 0.43065432692307687,
+              "bold": 0.2983879833333334,
+              "grounded": 0.51407625,
+              "crisp": 0.24772921506410253,
+              "round": 0.7375016750000001,
+              "mystic": 0.5048519230769231,
+              "future": 0.2887976
+            },
+            "palette": {
+              "canvas": "#FFE1A8",
+              "ink": "#472D30",
+              "accent": "#C9CBA3",
+              "accentText": "#472D30",
+              "onAccent": "#472D30",
+              "support": "#E26D5C",
+              "onSupport": "#000000",
+              "feelings": [
+                "lyrical",
+                "calm",
+                "round"
+              ],
+              "variant": 0,
+              "note": "Apricot sage: Soft apricot and sage keep a warm coral note relaxed and friendly."
+            },
+            "fontId": "soft",
+            "variant": 0,
+            "id": "niladdo|N IH L AA D OW|soft|#FFE1A8#472D30#C9CBA3#472D30#472D30#E26D5C#000000",
+            "createdAt": 1795951817695
+          }
+        }
+      ],
+      "settings": {
+        "mood": "calm",
+        "blend": "playful:0.30434782608695654",
+        "feelingTarget": {
+          "calm": 0.8,
+          "playful": 0.35
+        },
+        "length": 7,
+        "seed": 3362747268
+      },
+      "page": 1,
+      "count": 24,
+      "checked": true,
+      "exhausted": false
+    }
+  ],
+  "errors": []
+}

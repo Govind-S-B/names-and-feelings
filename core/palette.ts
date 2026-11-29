@@ -57,13 +57,13 @@ export function colorCharacter(hex: string) {
 export function paletteRecommendations(mix: FeelingMix, design?: WordDesign) {
   validateMix(mix);
   const score = (p: (typeof PALETTE_LIBRARY)[number]) => {
-    const mood = visualFit(mix, p.matches);
+    const mood = visualFit(design?.paletteFeelings ?? mix, p.matches);
     if (!design) return mood;
     const canvas = colorCharacter(p.colors[0]), accent = colorCharacter(p.colors[1]);
     const error = 1.8 * (canvas.lightness - design.lightness) ** 2 +
       .8 * (accent.chroma - design.chroma) ** 2 +
       (design.temperature === undefined ? 0 : .7 * (accent.warmth - design.temperature) ** 2);
-    return .62 * mood + .38 * (1 - error / 2.6);
+    return .8 * mood + .2 * (1 - error / 2.6);
   };
   const ranked = [...PALETTE_LIBRARY].sort((a, b) => score(b) - score(a));
   const best = score(ranked[0]);

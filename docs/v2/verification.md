@@ -1,6 +1,6 @@
 # Verification · 2026-11-28
 
-- Full Node suite: **178 tests passed**. Includes inherited generator parity, deterministic pagination, pronunciation, cache identity, provider validation and resume contracts.
+- Full Node suite: **176 tests passed**. Includes inherited generator parity, deterministic pagination, pronunciation, cache identity, provider validation and resume contracts.
 - v2 tests: **21 passed**, including reading/target consistency, every requested quality, neutral/unsupported LEX-ICON evidence, exact identity backup, separate variants, rejected invalid fonts/colors, expanded font assets, long-reference feedback, explicit negative overrides, word-specific structure and board-order invariance, light/dark direction, firm-cluster sound cues, and refresh of older taste vectors.
 - Palette sweep: all ten-by-ten feeling pairs across 15 variations; **7,500 actual-hex role contrast checks passed**. Rechecked against the curated whole-palette library.
 - TypeScript checking and production build completed. No new runtime package dependency.
@@ -39,12 +39,14 @@ Run `npm test`, `npm run build`, and (with the app running) `npm run test:studio
 The new repository is private and has no deployment workflow. V1's tracked files and its preexisting untracked `readme-assets/` were preserved.
 
 
-## Individual word design pass
+## Offline individual word design pass · 2026-11-29
 
-The instant matcher now uses the word's sound sequence, visible shape and bounded lexical cues. A word is stable across board neighbours. The optional local Claude reading chooses only validated catalogue fonts/palettes and records its uncertainty; the model never generates contrast figures.
+The local matcher uses sound sequence, visible shape and bounded lexical cues. A word is stable across board neighbours. The inference endpoint and UI have been removed; existing saved review metadata remains readable.
 
-Seven new tests cover structure despite identical broad feelings, pronunciation sensitivity, meaning/sound tension with unchanged research projections, all catalogue role contrasts, validated/cached per-word readings, independent AI alternatives, cache corruption, concurrency and same-origin rejection. The full suite totals 178 tests.
+Five word-design tests cover structure despite identical broad feelings, pronunciation sensitivity, meaning/sound tension with unchanged research projections, all catalogue role contrasts, independent alternatives in legacy snapshots, validation and collapse prevention on the 24-name calm/playful batch. The complete suite totals 176 tests.
 
-The browser model-response fixture checks saved snapshots, manual cycling, a save during a pending reading, exact metadata on saved alternatives, reload, and unchanged state after failure. Its report is `word-reading-verification.json`; it makes no model calls. The main browser suite retains zero axe violations and no overflow/errors with .com filtering enabled.
+`npm run test:offline` checks readings and font/palette editing with browser networking disabled, exact preservation of old saved snapshots, save/reload and zero AI/API requests. `offline-verification.json` records that result. The main studio workflow continues testing the .com filter, explicit Load more, independent cycles, hearts, imports, ranking, mobile and accessibility.
 
-`word-design-review.json` and `screenshots/word-design-*.png` record 24 actual Claude readings on previously live-filtered names. Registry evidence is preserved with its original timestamp, not presented as a new availability check. Reviews are model opinions, not a calibrated benchmark. Runtime AI is opt-in and local-development-only; production builds preserve the offline fallback.
+`offline-design-review.json` and `screenshots/offline-design-*.png` record local designs on 96 previously live-filtered names. The earlier `word-design-review.json`, `word-reading-verification.json` and `word-design-*.png` are historical AI-prototype evidence. Registry check timestamps are preserved; the renders do not claim fresh availability.
+
+A fresh live Calm + Playful run also passed with the .com filter on: 24 accepted names after 24 RDAP and 45 DNS requests, 7 palette treatments and 11 font pairings, zero model readings and zero page errors. `offline-live-calm.json` and `screenshots/offline-live-calm-playful.png` record the evidence and actual check times. Reproduce with `LIVE_CALM_ONLY=1 npm run test:studio:live`.

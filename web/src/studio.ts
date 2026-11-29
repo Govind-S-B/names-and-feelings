@@ -4,7 +4,6 @@ import {
   fontRecommendations,
   identityFor,
   identityId,
-  identityWithReading,
   identityForBoard,
   cycleIdentity,
   identityFeedback,
@@ -24,7 +23,6 @@ import {
   type FeelingMix,
   type Impression,
 } from "../../core/feelings";
-import { validVisualReading, type VisualReading } from "../../core/visual-reading";
 import { wordDesign, DESIGN_VERSION } from "../../core/word-design";
 import { paletteChecks, type Palette } from "../../core/palette";
 import { feedbackFor, tasteKey, learnTaste } from "../../core/taste";
@@ -120,53 +118,6 @@ let detailCardScope: string | undefined;
 const profiles = new Map<string, Impression>();
 const cardPreviews = new Map<string, Identity>();
 const savedIdentities = () => (state.savedIdentities ??= []);
-let refinementAvailable = false, refining = false;
-function eligibleForReading(entry: Entry) {
-  return entry.domain?.status === "possibly available" && entry.phones?.length && entry.identity &&
-    !entry.identity.reading && !savedIdentities().some(i => i.id === entry.identity!.id) &&
-    ![...cardPreviews.values()].some(i => i.name === entry.name && i.phones.join(" ") === entry.phones!.join(" "));
-}
-function updateRefineButtons() {
-  for (const where of ["results", "collection"] as const) {
-    const items = where === "results" ? activeCollection?.items ?? [] : collectionItems();
-    const button = $<HTMLButtonElement>(`#refine-${where}`);
-    button.hidden = !refinementAvailable || (where === "collection" && ["identities", "likes"].includes(selectedCollection));
-    button.disabled = refining || busy || !items.some(eligibleForReading);
-    button.textContent = refining ? "Reading words…" : "Refine words · AI";
-  }
-}
-async function refineWords(where: "results" | "collection") {
-  if (refining) return;
-  const items = (where === "results" ? resultsOrder ?? activeCollection?.items ?? [] : collectionOrder ?? collectionItems())
-    .filter(eligibleForReading).filter((entry, n, all) => all.findIndex(e => key(e) === key(entry)) === n).slice(0, 24);
-  if (!items.length) return;
-  const originals = items.map(e => e.identity!.id);
-  refining = true;
-  updateRefineButtons();
-  $("#refinement-status").textContent = `Reading ${items.length} words with Claude…`;
-  try {
-    const response = await fetch("/api/word-readings", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ words: items.map(e => ({ word: e.name, phones: e.phones })), generate: true }) });
-    const data = await response.json();
-    if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : "Word refinement is unavailable.");
-    if (!Array.isArray(data.readings) || data.readings.length !== items.length || data.readings.some((r: unknown, n: number) =>
-      !validVisualReading(r) || r.word !== items[n].name || r.phones.join(" ") !== items[n].phones!.join(" ")))
-      throw new Error("The reading did not match these words. Your identities are unchanged.");
-    let count = 0;
-    items.forEach((entry, n) => {
-      if (entry.identity?.id !== originals[n] || !eligibleForReading(entry)) return;
-      entry.identity = identityWithReading(entry.identity, data.readings[n] as VisualReading);
-      count++;
-    });
-    persist();
-    renderResults();
-    if (!$("#collections").hidden) renderCollections();
-    $("#refinement-status").textContent = `${count} identities refined. Open a card for its word reading.`;
-  } catch (error) {
-    $("#refinement-status").textContent = (error as Error).message;
-  } finally { refining = false; updateRefineButtons(); }
-}
-
 function effectiveFeedback() {
   return identityFeedback(
     savedIdentities(),
@@ -357,7 +308,6 @@ function renderResults() {
   $("#results").innerHTML = items.map((e) => card(e, !!resultsOrder)).join("");
   $("#results").dataset.count = String(items.length);
   $("#results-tools").hidden = !items.length;
-  updateRefineButtons();
   $("#results-count").textContent =
     `${items.length} identities${resultsOrder ? " · ranked for you" : ""}`;
   $("#original-results").hidden = !resultsOrder;
@@ -587,7 +537,6 @@ function renderCollections() {
     : "Heart an identity to save it here.";
   $("#collection-more").hidden = items.length <= collectionLimit;
   $("#original-collection").hidden = !collectionOrder;
-  updateRefineButtons();
   const collection = state.collections.find((c) => c.id === selectedCollection);
   $("#continue-collection").hidden =
     !collection?.settings || !!collection.exhausted;
@@ -1179,10 +1128,3 @@ renderCollections();
 updateLibrary();
 if ("serviceWorker" in navigator && import.meta.env.PROD)
   navigator.serviceWorker.register("./sw.js").catch(() => {});
-
-$("#refine-results").onclick = () => void refineWords("results");
-$("#refine-collection").onclick = () => void refineWords("collection");
-if (import.meta.env.DEV) void fetch("/api/word-readings").then(r => r.json()).then(data => {
-  refinementAvailable = data.available === true;
-  updateRefineButtons();
-}).catch(() => {});

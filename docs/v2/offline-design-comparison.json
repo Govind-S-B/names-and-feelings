@@ -1,0 +1,44 @@
+{
+  "sameNames": true,
+  "sampleSize": 24,
+  "before": {
+    "palettes": {
+      "Antique rose": 12,
+      "Rose paper": 12
+    },
+    "fonts": {
+      "Fraunces": 3,
+      "Patrick Hand": 13,
+      "Caveat": 1,
+      "Lora": 1,
+      "Cabin": 1,
+      "Kalam": 1,
+      "Lato": 2,
+      "Nunito Sans": 2
+    }
+  },
+  "after": {
+    "palettes": {
+      "Sandstone": 3,
+      "Sea glass": 5,
+      "Rose pop": 2,
+      "Rose paper": 3,
+      "Sage linen": 5,
+      "Meadow": 1,
+      "Apricot sage": 3,
+      "Salt & coral": 1,
+      "Lavender stone": 1
+    },
+    "fonts": {
+      "Open Sans": 3,
+      "Source Sans 3": 10,
+      "Fredoka": 1,
+      "Caveat": 1,
+      "Lato": 3,
+      "Work Sans": 1,
+      "Fraunces": 3,
+      "Dosis": 1,
+      "Figtree": 1
+    }
+  }
+}
