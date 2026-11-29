@@ -1,19 +1,19 @@
 import { FEELINGS, DESCRIPTIONS } from "../../core/feelings";
 export const studioShell = () => `
-<header class="topbar"><a href="./" class="brand">name<span> & </span>feeling</a><nav aria-label="Main navigation"><button data-tab="explore" aria-current="page">Explore</button><button data-tab="read">Read a word</button><button data-tab="collections">Saved & collections <span id="collection-count">0</span></button></nav></header>
+<header class="topbar"><a href="./" class="brand">name<span> & </span>feeling</a><nav aria-label="Main navigation"><button data-tab="explore" aria-current="page">Explore</button><button data-tab="read">Read a word</button><button data-tab="collections">Saved <span id="collection-count">0</span></button></nav></header>
 <main>
 <div id="notice" role="alert" hidden></div>
 <section id="explore" class="page">
-  <div class="page-heading"><h1>Explore identities</h1></div>
-  <div class="workspace"><details id="composer-wrap" class="composer-wrap" open><summary class="composer-summary">Feelings <span id="mix-summary"></span></summary><aside class="composer">
-  <div id="feeling-picker" class="feeling-picker">${FEELINGS.map((f) => `<button data-feeling="${f}" aria-pressed="false" title="${DESCRIPTIONS[f]}">${f}</button>`).join("")}</div>
+  <h1 class="sr-only">Explore identities</h1>
+  <div class="workspace"><div class="composer">
+  <div id="feeling-picker" class="feeling-picker" role="group" aria-label="Feelings">${FEELINGS.map((f) => `<button data-feeling="${f}" aria-pressed="false" title="${DESCRIPTIONS[f]}">${f}</button>`).join("")}</div>
+  <div class="composer-actions"><details id="composer-wrap" class="composer-wrap"><summary class="composer-summary"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h14M3 14h14"/><circle cx="7" cy="6" r="2" fill="white"/><circle cx="13" cy="14" r="2" fill="white"/></svg>Tune<span id="mix-summary" class="sr-only"></span></summary><div class="composer-panel">
   <div id="mix-controls"></div>
-  <form id="generate-form"><div class="field-pair"><label>Letters<select id="letters">${[4,5,6,7,8,9,10,11,12,13,14].map(n=>`<option ${n===7?"selected":""}>${n}</option>`).join("")}</select></label><label>Batch<select id="batch"><option>24</option><option>48</option><option>96</option></select></label></div>
-  <label class="checkline"><input id="available" type="checkbox" checked><span>Available .com only</span></label>
-  <button class="primary generate-button" type="submit">Explore names ↗</button></form></aside></details>
+  <div class="field-pair"><label>Letters<select id="letters">${[4,5,6,7,8,9,10,11,12,13,14].map(n=>`<option ${n===7?"selected":""}>${n}</option>`).join("")}</select></label><label>Batch<select id="batch"><option>24</option><option>48</option><option>96</option></select></label></div>
+  </div></details><form id="generate-form"><label class="checkline"><input id="available" type="checkbox" checked><span>Available .com</span></label><button class="primary generate-button" type="submit">Explore ↗</button></form></div></div>
   <div class="discovery"><h2 id="results-title" class="sr-only">Identities</h2><div id="target-preview"></div>
   <div id="results-tools" class="list-tools" hidden><p id="results-count"></p><div><button id="rerank-results" class="quiet">Rank for me</button><button id="original-results" class="quiet" hidden>Original order</button></div></div>
-  <p id="search-status" class="status" role="status" aria-live="polite"></p><div id="results" class="name-grid"></div>
+  <div id="results" class="name-grid"></div><p id="search-status" class="status" role="status" aria-live="polite"></p>
   <div class="load-row"><button id="load-more" class="secondary" hidden>Load more</button><button id="pause" class="quiet" hidden>Pause</button><button id="resume" class="secondary" hidden>Resume</button></div>
   </div></div>
 </section>

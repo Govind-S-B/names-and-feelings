@@ -57,12 +57,30 @@ try {
     fullPage: true,
   });
   assert.ok(await page.locator("#available").isChecked());
+  assert.equal(await page.locator("#composer-wrap").getAttribute("open"), null);
+  await page.locator(".composer-summary").click();
+  await page.locator("#letters").selectOption("8");
+  await page.locator("#letters").press("Escape");
+  assert.equal(await page.locator("#composer-wrap").getAttribute("open"), null);
+  assert.ok(await page.locator(".composer-summary").evaluate(el => el === document.activeElement));
+  await page.locator(".composer-summary").click();
+  assert.equal(await page.locator("#letters").inputValue(), "8");
+  await page.locator("#letters").selectOption("7");
+  await page.locator(".brand").focus();
+  await page.locator(".topbar").click({ position: { x: 300, y: 20 } });
+  assert.equal(await page.locator("#composer-wrap").getAttribute("open"), null);
   await page.locator(".generate-button").click();
   await page.waitForFunction(
     () =>
       document.querySelector("#results").dataset.count === "24" &&
       !document.querySelector("#load-more").hidden,
   );
+  const desktopLayout = await page.locator("#results").evaluate(el => ({
+    columns: getComputedStyle(el).gridTemplateColumns.split(" ").length,
+    top: el.getBoundingClientRect().top,
+  }));
+  assert.equal(desktopLayout.columns, 5);
+  assert.ok(desktopLayout.top < 180);
   const initial = await page.locator("#results .name-open").allTextContents();
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
   await page.waitForTimeout(650);
@@ -128,6 +146,7 @@ try {
   const identityExport = JSON.parse(
     await readFile(await (await identityDownload).path(), "utf8"),
   );
+  assert.equal(await page.locator("#collection-count").textContent(), "2");
   const savedSnapshots = await page.evaluate(
     () => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities,
   );
@@ -287,6 +306,12 @@ try {
     [],
   );
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator(".composer-summary").click();
+  assert.ok(await page.locator("#letters").isVisible());
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.locator("#letters").press("Escape");
+  await page.locator("#results-count").click();
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({
     path: "docs/v2/screenshots/identity-board-mobile.png",
@@ -399,6 +424,7 @@ try {
     identitySnapshotsAndVariants: true,
     fontPairingAndLoading: true,
     batchSize: 24,
+    compactLayout: { desktop: desktopLayout, tuneDismissal: true, mobileTuneOverflow: false },
     explicitLoadMore: true,
     scrollDoesNotLoad: true,
     tasteSortAndRestore: true,

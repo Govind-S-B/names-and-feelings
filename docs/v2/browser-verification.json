@@ -3,6 +3,14 @@
   "identitySnapshotsAndVariants": true,
   "fontPairingAndLoading": true,
   "batchSize": 24,
+  "compactLayout": {
+    "desktop": {
+      "columns": 5,
+      "top": 166.1875
+    },
+    "tuneDismissal": true,
+    "mobileTuneOverflow": false
+  },
   "explicitLoadMore": true,
   "scrollDoesNotLoad": true,
   "tasteSortAndRestore": true,
@@ -13,8 +21,8 @@
   "meaningNotes": true,
   "availabilityFilter": {
     "fixture": true,
-    "rdapCalls": 151,
-    "registeredHidden": 55,
+    "rdapCalls": 148,
+    "registeredHidden": 52,
     "enabledThroughout": true
   },
   "legacyImport": true,

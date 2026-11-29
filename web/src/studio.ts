@@ -192,6 +192,16 @@ document
   .forEach((b) => (b.onclick = () => b.closest("dialog")!.close()));
 $("#about-button").onclick = () =>
   $<HTMLDialogElement>("#about-dialog").showModal();
+const composer = $<HTMLDetailsElement>("#composer-wrap");
+document.addEventListener("pointerdown", (event) => {
+  if (!composer.contains(event.target as Node)) composer.open = false;
+});
+composer.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    composer.open = false;
+    composer.querySelector("summary")!.focus();
+  }
+});
 
 function sliders(value: FeelingMix, attr: string, all = false) {
   return (all ? FEELINGS : FEELINGS.filter((f) => Object.hasOwn(value, f)))
@@ -300,7 +310,7 @@ function renderResults() {
     activeCollection?.title ?? "See where it takes you";
 }
 function updateLibrary() {
-  $("#collection-count").textContent = String(state.collections.length);
+  $("#collection-count").textContent = String(savedIdentities().length);
   const model = (tasteModel = learnTaste(effectiveFeedback()));
   $("#taste-summary").textContent =
     `${savedIdentities().length} saved · ${model.likes} liked · ${model.dislikes} passed`;
@@ -431,7 +441,7 @@ $("#generate-form").onsubmit = (event) => {
     seed: crypto.getRandomValues(new Uint32Array(1))[0],
   };
   pageSize = Number($<HTMLSelectElement>("#batch").value);
-  if (innerWidth < 700) $<HTMLDetailsElement>("#composer-wrap").open = false;
+  $<HTMLDetailsElement>("#composer-wrap").open = false;
   currentPage = 1;
   activeCollection = {
     id: crypto.randomUUID(),
@@ -529,7 +539,7 @@ $("#continue-collection").onclick = () => {
   pageSize = activeCollection.count ?? 20;
   currentPage = activeCollection.page + 1;
   mix = { ...(activeCollection.settings.feelingTarget ?? { calm: 1 }) };
-  if (innerWidth < 700) $<HTMLDetailsElement>("#composer-wrap").open = false;
+  $<HTMLDetailsElement>("#composer-wrap").open = false;
   renderMix();
   showTab("explore");
   runPage();

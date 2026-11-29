@@ -8,6 +8,14 @@
 - Automated accessibility: zero axe violations on the tested desktop board, mobile board and word-reading states. No page errors, horizontal overflow, or clipped color blocks in those checks. This is bounded automated coverage, not a complete accessibility certification.
 - Font audit: **60 pairings / 62 families / 69 family-weight instances** loaded and rendered into five specimen sheets. All added files come from official Google Fonts delivery and include source URLs and licenses. Latin subsets are used; other scripts can fall back.
 
+## Compact browsing UI
+
+Reference: [Pinterest browsing screens on Banani](https://www.banani.co/references/apps/pinterest). The layout borrows narrow gutters, a visual-first board, compact feeling chips and bottom navigation on phones. Equal-size identity cards preserve comparison and row-wise reading order.
+
+At 1280px the board uses five columns instead of three; its first row begins at 166px instead of 238px. The permanent sidebar and redundant explore heading are gone. Tune contains strengths, length and batch controls; availability and generation stay visible. The saved count now counts saved identities. Default batches remain 24, with explicit Load more.
+
+Checked rendered layouts at 1280, 768, 390 and 320px using existing live-checked identity snapshots; no page overflow or offscreen Tune panel. The production browser workflow also checks keyboard dismissal and focus return, outside-click dismissal, setting preservation, saved counts, five desktop columns, existing data flows and accessibility. No name, palette, font or ranking algorithms changed in this UI pass.
+
 ## Availability is part of the evaluation
 
 At the user's request, final browsing checks keep the **.com filter on throughout**. The deterministic workflow uses DNS/RDAP fixtures through the real worker and proves that registered candidates are excluded. `browser-verification.json` records its counts and assertions; fixture results are not live availability evidence.
