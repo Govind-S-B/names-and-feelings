@@ -4,6 +4,7 @@ import {
   fontRecommendations,
   identityFor,
   identityForBoard,
+  cycleIdentity,
   identityFeedback,
   identityTaste,
   type Identity,
@@ -111,7 +112,9 @@ let detailMix: FeelingMix = {},
   detailVariant = 0,
   detailEpoch = 0;
 let detailIdentity: Identity | undefined, detailFontId: string | undefined;
+let detailCardScope: string | undefined;
 const profiles = new Map<string, Impression>();
+const cardPreviews = new Map<string, Identity>();
 const savedIdentities = () => (state.savedIdentities ??= []);
 function effectiveFeedback() {
   return identityFeedback(
@@ -280,14 +283,21 @@ function entryIdentity(entry: Entry, p?: Impression) {
   if (!p) return undefined;
   return (entry.identity = identityFor(p));
 }
-function card(entry: Entry, ranked = false) {
+function previewKey(entry: Entry, scope: string) {
+  return `${scope}|${entry.identity?.id}`;
+}
+function cardIdentity(entry: Entry, scope: string) {
+  const original = entryIdentity(entry, getProfile(entry));
+  return cardPreviews.get(previewKey(entry, scope)) ?? original;
+}
+function card(entry: Entry, ranked = false, scope = "results") {
   const p = getProfile(entry),
-    identity = entryIdentity(entry, p);
+    identity = cardIdentity(entry, scope);
   const domain = nameFrom(entry.name).domain,
     result = entry.domain,
     saved = !!identity && savedIdentities().some((i) => i.id === identity.id);
   const feelings = identity ? strongest(identity.feelings, 2).map(([f]) => cap(f)).join(" · ") : "";
-  return `<article class="name-card pin" data-name="${h(entry.name)}" data-identity="${h(identity?.id ?? "")}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)} identity">${identity ? paletteCard(entry.name, identity.palette, feelings, "pin-preview", identity.fontId) : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button><button class="save-identity" data-save-identity aria-pressed="${saved}" aria-label="${saved ? "Unsave" : "Save"} ${h(entry.name)} identity" title="${saved ? "Saved" : "Save identity"}">${saved ? "♥" : "♡"}</button></div><div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span><span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "not checked")}</span>${ranked && p ? `<p class="rank-reason">${h(tasteModel.reason(p))}</p>` : ""}</div></article>`;
+  return `<article class="name-card pin" data-name="${h(entry.name)}" data-identity="${h(entry.identity?.id ?? "")}" data-preview-scope="${h(scope)}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)} identity">${identity ? paletteCard(entry.name, identity.palette, feelings, "pin-preview", identity.fontId) : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button>${identity ? `<div class="pin-variants"><button class="cycle-identity" data-cycle="font" aria-label="Next font for ${h(entry.name)}" title="Next font · ${h(fontLabel(FONT_PAIRS.find(f => f.id === identity.fontId)!))}"><span aria-hidden="true">Aa</span><span class="cycle-arrow" aria-hidden="true">↻</span></button><button class="cycle-identity" data-cycle="palette" aria-label="Next palette for ${h(entry.name)}" title="Next palette"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5" r="3.5" fill="${identity.palette.accent}" stroke="currentColor" stroke-width=".75"/><circle cx="10" cy="10" r="3.5" fill="${identity.palette.support}" stroke="currentColor" stroke-width=".75"/></svg><span class="cycle-arrow" aria-hidden="true">↻</span></button></div>` : ""}<button class="save-identity" data-save-identity aria-pressed="${saved}" aria-label="${saved ? "Unsave" : "Save"} ${h(entry.name)} identity" title="${saved ? "Saved" : "Save identity"}">${saved ? "♥" : "♡"}</button></div><div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span><span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "not checked")}</span>${ranked && p ? `<p class="rank-reason">${h(tasteModel.reason(p))}</p>` : ""}</div></article>`;
 }
 function renderResults() {
   document.body.classList.toggle("has-results", !!activeCollection);
@@ -517,7 +527,7 @@ function renderCollections() {
   const items = collectionOrder ?? collectionItems();
   $("#collection-results").innerHTML = items
     .slice(0, collectionLimit)
-    .map((e) => card(e, !!collectionOrder))
+    .map((e) => card(e, !!collectionOrder, selectedCollection))
     .join("");
   $("#collection-results").dataset.count = String(items.length);
   $("#collection-status").textContent = items.length
@@ -576,7 +586,7 @@ async function rerank(where: "results" | "collection") {
     const sorted = items
       .map((item, index) => {
         const p = getProfile(item),
-          identity = entryIdentity(item, p);
+          identity = cardIdentity(item, where === "results" ? "results" : selectedCollection);
         return {
           item,
           index,
@@ -667,12 +677,31 @@ document.addEventListener("click", (event) => {
   const target = event.target as HTMLElement,
     open = target.closest<HTMLElement>("[data-open]"),
     voting = target.closest<HTMLElement>("[data-vote]");
+  const cycle = target.closest<HTMLButtonElement>("[data-cycle]");
+  if (cycle) {
+    const article = cycle.closest<HTMLElement>(".pin")!,
+      entry = findEntry(article.dataset.name!, article.dataset.identity),
+      scope = article.dataset.previewScope!;
+    if (!entry) return;
+    const identity = cardIdentity(entry, scope);
+    if (!identity) return;
+    const part = cycle.dataset.cycle as "font" | "palette",
+      next = cycleIdentity(identity, part);
+    cardPreviews.set(previewKey(entry, scope), next);
+    const template = document.createElement("template");
+    template.innerHTML = card(entry, !!article.querySelector(".rank-reason"), scope);
+    const replacement = template.content.firstElementChild as HTMLElement;
+    article.replaceWith(replacement);
+    replacement.querySelector<HTMLButtonElement>(`[data-cycle="${part}"]`)!.focus({ preventScroll: true });
+    $("#variant-status").textContent = `${entry.name}: ${part === "font" ? fontLabel(FONT_PAIRS.find(f => f.id === next.fontId)!) : next.palette.note.split(":")[0]}.`;
+    return;
+  }
   if (open) {
     const entry = findEntry(
       open.dataset.open!,
       open.closest<HTMLElement>("[data-identity]")?.dataset.identity,
     );
-    if (entry) void openEntry(entry);
+    if (entry) void openEntry(entry, open.closest<HTMLElement>(".pin")!.dataset.previewScope!);
   }
   const save = target.closest<HTMLElement>("[data-save-identity]");
   if (save) {
@@ -680,8 +709,13 @@ document.addEventListener("click", (event) => {
       entry = article
         ? findEntry(article.dataset.name!, article.dataset.identity)
         : detailEntry;
-    if (entry)
-      void saveIdentity(entry, article ? entry.identity : detailIdentity);
+    if (entry) {
+      const scope = article?.dataset.previewScope ?? detailCardScope,
+        snapshot = article ? cardIdentity(entry, scope!) : detailIdentity;
+      // A new saved variant becomes its own card; keep the original saved card intact.
+      if (scope === "identities") cardPreviews.delete(previewKey(entry, scope));
+      void saveIdentity(entry, snapshot);
+    }
   }
   if (voting) {
     const entry = findEntry(
@@ -693,7 +727,7 @@ document.addEventListener("click", (event) => {
   }
 });
 
-async function openEntry(entry: Entry) {
+async function openEntry(entry: Entry, scope: string) {
   $("#word-reading").replaceChildren();
   const epoch = ++detailEpoch;
   detailEntry = entry;
@@ -703,7 +737,8 @@ async function openEntry(entry: Entry) {
   try {
     const p = await resolveEntry(entry);
     if (epoch !== detailEpoch) return;
-    showReading(entry, p, detailHost);
+    showReading(entry, p, detailHost, cardIdentity(entry, scope));
+    detailCardScope = scope;
   } catch (error) {
     detailHost.textContent = (error as Error).message;
   }
@@ -742,17 +777,18 @@ $("#read-form").onsubmit = async (event) => {
 function readingKey() {
   return tasteKey(detailProfile!.word, detailProfile!.phones);
 }
-function showReading(entry: Entry, p: Impression, host: HTMLElement) {
+function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = entry.identity) {
+  detailCardScope = undefined;
   detailEntry = entry;
   detailProfile = p;
   detailHost = host;
-  detailVariant = entry.identity?.variant ?? 0;
-  detailFontId = entry.identity?.fontId;
-  detailIdentity = entry.identity ? structuredClone(entry.identity) : undefined;
+  detailVariant = identity?.variant ?? 0;
+  detailFontId = identity?.fontId;
+  detailIdentity = identity ? structuredClone(identity) : undefined;
   const own = state.interpretations[tasteKey(p.word, p.phones)],
     review = WORD_NOTES[p.word.toLowerCase()];
-  detailMix = entry.identity
-    ? { ...entry.identity.feelings }
+  detailMix = identity
+    ? { ...identity.feelings }
     : own
       ? { ...own.feelings }
       : { ...p.feelings };

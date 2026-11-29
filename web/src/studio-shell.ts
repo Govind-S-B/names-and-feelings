@@ -3,6 +3,7 @@ export const studioShell = () => `
 <header class="topbar"><a href="./" class="brand">name<span> & </span>feeling</a><nav aria-label="Main navigation"><button data-tab="explore" aria-current="page">Explore</button><button data-tab="read">Read a word</button><button data-tab="collections">Saved <span id="collection-count">0</span></button></nav></header>
 <main>
 <div id="notice" role="alert" hidden></div>
+<p id="variant-status" class="sr-only" role="status" aria-live="polite"></p>
 <section id="explore" class="page">
   <h1 class="sr-only">Explore identities</h1>
   <div class="workspace"><div class="composer">

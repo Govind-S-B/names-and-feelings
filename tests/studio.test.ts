@@ -29,6 +29,7 @@ import { sessionId } from "../lookup/store";
 import {
   identityFor,
   identityForBoard,
+  cycleIdentity,
   type Identity,
   validIdentity,
   identityId,
@@ -84,6 +85,27 @@ test("identity snapshots preserve name, palette and font; variations remain sepa
     bad.id = identityId(bad);
     assert.equal(validIdentity(bad), false);
   }
+});
+test("card cycling changes one component, wraps, and never mutates a saved snapshot", () => {
+  const original = identityFor(generatedImpression("Lumora"), 1);
+  const saved = structuredClone(original);
+  const font = cycleIdentity(original, "font");
+  assert.notEqual(font.fontId, original.fontId);
+  assert.deepEqual(font.palette, original.palette);
+  assert.equal(font.variant, original.variant);
+  const palette = cycleIdentity(font, "palette");
+  assert.equal(palette.fontId, font.fontId);
+  assert.notEqual(palette.palette.canvas + palette.palette.accent, font.palette.canvas + font.palette.accent);
+  assert.deepEqual(palette.feelings, original.feelings);
+  assert.deepEqual(original, saved);
+  assert.ok(validIdentity(font));
+  assert.ok(validIdentity(palette));
+  let wrapped = original;
+  for (let i = 0; i < FONT_PAIRS.length; i++) wrapped = cycleIdentity(wrapped, "font");
+  assert.equal(wrapped.id, original.id);
+  wrapped = original;
+  for (let i = 0; i < paletteRecommendations(original.feelings).length; i++) wrapped = cycleIdentity(wrapped, "palette");
+  assert.equal(wrapped.id, original.id);
 });
 test("type recommendations respond to both desired and avoided qualities", () => {
   assert.equal(fontRecommendations({ crisp: 1, future: 1 })[0].id, "precise");

@@ -69,6 +69,26 @@ export function identityFor(
   };
   return { ...value, id: identityId(value), createdAt: Date.now() };
 }
+export function cycleIdentity(identity: Identity, part: "font" | "palette"): Identity {
+  const next = structuredClone(identity);
+  if (part === "font") {
+    const fonts = fontRecommendations(identity.feelings);
+    const index = fonts.findIndex((f) => f.id === identity.fontId);
+    next.fontId = fonts[(index + 1) % fonts.length].id;
+  } else {
+    const palettes = paletteRecommendations(identity.feelings);
+    const index = palettes.findIndex((p) =>
+      p.colors[0] === identity.palette.canvas &&
+      p.colors[1] === identity.palette.accent &&
+      p.colors[2] === identity.palette.support,
+    );
+    next.variant = (index + 1) % palettes.length;
+    next.palette = paletteFor(identity.feelings, next.variant);
+  }
+  next.id = identityId(next);
+  next.createdAt = Date.now();
+  return next;
+}
 // Small score differences are not evidence that one design is uniquely right.
 // Show less-repeated alternatives only inside the same close-fit candidate pool.
 export function identityForBoard(p: Impression, previous: Identity[]): Identity {

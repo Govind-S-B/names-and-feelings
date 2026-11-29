@@ -1,7 +1,7 @@
 # Verification · 2026-11-28
 
-- Full Node suite: **170 tests passed**. Includes inherited generator parity, deterministic pagination, pronunciation, cache identity, provider validation and resume contracts.
-- v2 tests: **20 passed**, including reading/target consistency, every requested quality, neutral/unsupported LEX-ICON evidence, exact identity backup, separate variants, rejected invalid fonts/colors, expanded font assets, long-reference feedback, explicit negative overrides, bounded design diversity, light/dark direction, firm-cluster sound cues, and refresh of older taste vectors.
+- Full Node suite: **171 tests passed**. Includes inherited generator parity, deterministic pagination, pronunciation, cache identity, provider validation and resume contracts.
+- v2 tests: **21 passed**, including reading/target consistency, every requested quality, neutral/unsupported LEX-ICON evidence, exact identity backup, separate variants, rejected invalid fonts/colors, expanded font assets, long-reference feedback, explicit negative overrides, bounded design diversity, light/dark direction, firm-cluster sound cues, and refresh of older taste vectors.
 - Palette sweep: all ten-by-ten feeling pairs across 15 variations; **7,500 actual-hex role contrast checks passed**. Rechecked against the curated whole-palette library.
 - TypeScript checking and production build completed. No new runtime package dependency.
 - Browser workflow: 1280px desktop and 390px mobile. Default 24 identities, explicit 24→48→72 batches, scroll does not load, save/reload exact variants, font search/change, palette variation, name like/pass, optional rerank and original-order restore, interpretation round trip, backup, continuation and legacy/malformed import behavior.
@@ -14,7 +14,11 @@ Reference: [Pinterest browsing screens on Banani](https://www.banani.co/referenc
 
 At 1280px the board uses five columns instead of three; its first row begins at 166px instead of 238px. The permanent sidebar and redundant explore heading are gone. Tune contains strengths, length and batch controls; availability and generation stay visible. The saved count now counts saved identities. Default batches remain 24, with explicit Load more.
 
-Checked rendered layouts at 1280, 768, 390 and 320px using existing live-checked identity snapshots; no page overflow or offscreen Tune panel. The production browser workflow also checks keyboard dismissal and focus return, outside-click dismissal, setting preservation, saved counts, five desktop columns, existing data flows and accessibility. No name, palette, font or ranking algorithms changed in this UI pass.
+Checked rendered layouts at 1280, 768, 390 and 320px using existing live-checked identity snapshots; no page overflow or offscreen Tune panel. The production browser workflow also checks keyboard dismissal and focus return, outside-click dismissal, setting preservation, saved counts, five desktop columns, existing data flows and accessibility. No name, palette, font or ranking algorithms changed in the layout pass.
+
+Each identity card also has top-left font and palette cycle buttons. Fonts cycle through the ranked free library; palettes cycle through the compatible curated choices. The two controls change independently and preserve keyboard focus. Preview choices survive list rerenders and Load more for the session; hearting saves the exact combination. Saved originals remain separate when trying and saving another variant.
+
+The core test checks independent changes, wraparound and immutable snapshots. The browser workflow checks inline changes, keyboard activation, focus, exact saves, detail previews, Load more, saved-card variants and reloads. Mobile controls are checked at 390 and 320px for overflow and separation from the heart.
 
 ## Availability is part of the evaluation
 
