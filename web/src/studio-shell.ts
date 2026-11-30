@@ -17,7 +17,7 @@ export const studioShell = () => `
   <div class="tune-footer"><p id="tune-error" role="status"></p><button id="tune-search" class="primary">Search this setup ↗</button></div>
   </div></details></div></div><div id="board-search-status" class="board-search-status" role="status" aria-live="polite" hidden></div>
   <div class="discovery"><h2 id="results-title" class="sr-only">Names</h2><div id="target-preview"></div>
-  <div id="results-tools" class="list-tools" hidden><p id="results-count"></p><div><button id="rerank-results" class="quiet">Rank for me</button><button id="original-results" class="quiet" hidden>Original order</button></div></div>
+  <div id="results-tools" class="list-tools" hidden><p id="results-count"></p></div>
   <div id="results" class="name-grid"></div><p id="search-status" class="status" role="status" aria-live="polite"></p>
   <div class="load-row"><button id="load-more" class="secondary" hidden>Load more</button><button id="pause" class="quiet" hidden>Pause</button><button id="resume" class="secondary" hidden>Resume</button></div>
   </div></div>

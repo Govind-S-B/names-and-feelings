@@ -147,7 +147,6 @@ main {max-width:1920px;padding:0 24px;margin:auto}
 .domain-line {min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .domain-status {font-size:10px;white-space:nowrap}
 .domain-status.available {color:#3f6146}
-.rank-reason {flex-basis:100%;font-size:11px}
 .unread-card {aspect-ratio:1;background:#eeeae3;display:grid;place-items:center;font-size:26px}
 .load-row {display:flex;justify-content:center;gap:8px;margin:16px 0 24px}
 .load-row button {padding:12px 32px}
@@ -198,10 +197,6 @@ dialog::backdrop {background:#19201a77;backdrop-filter:blur(3px)}
 .font-tags span {background:#eaece5;padding:4px 8px;border-radius:5px;font-size:10px}
 .font-explanation {font-size:12px;line-height:1.6;margin:8px 0}
 .design-notes .tiny {margin-bottom:10px}
-.color-tokens {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 16px}
-.color-tokens > div {display:flex;align-items:center;gap:8px;font-size:11px}
-.color-tokens i {width:28px;height:28px;flex-shrink:0;border-radius:4px;border:1px solid #0002}
-.color-tokens code {display:block;font-size:10px;color:var(--muted)}
 table {border-collapse:collapse;width:100%;font-size:11px;margin:12px 0}
 th,td {border-bottom:1px solid var(--line);padding:8px 4px;text-align:left}
 th {font-weight:600}
@@ -281,10 +276,7 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 .compact-facts div {min-width:0}
 .compact-facts dt {color:var(--muted)}
 .compact-facts dd {margin:4px 0 0;overflow-wrap:anywhere}
-.identity-editor {border-top:1px solid var(--line)}
-.identity-editor .identity-controls {margin:12px 0 20px}
 #word-reading {margin:0 0 40px}
-#interpretation-sliders {display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:14px 0 24px}
 #settings-status {margin:15px 0}
 @media(max-width:700px) {
  .topbar nav {grid-template-columns:repeat(4,1fr);gap:0;padding-left:6px;padding-right:6px}
@@ -322,25 +314,7 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 .name-insights summary::after {content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:18px;font-weight:400;color:var(--muted)}
 .name-insights details[open]>summary::after,.name-insights[open]>summary::after {content:"−"}
 .name-insights summary::-webkit-details-marker {display:none}
-.name-insights>summary {padding-top:18px;padding-bottom:18px}
-.insights-body {padding:20px;background:#f7f7f7;border-radius:16px;margin:0 0 20px}
-.insights-body details {border-top:1px solid var(--line)}
-.insights-body .design-options details:first-child {border-top:0}
-.insights-body .design-options h3 {margin-bottom:0}
-.insights-body .insight-body {padding:0 0 20px}
-.insights-body .insight-body>p {margin:0 0 12px}
-.insights-body .insight-body>p:last-child {margin-bottom:0}
-.insights-body #domain-evidence:empty {display:none}
-.insights-body #domain-evidence:not(:empty) {padding:20px 0;border-top:1px solid var(--line)}
-.insights-body .identity-controls {margin:0;padding:0 0 20px;gap:16px}
-.insights-body button {border-radius:24px}
-.insights-body .font-tags span {background:#e9e9e9;border-radius:20px}
-.insights-body .bar {background:#e1e1e1}
-.insights-body .bar i {background:#555}
-.insights-body .compact-facts {gap:16px;margin:18px 0}
-.insights-body pre {background:#ededed}
 @media(max-width:700px) {
- .insights-body {padding:16px}
  #collections .page-heading {gap:8px}
  .library-backup button,.library-backup .file-button {font-size:11px;padding:10px}
  .reverse-search>.primary {padding:10px 16px}
@@ -430,7 +404,6 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 .palette-tools>.primary {background:#e60023}
 .palette-tools>.primary:hover {background:#ad081b}
 .design-options {border-top:0}
-.name-insights .source-evidence .trait-pills {margin:10px 0}
 .reading-info .search-scope {margin-bottom:18px}
 .search-scope .fit-caption {font-size:inherit}
 
@@ -481,3 +454,34 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 #name-dialog .dialog-top {justify-content:flex-end}
 
 .row-title[aria-current=true]::after {content:' ✓'}
+
+/* Design lives with the name; configuration and evidence follow below. */
+.reading-info .design-options {margin-top:24px;padding:0}
+.palette-picker h3,.type-picker h3 {font-size:12px;margin-bottom:10px}
+.palette-choices {display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:8px}
+.palette-choice {display:flex;height:34px;padding:4px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.palette-choice i {flex:1;height:100%}
+.palette-choice[aria-pressed=true],.type-choices button[aria-pressed=true] {border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.color-values {display:flex;flex-wrap:wrap;gap:8px 12px;margin:12px 0 20px}
+.color-values>span {display:flex;align-items:center;gap:5px;font-size:9px;color:var(--muted)}
+.color-values i {width:12px;height:12px;border:1px solid #0002;border-radius:3px}
+.type-choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.type-choices button {min-width:0;border:1px solid var(--line);padding:8px;border-radius:10px}
+.type-sample {display:block;font-size:30px;line-height:1.25;margin-bottom:5px}
+.type-choices small {font-size:9px;font-weight:400;display:block;overflow-wrap:anywhere}
+.details-jump {margin-top:20px}
+#name-details {margin-top:32px;padding-top:24px;scroll-margin-top:24px;border-top:1px solid var(--line)}
+#name-details>h2 {font-size:20px;margin-bottom:24px}
+.detail-information {display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.detail-information>section {min-width:0}
+.detail-information h3 {font-size:12px;margin:0 0 12px;color:var(--muted)}
+.detail-information .insight-section {border-bottom:1px solid var(--line)}
+.insight-body {padding:0 0 20px;font-size:12px}
+.insight-body>p,.insight-body>ul,.insight-body>.compact-facts {margin-bottom:14px}
+.insight-body h4 {font-size:11px;margin:20px 0 12px}
+.insight-body .spectrum {margin-bottom:24px}
+.research-table {overflow-x:auto}
+@media(max-width:700px) {
+  .detail-information {grid-template-columns:1fr;gap:28px}
+  #name-details {margin-top:24px}
+}

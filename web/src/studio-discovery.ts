@@ -15,7 +15,7 @@ export function mountDiscovery(host: HTMLElement, p: Impression, actions: {
 }) {
   let revision = 0, selected = -1, limitation = '';
   const fits = new Map<string, Promise<SpellingFit>>();
-  const loading=(reference:string,message:string)=>`<div class="discovery-actions"><button class="primary" disabled>Search names like ${h(reference)} ↗</button></div><p class="search-scope" role="status">${h(message)}</p>`;
+  const loading=(reference:string,message:string)=>`<div class="discovery-actions"><button class="primary" disabled>Search names like ${h(reference)} ↗</button></div><span class="sr-only" role="status">${h(message)}</span>`;
   host.innerHTML = loading(p.word,'Finding settings for this name…');
   const live = (id: number) => host.isConnected && id === revision;
   const failure = (box: HTMLElement, error: unknown, retry: () => void) => {
@@ -25,9 +25,8 @@ export function mountDiscovery(host: HTMLElement, p: Impression, actions: {
   function ready(fit: SpellingFit, reference: string, exact: boolean) {
     const config = searchFromFit(fit, actions.base);
     const box = host.querySelector<HTMLElement>('.fit-result')!;
-    box.innerHTML = `<div class="discovery-actions"><button id="search-from-name" class="primary">Search names like ${h(reference)} ↗</button></div>
-      <p class="search-scope"><span class="fit-caption">${exact?'Exact spelling fit':'Close spelling'}</span> · ${fit.structure.length} letters · ${config.count} names${config.checked?` · ${config.filtered?'.com filter on':'.com checks on'}`:''}</p>`;
-    actions.details.innerHTML = `<p class="tiny">${h(reference)} · Matched with ${h(cap(fit.mood))} preset dials. Estimated from the spelling, not recovered original settings.</p><dl class="fit-dials">${DIALS.map(d=>`<div><dt>${DIAL_LABELS[d]}</dt><dd>${fit.dials[d]}<small>/10</small></dd></div>`).join('')}</dl>${limitation?`<p class="tiny">${h(limitation)}</p>`:''}<details><summary>Search configuration JSON</summary><pre id="reverse-config">${h(JSON.stringify(config,null,2))}</pre></details>`;
+    box.innerHTML = `<div class="discovery-actions"><button id="search-from-name" class="primary">Search names like ${h(reference)} ↗</button></div>`;
+    actions.details.innerHTML = `<p class="tiny">${h(reference)} · ${exact?'Exact spelling fit':'Close spelling'}. Estimated recipe, not the original search.</p><div class="trait-pills"><span>${h(cap(fit.mood))} · 100% of recipe</span></div><dl class="fit-dials">${DIALS.map(d=>`<div><dt>${DIAL_LABELS[d]}</dt><dd>${fit.dials[d]}<small>/10</small></dd></div>`).join('')}</dl><dl class="compact-facts"><div><dt>Letters</dt><dd>${fit.structure.length}</dd></div><div><dt>Vowel groups</dt><dd>${fit.structure.syllables ?? 'Automatic'}</dd></div><div><dt>Opening</dt><dd>${h(fit.structure.opening ?? 'any')}</dd></div><div><dt>Ending</dt><dd>${h(fit.structure.ending ?? 'either')}</dd></div></dl>${limitation?`<p class="tiny">${h(limitation)}</p>`:''}<details><summary>Search configuration JSON</summary><pre id="reverse-config">${h(JSON.stringify(config,null,2))}</pre></details>`;
     box.querySelector<HTMLButtonElement>('#search-from-name')!.onclick=()=>actions.search(config,reference);
   }
   async function start() {

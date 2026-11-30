@@ -13,23 +13,20 @@ import {
   fontRecommendations,
   identityFor,
   identityId,
-  cycleIdentity,
   type Identity,
 } from "../../core/identity";
 import "./studio.css";
 import "./font-library.css";
 import {
-  FEELINGS,
-  DESCRIPTIONS,
   strongest,
   generatedImpression,
   impression,
-  type Feeling,
   type FeelingMix,
   type Impression,
 } from "../../core/feelings";
+import { wordDesign } from '../../core/word-design';
 import { wordmarkFor } from "../../core/climate-treatment";
-import { paletteChecks, type Palette } from "../../core/palette";
+import { paletteChecks, paletteRecommendations, paletteFromLibrary, type Palette } from "../../core/palette";
 import { readWord } from "../../core/reading";
 import {
   installDictionary,
@@ -215,14 +212,6 @@ composer.addEventListener("keydown", (event) => {
   }
 });
 
-function sliders(value: FeelingMix, attr: string, all = false) {
-  return (all ? FEELINGS : FEELINGS.filter((f) => Object.hasOwn(value, f)))
-    .map(
-      (f) =>
-        `<label class="mix-slider"><span title="${h(DESCRIPTIONS[f])}">${cap(f)}</span><output>${Math.round((value[f] ?? 0) * 100)}</output><input aria-label="${cap(f)} ${attr === "data-mix" ? "strength" : "interpretation"}" type="range" min="0" max="100" step="5" value="${Math.round((value[f] ?? 0) * 100)}" ${attr}="${f}"></label>`,
-    )
-    .join("");
-}
 function renderMix() {
   $("#mix-summary").textContent = strongestMoods(mix)
     .map(([f]) => cap(f))
@@ -293,8 +282,7 @@ $("#mix-controls").onchange = (event) => {
 function entryIdentity(entry: Entry, p?: Impression, brief?: FeelingMix) {
   if (entry.identity) return entry.identity;
   if (!p) return undefined;
-  const own = state.interpretations[tasteKey(p.word, p.phones)];
-  return (entry.identity = identityFor(p, 0, own?.feelings ?? p.feelings, undefined, brief));
+  return (entry.identity = identityFor(p, 0, p.feelings, undefined, brief));
 }
 function cardIdentity(entry: Entry, scope: string) {
   if (scope === "saved") return entry.identity;
@@ -302,7 +290,7 @@ function cardIdentity(entry: Entry, scope: string) {
   if (!p) return undefined;
   const collection = scope === "results" ? activeCollection : state.collections.find(c => c.id === scope);
   const brief = collection?.settings ? visualMixForSettings(collection.settings) : entry.identity?.brief;
-  const feelings = state.interpretations[tasteKey(p.word,p.phones)]?.feelings ?? p.feelings;
+  const feelings = p.feelings;
   const cacheKey = `${key(entry)}|${JSON.stringify(brief)}|${JSON.stringify(feelings)}`;
   if (!identityCache.has(cacheKey)) identityCache.set(cacheKey, identityFor(p,0,feelings,undefined,brief));
   return identityCache.get(cacheKey);
@@ -351,10 +339,11 @@ function workerForSearch() {
       if (!entry) return;
       pendingChecks.delete(msg.id);
       if (msg.error) {
-        notice(msg.error);
-        renderDomain();
+        domainErrors.set(msg.domain,msg.error);
+        if(detailEntry && nameFrom(detailEntry.name).domain===msg.domain) renderDomain();
         return;
       }
+      domainErrors.delete(msg.domain);
       entry.domain = msg.row;
       for (const c of state.collections)
         for (const e of c.items)
@@ -422,6 +411,7 @@ function workerForSearch() {
   return worker;
 }
 const pendingChecks = new Map<number, Entry>();
+const domainErrors = new Map<string,string>();
 function finishPage(emitted: number) {
   busy = false;
   paused = false;
@@ -680,15 +670,15 @@ $("#read-form").onsubmit = async (event) => {
     profiles.set(key(entry), p);
     detailCollection=undefined;
     showReading(entry, p, $("#word-reading"), cardIdentity(entry, "read"));
+    checkDetailDomain();
     $("#read-status").textContent = "";
   } catch (error) {
     if (epoch === detailEpoch)
       $("#read-status").textContent = (error as Error).message;
   }
 };
-function readingKey() {
-  return tasteKey(detailProfile!.word, detailProfile!.phones);
-}
+let detailPaletteChoices: Palette[]=[];
+let detailFontChoices: typeof FONT_PAIRS=[];
 function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = entry.identity) {
   detailCardScope = undefined;
   detailEntry = entry;
@@ -697,27 +687,31 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
   detailVariant = identity?.variant ?? 0;
   detailFontId = identity?.fontId;
   detailIdentity = identity ? structuredClone(identity) : undefined;
-  const own = state.interpretations[tasteKey(p.word, p.phones)],
-    review = WORD_NOTES[p.word.toLowerCase()];
-  detailMix = identity
-    ? { ...identity.feelings }
-    : own
-      ? { ...own.feelings }
-      : { ...p.feelings };
+  const review = WORD_NOTES[p.word.toLowerCase()];
+  detailMix = {...(identity?.feelings ?? p.feelings)};
   const sourceConfig=identity?.origin?.config ?? (detailCollection?.settings?collectionConfig(detailCollection):undefined);
   if(sourceConfig && detailIdentity) detailIdentity.origin={title:identity?.origin?.title ?? detailCollection?.title ?? 'Saved search',config:structuredClone(sourceConfig)};
   const shape=pronunciation(p.phones,p.source).structure;
   const headline=strongest(p.feelings,3);
-  host.innerHTML = `<div class="reading-columns"><section class="palette-section"><div id="detail-palette"></div></section><section class="reading-info"><div class="reading-head"><div><h2 id="detail-title">${h(p.word)}</h2></div></div><div id="detail-domain"></div>
+  host.innerHTML = `<div class="reading-columns"><section class="palette-section"><div id="detail-palette"></div></section><section class="reading-info"><div class="reading-head"><h2 id="detail-title">${h(p.word)}</h2></div><div id="detail-domain"></div>
   <section class="word-character"><p class="eyebrow">Sound character</p><div class="trait-pills">${headline.map(([f])=>`<span>${cap(f)}</span>`).join('')}</div></section>
   <section id="name-discovery" aria-label="Search from this name"></section>
-  ${sourceConfig ? `<p class="search-context">From your ${h(identity?.origin?.title ?? detailCollection?.title ?? 'saved search')} board <button id="replay-detail" class="text-button">Rerun</button></p>` : ''}
-  <details class="name-insights"><summary>Details</summary><div class="insights-body"><section class="design-options"><h3>Design</h3><div id="detail-design-options"></div></section>  <details class="evidence insight-section"><summary>Sound & pronunciation</summary><div class="insight-body"><p class="shape-line">${shape.syllables} vowel groups · ${shape.opening==='cluster'?'Cluster opening':shape.opening==='vowel'?'Vowel opening':'Consonant opening'} · ${shape.ending==='open'?'Open ending':'Closed ending'}</p>
-<p class="phones">${h(p.phones.join(' · '))}</p><p class="tiny">${h(p.source)}</p><button class="text-button" id="change-reading">Change pronunciation</button><div class="spectrum">${strongest(p.feelings,10).map(([f,v])=>`<div><span>${cap(f)}</span><div class="bar" role="meter" aria-label="${cap(f)} sound impression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v*100)}"><i style="width:${v*100}%"></i></div><small>${Math.round(v*100)}</small></div>`).join('')}</div><details><summary>Sound attributes</summary><dl class="compact-facts">${Object.entries(p.axes).map(([axis,value])=>`<div><dt>${h(({activity:'Quiet ↔ Active',weight:'Light ↔ Heavy',edge:'Soft ↔ Sharp',flow:'Clipped ↔ Flowing',brightness:'Dark ↔ Bright',novelty:'Familiar ↔ Unusual'} as Record<string,string>)[axis])}</dt><dd>${(value*10).toFixed(1)} / 10</dd></div>`).join('')}</dl></details><ul>${p.cues.map(c=>`<li>${h(c)}</li>`).join('')}</ul><details><summary>Limits & research</summary><p class="tiny">${h(p.research.note)}</p><ul>${p.uncertainty.map(c=>`<li>${h(c)}</li>`).join('')}</ul>${p.research.gaps.length?'':`<table><thead><tr><th>LEX-ICON dimension</th><th>Sound cue</th></tr></thead><tbody>${p.research.scales.filter(s=>!['Masculine-Feminine','Beautiful-Ugly'].includes(s.dimension)).map(s=>`<tr><td>${h(s.left)} ↔ ${h(s.right)}</td><td>${h(s.leans??'Neutral')} (${s.score!.toFixed(2)})</td></tr>`).join('')}</tbody></table>`}<p class="tiny">Sound associations, not meanings or measured emotion probabilities.</p></details></div></details>
-  ${review?`<details class="meaning-note"><summary>Associations</summary><p>${h(review.note)}</p><p class="tiny">${h(review.tension)}</p></details>`:''}
-  <details class="interpretation insight-section"><summary>Your interpretation ${own?'· saved':''}</summary><div class="insight-body"><div id="interpretation-sliders">${sliders(detailMix,'data-interpretation',true)}</div><label>Your associations<textarea id="association-note" maxlength="2000" rows="3" placeholder="What does it remind you of?">${h(own?.note??'')}</textarea></label><button class="secondary" id="save-interpretation">Save interpretation</button><button class="quiet" id="reset-interpretation">Reset to sound</button><p id="interpretation-status" role="status"></p></div></details>
-<div id="domain-evidence"></div><details class="insight-section"><summary>Fitted settings</summary><div id="detail-fit" class="insight-body" aria-live="polite"></div></details>  ${sourceConfig ? `<details class="source-evidence insight-section"><summary>Original search · ${h(identity?.origin?.title ?? detailCollection?.title ?? "Saved search")}</summary><div class="insight-body"><div class="trait-pills">${Object.entries(mixForSettings(sourceConfig.settings)).map(([f,v])=>`<span>${cap(f)} ${Math.round(v!*100)}</span>`).join('')}</div><p class="tiny">${sourceConfig.settings.length} letters · ${sourceConfig.settings.syllables ?? 'Auto'} vowel groups${detailCollection?.reference?` · Like ${h(detailCollection.reference)}`:''}</p><dl class="compact-facts">${DIALS.map(d=>`<div><dt>${d==='energy'?'Sharpness':cap(d)}</dt><dd>${resolveProfile(sourceConfig.settings)[d].toFixed(1)} / 10</dd></div>`).join('')}<div><dt>Opening</dt><dd>${h(sourceConfig.settings.opening ?? 'any')}</dd></div><div><dt>Ending</dt><dd>${h(resolveProfile(sourceConfig.settings).ending)}</dd></div><div><dt>Seed</dt><dd>${h(sourceConfig.settings.seed)}</dd></div></dl><details><summary>Full JSON</summary><pre>${h(JSON.stringify(sourceConfig,null,2))}</pre></details></div></details>` : ''}
-</div></details></section></div>`;
+  <section class="design-options" aria-label="Design"><div id="detail-design-options"></div></section>
+  <button class="text-button details-jump" id="show-name-details">Details ↓</button></section></div>
+  <section id="name-details" class="name-insights" tabindex="-1" aria-label="Name details"><h2>Details</h2><div class="detail-information">
+  <section><h3>Configuration</h3><details class="insight-section"><summary>Fitted settings</summary><div id="detail-fit" class="insight-body" aria-live="polite"></div></details>
+  ${sourceConfig?`<details class="source-evidence insight-section"><summary>Original search · ${h(identity?.origin?.title ?? detailCollection?.title ?? 'Saved search')}</summary><div class="insight-body"><div class="trait-pills">${strongestMoods(mixForSettings(sourceConfig.settings)).map(([f,v])=>`<span>${cap(f)} · ${Math.round(v*100)}% of recipe</span>`).join('')}</div><dl class="compact-facts">${DIALS.map(d=>`<div><dt>${d==='energy'?'Sharpness':cap(d)}</dt><dd>${resolveProfile(sourceConfig.settings)[d].toFixed(1)} / 10</dd></div>`).join('')}<div><dt>Letters</dt><dd>${sourceConfig.settings.length}</dd></div><div><dt>Vowel groups</dt><dd>${sourceConfig.settings.syllables ?? 'Automatic'}</dd></div><div><dt>Opening</dt><dd>${h(sourceConfig.settings.opening ?? 'any')}</dd></div><div><dt>Ending</dt><dd>${h(resolveProfile(sourceConfig.settings).ending)}</dd></div><div><dt>Seed</dt><dd>${h(sourceConfig.settings.seed)}</dd></div></dl><button id="replay-detail" class="text-button">Rerun original search</button><details><summary>Configuration JSON</summary><pre>${h(JSON.stringify(sourceConfig,null,2))}</pre></details></div></details>`:''}</section>
+  <section><h3>Sound analysis</h3><details class="insight-section"><summary>Pronunciation</summary><div class="insight-body"><p class="phones">${h(p.phones.join(' · '))}</p><p class="tiny">${h(p.source)}</p><p class="shape-line">${shape.syllables} vowel groups · ${shape.opening==='cluster'?'Cluster opening':shape.opening==='vowel'?'Vowel opening':'Consonant opening'} · ${shape.ending==='open'?'Open ending':'Closed ending'}</p><button class="text-button" id="change-reading">Change pronunciation</button></div></details>
+  <details class="insight-section"><summary>Sound profile</summary><div class="insight-body"><p class="tiny">Estimates from pronunciation, not generator settings.</p><h4>Feelings · score out of 100</h4><div class="spectrum">${strongest(p.feelings,10).map(([f,v])=>`<div><span>${cap(f)}</span><div class="bar" role="meter" aria-label="${cap(f)} sound impression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v*100)}"><i style="width:${v*100}%"></i></div><small>${Math.round(v*100)}</small></div>`).join('')}</div><h4>Sound attributes · score out of 10</h4><dl class="compact-facts">${Object.entries(p.axes).map(([axis,value])=>`<div><dt>${h(({activity:'Quiet ↔ Active',weight:'Light ↔ Heavy',edge:'Soft ↔ Sharp',flow:'Clipped ↔ Flowing',brightness:'Dark ↔ Bright',novelty:'Familiar ↔ Unusual'} as Record<string,string>)[axis])}</dt><dd>${(value*10).toFixed(1)}</dd></div>`).join('')}</dl><h4>Sound cues</h4><ul>${p.cues.map(c=>`<li>${h(c)}</li>`).join('')}</ul></div></details>
+  <details class="insight-section"><summary>Research & limits</summary><div class="insight-body"><p class="tiny">${h(p.research.note)}</p><ul>${p.uncertainty.map(c=>`<li>${h(c)}</li>`).join('')}</ul>${p.research.gaps.length?'':`<div class="research-table"><table><thead><tr><th>LEX-ICON dimension</th><th>Sound cue</th></tr></thead><tbody>${p.research.scales.filter(s=>!['Masculine-Feminine','Beautiful-Ugly'].includes(s.dimension)).map(s=>`<tr><td>${h(s.left)} ↔ ${h(s.right)}</td><td>${h(s.leans??'Neutral')} (${s.score!.toFixed(2)})</td></tr>`).join('')}</tbody></table></div>`}<p class="tiny">Sound associations, not meanings or measured emotion probabilities.</p></div></details>
+  ${review?`<details class="insight-section"><summary>Associations</summary><div class="insight-body"><p>${h(review.note)}</p><p class="tiny">${h(review.tension)}</p></div></details>`:''}
+  <details class="insight-section"><summary>Design rationale</summary><div id="design-rationale" class="insight-body"></div></details></section></div></section>`;
+  detailPaletteChoices=[];
+  detailFontChoices=[];
+  host.querySelector<HTMLButtonElement>('#show-name-details')!.onclick=()=>{
+    const details=host.querySelector<HTMLElement>('#name-details')!;
+    details.focus({preventScroll:true});details.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  };
   renderDomain();
   renderPalette(true);
   $("#change-reading").onclick = () => {
@@ -729,45 +723,6 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
     $<HTMLInputElement>("#reading-value").value = p.phones.join(" ");
     $<HTMLDetailsElement>("#read-form details").open = true;
     $<HTMLInputElement>("#reading-value").focus();
-  };
-  $("#interpretation-sliders").oninput = (event) => {
-    const input = event.target as HTMLInputElement,
-      f = input.dataset.interpretation as Feeling;
-    if (!f) return;
-    const value = Number(input.value) / 100;
-    if (value === 0 && Object.values(detailMix).filter(Boolean).length === 1) {
-      input.value = "5";
-      detailMix[f] = 0.05;
-    } else detailMix[f] = value;
-    input.closest("label")!.querySelector("output")!.textContent = input.value;
-    detailVariant = 0;
-    renderPalette();
-  };
-  $("#save-interpretation").onclick = async () => {
-    if (
-      !Object.hasOwn(state.interpretations, readingKey()) &&
-      Object.keys(state.interpretations).length >= 10000
-    ) {
-      notice(
-        "This library has reached 10,000 interpretations. Export a backup to preserve them.",
-      );
-      return;
-    }
-    state.interpretations[readingKey()] = {
-      feelings: { ...detailMix },
-      note: $<HTMLTextAreaElement>("#association-note").value,
-    };
-    const saved = await persist();
-    $("#interpretation-status").textContent = saved
-      ? "Your interpretation is saved in this browser."
-      : "Kept for this session. Export a backup to save it.";
-  };
-  $("#reset-interpretation").onclick = () => {
-    delete state.interpretations[readingKey()];
-    persist();
-    const reset=identityFor(p,0,p.feelings,undefined,sourceConfig?visualMixForSettings(sourceConfig.settings):undefined);
-    if(identity?.origin) reset.origin=structuredClone(identity.origin);
-    showReading(entry, p, host, reset);
   };
   const search = (config: SearchConfig, reference: string) => {
     try { startSearch(config, reference, p.word); $<HTMLDialogElement>('#name-dialog').close(); }
@@ -791,24 +746,25 @@ function renderDomain() {
   box.innerHTML = domain
     ? `<p class="detail-domain-line"><span>${h(domain)}${row?` · ${h(row.status)}`:''}</span><button class="text-button" id="check-domain">${row ? "Recheck" : "Check .com"}</button></p>`
     : '<p class="tiny">This reference is not a single .com label.</p>';
-  const evidence=detailHost.querySelector('#domain-evidence');
-  if(evidence) evidence.innerHTML=row?`<h3>Domain check</h3><p class="tiny">${h(row.source)} · ${h(new Date(row.checkedAt).toLocaleString())}. ${row.status==='possibly available'?'No registration found; confirm at a registrar.':''}</p>`:'';
-  if (domain)
-    detailHost.querySelector<HTMLButtonElement>("#check-domain")!.onclick =
-      () => {
-        detailHost!.querySelector<HTMLButtonElement>(
-          "#check-domain",
-        )!.disabled = true;
-        const id = ++request;
-        pendingChecks.set(id, detailEntry!);
-        workerForSearch().postMessage({
-          type: "check",
-          id,
-          domain,
-          fresh: Date.now(),
-        });
-        detailHost!.querySelector("#check-domain")!.textContent = "Checking…";
-      };
+  if(domain) {
+    if(domainErrors.has(domain)) {const error=document.createElement('p');error.className='tiny';error.setAttribute('role','status');error.textContent=domainErrors.get(domain)!;box.append(error);}
+    detailHost.querySelector<HTMLButtonElement>('#check-domain')!.onclick=checkDetailDomain;
+  }
+}
+function checkDetailDomain() {
+  if(!detailEntry || !detailHost)return;
+  const domain=nameFrom(detailEntry.name).domain;
+  if(!domain)return;
+  const button=detailHost.querySelector<HTMLButtonElement>('#check-domain');
+  if(!button)return;
+  if(!navigator.onLine){button.textContent='Check when online';return;}
+  domainErrors.delete(domain);
+  // Share a queued request for the same domain; the result updates the current matching detail.
+  if(![...pendingChecks.values()].some(entry=>nameFrom(entry.name).domain===domain)) {
+    const id=++request;pendingChecks.set(id,detailEntry);
+    workerForSearch().postMessage({type:'check',id,domain,fresh:Date.now(),options:draft.lookup});
+  }
+  button.disabled=true;button.textContent='Checking…';
 }
 async function saveIdentity(entry: Entry, snapshot?: Identity, scope?: string) {
   try {
@@ -885,31 +841,34 @@ function renderPalette(preserve = false) {
     checks = paletteChecks(p),
     target = detailHost.querySelector("#detail-palette")!,
     saved = savedIdentities().some((i) => i.id === detailIdentity!.id);
-  const openDesign=[...detailHost.querySelectorAll<HTMLDetailsElement>("#detail-design-options details[open]")].map(d=>d.className);
-  const content = `${paletteCard(detailIdentity)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved ? "♥ Saved" : "♡ Save name"}</button><button class="quiet" id="export-identity">Export design</button></div><details class="identity-editor"><summary>Edit colors & type</summary><div class="identity-controls"><button class="secondary" id="another-palette">Next palette ↻</button><label>${FONT_PAIRS.length} free font pairings<input type="search" id="font-search" placeholder="Search serif, mono, playful, Sora…"></label><label>Font pairing<select id="font-pair">${fontOptions(font.id)}</select></label></div></details><details class="design-notes"><summary>Why this pairing?</summary><p class="font-explanation">Mood sets the direction. Sound and letter shape guide the pairing.</p><p class="tiny">Editorial choices. Stable for this name and mood.</p><p class="font-tags">${font.tags.map((tag) => `<span>${h(tag)}</span>`).join("")}</p><p class="font-explanation">${h(font.character)}</p><p class="tiny">Display: ${h(font.display === "Funnel" ? "Funnel Display" : font.display)} · Body: ${h(font.body)}. Self-hosted, open-license fonts. Pairings are design judgments.</p><p class="muted">${h(p.note)}</p></details><details class="token-details"><summary>Color values</summary><div class="color-tokens">${(["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"] as const).map((role) => `<div><i style="background:${p[role]}" aria-hidden="true"></i><span>${role.replace(/([A-Z])/g, " $1").toLowerCase()}<code>${p[role]}</code></span></div>`).join("")}</div></details><details class="contrast-report"><summary>Readability · ${checks.filter((c) => c.pass).length}/${checks.length} pairs pass</summary><table><caption class="sr-only">Contrast for the roles used in this preview</caption><thead><tr><th>Used pair</th><th>Ratio</th><th>Result</th></tr></thead><tbody>${checks.map((c) => `<tr><td>${c.label}</td><td>${c.ratio.toFixed(2)}:1</td><td>${c.pass ? "Pass" : "Fail"} ≥ ${c.minimum}:1</td></tr>`).join("")}</tbody></table><p class="tiny">Text pairs need 4.5:1; control boundaries need 3:1. Decorative swatches are not text backgrounds.</p></details>`;
-  const cut=content.indexOf('<details class="identity-editor">');
-  target.innerHTML=content.slice(0,cut);
-  detailHost.querySelector('#detail-design-options')!.innerHTML=content.slice(cut);
-  for(const d of detailHost.querySelectorAll<HTMLDetailsElement>('#detail-design-options details')) d.open=openDesign.includes(d.className);
-  detailHost.querySelector<HTMLInputElement>("#font-search")!.oninput = (
-    event,
-  ) => {
-    detailHost!.querySelector<HTMLSelectElement>("#font-pair")!.innerHTML =
-      fontOptions(font.id, (event.target as HTMLInputElement).value);
+  if(!detailPaletteChoices.length) {
+    const candidates=[p,...paletteRecommendations(detailMix,wordDesign(detailProfile,detailMix)).map((palette,index)=>paletteFromLibrary(palette,detailMix,index))];
+    detailPaletteChoices=candidates.filter((palette,index)=>candidates.findIndex(other=>other.canvas===palette.canvas && other.ink===palette.ink && other.accent===palette.accent && other.support===palette.support)===index);
+    detailFontChoices=[font,...fontRecommendations(detailMix,detailProfile).filter(f=>f.id!==font.id)].slice(0,3);
+  }
+  target.innerHTML=`${paletteCard(detailIdentity)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved?'♥ Saved':'♡ Save name'}</button><button class="quiet" id="export-identity">Export design</button></div>`;
+  detailHost.querySelector('#detail-design-options')!.innerHTML=`<div class="palette-picker"><h3>Palette</h3><div class="palette-choices" role="group" aria-label="Color palettes">${detailPaletteChoices.map((palette,index)=>`<button class="palette-choice" data-select-palette="${index}" aria-label="${h(palette.note.split(':')[0])}" aria-pressed="${palette.canvas===p.canvas && palette.accent===p.accent && palette.ink===p.ink && palette.support===p.support}" title="${h(palette.note.split(':')[0])}">${[palette.canvas,palette.ink,palette.accent,palette.support].map(color=>`<i style="background:${color}"></i>`).join('')}</button>`).join('')}</div><div class="color-values">${(['canvas','ink','accent','support','accentText','onAccent','onSupport'] as const).map(role=>`<span title="${h(role.replace(/([A-Z])/g,' $1').toLowerCase())}"><i style="background:${p[role]}"></i><code>${p[role]}</code><span class="sr-only"> ${role}</span></span>`).join('')}</div></div>
+  <div class="type-picker"><h3>Typography</h3><div class="type-choices" role="group" aria-label="Suggested font pairings">${detailFontChoices.map(f=>`<button data-select-font="${h(f.id)}" aria-label="${h(fontLabel(f))}" aria-pressed="${f.id===font.id}"><span class="type-sample" style="font-family:'${h(f.display)}';font-weight:${f.weight}">Aa</span><small>${h(f.display==='Funnel'?'Funnel Display':f.display)}</small></button>`).join('')}</div><label class="sr-only" for="font-pair">Font pairing</label><select id="font-pair">${fontOptions(font.id)}</select></div>`;
+  detailHost.querySelector('#design-rationale')!.innerHTML=`<p>${h(font.character)}</p><p class="tiny">Display: ${h(font.display==='Funnel'?'Funnel Display':font.display)} · Body: ${h(font.body)}.</p><p class="tiny">${h(p.note)}</p><p class="tiny">Palette and typography are editorial choices guided by the name’s sound and shape.</p>`;
+  for(const button of detailHost.querySelectorAll<HTMLButtonElement>('[data-select-palette]')) button.onclick=()=>{
+    const index=Number(button.dataset.selectPalette), palette=structuredClone(detailPaletteChoices[index]);
+    detailIdentity={...detailIdentity!,palette,variant:palette.variant,createdAt:Date.now()};
+    detailIdentity.id=identityId(detailIdentity);detailVariant=palette.variant;
+    renderPalette(true);detailHost!.querySelector<HTMLButtonElement>(`[data-select-palette="${index}"]`)!.focus({preventScroll:true});
   };
-  detailHost.querySelector<HTMLButtonElement>("#another-palette")!.onclick =
-    () => {
-      detailIdentity = cycleIdentity(detailIdentity!, "palette");
-      detailVariant = detailIdentity.variant;
-      renderPalette(true);
-    };
-  detailHost.querySelector<HTMLSelectElement>("#font-pair")!.onchange = () => {
-    detailFontId =
-      detailHost!.querySelector<HTMLSelectElement>("#font-pair")!.value;
-    detailIdentity = { ...detailIdentity!, fontId: detailFontId, createdAt: Date.now() };
-    detailIdentity.wordmark = wordmarkFor(detailProfile!, detailFontId!, detailIdentity.brief);
-    detailIdentity.id = identityId(detailIdentity);
-    renderPalette(true);
+  const selectFont=(id:string)=>{
+    detailFontId=id;
+    detailIdentity={...detailIdentity!,fontId:id,createdAt:Date.now()};
+    detailIdentity.wordmark=wordmarkFor(detailProfile!,id,detailIdentity.brief);
+    detailIdentity.id=identityId(detailIdentity);renderPalette(true);
+  };
+  for(const button of detailHost.querySelectorAll<HTMLButtonElement>('[data-select-font]')) button.onclick=()=>{
+    const id=button.dataset.selectFont!;selectFont(id);
+    detailHost!.querySelector<HTMLButtonElement>(`[data-select-font="${id}"]`)!.focus({preventScroll:true});
+  };
+  detailHost.querySelector<HTMLSelectElement>('#font-pair')!.onchange=event=>{
+    selectFont((event.target as HTMLSelectElement).value);
+    detailHost!.querySelector<HTMLSelectElement>('#font-pair')!.focus({preventScroll:true});
   };
   detailHost.querySelector<HTMLButtonElement>("#export-identity")!.onclick =
     () =>
@@ -983,14 +942,9 @@ function mergeBackup(data:StudioState): Promise<void> {
             });
           }
         }
-        const feedback = { ...state.feedback };
-        for (const [id, f] of Object.entries(data.feedback))
-          if (!feedback[id] || f.at > feedback[id].at) feedback[id] = f;
         const merged = {
           ...state,
           collections: [...byId.values()],
-          feedback,
-          interpretations: { ...data.interpretations, ...state.interpretations },
           savedIdentities: [
             ...new Map(
               [...savedIdentities(), ...(data.savedIdentities ?? [])].map((i) => [

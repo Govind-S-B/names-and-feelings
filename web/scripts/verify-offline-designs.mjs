@@ -16,7 +16,7 @@ const batch={id:'offline-board',title:'Calm + Playful',createdAt:1,items,setting
 const saved=cycleIdentity(items[0].identity,'font');
 const initial={version:3,collections:[batch],savedIdentities:[saved],feedback:{},interpretations:{},preferences:{autoLoad:false,randomOnStart:false}};
 const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block'});
-await context.addInitScript(s=>{if(!localStorage.getItem('names-and-feelings.studio.v3'))localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify(s));},initial);
+await context.addInitScript(s=>{if(!localStorage.getItem('names-and-feelings.studio.v4'))localStorage.setItem('names-and-feelings.studio.v4',JSON.stringify(s));},initial);
 const page=await context.newPage(), errors=[], apiRequests=[], externalRequests=[];
 page.on('pageerror',e=>errors.push(e.message));
 page.on('request',r=>{const url=new URL(r.url());if(url.pathname.startsWith('/api/'))apiRequests.push(url.pathname);if(url.origin!==new URL(base).origin)externalRequests.push(r.url());});

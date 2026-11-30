@@ -7,7 +7,7 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
 const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
 try {
   await context.addInitScript(()=>{
-    if(!localStorage.getItem('names-and-feelings.studio.v3'))localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify({version:3,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}}));
+    if(!localStorage.getItem('names-and-feelings.studio.v4'))localStorage.setItem('names-and-feelings.studio.v4',JSON.stringify({version:4,collections:[],savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}}));
   });
   await context.route('https://**/*',route=>route.abort());
   const page=await context.newPage(), errors=[];

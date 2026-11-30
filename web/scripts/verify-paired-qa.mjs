@@ -8,7 +8,7 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
 const errors=[], violations=[];
 try {
   const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
-  await context.addInitScript(()=>localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify({version:3,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}})));
+  await context.addInitScript(()=>localStorage.setItem('names-and-feelings.studio.v4',JSON.stringify({version:4,collections:[],savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}})));
   await context.route('https://**/*',r=>r.abort());
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   await page.goto(process.env.BASE_URL || 'http://127.0.0.1:5194/');await page.waitForFunction(()=>!!window.bne);
@@ -88,7 +88,7 @@ try {
   }
   // A real touch context must retain visible controls even with no hover.
   const touch=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
-  await touch.addInitScript(()=>localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify({version:3,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}})));
+  await touch.addInitScript(()=>localStorage.setItem('names-and-feelings.studio.v4',JSON.stringify({version:4,collections:[],savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}})));
   await touch.route('https://**/*',r=>r.abort());const mobile=await touch.newPage();await mobile.goto(process.env.BASE_URL || 'http://127.0.0.1:5194/');await mobile.waitForFunction(()=>!!window.bne);
   await mobile.evaluate(()=>bne.explore({settings:{moodMix:{calm:1},length:7,seed:42},count:3,checked:false}));await mobile.waitForFunction(()=>!bne.status().busy&&bne.history()[0].items.length===3);
   assert.equal(await mobile.locator('.save-identity').first().evaluate(e=>getComputedStyle(e).opacity),'1');await mobile.screenshot({path:`${out}/13-touch-board.png`});

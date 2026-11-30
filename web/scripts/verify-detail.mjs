@@ -6,7 +6,7 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
 const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
 const errors=[],violations=[];let checks=0;
 try {
-  await context.addInitScript(()=>localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify({version:3,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{randomOnStart:false,autoLoad:false}})));
+  await context.addInitScript(()=>localStorage.setItem('names-and-feelings.studio.v4',JSON.stringify({version:4,collections:[],savedIdentities:[],preferences:{randomOnStart:false,autoLoad:false}})));
   await context.route('https://**/*',route=>{
     const url=new URL(route.request().url());
     if(url.hostname==='rdap.verisign.com'){checks++;return route.fulfill({status:404,contentType:'application/rdap+json',headers:{'access-control-allow-origin':'*'},body:'{"errorCode":404}'});}
