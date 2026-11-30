@@ -2,7 +2,13 @@
 
 The current app has one rendering path. The latest browser report checks the absence of the appearance switch, current rendering of saved choices, mobile color-band geometry, save/reload/import, and offline editing. Historical review notes below describe the earlier iterations, not retained compatibility requirements.
 
-## Current renderer cleanup · 2026-11-29
+## Current workbench · 2026-11-29
+
+All **190 Node tests passed**, together with TypeScript checking and the production build. The workbench browser workflow verifies nested settings, reusable generation presets, exact seed replay, saved search origins, reverse-to-search transfer, random title/reload behavior, optional scroll loading, offline startup and immediate pause/resume. A stale offline event after reconnect is ignored. Tested desktop and mobile views have no horizontal overflow, page errors or axe violations.
+
+The established Studio workflow also passes save/edit/reload/import, collection-specific styling, continuation and registered-domain filtering through DNS/RDAP fixtures. Offline reading, styling and persistence pass with networking disabled. These are deterministic workflow checks, not fresh live availability claims. See `workbench-verification.json`, `browser-verification.json`, `offline-verification.json` and [the capability audit](workbench.md).
+
+## Renderer cleanup · 2026-11-29
 
 All **183 Node tests passed**, along with TypeScript checking, the production build, browser workflows and offline checks. Desktop and mobile screenshots show the single full-width color-band layout. Browser checks reported no page errors, horizontal overflow or axe violations. Saved choices retain their names, fonts and palettes while using current presentation; malformed imports leave the library intact.
 

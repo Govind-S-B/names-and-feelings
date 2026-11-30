@@ -1,7 +1,9 @@
+import { readConfig, validConfig, validateSettings, type SearchConfig, type Preferences, type Preset } from "../../core/workbench";
+import type { LookupOptions } from "../../lookup/engine";
 import { validateMix, type FeelingMix } from "../../core/feelings";
 import { validFeedback, type FeedbackMap } from "../../core/taste";
 import { validatePhones } from "../../core/pronunciation";
-import { resolveProfile, type Settings } from "../../core/profile";
+import { type Settings } from "../../core/profile";
 import type { DomainRow } from "../../lookup/store";
 import { nameFrom } from "./name-row";
 import { readIdentity, validIdentity, type Identity } from "../../core/identity";
@@ -23,6 +25,11 @@ export interface Collection {
   count?: number;
   checked: boolean;
   exhausted?: boolean;
+  startPage?: number;
+  filtered?: boolean;
+  refresh?: boolean;
+  lookup?: LookupOptions;
+  reference?: string;
 }
 export interface Interpretation {
   feelings: FeelingMix;
@@ -34,6 +41,9 @@ export interface StudioState {
   feedback: FeedbackMap;
   interpretations: Record<string, Interpretation>;
   savedIdentities?: Identity[];
+  preferences?: Preferences;
+  draft?: SearchConfig;
+  presets?: Preset[];
 }
 export const emptyState = (): StudioState => ({
   version: 2,
@@ -82,6 +92,8 @@ export function collectionFromText(
 export function readState(value: unknown): StudioState {
   try {
     const state = structuredClone(value) as StudioState;
+    if(state.draft !== undefined) state.draft=readConfig(state.draft);
+    if(state.presets !== undefined) for(const preset of state.presets) preset.config=readConfig(preset.config);
     const saved = new Map<string, Identity>();
     for (const value of state.savedIdentities ?? []) {
       const identity = readIdentity(value);
@@ -90,7 +102,7 @@ export function readState(value: unknown): StudioState {
     state.savedIdentities = [...saved.values()];
     for (const collection of state.collections)
       for (const entry of collection.items)
-        if (entry.identity) entry.identity = readIdentity(entry.identity);
+        if (entry.identity !== undefined) entry.identity = readIdentity(entry.identity);
     if (!validState(state)) throw new Error("This is not a valid backup. Nothing was imported.");
     return state;
   } catch {
@@ -112,6 +124,15 @@ export function validState(value: unknown): value is StudioState {
       Object.keys(s.interpretations).length > 10000
     )
       return false;
+    if(s.preferences !== undefined && (!s.preferences || typeof s.preferences!=='object' || Array.isArray(s.preferences) || typeof s.preferences.autoLoad!=='boolean' || typeof s.preferences.randomOnStart!=='boolean')) return false;
+    if(s.draft !== undefined && !validConfig(s.draft)) return false;
+    if(s.presets !== undefined) {
+      if(!Array.isArray(s.presets) || s.presets.length>100 || new Set(s.presets.map(p=>p.id)).size!==s.presets.length) return false;
+      for(const p of s.presets) {
+        if(!p || typeof p.id!=='string' || p.id.length>100 || typeof p.name!=='string' || !p.name.trim() || p.name.length>80) return false;
+        if(!validConfig(p.config)) return false;
+      }
+    }
     const ids = new Set<string>();
     if (
       s.savedIdentities !== undefined &&
@@ -140,37 +161,18 @@ export function validState(value: unknown): value is StudioState {
       )
         return false;
       ids.add(c.id);
-      if (c.settings) {
+      if (c.settings !== undefined) {
         if (!Number.isInteger(c.count) || c.count! < 1 || c.count! > 100)
           return false;
-        resolveProfile(c.settings);
-        if (c.settings.feelingTarget) validateMix(c.settings.feelingTarget);
-        if (
-          !Number.isInteger(c.settings.length) ||
-          c.settings.length! < 3 ||
-          c.settings.length! > 14 ||
-          typeof c.settings.seed !== "number" ||
-          !Number.isSafeInteger(c.settings.seed)
-        )
-          return false;
-        if (
-          c.settings.syllables !== undefined &&
-          c.settings.syllables !== null &&
-          (!Number.isInteger(c.settings.syllables) ||
-            c.settings.syllables < 1 ||
-            c.settings.syllables > 5)
-        )
-          return false;
-        if (
-          c.settings.opening &&
-          !["any", "vowel", "consonant", "cluster"].includes(c.settings.opening)
-        )
-          return false;
+        validateSettings(c.settings);
+        readConfig({settings:c.settings,count:c.count,page:c.startPage ?? 1,checked:c.checked,
+          filtered:c.filtered ?? true,refresh:c.refresh ?? false,lookup:c.lookup ?? {}});
+        if(c.reference !== undefined && (typeof c.reference !== 'string' || c.reference.length>80)) return false;
       }
       const names = new Set<string>();
       for (const item of c.items) {
         if (
-          item.identity &&
+          item.identity !== undefined &&
           (!validIdentity(item.identity) ||
             item.identity.name !== item.name ||
             item.phones?.join(" ") !== item.identity.phones.join(" "))
@@ -214,4 +216,10 @@ export function validState(value: unknown): value is StudioState {
   } catch {
     return false;
   }
+}
+
+export function collectionConfig(c: Collection): SearchConfig {
+  if(!c.settings) throw new Error('This collection was imported, not generated.');
+  return readConfig({settings:c.settings,count:c.count ?? 24,page:c.startPage ?? 1,checked:c.checked,
+    filtered:c.filtered ?? true,refresh:c.refresh ?? false,lookup:c.lookup ?? {}});
 }

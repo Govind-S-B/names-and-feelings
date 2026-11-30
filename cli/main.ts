@@ -1,3 +1,4 @@
+import { readConfig } from "../core/workbench";
 import { parseArgs } from "node:util";
 import { resolve } from "node:path";
 import { readFile } from "node:fs/promises";
@@ -26,7 +27,8 @@ bne invert WORD                  fit exact spelling to sound dials
 bne substitute WORD [--reading ... | --phones ...]
 bne judge WORD [--mood calm ...]   score one spelling under a mood
 
---mood calm                       recipe; --list-moods lists all seven
+--config PATH                     Settings JSON; explicit flags override it
+--mood calm                       recipe; --list-moods lists all 15
 --blend playful:0.3                blend recipe dials
 --energy N --weight N --novelty N   explicit 0–10 dials
 --opening any|vowel|consonant|cluster --syllables 1..5
@@ -42,6 +44,7 @@ bne judge WORD [--mood calm ...]   score one spelling under a mood
 Output is TSV for checked names, one name per line without checks.
 Saved checks/pages persist until --refresh; errors never mean available.`;
 const strings = [
+  "config",
   "mood",
   "blend",
   "energy",
@@ -102,8 +105,9 @@ async function main() {
     );
     return;
   }
-  const count = numeric(v.count, positionals[0] === "substitute" ? 10 : 200),
-    page = numeric(v.page, 1);
+  const config=v.config ? readConfig(JSON.parse(await readFile(String(v.config),"utf8"))) : undefined;
+  const count = numeric(v.count, config?.count ?? (positionals[0] === "substitute" ? 10 : 200)),
+    page = numeric(v.page, config?.page ?? 1);
   if (
     !Number.isSafeInteger(count) ||
     count < 1 ||
@@ -123,7 +127,8 @@ async function main() {
       );
     if (mode === "judge") {
       const settings: Settings = {
-        mood: String(v.mood || "calm"),
+        ...config?.settings,
+        mood: String(v.mood ?? config?.settings.mood ?? "calm"),
         length: word.length,
       };
       if (v.blend !== undefined) settings.blend = String(v.blend);
@@ -157,7 +162,7 @@ async function main() {
               word,
               v.reading as string | undefined,
               v.phones as string | undefined,
-              v.seed as string | undefined,
+              (v.seed ?? config?.settings.seed) as string | number | undefined,
             )
           : suggest(
               await readReference(
@@ -172,11 +177,12 @@ async function main() {
     return;
   }
   const settings: Settings = {
-    mood: String(v.mood || "calm"),
-    length: numeric(v.length, 7),
-    seed: String(v.seed ?? "42"),
-    opening: (v.opening || "any") as Settings["opening"],
-    syllables: v.syllables === undefined ? null : Number(v.syllables),
+    ...config?.settings,
+    mood: String(v.mood ?? config?.settings.mood ?? "calm"),
+    length: numeric(v.length, config?.settings.length ?? 7),
+    seed: String(v.seed ?? config?.settings.seed ?? "42"),
+    opening: (v.opening ?? config?.settings.opening ?? "any") as Settings["opening"],
+    syllables: v.syllables === undefined ? (config?.settings.syllables ?? null) : Number(v.syllables),
   };
   if (v.blend !== undefined) settings.blend = String(v.blend);
   if (v.ending !== undefined) settings.ending = v.ending as Settings["ending"];
@@ -184,8 +190,8 @@ async function main() {
   if (!/^-?\d+$/.test(String(settings.seed)))
     throw new Error("Seed must be an integer");
   const space = new MoodSpace(settings);
-  const checking = v["check-com"] !== false,
-    filtered = v["hide-registered"] !== false;
+  const checking = v["check-com"] ?? config?.checked ?? true,
+    filtered = v["hide-registered"] ?? config?.filtered ?? true;
   if (v.explain) {
     console.log(
       JSON.stringify(
@@ -195,7 +201,7 @@ async function main() {
           sources: Object.fromEntries(
             DIALS.map((d) => [
               d,
-              v[d] !== undefined ? "explicit" : v.blend ? "blend" : "mood",
+              settings[d] !== undefined ? "explicit" : settings.blend ? "blend" : "mood",
             ]),
           ),
           capacity: space.capacity,
@@ -226,12 +232,12 @@ async function main() {
   const engine = new LookupEngine(
     store,
     {
-      ...NODE_LOOKUP,
-      dns: v.dns !== false,
-      rdapConcurrency: numeric(v["lookup-workers"], 32),
-      rdapRate: numeric(v["lookup-rate"], 160),
-      dnsConcurrency: numeric(v["dns-workers"], 32),
-      dnsRate: numeric(v["dns-rate"], 160),
+      ...NODE_LOOKUP, ...config?.lookup,
+      dns: (v.dns ?? config?.lookup.dns ?? true) as boolean,
+      rdapConcurrency: numeric(v["lookup-workers"], config?.lookup.rdapConcurrency ?? 32),
+      rdapRate: numeric(v["lookup-rate"], config?.lookup.rdapRate ?? 160),
+      dnsConcurrency: numeric(v["dns-workers"], config?.lookup.dnsConcurrency ?? 32),
+      dnsRate: numeric(v["dns-rate"], config?.lookup.dnsRate ?? 160),
     },
     undefined,
     "node",
@@ -246,7 +252,7 @@ async function main() {
   const start = performance.now();
   try {
     await searchNames(
-      { settings, count, page, filtered, refresh: Boolean(v.refresh) },
+      { settings, count, page, filtered:Boolean(filtered), refresh: Boolean(v.refresh ?? config?.refresh) },
       store,
       engine,
       (type, data) => {

@@ -6,7 +6,7 @@ const base=process.env.BASE_URL || 'http://127.0.0.1:5188/';
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
 const evidence=JSON.parse(await readFile('docs/v2/word-design-review.json','utf8'));
 const batch=structuredClone(evidence.batches[0]), saved=readIdentity(batch.items[0].identity);
-const initial={version:2,collections:[batch],savedIdentities:[saved],feedback:{},interpretations:{}};
+const initial={version:2,collections:[batch],savedIdentities:[saved],feedback:{},interpretations:{},preferences:{autoLoad:false,randomOnStart:false}};
 const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block'});
 await context.addInitScript(s=>{if(!localStorage.getItem('bne.studio.v2'))localStorage.setItem('bne.studio.v2',JSON.stringify(s));},initial);
 const page=await context.newPage(), errors=[], apiRequests=[], externalRequests=[];
@@ -41,6 +41,8 @@ try {
  assert.notEqual(results[0].font,results[1].font);
  assert.notEqual(results[0].style.split('--canvas:')[1],results[1].style.split('--canvas:')[1]);
  const palette=await page.locator('#detail-palette .identity-card').getAttribute('style');
+ await page.locator('.design-options > summary').click();
+ await page.locator('.identity-editor > summary').click();
  await page.locator('#font-pair').selectOption('precise');
  assert.equal((await page.locator('#detail-palette .identity-card').getAttribute('style')).split('--canvas:')[1],palette.split('--canvas:')[1]);
  await page.locator('#another-palette').click();

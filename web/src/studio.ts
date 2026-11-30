@@ -1,3 +1,7 @@
+import { readConfig, freshConfig, similarConfig, mixForSettings, configTitle, LOOKUP_FIELDS, type SearchConfig } from "../../core/workbench";
+import { DIALS, resolveProfile, type Settings } from "../../core/profile";
+import { pronunciation } from "../../core/pronunciation";
+import { collectionConfig } from "./studio-state";
 import {
   FONT_PAIRS,
   fontLabel,
@@ -92,7 +96,13 @@ setDictionaryLoader(async () => {
     throw new Error("The pronunciation dictionary is unavailable.");
   installDictionary(new Uint8Array(await response.arrayBuffer()));
 });
-let mix: FeelingMix = { calm: 0.8, playful: 0.35 };
+let draft = state.draft ?? readConfig({settings:mixToSettings({calm:.8,playful:.35})});
+const preferences = () => (state.preferences ??= {autoLoad:false,randomOnStart:true});
+let mix: FeelingMix = mixForSettings(draft.settings);
+let detailCollection: Collection | undefined;
+let readSearchConfig: SearchConfig | undefined;
+let referenceName: string | undefined;
+let userScrolled = false;
 let activeCollection: Collection | undefined,
   selectedCollection = "identities";
 let currentPage = 1,
@@ -161,7 +171,7 @@ function generatedEntry(name: string, domain?: DomainRow): Entry {
       phones: p.phones,
       source: p.source,
       domain,
-      identity: identityFor(p, 0, p.feelings, undefined, activeCollection?.settings?.feelingTarget),
+      identity: identityFor(p, 0, p.feelings, undefined, activeCollection?.settings ? mixForSettings(activeCollection.settings) : undefined),
     };
   profiles.set(key(entry), p);
   return entry;
@@ -185,7 +195,10 @@ function showTab(id: string) {
     if (b.dataset.tab === id) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
   });
+  composer.open = false;
   if (id === "collections") renderCollections();
+  if (id === "settings") { renderConfiguration(); renderHistory(); renderPresets(); }
+  window.scrollTo({top:0});
 }
 document
   .querySelectorAll<HTMLButtonElement>("[data-tab]")
@@ -224,10 +237,11 @@ function renderMix() {
     .forEach((b) =>
       b.setAttribute(
         "aria-pressed",
-        String(Object.hasOwn(mix, b.dataset.feeling as Feeling)),
+        String(!!draft.settings.feelingTarget && Object.hasOwn(mix, b.dataset.feeling as Feeling)),
       ),
     );
   renderTarget();
+  renderConfiguration();
 }
 function paletteCard(identity: Identity, cls = "") {
   const {name, palette: p, fontId, wordmark} = identity;
@@ -247,6 +261,7 @@ $("#feeling-picker").onclick = (event) => {
   if (Object.hasOwn(mix, f) && Object.keys(mix).length === 1) return;
   if (Object.hasOwn(mix, f)) delete mix[f];
   else mix[f] = 0.75;
+  applyMood();
   renderMix();
 };
 $("#mix-controls").oninput = (event) => {
@@ -264,13 +279,15 @@ $("#mix-controls").oninput = (event) => {
     .forEach((b) =>
       b.setAttribute(
         "aria-pressed",
-        String(Object.hasOwn(mix, b.dataset.feeling as Feeling)),
+        String(!!draft.settings.feelingTarget && Object.hasOwn(mix, b.dataset.feeling as Feeling)),
       ),
     );
   $("#mix-summary").textContent = strongest(mix)
     .map(([f]) => cap(f))
     .join(" + ");
+  applyMood();
   renderTarget();
+  renderConfiguration();
 };
 
 function entryIdentity(entry: Entry, p?: Impression, brief?: FeelingMix) {
@@ -284,7 +301,7 @@ function cardIdentity(entry: Entry, scope: string) {
   const p = getProfile(entry);
   if (!p) return undefined;
   const collection = scope === "results" ? activeCollection : state.collections.find(c => c.id === scope);
-  const brief = collection?.settings?.feelingTarget ?? entry.identity?.brief;
+  const brief = collection?.settings ? mixForSettings(collection.settings) : entry.identity?.brief;
   const feelings = state.interpretations[tasteKey(p.word,p.phones)]?.feelings ?? p.feelings;
   const cacheKey = `${key(entry)}|${JSON.stringify(brief)}|${JSON.stringify(feelings)}`;
   if (!identityCache.has(cacheKey)) identityCache.set(cacheKey, identityFor(p,0,feelings,undefined,brief));
@@ -306,7 +323,7 @@ function renderResults() {
   $("#results").dataset.count = String(items.length);
   $("#results-tools").hidden = !items.length;
   $("#results-count").textContent =
-    `${items.length} identities${resultsOrder ? " · ranked for you" : ""}`;
+    `${items.length} identities${activeCollection?` · ${activeCollection.title}`:""}${resultsOrder ? " · ranked for you" : ""}`;
   $("#original-results").hidden = !resultsOrder;
   $<HTMLButtonElement>("#rerank-results").disabled =
     busy || !items.length || !tasteModel.count;
@@ -315,6 +332,7 @@ function renderResults() {
   $("#pause").hidden = !busy;
   $("#resume").hidden = !paused;
   $<HTMLButtonElement>(".generate-button").disabled = busy;
+  maybeAutoLoad();
   $("#results-title").textContent =
     activeCollection?.title ?? "See where it takes you";
 }
@@ -330,6 +348,12 @@ function workerForSearch() {
     type: "module",
   });
   worker.onmessage = ({ data: msg }) => {
+    const rpc=workerRequests.get(msg.id);
+    if(rpc && ['cache','error'].includes(msg.type)) {
+      workerRequests.delete(msg.id);
+      if(msg.error) rpc.reject(new Error(msg.error)); else rpc.resolve(msg.stats);
+      return;
+    }
     if (msg.type === "checked") {
       const entry = pendingChecks.get(msg.id);
       if (!entry) return;
@@ -364,17 +388,18 @@ function workerForSearch() {
     if (msg.type === "row") {
       const name = cap(msg.row.domain.replace(/\.com$/, ""));
       if (
-        !activeCollection.items.some(
+        activeCollection.items.length < 10000 && !activeCollection.items.some(
           (e) => e.name.toLowerCase() === name.toLowerCase(),
         )
       )
         activeCollection.items.push(generatedEntry(name, msg.row));
       $("#search-status").textContent =
         `${activeCollection.items.length} names collected. Still checking…`;
+      persist();
       renderResults();
     } else if (msg.type === "generated") {
       for (const name of msg.names)
-        if (!activeCollection.items.some((e) => e.name === name))
+        if (activeCollection.items.length < 10000 && !activeCollection.items.some((e) => e.name === name))
           activeCollection.items.push(generatedEntry(name));
       finishPage(msg.names.length);
     } else if (msg.type === "done") finishPage(msg.emitted);
@@ -391,6 +416,8 @@ function workerForSearch() {
     }
   };
   worker.onerror = () => {
+    for(const pending of workerRequests.values()) pending.reject(new Error('Search worker stopped.'));
+    workerRequests.clear();
     busy = false;
     paused = true;
     worker?.terminate();
@@ -417,6 +444,9 @@ function finishPage(emitted: number) {
 }
 function runPage() {
   if (!activeCollection?.settings || busy) return;
+  if(activeCollection.checked && !navigator.onLine) {
+    paused=true; $('#search-status').textContent='Offline. Reconnect to check domains, then Resume.';renderResults();return;
+  }
   busy = true;
   paused = false;
   resultsOrder = undefined;
@@ -431,53 +461,67 @@ function runPage() {
     settings: activeCollection.settings,
     count: pageSize,
     page: currentPage,
-    filtered: true,
-    refresh: false,
+    filtered: activeCollection.filtered ?? true,
+    refresh: activeCollection.refresh ?? false,
+    options: activeCollection.lookup,
   });
 }
-$("#generate-form").onsubmit = (event) => {
-  event.preventDefault();
-  if (busy) return;
-  if (state.collections.length >= 500) {
-    notice(
-      "This library has 500 collections. Export a backup before starting a new library.",
-    );
-    return;
-  }
-  const settings = {
-    ...mixToSettings(mix),
-    length: Number($<HTMLSelectElement>("#letters").value),
-    seed: crypto.getRandomValues(new Uint32Array(1))[0],
-  };
-  pageSize = Number($<HTMLSelectElement>("#batch").value);
-  $<HTMLDetailsElement>("#composer-wrap").open = false;
-  currentPage = 1;
-  activeCollection = {
-    id: crypto.randomUUID(),
-    title: strongest(mix)
-      .map(([f]) => cap(f))
-      .join(" + "),
-    createdAt: Date.now(),
-    items: [],
-    settings,
-    page: 0,
-    count: pageSize,
-    checked: $<HTMLInputElement>("#available").checked,
-  };
+function stopSearch() {
+  worker?.terminate(); worker=undefined;
+  for(const pending of workerRequests.values()) pending.reject(new Error('Search replaced.'));
+  workerRequests.clear(); pendingChecks.clear();
+  busy=false; paused=false; activeRequest=++request;
+}
+function startSearch(value: unknown = draft, reference?: string) {
+  const config=readConfig(value);
+  if(state.collections.length>=500) throw new Error('500 searches saved. Export a backup and remove unneeded searches in History.');
+  stopSearch();
+  applyConfiguration(config);
+  referenceName=reference;
+  pageSize=config.count; currentPage=config.page; userScrolled=false;
+  activeCollection={id:crypto.randomUUID(),title:configTitle(config),createdAt:Date.now(),items:[],
+    settings:config.settings,page:config.page-1,startPage:config.page,count:config.count,checked:config.checked,
+    filtered:config.filtered,refresh:config.refresh,lookup:config.lookup,...(reference?{reference}:{})};
   state.collections.unshift(activeCollection);
-  persist();
-  updateLibrary();
-  runPage();
-};
-$("#load-more").onclick = () => {
-  if (busy || !activeCollection) return;
-  currentPage = activeCollection.page + 1;
-  runPage();
-};
-$("#pause").onclick = () => workerForSearch().postMessage({ type: "pause" });
-$("#resume").onclick = () => runPage();
+  persist(); updateLibrary(); showTab('explore'); runPage();
+  return activeCollection.id;
+}
+function startFromControls() {
+  try { startSearch(draft,referenceName); }
+  catch(error) { notice((error as Error).message); }
+}
+function nextSeed() { return crypto.getRandomValues(new Uint32Array(1))[0]; }
+$("#generate-form").onsubmit = event => { event.preventDefault(); startFromControls(); };
+function nextPage() {
+  if(busy || paused || !activeCollection || activeCollection.exhausted) return;
+  userScrolled=false; currentPage=activeCollection.page+1; runPage();
+}
+$("#load-more").onclick=nextPage;
+function pauseSearch() {
+  if(!busy) return;
+  if(activeCollection?.checked) workerForSearch().postMessage({type:'pause'});
+  else stopSearch();
+  busy=false;paused=true;activeRequest=++request;persist();renderResults();
+  $('#search-status').textContent='Paused. Collected names are saved.';
+}
+$("#pause").onclick=pauseSearch;
+$("#resume").onclick=()=>runPage();
+function randomSearch() { referenceName=undefined; return startSearch(freshConfig(draft)); }
+$(".brand").onclick=event=>{event.preventDefault();try {randomSearch();} catch(error){notice((error as Error).message);}};
+function maybeAutoLoad() {
+  if(!preferences().autoLoad || !userScrolled || busy || paused || !activeCollection || activeCollection.exhausted ||
+    $('#explore').hidden || document.querySelector('dialog[open]')) return;
+  const button=$('#load-more');
+  if(!button.hidden && button.getBoundingClientRect().top < innerHeight+120) nextPage();
+}
+for(const name of ['wheel','touchmove'] as const) window.addEventListener(name,()=>{if($('#explore').hidden || document.querySelector('dialog[open]'))return;userScrolled=true;requestAnimationFrame(maybeAutoLoad);},{passive:true});
+window.addEventListener('keydown',event=>{if(['PageDown','End','ArrowDown',' '].includes(event.key) &&
+  !(event.target as HTMLElement).closest('input,textarea,select,button,summary')) userScrolled=true;});
+window.addEventListener('scroll',()=>{if(scrollY>0) requestAnimationFrame(maybeAutoLoad);},{passive:true});
+new IntersectionObserver(()=>maybeAutoLoad(),{rootMargin:'120px'}).observe($('#load-more'));
 window.addEventListener("offline", () => {
-  if (busy) {
+  if (busy && activeCollection?.checked && !navigator.onLine) {
+    pauseSearch();
     workerForSearch().postMessage({ type: "offline" });
     $("#search-status").textContent = "Offline. Your collected names are safe.";
   }
@@ -545,7 +589,8 @@ $("#continue-collection").onclick = () => {
   if (busy) return;
   activeCollection = state.collections.find((c) => c.id === selectedCollection);
   if (!activeCollection?.settings) return;
-  pageSize = activeCollection.count ?? 20;
+  applyConfiguration(collectionConfig(activeCollection));
+  pageSize = activeCollection.count ?? 24;
   currentPage = activeCollection.page + 1;
   mix = { ...(activeCollection.settings.feelingTarget ?? { calm: 1 }) };
   $<HTMLDetailsElement>("#composer-wrap").open = false;
@@ -692,7 +737,7 @@ document.addEventListener("click", (event) => {
     if (entry) {
       const scope = article?.dataset.previewScope ?? detailCardScope,
         snapshot = article ? cardIdentity(entry, scope!) : detailIdentity;
-      void saveIdentity(entry, snapshot);
+      void saveIdentity(entry, snapshot, scope);
     }
   }
   if (voting) {
@@ -715,6 +760,7 @@ async function openEntry(entry: Entry, scope: string) {
   try {
     const p = await resolveEntry(entry);
     if (epoch !== detailEpoch) return;
+    detailCollection=scope === "results" ? activeCollection : state.collections.find(c=>c.id===scope) ?? state.collections.find(c=>c.items.some(e=>e.identity?.id===entry.identity?.id));
     showReading(entry, p, detailHost, cardIdentity(entry, scope));
     detailCardScope = scope;
   } catch (error) {
@@ -733,7 +779,7 @@ $("#read-form").onsubmit = async (event) => {
     if (mode !== "dictionary" && !supplied)
       throw new Error("Enter the pronunciation you want to use.");
     const reading = await readWord(
-      word,
+      nameFrom(word).name,
       mode === "reading" ? supplied : undefined,
       mode === "phones" ? supplied : undefined,
     );
@@ -745,6 +791,8 @@ $("#read-form").onsubmit = async (event) => {
       },
       p = impression(entry.name, reading);
     profiles.set(key(entry), p);
+    detailCollection=undefined;
+    readSearchConfig=similarConfig(p,crypto.getRandomValues(new Uint32Array(1))[0]);
     showReading(entry, p, $("#word-reading"), cardIdentity(entry, "read"));
     $("#read-status").textContent = "";
   } catch (error) {
@@ -770,34 +818,21 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
     : own
       ? { ...own.feelings }
       : { ...p.feelings };
-  host.innerHTML = `<div class="reading-head"><div><p class="eyebrow">${h(p.source)}</p><h2 id="detail-title">${h(p.word)}</h2><p class="phones">${h(p.phones.join(" · "))}</p><button class="text-button" id="change-reading">Change pronunciation</button></div><div id="detail-votes" class="detail-votes" data-name="${h(entry.name)}"></div></div><div id="detail-domain"></div>
-  <div class="reading-columns"><section><p class="eyebrow">Sound reading</p>${Math.max(...Object.values(p.feelings)) < 0.65 ? '<p class="muted">No strong sound signal in this reading. Meaning and context may matter more.</p>' : ""}<div class="spectrum">${strongest(
-    p.feelings,
-    10,
-  )
-    .map(
-      ([f, v]) =>
-        `<div><span>${cap(f)}</span><div class="bar" role="meter" aria-label="${cap(f)} sound impression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v * 100)}"><i style="width:${v * 100}%"></i></div><small>${v > 0.68 ? "stronger" : v > 0.56 ? "present" : v >= 0.44 ? "unclear" : "fainter"}</small></div>`,
-    )
-    .join(
-      "",
-    )}</div><details class="evidence"><summary>What in the word suggests this?</summary><ul>${p.cues.map((c) => `<li>${h(c)}</li>`).join("")}</ul><p class="tiny">Activity, weight, edge, flow, brightness and novelty are estimated separately. The adjective mapping is provisional.</p><ul>${p.uncertainty.map((c) => `<li>${h(c)}</li>`).join("")}</ul></details>
-  <details class="evidence"><summary>Research dimensions · LEX-ICON</summary><p class="tiny">${h(p.research.note)} Source: Sidhu et al. via LEX-ICON. Positive values lean toward the second word; near-neutral results stay unlabelled.</p>${
-    p.research.gaps.length
-      ? ""
-      : `<table><thead><tr><th>Dimension</th><th>Projection</th></tr></thead><tbody>${p.research.scales
-          .filter(
-            (s) =>
-              !["Masculine-Feminine", "Beautiful-Ugly"].includes(s.dimension),
-          )
-          .map(
-            (s) =>
-              `<tr><td>${h(s.left)} ↔ ${h(s.right)}</td><td>${h(s.leans ?? "no clear cue")} (${s.score!.toFixed(2)})</td></tr>`,
-          )
-          .join("")}</tbody></table>`
-  }<p class="tiny">These are sound associations, including for words with opposite meanings. They do not determine whether a name is good, safe, happy, or desirable.</p></details><details class="meaning-note"><summary>Meaning & associations</summary>${wordReading ? `<p>${h(wordReading.summary)}</p><p>${h(wordReading.caveat)}</p><small>AI interpretation · provisional, not a listener study.</small>` : review ? `<p>${h(review.note)}</p><p><strong>The tension:</strong> ${h(review.tension)}</p><small>Blind Claude review · provisional, not a listener study.</small>` : "<p>No meaning review yet. Add your associations below.</p>"}</details>
-  <details class="interpretation"><summary>Your interpretation ${own ? "· saved" : ""}</summary><p class="muted">Adjust the reading to include meaning and personal associations.</p><div id="interpretation-sliders">${sliders(detailMix, "data-interpretation", true)}</div><label>Your associations<textarea id="association-note" maxlength="2000" rows="3" placeholder="What else does it remind you of?">${h(own?.note ?? "")}</textarea></label><button class="secondary" id="save-interpretation">Save my interpretation</button><button class="quiet" id="reset-interpretation">Use sound reading</button><p id="interpretation-status" role="status"></p></details>
-  <button class="primary use-feelings" id="use-feelings">Explore these feelings ↗</button></section><section class="palette-section"><div id="detail-palette"></div></section></div>`;
+  if(host.id==='word-reading') readSearchConfig=similarConfig({...p,feelings:detailMix as Impression['feelings']},readSearchConfig?.settings.seed ?? 42);
+  const sourceConfig=identity?.origin?.config ?? (detailCollection?.settings?collectionConfig(detailCollection):undefined);
+  if(sourceConfig && detailIdentity) detailIdentity.origin={title:identity?.origin?.title ?? detailCollection?.title ?? 'Saved search',config:structuredClone(sourceConfig)};
+  const shape=pronunciation(p.phones,p.source).structure;
+  const headline=strongest(p.feelings,3);
+  host.innerHTML = `<div class="reading-columns"><section class="palette-section"><div id="detail-palette"></div></section><section class="reading-info"><div class="reading-head"><div><h2 id="detail-title">${h(p.word)}</h2></div></div><div id="detail-domain"></div>
+  ${sourceConfig ? `<section class="search-context"><p class="eyebrow">From your search</p><h3>${h(identity?.origin?.title ?? detailCollection?.title ?? "Saved search")}</h3><div class="trait-pills">${Object.entries(sourceConfig.settings.feelingTarget ?? mixForSettings(sourceConfig.settings)).map(([f,v])=>`<span>${cap(f)} ${Math.round(v!*100)}</span>`).join('')}</div><p class="tiny">${sourceConfig.settings.length} letters · ${sourceConfig.settings.syllables ?? 'Auto'} vowel groups${detailCollection?.reference?` · Like ${h(detailCollection.reference)}`:''}</p><details><summary>Generation settings</summary><dl class="compact-facts">${DIALS.map(d=>`<div><dt>${d==='energy'?'Sharpness':cap(d)}</dt><dd>${resolveProfile(sourceConfig.settings)[d].toFixed(1)} / 10</dd></div>`).join('')}<div><dt>Opening</dt><dd>${h(sourceConfig.settings.opening ?? 'any')}</dd></div><div><dt>Ending</dt><dd>${h(resolveProfile(sourceConfig.settings).ending)}</dd></div><div><dt>Seed</dt><dd>${h(sourceConfig.settings.seed)}</dd></div></dl><details><summary>Full JSON</summary><pre>${h(JSON.stringify(sourceConfig,null,2))}</pre></details><button id="replay-detail" class="secondary">Run this search again</button></details></section>` : `<p class="eyebrow">${host.id==='word-reading'?'Reverse lookup':'Word character'}</p>`}
+  <section class="word-character"><h3>In this name</h3><div class="trait-pills">${headline.map(([f])=>`<span>${cap(f)}</span>`).join('')}</div><p class="shape-line">${shape.syllables} vowel groups · ${shape.opening==='cluster'?'Cluster opening':shape.opening==='vowel'?'Vowel opening':'Consonant opening'} · ${shape.ending==='open'?'Open ending':'Closed ending'}</p></section>
+  <button class="primary use-feelings" id="use-feelings">Find similar names ↗</button>
+  ${host.id==='word-reading'?`<details class="search-context"><summary>Suggested search</summary><p class="tiny">Uses this reading’s feelings, length, opening, ending and vowel groups.</p><pre id="reverse-config">${h(JSON.stringify(readSearchConfig,null,2))}</pre><button id="edit-reverse-config" class="secondary">Tune before searching</button></details>`:''}
+  <div id="detail-votes" class="detail-votes" data-name="${h(entry.name)}"></div>
+  <details class="evidence"><summary>Sound & pronunciation</summary><p class="phones">${h(p.phones.join(' · '))}</p><p class="tiny">${h(p.source)}</p><button class="text-button" id="change-reading">Change pronunciation</button><div class="spectrum">${strongest(p.feelings,10).map(([f,v])=>`<div><span>${cap(f)}</span><div class="bar" role="meter" aria-label="${cap(f)} sound impression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v*100)}"><i style="width:${v*100}%"></i></div><small>${Math.round(v*100)}</small></div>`).join('')}</div><details><summary>Sound attributes</summary><dl class="compact-facts">${Object.entries(p.axes).map(([axis,value])=>`<div><dt>${h(({activity:'Quiet ↔ Active',weight:'Light ↔ Heavy',edge:'Soft ↔ Sharp',flow:'Clipped ↔ Flowing',brightness:'Dark ↔ Bright',novelty:'Familiar ↔ Unusual'} as Record<string,string>)[axis])}</dt><dd>${(value*10).toFixed(1)} / 10</dd></div>`).join('')}</dl></details><ul>${p.cues.map(c=>`<li>${h(c)}</li>`).join('')}</ul><details><summary>Limits & research</summary><p class="tiny">${h(p.research.note)}</p><ul>${p.uncertainty.map(c=>`<li>${h(c)}</li>`).join('')}</ul>${p.research.gaps.length?'':`<table><thead><tr><th>LEX-ICON dimension</th><th>Sound cue</th></tr></thead><tbody>${p.research.scales.filter(s=>!['Masculine-Feminine','Beautiful-Ugly'].includes(s.dimension)).map(s=>`<tr><td>${h(s.left)} ↔ ${h(s.right)}</td><td>${h(s.leans??'Neutral')} (${s.score!.toFixed(2)})</td></tr>`).join('')}</tbody></table>`}<p class="tiny">Sound associations, not meanings or measured emotion probabilities.</p></details><details><summary>More reverse tools</summary><div class="button-row"><button id="fit-name" class="secondary">Fit spelling</button><button id="nearby-spellings" class="secondary">Nearby spellings</button></div><div id="reverse-tools-result" role="status"></div></details></details>
+  ${(wordReading || review)?`<details class="meaning-note"><summary>Associations</summary><p>${h(wordReading?.summary ?? review!.note)}</p><p class="tiny">${h(wordReading?.caveat ?? review!.tension)}</p></details>`:''}
+  <details class="interpretation"><summary>Your interpretation ${own?'· saved':''}</summary><div id="interpretation-sliders">${sliders(detailMix,'data-interpretation',true)}</div><label>Your associations<textarea id="association-note" maxlength="2000" rows="3" placeholder="What does it remind you of?">${h(own?.note??'')}</textarea></label><button class="secondary" id="save-interpretation">Save interpretation</button><button class="quiet" id="reset-interpretation">Reset to sound</button><p id="interpretation-status" role="status"></p></details>
+  <details class="design-options"><summary>Design details</summary><div id="detail-design-options"></div></details></section></div>`;
   renderVotes();
   renderDomain();
   renderPalette(true);
@@ -821,6 +856,10 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
     } else detailMix[f] = value;
     input.closest("label")!.querySelector("output")!.textContent = input.value;
     detailVariant = 0;
+    if(host.id==='word-reading') {
+      readSearchConfig=similarConfig({...p,feelings:detailMix as Impression['feelings']},readSearchConfig?.settings.seed ?? 42);
+      $('#reverse-config').textContent=JSON.stringify(readSearchConfig,null,2);
+    }
     renderPalette();
   };
   $("#save-interpretation").onclick = () => {
@@ -845,22 +884,46 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
   $("#reset-interpretation").onclick = () => {
     delete state.interpretations[readingKey()];
     persist();
-    showReading({ ...entry, identity: undefined }, p, host);
+    const reset=identityFor(p,0,p.feelings,undefined,sourceConfig?mixForSettings(sourceConfig.settings):undefined);
+    if(identity?.origin) reset.origin=structuredClone(identity.origin);
+    showReading(entry, p, host, reset);
   };
-  $("#use-feelings").onclick = () => {
-    $<HTMLDetailsElement>("#composer-wrap").open = true;
-    mix = { ...detailMix };
-    renderMix();
-    $<HTMLDialogElement>("#name-dialog").close();
-    showTab("explore");
-    $("#mix-controls").scrollIntoView({ block: "center", behavior: "smooth" });
+  const similar=()=>{
+    const config=similarConfig({...p,feelings:detailMix as Impression['feelings']},crypto.getRandomValues(new Uint32Array(1))[0]);
+    return {...config,checked:draft.checked,filtered:draft.filtered,count:draft.count,lookup:draft.lookup};
   };
+  $('#use-feelings').onclick=()=>{
+    try { $<HTMLDialogElement>('#name-dialog').close(); startSearch(similar(),p.word); }
+    catch(error){notice((error as Error).message);}
+  };
+  const edit=host.querySelector<HTMLButtonElement>('#edit-reverse-config');
+  if(edit) edit.onclick=()=>{applyConfiguration(similar());referenceName=p.word;showTab('settings');};
+  const replay=host.querySelector<HTMLButtonElement>('#replay-detail');
+  if(replay) replay.onclick=()=>{$<HTMLDialogElement>('#name-dialog').close();startSearch(sourceConfig!,detailCollection?.reference);};
+  const runTool=async(mode:string)=>{
+    const output=host.querySelector<HTMLElement>('#reverse-tools-result')!;
+    output.textContent='Reading…'; const epoch=detailEpoch;
+    try {
+      const result=await analyze(mode,p.word,mode==='substitutions'?{phones:p.phones.join(' '),count:10}:{});
+      if(epoch!==detailEpoch)return;
+      output.innerHTML=mode==='inverter'?`<p class="tiny">Estimated recipe, not the original configuration.</p><pre>${h(JSON.stringify(result,null,2))}</pre><button id="use-fit" class="secondary">Use fitted settings</button>`:`<pre>${h(JSON.stringify(result,null,2))}</pre>`;
+      const use=output.querySelector<HTMLButtonElement>('#use-fit');
+      if(use) use.onclick=()=>{
+        const [,dials,mood]=result.fits[0];
+        const config=readConfig({...draft,page:1,settings:{...result.parsed.structure,...dials,mood,seed:nextSeed()}});
+        $<HTMLDialogElement>('#name-dialog').close();startSearch(config,p.word);
+      };
+    }catch(error){if(epoch===detailEpoch)output.textContent=(error as Error).message;}
+  };
+  $('#fit-name').onclick=()=>void runTool('inverter');
+  $('#nearby-spellings').onclick=()=>void runTool('substitutions');
+
 }
 function renderVotes() {
   if (!detailProfile || !detailHost?.querySelector("#detail-votes")) return;
   const v = state.feedback[readingKey()]?.vote;
   detailHost.querySelector("#detail-votes")!.innerHTML =
-    `<button class="secondary" data-vote="1" aria-pressed="${v === 1}">${v === 1 ? "♥ Name liked" : "♡ Like the name"}</button><button class="quiet" data-vote="-1" aria-pressed="${v === -1}">${v === -1 ? "Passed" : "Not for me"}</button>`;
+    `<button class="secondary" data-vote="1" aria-pressed="${v === 1}">${v === 1 ? "Name liked" : "Like name"}</button><button class="quiet" data-vote="-1" aria-pressed="${v === -1}">${v === -1 ? "Passed" : "Not for me"}</button>`;
 }
 function renderDomain() {
   if (!detailEntry || !detailHost?.querySelector("#detail-domain")) return;
@@ -887,7 +950,7 @@ function renderDomain() {
         detailHost!.querySelector("#check-domain")!.textContent = "Checking…";
       };
 }
-async function saveIdentity(entry: Entry, snapshot?: Identity) {
+async function saveIdentity(entry: Entry, snapshot?: Identity, scope?: string) {
   try {
     const p = await resolveEntry(entry),
       identity = snapshot ?? entryIdentity(entry, p)!;
@@ -899,7 +962,10 @@ async function saveIdentity(entry: Entry, snapshot?: Identity) {
         throw new Error(
           "Export a backup before saving more than 10,000 identities.",
         );
-      list.unshift(structuredClone(identity));
+      const choice=structuredClone(identity);
+      const source=scope==='results'?activeCollection:scope?state.collections.find(c=>c.id===scope):detailCollection;
+      if(source?.settings) choice.origin={title:source.title,config:collectionConfig(source)};
+      list.unshift(choice);
     }
     persist();
     updateLibrary();
@@ -947,7 +1013,8 @@ function fontOptions(selected: string, query = "") {
 }
 function renderPalette(preserve = false) {
   if (!detailProfile || !detailHost) return;
-  if (!preserve || !detailIdentity)
+  if (!preserve || !detailIdentity) {
+    const origin=detailIdentity?.origin;
     detailIdentity = identityFor(
       detailProfile,
       detailVariant,
@@ -955,12 +1022,19 @@ function renderPalette(preserve = false) {
       detailFontId,
       preserve ? detailIdentity?.brief : detailMix,
     );
+    if(origin) detailIdentity.origin=origin;
+  }
   const p = detailIdentity.palette,
     font = FONT_PAIRS.find((f) => f.id === detailIdentity!.fontId)!,
     checks = paletteChecks(p),
     target = detailHost.querySelector("#detail-palette")!,
     saved = savedIdentities().some((i) => i.id === detailIdentity!.id);
-  target.innerHTML = `${paletteCard(detailIdentity)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved ? "♥ Saved identity" : "♡ Save identity"}</button><button class="quiet" id="export-identity">Export identity</button></div><div class="identity-controls"><button class="secondary" id="another-palette">Next palette ↻</button><label>${FONT_PAIRS.length} free font pairings<input type="search" id="font-search" placeholder="Search serif, mono, playful, Sora…"></label><label>Font pairing<select id="font-pair">${fontOptions(font.id)}</select></label></div><details class="design-notes"><summary>Why this pairing?</summary>${detailIdentity.reading ? `<p>${h(detailIdentity.reading.summary)}</p><p class="muted">${h(detailIdentity.reading.caveat)}</p><p class="tiny">AI interpretation · ${h(detailIdentity.reading.model)} · not a listener study.</p>` : ""}<p class="font-explanation">The selected moods set the visual climate. This name’s sounds, rhythm and letter shapes guide its color balance, font and wordmark within that climate.</p><p class="tiny">An editorial starting point, not a measured color association. The same name can have a different direction in a different mood. Its treatment stays stable within that mood.</p><p class="font-tags">${font.tags.map((tag) => `<span>${h(tag)}</span>`).join("")}</p><p class="font-explanation">${h(font.character)}</p><p class="tiny">Display: ${h(font.display === "Funnel" ? "Funnel Display" : font.display)} · Body: ${h(font.body)}. Self-hosted, open-license fonts. Pairings are design judgments.</p><p class="muted">${h(p.note)}</p></details><details class="token-details"><summary>Color values</summary><div class="color-tokens">${(["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"] as const).map((role) => `<div><i style="background:${p[role]}" aria-hidden="true"></i><span>${role.replace(/([A-Z])/g, " $1").toLowerCase()}<code>${p[role]}</code></span></div>`).join("")}</div></details><details class="contrast-report"><summary>Readability · ${checks.filter((c) => c.pass).length}/${checks.length} pairs pass</summary><table><caption class="sr-only">Contrast for the roles used in this preview</caption><thead><tr><th>Used pair</th><th>Ratio</th><th>Result</th></tr></thead><tbody>${checks.map((c) => `<tr><td>${c.label}</td><td>${c.ratio.toFixed(2)}:1</td><td>${c.pass ? "Pass" : "Fail"} ≥ ${c.minimum}:1</td></tr>`).join("")}</tbody></table><p class="tiny">Text pairs need 4.5:1; control boundaries need 3:1. Decorative swatches are not text backgrounds.</p></details>`;
+  const openDesign=[...detailHost.querySelectorAll<HTMLDetailsElement>("#detail-design-options details[open]")].map(d=>d.className);
+  const content = `${paletteCard(detailIdentity)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved ? "♥ Saved identity" : "♡ Save identity"}</button><button class="quiet" id="export-identity">Export identity</button></div><details class="identity-editor"><summary>Edit colors & type</summary><div class="identity-controls"><button class="secondary" id="another-palette">Next palette ↻</button><label>${FONT_PAIRS.length} free font pairings<input type="search" id="font-search" placeholder="Search serif, mono, playful, Sora…"></label><label>Font pairing<select id="font-pair">${fontOptions(font.id)}</select></label></div></details><details class="design-notes"><summary>Why this pairing?</summary>${detailIdentity.reading ? `<p>${h(detailIdentity.reading.summary)}</p><p class="muted">${h(detailIdentity.reading.caveat)}</p><p class="tiny">AI interpretation · ${h(detailIdentity.reading.model)} · not a listener study.</p>` : ""}<p class="font-explanation">Mood sets the direction. Sound and letter shape guide the pairing.</p><p class="tiny">Editorial choices. Stable for this name and mood.</p><p class="font-tags">${font.tags.map((tag) => `<span>${h(tag)}</span>`).join("")}</p><p class="font-explanation">${h(font.character)}</p><p class="tiny">Display: ${h(font.display === "Funnel" ? "Funnel Display" : font.display)} · Body: ${h(font.body)}. Self-hosted, open-license fonts. Pairings are design judgments.</p><p class="muted">${h(p.note)}</p></details><details class="token-details"><summary>Color values</summary><div class="color-tokens">${(["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"] as const).map((role) => `<div><i style="background:${p[role]}" aria-hidden="true"></i><span>${role.replace(/([A-Z])/g, " $1").toLowerCase()}<code>${p[role]}</code></span></div>`).join("")}</div></details><details class="contrast-report"><summary>Readability · ${checks.filter((c) => c.pass).length}/${checks.length} pairs pass</summary><table><caption class="sr-only">Contrast for the roles used in this preview</caption><thead><tr><th>Used pair</th><th>Ratio</th><th>Result</th></tr></thead><tbody>${checks.map((c) => `<tr><td>${c.label}</td><td>${c.ratio.toFixed(2)}:1</td><td>${c.pass ? "Pass" : "Fail"} ≥ ${c.minimum}:1</td></tr>`).join("")}</tbody></table><p class="tiny">Text pairs need 4.5:1; control boundaries need 3:1. Decorative swatches are not text backgrounds.</p></details>`;
+  const cut=content.indexOf('<details class="identity-editor">');
+  target.innerHTML=content.slice(0,cut);
+  detailHost.querySelector('#detail-design-options')!.innerHTML=content.slice(cut);
+  for(const d of detailHost.querySelectorAll<HTMLDetailsElement>('#detail-design-options details')) d.open=openDesign.includes(d.className);
   detailHost.querySelector<HTMLInputElement>("#font-search")!.oninput = (
     event,
   ) => {
@@ -1011,14 +1085,21 @@ $("#import").onchange = async (event) => {
             ],
           }
         : JSON.parse(raw));
+    mergeBackup(data);
+  } catch (error) {
+    notice((error as Error).message);
+  } finally {
+    input.value = "";
+  }
+};
+function mergeBackup(data:StudioState) {
     const byId = new Map(state.collections.map((c) => [c.id, c]));
     for (const c of data.collections) {
       const own = byId.get(c.id);
       if (!own) byId.set(c.id, c);
       else if (
-        JSON.stringify(own.settings) !== JSON.stringify(c.settings) ||
-        own.count !== c.count ||
-        own.checked !== c.checked
+        JSON.stringify(own.settings ? collectionConfig(own) : null) !== JSON.stringify(c.settings ? collectionConfig(c) : null) ||
+        own.checked !== c.checked || own.reference !== c.reference
       ) {
         const id = crypto.randomUUID();
         byId.set(id, {
@@ -1059,7 +1140,20 @@ $("#import").onchange = async (event) => {
     };
     if (!validState(merged))
       throw new Error("The combined library exceeds supported limits.");
+    merged.preferences=data.preferences ?? state.preferences;
+    merged.draft=data.draft ?? state.draft;
+    const presets=new Map((state.presets??[]).map(p=>[p.id,p]));
+    for(const preset of data.presets??[]) {
+      const own=presets.get(preset.id);
+      if(!own) presets.set(preset.id,preset);
+      else if(JSON.stringify(own)!==JSON.stringify(preset)) {
+        const id=crypto.randomUUID();presets.set(id,{...preset,id,name:(preset.name+' (imported)').slice(0,80)});
+      }
+    }
+    merged.presets=[...presets.values()];
+    if(!validState(merged)) throw new Error('The combined library exceeds supported limits.');
     state = merged;
+    if(state.draft) applyConfiguration(state.draft);
     if (activeCollection)
       activeCollection = state.collections.find(
         (c) => c.id === activeCollection!.id,
@@ -1070,15 +1164,186 @@ $("#import").onchange = async (event) => {
     renderCollections();
     renderResults();
     notice("Backup imported. Existing collections and feedback were kept.");
-  } catch (error) {
-    notice((error as Error).message);
-  } finally {
-    input.value = "";
+}
+function applyMood() {
+  const {mood,blend,feelingTarget,...rest}=draft.settings;
+  draft=readConfig({...draft,settings:{...rest,...mixToSettings(mix)}});
+  referenceName=undefined;
+  state.draft=structuredClone(draft); persist();
+}
+function applyConfiguration(value: unknown) {
+  draft=readConfig(value); mix=mixForSettings(draft.settings);
+  state.draft=structuredClone(draft); persist(); renderMix();
+  return structuredClone(draft);
+}
+function updateConfig(change: Partial<SearchConfig>) {
+  try { applyConfiguration({...draft,...change}); $('#settings-status').textContent='Saved'; }
+  catch(error) { $('#settings-status').textContent=(error as Error).message; renderConfiguration(); }
+}
+function renderConfiguration() {
+  const set=(id:string,value:unknown)=> { $<HTMLInputElement>('#'+id).value=String(value ?? ''); };
+  set('letters',draft.settings.length); set('settings-length',draft.settings.length);
+  set('batch',draft.count); set('settings-count',draft.count);
+  $<HTMLInputElement>('#available').checked=draft.checked && draft.filtered;
+  const overrides=DIALS.filter(d=>draft.settings[d]!==undefined).length;
+  $('#tune-context').textContent=[!draft.settings.feelingTarget?cap(draft.settings.mood ?? 'calm')+' recipe':'',overrides?`${overrides} sound override${overrides===1?'':'s'}`:''].filter(Boolean).join(' · ');
+  const profile=resolveProfile(draft.settings);
+  for(const d of DIALS) {
+    set('dial-'+d,profile[d]); $('#dial-'+d+'-value').textContent=profile[d].toFixed(1);
+    const auto=draft.settings[d]===undefined;
+    $<HTMLInputElement>('#auto-'+d).checked=auto;
+    $<HTMLInputElement>('#dial-'+d).disabled=auto;
   }
+  set('shape-syllables',draft.settings.syllables); set('shape-opening',draft.settings.opening ?? 'any');
+  set('shape-ending',draft.settings.ending); set('recipe-mood',draft.settings.mood ?? 'calm');
+  const blend=draft.settings.blend?.split(':'); set('recipe-blend',blend?.[0]); set('recipe-amount',blend?.[1] ?? .3);
+  set('config-seed',draft.settings.seed); set('config-page',draft.page);
+  for(const key of ['checked','filtered','refresh'] as const) $<HTMLInputElement>('#config-'+key).checked=draft[key];
+  $<HTMLInputElement>('#config-dns').checked=draft.lookup.dns;
+  for(const [key] of LOOKUP_FIELDS) $<HTMLInputElement>(`[data-lookup="${key}"]`).value=String(draft.lookup[key]);
+  set('config-json',JSON.stringify(draft,null,2));
+  for(const id of ['auto-load','settings-auto-load']) $<HTMLInputElement>('#'+id).checked=preferences().autoLoad;
+  $<HTMLInputElement>('#settings-random').checked=preferences().randomOnStart;
+}
+for(const id of ['letters','settings-length']) $('#'+id).onchange=event=>updateConfig({settings:{...draft.settings,length:Number((event.target as HTMLInputElement).value)}});
+for(const id of ['batch','settings-count']) $('#'+id).onchange=event=>updateConfig({count:Number((event.target as HTMLInputElement).value)});
+$('#available').onchange=()=>updateConfig({checked:$<HTMLInputElement>('#available').checked,filtered:true});
+for(const id of ['auto-load','settings-auto-load']) $('#'+id).onchange=event=>{
+  preferences().autoLoad=(event.target as HTMLInputElement).checked; persist();renderConfiguration();userScrolled=false;
 };
+$('#settings-random').onchange=event=>{preferences().randomOnStart=(event.target as HTMLInputElement).checked;persist();};
+for(const d of DIALS) {
+  $('#dial-'+d).oninput=event=>updateConfig({settings:{...draft.settings,[d]:Number((event.target as HTMLInputElement).value)}});
+  $('#auto-'+d).onchange=event=>{
+    const settings={...draft.settings};
+    if((event.target as HTMLInputElement).checked) delete settings[d]; else settings[d]=resolveProfile(settings)[d];
+    updateConfig({settings});
+  };
+}
+for(const key of ['syllables','opening','ending'] as const) $('#shape-'+key).onchange=event=>{
+  const value=(event.target as HTMLSelectElement).value, settings={...draft.settings};
+  if(!value) delete settings[key]; else (settings as any)[key]=key==='syllables'?Number(value):value;
+  updateConfig({settings});
+};
+for(const id of ['recipe-mood','recipe-blend','recipe-amount']) $('#'+id).onchange=()=>{
+  const {feelingTarget,blend,energy,weight,novelty,...settings}=draft.settings;
+  const other=$<HTMLSelectElement>('#recipe-blend').value;
+  updateConfig({settings:{...settings,mood:$<HTMLSelectElement>('#recipe-mood').value,
+    ...(other?{blend:other+':'+$<HTMLInputElement>('#recipe-amount').value}:{})}});
+};
+$('#config-seed').onchange=event=>{updateConfig({settings:{...draft.settings,seed:(event.target as HTMLInputElement).value}});};
+$('#config-page').onchange=event=>updateConfig({page:Number((event.target as HTMLInputElement).value)});
+for(const key of ['checked','filtered','refresh'] as const) $('#config-'+key).onchange=event=>updateConfig({[key]:(event.target as HTMLInputElement).checked});
+$('#config-dns').onchange=event=>updateConfig({lookup:{...draft.lookup,dns:(event.target as HTMLInputElement).checked}});
+for(const [key] of LOOKUP_FIELDS) $(`[data-lookup="${key}"]`).onchange=event=>updateConfig({lookup:{...draft.lookup,[key]:Number((event.target as HTMLInputElement).value)}});
+$('#apply-json').onclick=()=>{
+  try {applyConfiguration(JSON.parse($<HTMLTextAreaElement>('#config-json').value));$('#settings-status').textContent='Configuration applied.';}
+  catch(error){$('#settings-status').textContent=(error as Error).message;}
+};
+$('#export-config').onclick=()=>download('name-configuration.json',JSON.stringify(draft,null,2));
+$('#settings-explore').onclick=()=>{try {startSearch(draft,referenceName);}catch(error){$('#settings-status').textContent=(error as Error).message;}};
+function renderHistory() {
+  const query=$<HTMLInputElement>('#history-query').value.trim().toLowerCase();
+  const rows=state.collections.filter(c=>c.settings && (!query ||
+    `${c.title} ${c.settings.seed} ${c.reference ?? ''} ${c.items.map(i=>i.name).join(' ')}`.toLowerCase().includes(query))).slice(0,100);
+  $('#history-list').innerHTML=rows.length?rows.map(c=>`<article class="history-row"><div><h3>${h(c.title)}</h3><p>${h(new Date(c.createdAt).toLocaleString())} · ${c.items.length} names</p><small>${c.settings!.length} letters · seed ${h(c.settings!.seed)}${c.reference?` · from ${h(c.reference)}`:''}</small></div><div class="button-row"><button data-history-open="${h(c.id)}" class="secondary">Open</button><button data-history-replay="${h(c.id)}" class="quiet">Run again</button><details><summary aria-label="More actions for ${h(c.title)}">More</summary><button data-history-config="${h(c.id)}">Load settings</button><button data-history-delete="${h(c.id)}">Remove from history</button></details></div></article>`).join(''):'<p class="section-note">No matching searches.</p>';
+}
+$('#history-query').oninput=renderHistory;
+function openCollection(id:string) {
+  const c=state.collections.find(c=>c.id===id); if(!c) throw new Error('Search not found.');
+  selectedCollection=id;collectionOrder=undefined;collectionLimit=60;showTab('collections');return structuredClone(c);
+}
+function replayCollection(id:string) {
+  const c=state.collections.find(c=>c.id===id);if(!c) throw new Error('Search not found.');
+  return startSearch(collectionConfig(c),c.reference);
+}
+function savePreset(name:string) {
+  if(typeof name!=='string' || !name.trim() || name.length>80) throw new Error('Use a preset name of 1–80 characters.');
+  const presets=(state.presets ??=[]); if(presets.length>=100) throw new Error('Remove a preset before adding another.');
+  const p={id:crypto.randomUUID(),name:name.trim(),config:structuredClone(draft)};presets.unshift(p);persist();renderPresets();return structuredClone(p);
+}
+function usePreset(id:string) {
+  const p=state.presets?.find(p=>p.id===id);if(!p) throw new Error('Preset not found.');
+  referenceName=undefined;return applyConfiguration(p.config);
+}
+function deletePreset(id:string) {state.presets=state.presets?.filter(p=>p.id!==id);persist();renderPresets();}
+function renderPresets() {
+  $('#preset-list').innerHTML=(state.presets??[]).map(p=>`<div class="preset-row"><span>${h(p.name)}</span><button class="secondary" data-preset="${h(p.id)}">Use</button><button class="quiet" aria-label="Delete ${h(p.name)} preset" data-delete-preset="${h(p.id)}">×</button></div>`).join('');
+}
+$('#preset-form').onsubmit=event=>{event.preventDefault();try{savePreset($<HTMLInputElement>('#preset-name').value);$<HTMLInputElement>('#preset-name').value='';}catch(error){$('#settings-status').textContent=(error as Error).message;}};
+$('#settings').addEventListener('click',event=>{
+  const b=(event.target as HTMLElement).closest<HTMLElement>('button');if(!b)return;
+  try {
+    if(b.dataset.historyOpen) openCollection(b.dataset.historyOpen);
+    if(b.dataset.historyReplay) replayCollection(b.dataset.historyReplay);
+    if(b.dataset.historyConfig) {const c=state.collections.find(c=>c.id===b.dataset.historyConfig)!;applyConfiguration(collectionConfig(c));referenceName=c.reference;$('#settings-generation').scrollIntoView();}
+    if(b.dataset.historyDelete && confirm('Remove this search and its collected board? Saved identities stay. Export a backup to keep the search.')) {
+      const id=b.dataset.historyDelete;if(activeCollection?.id===id){stopSearch();activeCollection=undefined;renderResults();}
+      state.collections=state.collections.filter(c=>c.id!==id);persist();renderHistory();
+    }
+    if(b.dataset.preset){usePreset(b.dataset.preset);$('#settings-generation').scrollIntoView();}
+    if(b.dataset.deletePreset) deletePreset(b.dataset.deletePreset);
+  }catch(error){$('#settings-status').textContent=(error as Error).message;}
+});
+const workerRequests=new Map<number,{resolve:(value:any)=>void,reject:(error:Error)=>void}>();
+function cacheCommand(type:'stats'|'clear') {
+  if(busy && type==='clear') return Promise.reject(new Error('Pause the current search before clearing its cache.'));
+  return new Promise((resolve,reject)=>{const id=++request;workerRequests.set(id,{resolve,reject});workerForSearch().postMessage({type,id});});
+}
+for(const [id,mode] of [['cache-stats','stats'],['cache-clear','clear']] as const) $('#'+id).onclick=async()=>{
+  try {$('#cache-result').textContent=JSON.stringify(await cacheCommand(mode),null,2);}catch(error){$('#cache-result').textContent=(error as Error).message;}
+};
+let analysisWorker:Worker|undefined;
+const analysisRequests=new Map<number,{resolve:(value:any)=>void,reject:(error:Error)=>void}>();
+function analyze(mode:string,word:string,options:Record<string,unknown>={}) {
+  if(!analysisWorker) {
+    analysisWorker=new Worker(new URL('./analysis.worker.ts',import.meta.url),{type:'module'});
+    analysisWorker.onmessage=({data})=>{const p=analysisRequests.get(data.id);if(!p)return;analysisRequests.delete(data.id);data.error?p.reject(new Error(data.error)):p.resolve(data.result);};
+    analysisWorker.onerror=()=>{for(const p of analysisRequests.values())p.reject(new Error('Analysis stopped. Try again.'));analysisRequests.clear();analysisWorker?.terminate();analysisWorker=undefined;};
+  }
+  return new Promise<any>((resolve,reject)=>{const id=++request;analysisRequests.set(id,{resolve,reject});analysisWorker!.postMessage({...options,mode,word,id});});
+}
+async function readName(word:string,options:{reading?:string;phones?:string}={}) {
+  const name=nameFrom(word).name, reading=await readWord(name,options.reading,options.phones), p=impression(name,reading);
+  return {name,reading,impression:p,config:similarConfig(p,crypto.getRandomValues(new Uint32Array(1))[0])};
+}
+function visibleEntry(name:string) {
+  const scope=!$('#collections').hidden?selectedCollection:'results';
+  const items=scope==='results'?(activeCollection?.items ?? []):collectionItems();
+  const entry=items.find(e=>e.name.toLowerCase()===name.toLowerCase());
+  if(!entry) throw new Error('Choose a name on the current board.');
+  return {entry,scope};
+}
+const consoleApi={
+  config:()=>structuredClone(draft), configure:applyConfiguration,
+  status:()=>({busy,paused,collectionId:activeCollection?.id,page:activeCollection?.page ?? 0}),
+  explore:(value:unknown=draft)=>startSearch(value), next:nextPage, pause:pauseSearch, resume:()=>{if(paused)runPage();}, random:randomSearch,
+  read:readName, similar:async(word:string,options:{reading?:string;phones?:string}={})=>{const r=await readName(word,options);return startSearch(r.config,r.name);},
+  fit:(word:string)=>analyze('inverter',word), substitute:(word:string,options:Record<string,unknown>={})=>analyze('substitutions',word,options),
+  judge:(word:string,settings:Settings=draft.settings)=>analyze('judge',word,{settings}),
+  history:()=>structuredClone(state.collections), open:openCollection, replay:replayCollection,
+  presets:()=>structuredClone(state.presets??[]),savePreset,usePreset,deletePreset,
+  preferences:(value?:Partial<ReturnType<typeof preferences>>)=>{
+    if(value) {if(Object.entries(value).some(([k,v])=>!['autoLoad','randomOnStart'].includes(k)||typeof v!=='boolean'))throw new Error('Use boolean autoLoad and randomOnStart options.');Object.assign(preferences(),value);persist();renderConfiguration();}
+    return {...preferences()};
+  },
+  rank:(where:'results'|'collection'='results')=>{if(!['results','collection'].includes(where))throw new Error('Choose results or collection.');return rerank(where);},
+  save:async(name:string)=>{const {entry,scope}=visibleEntry(name);await saveIdentity(entry,cardIdentity(entry,scope),scope);},
+  vote:async(name:string,value:1|-1)=>{if(value!==1&&value!==-1)throw new Error('Use 1 for like or -1 for pass.');const {entry}=visibleEntry(name);await vote(entry,value);},
+  fonts:()=>structuredClone(FONT_PAIRS),
+  backup:()=>structuredClone(state), importBackup:(value:unknown)=>mergeBackup(readState(value)),
+  cache:{stats:()=>cacheCommand('stats'),clear:()=>cacheCommand('clear')},
+};
+Object.defineProperty(window,'bne',{value:consoleApi,configurable:true});
+
 renderMix();
 renderResults();
 renderCollections();
 updateLibrary();
+if(preferences().randomOnStart) { try { randomSearch(); } catch(error) { notice((error as Error).message); } }
+else {
+  activeCollection=state.collections.find(c=>c.settings);
+  if(activeCollection){pageSize=activeCollection.count ?? 24;currentPage=activeCollection.page || activeCollection.startPage || 1;renderResults();}
+}
 if ("serviceWorker" in navigator && import.meta.env.PROD)
   navigator.serviceWorker.register("./sw.js").catch(() => {});

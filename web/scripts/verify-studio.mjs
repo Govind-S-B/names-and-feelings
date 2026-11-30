@@ -14,6 +14,7 @@ const context = await browser.newContext({
   serviceWorkers: "block",
 });
 async function fixtureRegistry(context) {
+  await context.addInitScript(()=>{if(!localStorage.getItem('bne.studio.v2'))localStorage.setItem('bne.studio.v2',JSON.stringify({version:2,collections:[],savedIdentities:[],feedback:{},interpretations:{},preferences:{autoLoad:false,randomOnStart:false}}));});
   const stats = { rdapCalls: 0, registered: 0 };
   await context.route("https://**/*", async (route) => {
     const url = new URL(route.request().url());
@@ -116,6 +117,8 @@ try {
     savedFirst.fontId,
   );
   assert.equal(await page.locator("#font-pair option").count(), 60);
+  await page.locator("#name-dialog .design-options > summary").click();
+  await page.locator("#name-dialog .identity-editor > summary").click();
   await page.locator("#font-search").fill("mono");
   assert.ok((await page.locator("#font-pair option").count()) <= 4);
   await page.locator("#font-pair").selectOption("space-mono");
@@ -194,6 +197,8 @@ try {
     unsorted,
   );
   await page.locator("#results .name-open").first().click();
+  await page.locator("#name-dialog .design-options > summary").click();
+  await page.locator("#name-dialog .identity-editor > summary").click();
   await page.locator("#name-dialog .contrast-report").waitFor();
   assert.equal(
     await page.locator("#name-dialog .contrast-report tbody tr").count(),
@@ -218,6 +223,8 @@ try {
   await page.locator('[data-tab="read"]').click();
   await page.locator("#read-word").fill("Clerfi");
   await page.locator("#read-form button[type=submit]").click();
+  await page.locator("#word-reading #use-feelings").waitFor();
+  await page.locator("#word-reading .evidence > summary").first().click();
   await page.locator("#word-reading .spectrum").waitFor();
   assert.equal(
     await page.locator("#word-reading .spectrum [role=meter]").count(),
@@ -230,10 +237,12 @@ try {
     .fill("Friendly but precise — my interpretation.");
   await page.locator('[data-interpretation="playful"]').fill("85");
   await page.locator("#save-interpretation").click();
+  const originalCollectionId=await page.evaluate(()=>bne.history()[0].id);
   await page.locator("#use-feelings").click();
+  await page.waitForFunction(()=>!document.querySelector("#load-more").hidden);
   assert.equal(await page.locator('[data-mix="playful"]').inputValue(), "85");
   await page.locator('[data-tab="collections"]').click();
-  await page.locator("#collection-select").selectOption({ index: 2 });
+  await page.locator("#collection-select").selectOption(originalCollectionId);
   assert.equal(
     await page.locator("#collection-results").getAttribute("data-count"),
     "48",
@@ -248,7 +257,7 @@ try {
   await page.locator("#export").click();
   const file = await exported;
   const backup = JSON.parse(await readFile(await file.path(), "utf8"));
-  assert.equal(backup.collections[0].items.length, 48);
+  assert.equal(backup.collections.find(c=>c.id===originalCollectionId).items.length, 48);
   assert.equal(Object.keys(backup.feedback).length, 2);
   assert.equal(
     Object.values(backup.interpretations)[0].note,
@@ -261,7 +270,7 @@ try {
     await page.locator("#taste-summary").textContent(),
     /1 liked · 1 passed/,
   );
-  await page.locator("#collection-select").selectOption({ index: 2 });
+  await page.locator("#collection-select").selectOption(originalCollectionId);
   assert.deepEqual(
     await page.evaluate(
       () => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities,
@@ -288,7 +297,7 @@ try {
     ].map((k) => savedSnapshots[0].palette[k]),
   );
   await page.locator("#name-dialog [data-close]").click();
-  await page.locator("#collection-select").selectOption({ index: 2 });
+  await page.locator("#collection-select").selectOption(originalCollectionId);
   await page.locator("#continue-collection").click();
   await page.waitForFunction(
     () =>
@@ -357,6 +366,8 @@ try {
   await page.locator('[data-tab="read"]').click();
   await page.locator("#read-word").fill("Poison");
   await page.locator("#read-form button[type=submit]").click();
+  await page.locator("#word-reading #use-feelings").waitFor();
+  await page.locator("#word-reading .evidence > summary").first().click();
   await page.locator("#word-reading .spectrum").waitFor();
   assert.match(await page.locator("#word-reading").textContent(), /toxicity/);
   assert.ok(
@@ -445,7 +456,7 @@ try {
   const futureLook=await appearance(checkedPage.locator('#collection-results .pin').first());
   assert.notEqual(calmLook.font,futureLook.font);
   assert.notDeepEqual(calmLook.colors,futureLook.colors);
-  await checkedPage.locator('[data-tab="explore"]').click();
+  await checkedPage.locator('.topbar [data-tab="explore"]').click();
   await checkedPage.locator('[data-feeling="future"]').click();
   await checkedPage.locator('[data-tab="collections"]').click();
   await checkedPage.locator('#collection-select').selectOption('climate-calm');
@@ -457,6 +468,7 @@ try {
     mimeType: "application/json",
     buffer: Buffer.from('{"version":2,"collections":"bad"}'),
   });
+  await checkedPage.waitForFunction(()=>document.querySelector('#notice').textContent.includes('not a valid'));
   assert.match(
     await checkedPage.locator("#notice").textContent(),
     /not a valid/,

@@ -1,3 +1,4 @@
+import { readConfig, validConfig, type SearchConfig } from "./workbench";
 import {
   FEELINGS,
   strongest,
@@ -44,6 +45,7 @@ export interface Identity {
   id: string;
   version: 1;
   reading?: VisualReading;
+  origin?: { title: string; config: SearchConfig };
   brief: FeelingMix;
   wordmark: Wordmark;
   name: string;
@@ -73,7 +75,7 @@ export function readIdentity(value: unknown): Identity {
   const brief = normalizedBrief(i.brief ?? Object.fromEntries(strongest(i.feelings,2)));
   const current = {version:i.version,name:i.name,phones:[...i.phones],readingSource:i.readingSource,
     feelings:{...i.feelings},brief,fontId:i.fontId,palette:structuredClone(i.palette),variant:i.variant,
-    createdAt:i.createdAt,...(i.reading ? {reading:structuredClone(i.reading)} : {}),wordmark:wordmarkFor(p,i.fontId,brief)};
+    createdAt:i.createdAt,...(i.origin !== undefined ? {origin:{title:i.origin.title,config:readConfig(i.origin.config)}} : {}),...(i.reading ? {reading:structuredClone(i.reading)} : {}),wordmark:wordmarkFor(p,i.fontId,brief)};
   const identity = {...current,id:identityId(current)};
   if (!validIdentity(identity)) throw new Error("Invalid identity.");
   return identity;
@@ -132,6 +134,10 @@ export function validIdentity(value: unknown): value is Identity {
       (i.reading !== undefined && (!validVisualReading(i.reading) || i.reading.word !== i.name || i.reading.phones.join(" ") !== i.phones.join(" ")))
     )
       return false;
+    if(i.origin !== undefined) {
+      if(!i.origin || typeof i.origin.title!=='string' || i.origin.title.length>120) return false;
+      if(!validConfig(i.origin.config)) return false;
+    }
     validatePhones(i.phones);
     validateMix(i.feelings);
     validateMix(i.brief);

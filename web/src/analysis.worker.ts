@@ -1,3 +1,4 @@
+import { MoodSpace } from "../../core/generator";
 import {
   report,
   fitProfiles,
@@ -25,7 +26,9 @@ self.onmessage = async (event: MessageEvent) => {
     event.data;
   try {
     let result;
-    if (mode === "inverter") {
+    if (mode === "judge") {
+      result=new MoodSpace({...event.data.settings,length:word.length}).judge(word);
+    } else if (mode === "inverter") {
       result = spellingFit(word);
     } else if (mode === "name") {
       if (phones) {

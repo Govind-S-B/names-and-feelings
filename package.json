@@ -21,7 +21,8 @@
     "test:feed": "node web/scripts/verify-feed.mjs",
     "test:studio": "node web/scripts/verify-studio.mjs",
     "test:offline": "node --import tsx web/scripts/verify-offline-designs.mjs",
-    "test:studio:live": "node web/scripts/verify-studio-live.mjs"
+    "test:studio:live": "node web/scripts/verify-studio-live.mjs",
+    "test:workbench": "node web/scripts/verify-workbench.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

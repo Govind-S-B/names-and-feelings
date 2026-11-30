@@ -1,3 +1,7 @@
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { readConfig } from '../core/workbench';
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -41,4 +45,20 @@ test("CLI rejects removed flags and invalid controls before any lookup", () => {
     assert.equal(r.status, 1);
     assert.equal(r.stdout, "");
   }
+});
+
+test('CLI runs exported Settings JSON and explicit flags override it',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'bne-config-')),path=join(dir,'config.json');
+  try {
+    const config=readConfig({settings:{feelingTarget:{calm:.8,playful:.4},seed:'9007199254740993',length:7,weight:6.4,opening:'vowel'},checked:false,count:4,page:2});
+    writeFileSync(path,JSON.stringify(config));
+    const result=run(['--config',path]);assert.equal(result.status,0,result.stderr);
+    assert.deepEqual(result.stdout.trim().split('\n'),generate(config.settings,4,2));
+    const overridden=run(['--config',path,'--count','3','--seed','99','--explain']);
+    assert.equal(overridden.status,0,overridden.stderr);
+    const value=JSON.parse(overridden.stdout);assert.equal(value.count,3);assert.equal(value.settings.seed,'99');
+    assert.equal(value.profile.weight,6.4);assert.equal(value.sources.weight,'explicit');assert.equal(value.checking,false);
+    writeFileSync(path,JSON.stringify({settings:{unexpected:true}}));
+    const bad=run(['--config',path]);assert.equal(bad.status,1);assert.equal(bad.stdout,'');
+  } finally {rmSync(dir,{recursive:true,force:true});}
 });
