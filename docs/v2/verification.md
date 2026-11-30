@@ -2,6 +2,12 @@
 
 The current app has one rendering path. The latest browser report checks the absence of the appearance switch, current rendering of saved choices, mobile color-band geometry, save/reload/import, and offline editing. Historical review notes below describe the earlier iterations, not retained compatibility requirements.
 
+## Current-only cleanup
+
+All 208 unit tests and the production build pass. Six isolated browser suites cover Discover, the board, workbench, details, Studio and offline design. Discover stays clickable while registry checks are pending; starting another search replaces the active request and retains the earlier history entry. Browser checks use DNS/RDAP fixtures and report no page errors or accessibility violations.
+
+Generator blend and feeling-target paths, the retained v1 UI, saved AI reviews, identity repair and taste-vector migration have been removed. The app reads only its current version-3 storage format. Historical results below document previous builds.
+
 ## Current detail and reverse flow · 2026-11-29
 
 All **193 Node tests passed**. The detail flow now fits the spelling first and, when it cannot fit, presents nearby spellings for selection. `test:detail` verifies both routes, keyboard and rapid carousel selection, Tune/search handoffs, .com checks on by default, offline fitting, desktop/mobile layout and zero axe violations or page errors. Domain checks use DNS/RDAP fixtures; these are workflow checks, not fresh availability claims.

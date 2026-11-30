@@ -358,14 +358,12 @@ test("firm clusters survive sonorant averaging without changing the research pro
 });
 
 
-test("older taste vectors are refreshed from pronunciation without changing the saved vote", () => {
-  const p = generatedImpression("Darvalt"), feedback = feedbackFor(p, 1, 123);
-  const stale = {...feedback, features: Array(41).fill(0)};
-  const before = structuredClone(stale);
-  const key = tasteKey(p.word, p.phones);
-  const current = learnTaste({[key]:feedback}), restored = learnTaste({[key]:stale});
-  const candidate = generatedImpression("Clangar");
-  assert.equal(restored.score(candidate), current.score(candidate));
-  assert.equal(restored.reason(candidate), current.reason(candidate));
-  assert.deepEqual(stale, before);
+test("taste accepts current votes and rejects old feature versions", () => {
+  const p=generatedImpression('Moppura');
+  const feedback=feedbackFor(p,1), key=tasteKey(p.word,p.phones);
+  const before=structuredClone(feedback);
+  assert.equal(validFeedback({[key]:feedback}),true);
+  assert.equal(validFeedback({[key]:{...feedback,version:'taste-1'}}),false);
+  learnTaste({[key]:feedback}).score(p);
+  assert.deepEqual(feedback,before);
 });

@@ -1,7 +1,7 @@
-import { AXES, impression, type Impression } from "./feelings";
+import { AXES, type Impression } from "./feelings";
 import { validatePhones } from "./pronunciation";
 
-export const TASTE_VERSION = "taste-1";
+export const TASTE_VERSION = "taste-2";
 export interface Feedback {
   name: string;
   phones: string[];
@@ -93,20 +93,8 @@ export function validFeedback(value: unknown): value is FeedbackMap {
     )
   );
 }
-// Re-read older votes after sound-model changes; the vote and saved identity stay intact.
-const currentFeedback = new WeakMap<Feedback, Feedback>();
-function currentFeatures(row: Feedback) {
-  let value = currentFeedback.get(row);
-  if (!value) {
-    value = { ...row, features: tasteFeatures(impression(row.name, {
-      phones: row.phones, source: "Saved pronunciation",
-    })) };
-    currentFeedback.set(row, value);
-  }
-  return value;
-}
 export function learnTaste(feedback: FeedbackMap) {
-  const rows = Object.values(feedback).map(currentFeatures),
+  const rows = Object.values(feedback),
     positives = rows.filter((f) => f.vote === 1),
     negatives = rows.filter((f) => f.vote === -1);
   const centroid = (samples: Feedback[]) =>
