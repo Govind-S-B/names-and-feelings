@@ -17,12 +17,14 @@ try {
   await page.goto(process.env.BASE_URL || 'http://127.0.0.1:5195/');
   await page.waitForFunction(()=>!!window.bne);
   const settled=()=>page.waitForFunction(()=>document.querySelector('#results').dataset.count==='24'&&!bne.status().busy);
-  await page.evaluate(()=>bne.explore({settings:{feelingTarget:{calm:.8,playful:.4},length:7,seed:1234},checked:false}));await settled();
+  await page.evaluate(()=>bne.explore({settings:{feelingTarget:{calm:.8,playful:.4},length:7,seed:1234},checked:true}));await settled();
   await page.locator('#results .pin-open').first().click();
   await page.locator('#search-from-name').waitFor();
   assert.match(await page.locator('.fit-caption').innerText(),/Exact spelling fit/);
-  assert.equal(checks,0,'opening a card does not trigger domain checks');
-  assert.equal(await page.locator('.search-context').getAttribute('open'),null);
+  assert.equal(checks,24,'opening a card does not trigger more domain checks');
+  assert.equal(await page.locator('.reading-info > details').count(),1);
+  assert.equal(await page.locator('#tune-from-name').count(),0);
+  assert.equal(await page.locator('.reading-info').evaluate(el=>el.innerText.includes('recipe')),false);
   assert.equal(await page.locator('.name-insights').getAttribute('open'),null);
   const originalName=await page.locator('#detail-title').innerText();
   const exactConfig=JSON.parse(await page.locator('#reverse-config').textContent());
@@ -30,11 +32,7 @@ try {
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:'docs/v2/screenshots/detail-exact-desktop.png'});
   violations.push(...(await new AxeBuilder({page}).analyze()).violations.map(v=>({view:'exact',id:v.id})));
-  await page.locator('#tune-from-name').click();
-  assert.equal(await page.locator('#name-dialog').evaluate(el=>el.open),false);
-  assert.equal(await page.locator('#settings').isVisible(),true);
-  assert.deepEqual(await page.evaluate(()=>bne.config()),exactConfig);
-  await page.locator('#settings-explore').click();await settled();
+  await page.locator('#search-from-name').click();await settled();
   assert.ok(checks>=24);assert.equal(await page.locator('#results .domain-status.available').count(),24);
   const fitted=await page.evaluate(()=>bne.history()[0]);assert.equal(fitted.reference,originalName);assert.deepEqual(fitted.settings,exactConfig.settings);
   await page.locator('.topbar [data-tab=read]').click();
@@ -53,7 +51,7 @@ try {
   await page.evaluate(()=>{document.querySelector('[data-spelling="0"]').click();document.querySelector('[data-spelling="4"]').click();});
   await page.locator('#search-from-name').waitFor();
   const selected=await page.locator('.spelling-card[aria-pressed=true] strong').innerText();
-  assert.match(await page.locator('.fit-caption').innerText(),new RegExp(selected));
+  assert.match(await page.locator('#search-from-name').innerText(),new RegExp(selected));
   await page.waitForFunction(()=>{const b=document.querySelector('.spelling-card[aria-pressed=true]').getBoundingClientRect(),r=document.querySelector('.spelling-rail').getBoundingClientRect();return b.left>=r.left-2&&b.right<=r.right+2;});
   const nearbyConfig=JSON.parse(await page.locator('#reverse-config').textContent());
   assert.equal(nearbyConfig.settings.length,selected.length);
@@ -77,6 +75,6 @@ try {
   await page.locator('#search-from-name').waitFor();assert.match(await page.locator('.fit-caption').innerText(),/Exact spelling fit/);
   await page.locator('#search-from-name').click();assert.equal(await page.evaluate(()=>bne.status().paused),true);
   assert.deepEqual(errors,[]);assert.deepEqual(violations,[]);
-  const report={checkedAt:new Date().toISOString(),exactFit:true,automaticNearbyFallback:true,carouselSelection:true,keyboardSelection:true,racingSelection:true,tuneHandoff:true,searchHandoff:true,comDefault:true,offlineFit:true,fixtureRegistryChecks:checks,mobileOverflow:false,pageErrors:errors,axeViolations:violations};
+  const report={checkedAt:new Date().toISOString(),exactFit:true,automaticNearbyFallback:true,carouselSelection:true,keyboardSelection:true,racingSelection:true,noSettingsDetour:true,searchHandoff:true,comDefault:true,offlineFit:true,fixtureRegistryChecks:checks,mobileOverflow:false,pageErrors:errors,axeViolations:violations};
   await writeFile('docs/v2/detail-verification.json',JSON.stringify(report,null,2)+'\n');console.log(report);
 }finally{await browser.close();}

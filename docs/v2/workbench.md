@@ -1,28 +1,26 @@
 # Settings, reverse lookup and history
 
-The board has an optional starting-name field, active configuration chips, and Tune. Leave the field blank to generate from the current setup. Enter a name to use its exact spelling fit, or automatically use the first nearby spelling when it cannot fit. The field shows the spelling used, with a correction notice and Undo. The separate Reverse page remains available for comparing alternatives. Overflow configuration chips fold into +N; each chip opens the relevant Tune section. Tune folds Mood, Sound & shape, Results and Repeatability, with live values visible when closed. Batch size defaults to 24. Settings holds the remaining controls in nested sections, following the folded controls in the original build and the visual/action hierarchy of [Pinterest on Banani](https://www.banani.co/references/apps/pinterest). The pin and profile-menu references were inspected.
+The board has an optional starting-name field, current search chips, and Tune. Leave the field blank to generate from the current setup. Enter a name to use its exact spelling fit, or the first nearby spelling when it cannot fit. The field shows the actual spelling used, with correction and Undo. Reverse remains available for comparing alternatives.
 
-## Capability audit
+Tune holds per-search choices: letters, mood and style, with closed Shape and Fine-tune sound folds. Settings holds browsing preferences, domain checks, advanced blending, reproducibility, presets, history and Docs. Controls are not duplicated between the two. The visual reference is [Pinterest on Banani](https://www.banani.co/references/apps/pinterest): neutral search surfaces, compact chips, a dominant pin visual and focused actions.
 
-| Capability | Where it lives |
+## Capability map
+
+| Capability | Location |
 | --- | --- |
-| Ten simultaneous feeling targets | Active board chips; Tune → Mood picker and strengths |
-| All 15 original generator recipes, including Regal, Zen, Nordic, Island and Strange | Settings → Generation → Recipe & repeatability |
-| Sharpness (`energy`), weight and novelty, 0–10 | Tune → Sound & shape; also Settings → Sound |
-| Vowel-group count, vowel/consonant/cluster opening, open/closed ending | Tune → Sound & shape; also Settings → Word shape |
-| Actual vowel and consonant inventory | Word shape → Sound inventory; inspectable, fixed |
-| Exact seed and starting page | Tune → Repeatability; also Settings → Recipe & repeatability |
-| Checks on/off, hide registered, refresh | Domain checks |
-| DNS pre-filter, connection/rate/timeout/hedge limits and cache | Domain checks → Lookup tuning |
-| Every exposed generator/lookup option as JSON | Configuration JSON; same parser as the console and CLI |
-| Reusable combinations | Custom presets |
-| Batch size, auto-load and fresh reload behavior | Browsing; batch and auto-load also in Tune |
-| Prior configurations and collected names | History, searchable by mood, seed or name |
-| Sound reading, spelling fit, nearby spellings | Name detail and Reverse; exact fit first, nearby carousel when needed |
-| LEX-ICON dimensions, sound attributes, pronunciation, interpretation | Name detail → About this name → Sound & pronunciation / Your interpretation |
-| Manual type and palette, tokens, contrast | Name detail → Design details |
+| Ten mixable feelings with strengths | Tune → Mood |
+| Regal, Zen, Nordic, Island, Strange | Tune → Styles, in the Mood area |
+| Letter count | Tune, always visible |
+| Vowel groups, opening, ending | Tune → Shape |
+| Sharpness, weight, novelty; inherit or override | Tune → Fine-tune sound |
+| New seed | Tune footer |
+| Batch size, auto-load, new configuration on reload | Settings → Browsing |
+| .com checking, hide registered, refresh, provider limits/cache | Settings → Domain checks |
+| Recipe blending, exact seed, page, JSON, sound inventory | Settings → Advanced search |
+| Saved configurations and search replay | Settings → Presets / History |
+| Commands and complete configuration schema | Settings → Docs & console |
 
-Learned name priors, phonetic coefficients and palette/font scoring remain implementation data, not new runtime editing knobs. No old renderer or alternate appearance mode was restored.
+The five styles are learned generator presets, not additional sound-impression axes. Selecting one clears the feeling target and sound-dial overrides while preserving shape, seed and lookup choices. Selecting a feeling replaces the style. Their visual direction comes from the nearest existing feeling; the original preset remains in the configuration and history. Advanced JSON can still select any of the fifteen generator presets directly. Random starts choose from the ten feelings.
 
 ## Search identity and persistence
 
@@ -32,15 +30,15 @@ A search records its resolved settings, exact seed (including large integer stri
 
 History shows the most recent 100 matching searches from the stored library (up to 500 collections). Open returns the stored board; Run again starts a new collection from the recorded configuration and seed. Subsequent algorithm changes can change a rerun, and registry results can change over time. The stored board remains available. Backups carry the boards, presets, preferences, draft, saved identities, ratings and notes.
 
-Fresh starts choose a new mood mix and seed and reset incompatible shape overrides. They keep batch size and lookup limits, and turn .com checks and registered-name filtering on. Title clicks always start a fresh configuration. With fresh reloads disabled, reloading displays the latest stored board. Auto-load is off by default and requires user scrolling near the end; each arrival loads one batch. It does not drain pages while the user is stationary or in a detail dialog.
+Fresh starts choose a new mood mix and seed and reset incompatible shape overrides. They keep batch size and lookup limits, and preserve your domain-check preferences (.com checks and filtering default to on). Title clicks always start a fresh configuration. With fresh reloads disabled, reloading displays the latest stored board. Auto-load is off by default and requires user scrolling near the end; each arrival loads one batch. It does not drain pages while the user is stationary or in a detail dialog.
 
 ## Name details and reverse lookup
 
-The left visual and its Save action stay intact. The right side shows the name, domain status and three sound-character chips, then leads directly to **Search names**. An exact spelling fit supplies the recipe, dials and shape. If the spelling is outside the generator grammar, nearby spellings appear in a horizontal carousel with arrow buttons and keyboard navigation. Selecting a spelling fits it and changes the search handoff; it does not start a search until clicked.
+The left visual and Save/Export actions stay intact. The right side shows the name, compact domain status, sound-character chips and one **Search names like X** action. Exact fit supplies the search configuration; otherwise a nearby-spelling carousel lets you select the reference. Search takes you directly to the board, where Tune can refine it. There is no Settings detour.
 
-Search names starts a new seeded batch with .com checks and registered-name filtering on, even if the previous board was unchecked. Tune first carries the same fitted configuration to Settings. The original name's visual stays on the left while choosing nearby spellings. Fitting runs locally in the analysis worker; only domain checks use the network. Exact fit means the spelling is representable, not that a dictionary pronunciation or the original settings were recovered.
+A quiet source line with Rerun preserves original-search context. One Details disclosure holds fitted settings, original configuration, sound evidence, interpretation and manual design controls. The inferred preset and domain-check timestamp are no longer competing headline information. No variant arrows or alternative card renderer were added.
 
-Fitted settings, original search, name evidence and design controls are folded below the action. Saved identities retain their original configuration independently of the active board. Sound research, pronunciation overrides, personal interpretation and palette/type editing remain available. Personal interpretation changes the visual; it does not alter the exact spelling fit. No additional appearance mode or old detail layout is retained.
+Fitting runs locally; domain checks use the network and follow Settings. Checks and registered-name filtering are on by default. Exact fit means a spelling is representable, not that its dictionary pronunciation or original settings were recovered. Changing a parameter clears the reference for the next search. Saved identities retain their original configuration independently of the current board.
 
 ## Console and terminal
 
@@ -57,7 +55,7 @@ bne.status()
 bne.next()
 await bne.read('Figma')
 await bne.reverse('Figma') // Exact fit or nearby spellings
-await bne.searchFrom('Figma') // Start a checked search from a fitted spelling
+await bne.searchFrom('Figma') // Search from a fitted spelling, using domain settings
 await bne.quickSearch('Claude') // Home flow: exact fit or first nearby spelling
 await bne.similar('Figma') // Optional sound-profile search
 await bne.fit('Lumora')
@@ -82,6 +80,6 @@ CLI flags override exported JSON. The CLI's cache is separate from browser stora
 
 `tests/workbench.test.ts` covers configuration validation, deterministic generation, random fresh starts, reverse transfer, history/preset round trips and saved search origins. CLI tests run actual processes using exported JSON and flag overrides. `web/scripts/verify-workbench.mjs` exercises controls, presets, exact replay, reverse-to-search, title/reload randomization, auto-load off/on, saved origins, responsive layout and axe checks in an isolated browser. The established Studio and offline suites cover saving, manual edits, imports, continuation and domain filtering with provider fixtures. These checks do not claim fresh live domain availability.
 
-`tests/name-search.test.ts` covers exact/fallback branching and fitted configurations with .com checks enabled. `npm run test:detail` verifies automatic fitting, carousel and keyboard selection, rapid selection changes, Tune/search handoffs, offline fitting, mobile layout and axe checks with DNS/RDAP fixtures. Results are in `detail-verification.json`.
+`tests/name-search.test.ts` covers exact/fallback branching and fitted configurations with default checks and explicit domain preferences. `npm run test:detail` verifies automatic fitting, carousel and keyboard selection, rapid selection changes, direct search handoffs, offline fitting, mobile layout and axe checks with DNS/RDAP fixtures. Results are in `detail-verification.json`.
 
 `npm run test:board` covers blank and name-based home searches, correction/Undo, clearing the reference after parameter edits, cancelled reverse requests, history replay/import, random starts, overflow chips and responsive Tune with axe checks. Domain responses are fixtures.

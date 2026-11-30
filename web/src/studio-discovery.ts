@@ -11,9 +11,9 @@ export function mountDiscovery(host: HTMLElement, p: Impression, actions: {
   base: SearchConfig;
   analyze: (mode: string, word: string, options?: Record<string, unknown>) => Promise<any>;
   search: (config: SearchConfig, reference: string) => void;
-  tune: (config: SearchConfig, reference: string) => void;
+  details: HTMLElement;
 }) {
-  let revision = 0, selected = -1;
+  let revision = 0, selected = -1, limitation = '';
   const fits = new Map<string, Promise<SpellingFit>>();
   host.innerHTML = '<p class="discovery-status" role="status">Finding settings for this name…</p>';
   const live = (id: number) => host.isConnected && id === revision;
@@ -24,12 +24,10 @@ export function mountDiscovery(host: HTMLElement, p: Impression, actions: {
   function ready(fit: SpellingFit, reference: string, exact: boolean) {
     const config = searchFromFit(fit, actions.base);
     const box = host.querySelector<HTMLElement>('.fit-result')!;
-    box.innerHTML = `<p class="fit-caption">${exact?'Exact spelling fit ·':'Search from'} <strong>${h(exact?cap(fit.mood)+' recipe':reference)}</strong></p>
-      <div class="discovery-actions"><button id="search-from-name" class="primary">Search names ↗</button><button id="tune-from-name" class="text-button">Tune first</button></div>
-      <p class="search-scope">${config.count} names · ${fit.structure.length} letters · .com filter on</p>
-      <details class="fitted-settings"><summary>${exact?'Fitted settings':`Settings for ${h(reference)}`}</summary><p class="tiny">${h(cap(fit.mood))} recipe · ${fit.structure.length} letters · ${fit.structure.syllables} vowel groups</p><dl class="fit-dials">${DIALS.map(d=>`<div><dt>${DIAL_LABELS[d]}</dt><dd>${fit.dials[d]}<small>/10</small></dd></div>`).join('')}</dl><p class="tiny">Estimated from the spelling. These are not recovered original settings.</p><details><summary>Configuration JSON</summary><pre id="reverse-config">${h(JSON.stringify(config,null,2))}</pre></details></details>`;
+    box.innerHTML = `<div class="discovery-actions"><button id="search-from-name" class="primary">Search names like ${h(reference)} ↗</button></div>
+      <p class="search-scope"><span class="fit-caption">${exact?'Exact spelling fit':'Close spelling'}</span> · ${fit.structure.length} letters · ${config.count} names · ${config.checked?(config.filtered?'.com filter on':'.com checks on'):'unchecked'}</p>`;
+    actions.details.innerHTML = `<h3>Search setup</h3><p class="tiny">${h(reference)} · Matched with ${h(cap(fit.mood))} preset dials. Estimated from the spelling, not recovered original settings.</p><dl class="fit-dials">${DIALS.map(d=>`<div><dt>${DIAL_LABELS[d]}</dt><dd>${fit.dials[d]}<small>/10</small></dd></div>`).join('')}</dl>${limitation?`<p class="tiny">${h(limitation)}</p>`:''}<details><summary>Search configuration JSON</summary><pre id="reverse-config">${h(JSON.stringify(config,null,2))}</pre></details>`;
     box.querySelector<HTMLButtonElement>('#search-from-name')!.onclick=()=>actions.search(config,reference);
-    box.querySelector<HTMLButtonElement>('#tune-from-name')!.onclick=()=>actions.tune(config,reference);
   }
   async function start() {
     const id=++revision;
@@ -41,8 +39,10 @@ export function mountDiscovery(host: HTMLElement, p: Impression, actions: {
         ready(result.fit,p.word,true);
         return;
       }
-      host.innerHTML=`<div class="nearby-heading"><h3>Try a close spelling</h3><div class="carousel-controls"><button class="text-button" data-step="-1" aria-label="Previous spelling">←</button><span class="carousel-count"></span><button class="text-button" data-step="1" aria-label="Next spelling">→</button></div></div><p class="discovery-note">No exact fit. Choose a starting point.</p><div class="spelling-rail" role="group" aria-label="Nearby spellings">${result.results.map((item,i)=>`<button class="spelling-card" data-spelling="${i}" aria-pressed="false"><strong>${h(item.word)}</strong><span>${h(item.edits.length?`${item.edits.length} sound ${item.edits.length===1?'change':'changes'}`:'Same sounds')}</span></button>`).join('')}</div><div class="fit-result" aria-live="polite"></div><details class="fit-limit"><summary>Why no exact fit?</summary><p class="tiny">${h(result.reason)}</p>${result.relaxed.map(note=>`<p class="tiny">${h(note)}</p>`).join('')}</details>`;
+      limitation=result.reason;
+      host.innerHTML=`<div class="nearby-heading"><h3>Try a close spelling</h3><div class="carousel-controls"><button class="text-button" data-step="-1" aria-label="Previous spelling">←</button><span class="carousel-count"></span><button class="text-button" data-step="1" aria-label="Next spelling">→</button></div></div><p class="discovery-note">No exact fit. Choose a starting point.</p><div class="spelling-rail" role="group" aria-label="Nearby spellings">${result.results.map((item,i)=>`<button class="spelling-card" data-spelling="${i}" aria-pressed="false"><strong>${h(item.word)}</strong><span>${h(item.edits.length?`${item.edits.length} sound ${item.edits.length===1?'change':'changes'}`:'Same sounds')}</span></button>`).join('')}</div><div class="fit-result" aria-live="polite"></div>`;
       if(!result.results.length) {
+        actions.details.innerHTML=`<h3>Why no exact fit?</h3><p class="tiny">${h(result.reason)}</p>`;
         host.querySelector('.fit-result')!.innerHTML='<p>No nearby spelling fits the current sound rules. Try another name or pronunciation.</p>';
         host.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(b=>b.disabled=true);
         return;
@@ -66,6 +66,7 @@ export function mountDiscovery(host: HTMLElement, p: Impression, actions: {
         host.querySelector<HTMLButtonElement>('[data-step="-1"]')!.disabled=selected===0;
         host.querySelector<HTMLButtonElement>('[data-step="1"]')!.disabled=selected===alternatives.length-1;
         const box=host.querySelector<HTMLElement>('.fit-result')!;
+        actions.details.replaceChildren();
         box.innerHTML=`<p class="discovery-status" role="status">Fitting ${h(item.word)}…</p>`;
         try {
           if(!fits.has(item.word)) fits.set(item.word,actions.analyze('fit-search',item.word));

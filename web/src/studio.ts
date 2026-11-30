@@ -1,7 +1,7 @@
 import { mountConfigChips } from './studio-config-chips';
 import { mountDiscovery } from './studio-discovery';
-import { configurationChips, readConfig, freshConfig, similarConfig, searchFromFit, mixForSettings, configTitle, LOOKUP_FIELDS, type SearchConfig } from "../../core/workbench";
-import { DIALS, resolveProfile, type Settings } from "../../core/profile";
+import { STYLE_MOODS, styleConfig, configurationChips, readConfig, freshConfig, similarConfig, searchFromFit, mixForSettings, configTitle, LOOKUP_FIELDS, type SearchConfig } from "../../core/workbench";
+import { DIALS, FEEL, resolveProfile, type Settings } from "../../core/profile";
 import { pronunciation } from "../../core/pronunciation";
 import { collectionConfig } from "./studio-state";
 import {
@@ -212,6 +212,7 @@ document
 const composer = $<HTMLDetailsElement>("#composer-wrap");
 const renderChips=mountConfigChips($('#configuration-chips'),section=>{
   composer.open=true;
+  if(section==='letters') {$('#letters').focus();return;}
   if(section) {const fold=$<HTMLDetailsElement>('#tune-'+section);fold.open=true;fold.querySelector<HTMLElement>('summary')!.focus();}
   else composer.querySelector<HTMLElement>('summary')!.focus();
 });
@@ -237,7 +238,11 @@ function renderMix() {
   $("#mix-summary").textContent = strongest(mix)
     .map(([f]) => cap(f))
     .join(" + ");
-  $("#mix-controls").innerHTML = sliders(mix, "data-mix");
+  $("#mix-controls").innerHTML = draft.settings.feelingTarget ? sliders(mix, "data-mix") : "";
+  document.querySelectorAll<HTMLElement>("[data-style]").forEach(b=>b.setAttribute("aria-pressed",String(!draft.settings.feelingTarget && draft.settings.mood===b.dataset.style)));
+  const style=STYLE_MOODS.includes(draft.settings.mood!)&&!draft.settings.feelingTarget;
+  $("#style-description").hidden=!style;
+  $("#style-description").textContent=style ? FEEL[draft.settings.mood!] : "";
   document
     .querySelectorAll<HTMLElement>("[data-feeling]")
     .forEach((b) =>
@@ -264,8 +269,9 @@ $("#feeling-picker").onclick = (event) => {
   );
   if (!b) return;
   const f = b.dataset.feeling as Feeling;
-  if (Object.hasOwn(mix, f) && Object.keys(mix).length === 1) return;
-  if (Object.hasOwn(mix, f)) delete mix[f];
+  if (!draft.settings.feelingTarget) mix = {[f]:0.75};
+  else if (Object.hasOwn(mix, f) && Object.keys(mix).length === 1) return;
+  else if (Object.hasOwn(mix, f)) delete mix[f];
   else mix[f] = 0.75;
   applyMood();
   renderMix();
@@ -866,13 +872,14 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
   host.innerHTML = `<div class="reading-columns"><section class="palette-section"><div id="detail-palette"></div></section><section class="reading-info"><div class="reading-head"><div><h2 id="detail-title">${h(p.word)}</h2></div></div><div id="detail-domain"></div>
   <section class="word-character"><p class="eyebrow">Sound character</p><div class="trait-pills">${headline.map(([f])=>`<span>${cap(f)}</span>`).join('')}</div></section>
   <section id="name-discovery" aria-label="Search from this name"></section>
-  ${sourceConfig ? `<details class="search-context"><summary>Original search · ${h(identity?.origin?.title ?? detailCollection?.title ?? "Saved search")}</summary><div class="trait-pills">${Object.entries(sourceConfig.settings.feelingTarget ?? mixForSettings(sourceConfig.settings)).map(([f,v])=>`<span>${cap(f)} ${Math.round(v!*100)}</span>`).join('')}</div><p class="tiny">${sourceConfig.settings.length} letters · ${sourceConfig.settings.syllables ?? 'Auto'} vowel groups${detailCollection?.reference?` · Like ${h(detailCollection.reference)}`:''}</p><dl class="compact-facts">${DIALS.map(d=>`<div><dt>${d==='energy'?'Sharpness':cap(d)}</dt><dd>${resolveProfile(sourceConfig.settings)[d].toFixed(1)} / 10</dd></div>`).join('')}<div><dt>Opening</dt><dd>${h(sourceConfig.settings.opening ?? 'any')}</dd></div><div><dt>Ending</dt><dd>${h(resolveProfile(sourceConfig.settings).ending)}</dd></div><div><dt>Seed</dt><dd>${h(sourceConfig.settings.seed)}</dd></div></dl><details><summary>Full JSON</summary><pre>${h(JSON.stringify(sourceConfig,null,2))}</pre></details><button id="replay-detail" class="secondary">Rerun original search</button></details>` : ''}
-  <details class="name-insights"><summary>About this name</summary><p class="shape-line">${shape.syllables} vowel groups · ${shape.opening==='cluster'?'Cluster opening':shape.opening==='vowel'?'Vowel opening':'Consonant opening'} · ${shape.ending==='open'?'Open ending':'Closed ending'}</p>
+  ${sourceConfig ? `<p class="search-context">From your ${h(identity?.origin?.title ?? detailCollection?.title ?? 'saved search')} board <button id="replay-detail" class="text-button">Rerun</button></p>` : ''}
+  <details class="name-insights"><summary>Details</summary><div id="domain-evidence"></div><section id="detail-fit" aria-live="polite"></section>  ${sourceConfig ? `<section class="source-evidence"><h3>Original search · ${h(identity?.origin?.title ?? detailCollection?.title ?? "Saved search")}</h3><div class="trait-pills">${Object.entries(sourceConfig.settings.feelingTarget ?? {[sourceConfig.settings.mood ?? 'calm']:1}).map(([f,v])=>`<span>${cap(f)} ${Math.round(v!*100)}</span>`).join('')}</div><p class="tiny">${sourceConfig.settings.length} letters · ${sourceConfig.settings.syllables ?? 'Auto'} vowel groups${detailCollection?.reference?` · Like ${h(detailCollection.reference)}`:''}</p><dl class="compact-facts">${DIALS.map(d=>`<div><dt>${d==='energy'?'Sharpness':cap(d)}</dt><dd>${resolveProfile(sourceConfig.settings)[d].toFixed(1)} / 10</dd></div>`).join('')}<div><dt>Opening</dt><dd>${h(sourceConfig.settings.opening ?? 'any')}</dd></div><div><dt>Ending</dt><dd>${h(resolveProfile(sourceConfig.settings).ending)}</dd></div><div><dt>Seed</dt><dd>${h(sourceConfig.settings.seed)}</dd></div></dl><details><summary>Full JSON</summary><pre>${h(JSON.stringify(sourceConfig,null,2))}</pre></details></section>` : ''}
+<p class="shape-line">${shape.syllables} vowel groups · ${shape.opening==='cluster'?'Cluster opening':shape.opening==='vowel'?'Vowel opening':'Consonant opening'} · ${shape.ending==='open'?'Open ending':'Closed ending'}</p>
   <div id="detail-votes" class="detail-votes" data-name="${h(entry.name)}"></div>
-  <details class="evidence"><summary>Sound & pronunciation</summary><p class="phones">${h(p.phones.join(' · '))}</p><p class="tiny">${h(p.source)}</p><button class="text-button" id="change-reading">Change pronunciation</button><div class="spectrum">${strongest(p.feelings,10).map(([f,v])=>`<div><span>${cap(f)}</span><div class="bar" role="meter" aria-label="${cap(f)} sound impression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v*100)}"><i style="width:${v*100}%"></i></div><small>${Math.round(v*100)}</small></div>`).join('')}</div><details><summary>Sound attributes</summary><dl class="compact-facts">${Object.entries(p.axes).map(([axis,value])=>`<div><dt>${h(({activity:'Quiet ↔ Active',weight:'Light ↔ Heavy',edge:'Soft ↔ Sharp',flow:'Clipped ↔ Flowing',brightness:'Dark ↔ Bright',novelty:'Familiar ↔ Unusual'} as Record<string,string>)[axis])}</dt><dd>${(value*10).toFixed(1)} / 10</dd></div>`).join('')}</dl></details><ul>${p.cues.map(c=>`<li>${h(c)}</li>`).join('')}</ul><details><summary>Limits & research</summary><p class="tiny">${h(p.research.note)}</p><ul>${p.uncertainty.map(c=>`<li>${h(c)}</li>`).join('')}</ul>${p.research.gaps.length?'':`<table><thead><tr><th>LEX-ICON dimension</th><th>Sound cue</th></tr></thead><tbody>${p.research.scales.filter(s=>!['Masculine-Feminine','Beautiful-Ugly'].includes(s.dimension)).map(s=>`<tr><td>${h(s.left)} ↔ ${h(s.right)}</td><td>${h(s.leans??'Neutral')} (${s.score!.toFixed(2)})</td></tr>`).join('')}</tbody></table>`}<p class="tiny">Sound associations, not meanings or measured emotion probabilities.</p></details></details>
+  <section class="evidence"><h3>Sound & pronunciation</h3><p class="phones">${h(p.phones.join(' · '))}</p><p class="tiny">${h(p.source)}</p><button class="text-button" id="change-reading">Change pronunciation</button><div class="spectrum">${strongest(p.feelings,10).map(([f,v])=>`<div><span>${cap(f)}</span><div class="bar" role="meter" aria-label="${cap(f)} sound impression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v*100)}"><i style="width:${v*100}%"></i></div><small>${Math.round(v*100)}</small></div>`).join('')}</div><details><summary>Sound attributes</summary><dl class="compact-facts">${Object.entries(p.axes).map(([axis,value])=>`<div><dt>${h(({activity:'Quiet ↔ Active',weight:'Light ↔ Heavy',edge:'Soft ↔ Sharp',flow:'Clipped ↔ Flowing',brightness:'Dark ↔ Bright',novelty:'Familiar ↔ Unusual'} as Record<string,string>)[axis])}</dt><dd>${(value*10).toFixed(1)} / 10</dd></div>`).join('')}</dl></details><ul>${p.cues.map(c=>`<li>${h(c)}</li>`).join('')}</ul><details><summary>Limits & research</summary><p class="tiny">${h(p.research.note)}</p><ul>${p.uncertainty.map(c=>`<li>${h(c)}</li>`).join('')}</ul>${p.research.gaps.length?'':`<table><thead><tr><th>LEX-ICON dimension</th><th>Sound cue</th></tr></thead><tbody>${p.research.scales.filter(s=>!['Masculine-Feminine','Beautiful-Ugly'].includes(s.dimension)).map(s=>`<tr><td>${h(s.left)} ↔ ${h(s.right)}</td><td>${h(s.leans??'Neutral')} (${s.score!.toFixed(2)})</td></tr>`).join('')}</tbody></table>`}<p class="tiny">Sound associations, not meanings or measured emotion probabilities.</p></details></section>
   ${(wordReading || review)?`<details class="meaning-note"><summary>Associations</summary><p>${h(wordReading?.summary ?? review!.note)}</p><p class="tiny">${h(wordReading?.caveat ?? review!.tension)}</p></details>`:''}
-  <details class="interpretation"><summary>Your interpretation ${own?'· saved':''}</summary><div id="interpretation-sliders">${sliders(detailMix,'data-interpretation',true)}</div><label>Your associations<textarea id="association-note" maxlength="2000" rows="3" placeholder="What does it remind you of?">${h(own?.note??'')}</textarea></label><button class="secondary" id="save-interpretation">Save interpretation</button><button class="quiet" id="reset-interpretation">Reset to sound</button><p id="interpretation-status" role="status"></p></details>
-  </details><details class="design-options"><summary>Design details</summary><div id="detail-design-options"></div></details></section></div>`;
+  <section class="interpretation"><h3>Your interpretation ${own?'· saved':''}</h3><div id="interpretation-sliders">${sliders(detailMix,'data-interpretation',true)}</div><label>Your associations<textarea id="association-note" maxlength="2000" rows="3" placeholder="What does it remind you of?">${h(own?.note??'')}</textarea></label><button class="secondary" id="save-interpretation">Save interpretation</button><button class="quiet" id="reset-interpretation">Reset to sound</button><p id="interpretation-status" role="status"></p></section>
+  <section class="design-options"><h3>Design</h3><div id="detail-design-options"></div></section></details></section></div>`;
   renderVotes();
   renderDomain();
   renderPalette(true);
@@ -932,10 +939,7 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
     base: readConfig({...draft, settings:{...draft.settings,seed:nextSeed()}}),
     analyze,
     search,
-    tune: (config, reference) => {
-      applyConfiguration(config); referenceName=reference;referenceInput=p.word;syncBoardReference();
-      $<HTMLDialogElement>('#name-dialog').close(); showTab('settings');
-    },
+    details: host.querySelector<HTMLElement>('#detail-fit')!,
   });
   const replay=host.querySelector<HTMLButtonElement>('#replay-detail');
   if(replay) replay.onclick=()=>{startSearch(sourceConfig!,detailCollection?.reference,detailCollection?.referenceInput);$<HTMLDialogElement>('#name-dialog').close();};
@@ -953,8 +957,10 @@ function renderDomain() {
     row = detailEntry.domain;
   const box = detailHost.querySelector("#detail-domain")!;
   box.innerHTML = domain
-    ? `<p class="detail-domain-line"><span>${h(domain)} · ${h(row?.status ?? "not checked")}</span><button class="text-button" id="check-domain">${row ? "Recheck" : "Check .com"}</button></p>${row ? `<p class="tiny">${h(row.source)} · ${h(new Date(row.checkedAt).toLocaleString())}. ${row.status === "possibly available" ? "No registration found; confirm at a registrar." : ""}</p>` : ""}`
+    ? `<p class="detail-domain-line"><span>${h(domain)} · ${h(row?.status ?? "not checked")}</span><button class="text-button" id="check-domain">${row ? "Recheck" : "Check .com"}</button></p>`
     : '<p class="tiny">This reference is not a single .com label.</p>';
+  const evidence=detailHost.querySelector('#domain-evidence');
+  if(evidence) evidence.innerHTML=row?`<h3>Domain check</h3><p class="tiny">${h(row.source)} · ${h(new Date(row.checkedAt).toLocaleString())}. ${row.status==='possibly available'?'No registration found; confirm at a registrar.':''}</p>`:'';
   if (domain)
     detailHost.querySelector<HTMLButtonElement>("#check-domain")!.onclick =
       () => {
@@ -1052,7 +1058,7 @@ function renderPalette(preserve = false) {
     target = detailHost.querySelector("#detail-palette")!,
     saved = savedIdentities().some((i) => i.id === detailIdentity!.id);
   const openDesign=[...detailHost.querySelectorAll<HTMLDetailsElement>("#detail-design-options details[open]")].map(d=>d.className);
-  const content = `${paletteCard(detailIdentity)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved ? "♥ Saved identity" : "♡ Save identity"}</button><button class="quiet" id="export-identity">Export identity</button></div><details class="identity-editor"><summary>Edit colors & type</summary><div class="identity-controls"><button class="secondary" id="another-palette">Next palette ↻</button><label>${FONT_PAIRS.length} free font pairings<input type="search" id="font-search" placeholder="Search serif, mono, playful, Sora…"></label><label>Font pairing<select id="font-pair">${fontOptions(font.id)}</select></label></div></details><details class="design-notes"><summary>Why this pairing?</summary>${detailIdentity.reading ? `<p>${h(detailIdentity.reading.summary)}</p><p class="muted">${h(detailIdentity.reading.caveat)}</p><p class="tiny">AI interpretation · ${h(detailIdentity.reading.model)} · not a listener study.</p>` : ""}<p class="font-explanation">Mood sets the direction. Sound and letter shape guide the pairing.</p><p class="tiny">Editorial choices. Stable for this name and mood.</p><p class="font-tags">${font.tags.map((tag) => `<span>${h(tag)}</span>`).join("")}</p><p class="font-explanation">${h(font.character)}</p><p class="tiny">Display: ${h(font.display === "Funnel" ? "Funnel Display" : font.display)} · Body: ${h(font.body)}. Self-hosted, open-license fonts. Pairings are design judgments.</p><p class="muted">${h(p.note)}</p></details><details class="token-details"><summary>Color values</summary><div class="color-tokens">${(["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"] as const).map((role) => `<div><i style="background:${p[role]}" aria-hidden="true"></i><span>${role.replace(/([A-Z])/g, " $1").toLowerCase()}<code>${p[role]}</code></span></div>`).join("")}</div></details><details class="contrast-report"><summary>Readability · ${checks.filter((c) => c.pass).length}/${checks.length} pairs pass</summary><table><caption class="sr-only">Contrast for the roles used in this preview</caption><thead><tr><th>Used pair</th><th>Ratio</th><th>Result</th></tr></thead><tbody>${checks.map((c) => `<tr><td>${c.label}</td><td>${c.ratio.toFixed(2)}:1</td><td>${c.pass ? "Pass" : "Fail"} ≥ ${c.minimum}:1</td></tr>`).join("")}</tbody></table><p class="tiny">Text pairs need 4.5:1; control boundaries need 3:1. Decorative swatches are not text backgrounds.</p></details>`;
+  const content = `${paletteCard(detailIdentity)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved ? "♥ Saved identity" : "♡ Save identity"}</button><button class="quiet" id="export-identity">Export identity</button></div><details class="identity-editor"><summary>Edit colors & type</summary><div class="identity-controls"><button class="secondary" id="another-palette">Next palette ↻</button><label>${FONT_PAIRS.length} free font pairings<input type="search" id="font-search" placeholder="Search serif, mono, playful, Sora…"></label><label>Font pairing<select id="font-pair">${fontOptions(font.id)}</select></label></div></details><details class="design-notes"><summary>Why this pairing?</summary>${detailIdentity.reading ? `<p>${h(detailIdentity.reading.summary)}</p><p class="muted">${h(detailIdentity.reading.caveat)}</p><p class="tiny">AI interpretation · ${h(detailIdentity.reading.model)} · not a listener study.</p>` : ""}<p class="font-explanation">Mood sets the direction. Sound and letter shape guide the pairing.</p>${detailIdentity.origin && STYLE_MOODS.includes(detailIdentity.origin.config.settings.mood!) && !detailIdentity.origin.config.settings.feelingTarget ? `<p class="tiny">${h(cap(detailIdentity.origin.config.settings.mood!))} uses the nearest visual direction: ${strongest(mixForSettings(detailIdentity.origin.config.settings)).map(([f])=>cap(f)).join(" + ")}.</p>` : ""}<p class="tiny">Editorial choices. Stable for this name and mood.</p><p class="font-tags">${font.tags.map((tag) => `<span>${h(tag)}</span>`).join("")}</p><p class="font-explanation">${h(font.character)}</p><p class="tiny">Display: ${h(font.display === "Funnel" ? "Funnel Display" : font.display)} · Body: ${h(font.body)}. Self-hosted, open-license fonts. Pairings are design judgments.</p><p class="muted">${h(p.note)}</p></details><details class="token-details"><summary>Color values</summary><div class="color-tokens">${(["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"] as const).map((role) => `<div><i style="background:${p[role]}" aria-hidden="true"></i><span>${role.replace(/([A-Z])/g, " $1").toLowerCase()}<code>${p[role]}</code></span></div>`).join("")}</div></details><details class="contrast-report"><summary>Readability · ${checks.filter((c) => c.pass).length}/${checks.length} pairs pass</summary><table><caption class="sr-only">Contrast for the roles used in this preview</caption><thead><tr><th>Used pair</th><th>Ratio</th><th>Result</th></tr></thead><tbody>${checks.map((c) => `<tr><td>${c.label}</td><td>${c.ratio.toFixed(2)}:1</td><td>${c.pass ? "Pass" : "Fail"} ≥ ${c.minimum}:1</td></tr>`).join("")}</tbody></table><p class="tiny">Text pairs need 4.5:1; control boundaries need 3:1. Decorative swatches are not text backgrounds.</p></details>`;
   const cut=content.indexOf('<details class="identity-editor">');
   target.innerHTML=content.slice(0,cut);
   detailHost.querySelector('#detail-design-options')!.innerHTML=content.slice(cut);
@@ -1207,34 +1213,22 @@ function updateConfig(change: Partial<SearchConfig>) {
 }
 function renderConfiguration() {
   const set=(id:string,value:unknown)=> { $<HTMLInputElement>('#'+id).value=String(value ?? ''); };
-  set('letters',draft.settings.length); set('settings-length',draft.settings.length);
-  set('batch',draft.count); set('settings-count',draft.count);
-  $<HTMLInputElement>('#available').checked=draft.checked && draft.filtered;
-  const overrides=DIALS.filter(d=>draft.settings[d]!==undefined).length;
-  $('#tune-context').textContent=[!draft.settings.feelingTarget?cap(draft.settings.mood ?? 'calm')+' recipe':'',overrides?`${overrides} sound override${overrides===1?'':'s'}`:''].filter(Boolean).join(' · ');
-  const profile=resolveProfile(draft.settings);
-  for(const d of DIALS) {
-    set('dial-'+d,profile[d]); $('#dial-'+d+'-value').textContent=profile[d].toFixed(1);
-    const auto=draft.settings[d]===undefined;
-    $<HTMLInputElement>('#auto-'+d).checked=auto;
-    $<HTMLInputElement>('#dial-'+d).disabled=auto;
-  }
-  set('shape-syllables',draft.settings.syllables); set('shape-opening',draft.settings.opening ?? 'any');
-  set('shape-ending',draft.settings.ending); set('recipe-mood',draft.settings.mood ?? 'calm');
-  const blend=draft.settings.blend?.split(':'); set('recipe-blend',blend?.[0]); set('recipe-amount',blend?.[1] ?? .3);
-  set('config-seed',draft.settings.seed); set('config-page',draft.page);
-  set('tune-seed',draft.settings.seed); set('tune-page',draft.page);
+  const profile=resolveProfile(draft.settings), overrides=DIALS.filter(d=>draft.settings[d]!==undefined).length;
+  set('letters',draft.settings.length);set('settings-count',draft.count);
+  $('#tune-context').textContent=!draft.settings.feelingTarget ? configTitle(draft)+(STYLE_MOODS.includes(draft.settings.mood!)?' style':' setup') : '';
+  $('#recipe-base').textContent=cap(draft.settings.mood ?? 'calm');
+  const blend=draft.settings.blend?.split(':');set('recipe-blend',blend?.[0]);set('recipe-amount',blend?.[1] ?? .3);
+  set('config-seed',draft.settings.seed);set('config-page',draft.page);
   for(const key of ['checked','filtered','refresh'] as const) $<HTMLInputElement>('#config-'+key).checked=draft[key];
   $<HTMLInputElement>('#config-dns').checked=draft.lookup.dns;
   for(const [key] of LOOKUP_FIELDS) $<HTMLInputElement>(`[data-lookup="${key}"]`).value=String(draft.lookup[key]);
   set('config-json',JSON.stringify(draft,null,2));
-  for(const id of ['auto-load','settings-auto-load']) $<HTMLInputElement>('#'+id).checked=preferences().autoLoad;
+  $<HTMLInputElement>('#settings-auto-load').checked=preferences().autoLoad;
   $<HTMLInputElement>('#settings-random').checked=preferences().randomOnStart;
   renderChips(configurationChips(draft));
   $('#tune-moods-value').textContent=configTitle(draft);
-  $('#tune-sound-value').textContent=`${draft.settings.length} letters · ${overrides?'Custom sound':'From mood'} · ${draft.settings.syllables ?? 'Auto'} groups`;
-  $('#tune-browsing-value').textContent=`${draft.count} names · ${!draft.checked?'Unchecked':draft.filtered?'Available .com':'All .com'}${preferences().autoLoad?' · Auto-load':''}`;
-  $('#tune-repeat-value').textContent=`Seed ${String(draft.settings.seed).slice(0,14)}${String(draft.settings.seed).length>14?'…':''} · Page ${draft.page}`;
+  $('#tune-sound-value').textContent=overrides?`${overrides} custom ${overrides===1?'dial':'dials'}`:'From mood';
+  $('#tune-shape-value').textContent=`${draft.settings.syllables ?? 'Auto'} groups · ${draft.settings.opening ?? 'any'} opening · ${draft.settings.ending ?? 'auto'} ending`;
   for(const d of DIALS) {
     const auto=draft.settings[d]===undefined;
     $<HTMLInputElement>(`[data-tune-auto="${d}"]`).checked=auto;
@@ -1243,9 +1237,8 @@ function renderConfiguration() {
   }
   for(const key of ['syllables','opening','ending'] as const) $<HTMLSelectElement>(`[data-tune-shape="${key}"]`).value=String(draft.settings[key] ?? (key==='opening'?'any':''));
 }
-for(const id of ['letters','settings-length']) $('#'+id).onchange=event=>updateConfig({settings:{...draft.settings,length:Number((event.target as HTMLInputElement).value)}});
-for(const id of ['batch','settings-count']) $('#'+id).onchange=event=>updateConfig({count:Number((event.target as HTMLInputElement).value)});
-$('#available').onchange=()=>updateConfig({checked:$<HTMLInputElement>('#available').checked,filtered:true});
+$('#letters').onchange=event=>updateConfig({settings:{...draft.settings,length:Number((event.target as HTMLInputElement).value)}});
+$('#settings-count').onchange=event=>updateConfig({count:Number((event.target as HTMLInputElement).value)});
 for(const d of DIALS) {
   $(`[data-tune-auto="${d}"]`).onchange=event=>{const settings={...draft.settings};if((event.target as HTMLInputElement).checked)delete settings[d];else settings[d]=resolveProfile(settings)[d];updateConfig({settings});};
   $(`[data-tune-dial="${d}"]`).oninput=event=>updateConfig({settings:{...draft.settings,[d]:Number((event.target as HTMLInputElement).value)}});
@@ -1254,30 +1247,14 @@ for(const key of ['syllables','opening','ending'] as const) $(`[data-tune-shape=
   const value=(event.target as HTMLSelectElement).value;
   updateConfig({settings:{...draft.settings,[key]:key==='syllables'?(value?Number(value):undefined):(value||undefined)}});
 };
-$('#tune-seed').onchange=event=>updateConfig({settings:{...draft.settings,seed:(event.target as HTMLInputElement).value}});
-$('#tune-page').onchange=event=>updateConfig({page:Number((event.target as HTMLInputElement).value)});
-for(const id of ['auto-load','settings-auto-load']) $('#'+id).onchange=event=>{
-  preferences().autoLoad=(event.target as HTMLInputElement).checked; persist();renderConfiguration();userScrolled=false;
-};
+for(const button of document.querySelectorAll<HTMLButtonElement>('[data-style]')) button.onclick=()=>applyConfiguration(styleConfig(draft,button.dataset.style!));
+$('#new-seed').onclick=()=>{updateConfig({settings:{...draft.settings,seed:nextSeed()},page:1});$('#tune-error').textContent='New seed ready.';};
+$('#settings-auto-load').onchange=event=>{preferences().autoLoad=(event.target as HTMLInputElement).checked;persist();userScrolled=false;};
 $('#settings-random').onchange=event=>{preferences().randomOnStart=(event.target as HTMLInputElement).checked;persist();};
-for(const d of DIALS) {
-  $('#dial-'+d).oninput=event=>updateConfig({settings:{...draft.settings,[d]:Number((event.target as HTMLInputElement).value)}});
-  $('#auto-'+d).onchange=event=>{
-    const settings={...draft.settings};
-    if((event.target as HTMLInputElement).checked) delete settings[d]; else settings[d]=resolveProfile(settings)[d];
-    updateConfig({settings});
-  };
-}
-for(const key of ['syllables','opening','ending'] as const) $('#shape-'+key).onchange=event=>{
-  const value=(event.target as HTMLSelectElement).value, settings={...draft.settings};
-  if(!value) delete settings[key]; else (settings as any)[key]=key==='syllables'?Number(value):value;
-  updateConfig({settings});
-};
-for(const id of ['recipe-mood','recipe-blend','recipe-amount']) $('#'+id).onchange=()=>{
+$('#apply-blend').onclick=()=>{
   const {feelingTarget,blend,energy,weight,novelty,...settings}=draft.settings;
   const other=$<HTMLSelectElement>('#recipe-blend').value;
-  updateConfig({settings:{...settings,mood:$<HTMLSelectElement>('#recipe-mood').value,
-    ...(other?{blend:other+':'+$<HTMLInputElement>('#recipe-amount').value}:{})}});
+  updateConfig({settings:{...settings,...(other?{blend:other+':'+$<HTMLInputElement>('#recipe-amount').value}:{})}});
 };
 $('#config-seed').onchange=event=>{updateConfig({settings:{...draft.settings,seed:(event.target as HTMLInputElement).value}});};
 $('#config-page').onchange=event=>updateConfig({page:Number((event.target as HTMLInputElement).value)});

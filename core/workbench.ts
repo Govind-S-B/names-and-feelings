@@ -15,24 +15,26 @@ export interface SearchConfig {
 }
 export interface Preferences { autoLoad: boolean; randomOnStart: boolean; }
 export interface Preset { id: string; name: string; config: SearchConfig; }
+export const STYLE_MOODS = Object.keys(MOODS).filter(m=>!FEELINGS.includes(m as typeof FEELINGS[number]));
+export function styleConfig(config: SearchConfig, style: string) {
+  if(!STYLE_MOODS.includes(style)) throw new Error('Choose a supported style.');
+  const {feelingTarget,mood,blend,energy,weight,novelty,...shape}=config.settings;
+  return readConfig({...config,settings:{...shape,mood:style}});
+}
 export function configurationChips(config: SearchConfig) {
   const s=config.settings, cap=(value:string)=>value[0].toUpperCase()+value.slice(1);
-  const chips: {label:string; section:'moods'|'sound'|'browsing'|'repeat'}[] =
+  const chips: {label:string; section:'moods'|'letters'|'shape'|'sound'}[] =
     s.feelingTarget ? strongest(s.feelingTarget,10).filter(([,value])=>value>0).map(([f])=>({label:cap(f),section:'moods'})) :
-      [{label:cap(s.mood ?? 'calm'),section:'moods'},...(s.blend?[{label:cap(s.blend.split(':')[0]),section:'moods' as const}]:[])];
-  chips.push({label:`${s.length} letters`,section:'sound'});
-  if(!config.checked) chips.push({label:'Unchecked .com',section:'browsing'});
-  else if(!config.filtered) chips.push({label:'Includes registered',section:'browsing'});
+      [{label:cap(s.mood ?? 'calm')+(STYLE_MOODS.includes(s.mood!)?' style':''),section:'moods'},...(s.blend?[{label:cap(s.blend.split(':')[0]),section:'moods' as const}]:[])];
+  chips.push({label:`${s.length} letters`,section:'letters'});
   for(const d of DIALS) if(s[d]!==undefined) chips.push({label:`${DIAL_LABELS[d]} ${s[d]}`,section:'sound'});
-  if(s.syllables) chips.push({label:`${s.syllables} vowel groups`,section:'sound'});
-  if(s.opening && s.opening!=='any') chips.push({label:`${cap(s.opening)} opening`,section:'sound'});
-  if(s.ending && s.ending!=='either') chips.push({label:`${cap(s.ending)} ending`,section:'sound'});
-  if(config.count!==24) chips.push({label:`${config.count} per batch`,section:'browsing'});
-  if(config.page!==1) chips.push({label:`Page ${config.page}`,section:'repeat'});
+  if(s.syllables) chips.push({label:`${s.syllables} vowel groups`,section:'shape'});
+  if(s.opening && s.opening!=='any') chips.push({label:`${cap(s.opening)} opening`,section:'shape'});
+  if(s.ending && s.ending!=='either') chips.push({label:`${cap(s.ending)} ending`,section:'shape'});
   return chips;
 }
 export function searchFromFit(fit: SpellingFit, base: SearchConfig): SearchConfig {
-  return readConfig({ ...base, page: 1, checked: true, filtered: true, refresh: false,
+  return readConfig({ ...base, page: 1, refresh: false,
     settings: { ...fit.structure, ...fit.dials, mood: fit.mood, seed: base.settings.seed } });
 }
 export const LOOKUP_FIELDS = [
@@ -108,7 +110,7 @@ export function freshConfig(previous?: SearchConfig): SearchConfig {
   const first=(pool.length?pool:FEELINGS)[random[0]%(pool.length||FEELINGS.length)];
   const second=FEELINGS.filter(f=>f!==first)[random[1]%(FEELINGS.length-1)];
   const feelings:FeelingMix={[first]:.8,...(random[2]%2?{[second]:.4}:{})};
-  return readConfig({...previous,page:1,refresh:false,checked:true,filtered:true,settings:{...mixToSettings(feelings),length:6+random[2]%3,seed:random[3]}});
+  return readConfig({...previous,page:1,refresh:false,settings:{...mixToSettings(feelings),length:6+random[2]%3,seed:random[3]}});
 }
 export function similarConfig(p: Impression, seed: number|string=42): SearchConfig {
   const structure=pronunciation(p.phones,p.source).structure;

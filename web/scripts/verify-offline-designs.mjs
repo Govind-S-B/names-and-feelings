@@ -14,7 +14,7 @@ page.on('pageerror',e=>errors.push(e.message));
 page.on('request',r=>{const url=new URL(r.url());if(url.pathname.startsWith('/api/'))apiRequests.push(url.pathname);if(url.origin!==new URL(base).origin)externalRequests.push(r.url());});
 try {
  await page.goto(base);
- assert.ok(await page.locator('#available').isChecked());
+ assert.ok(await page.locator('#config-checked').isChecked());
  assert.equal(await page.locator('#refine-results, #refine-collection').count(),0);
  // Load local font assets first, then disable networking completely.
  await page.evaluate(async fonts=>{for(const f of fonts)await document.fonts.load(`${f.weight} 24px "${f.display}"`);await document.fonts.ready;},FONT_PAIRS);
@@ -41,7 +41,7 @@ try {
  assert.notEqual(results[0].font,results[1].font);
  assert.notEqual(results[0].style.split('--canvas:')[1],results[1].style.split('--canvas:')[1]);
  const palette=await page.locator('#detail-palette .identity-card').getAttribute('style');
- await page.locator('.design-options > summary').click();
+ await page.locator('.name-insights > summary').click();
  await page.locator('.identity-editor > summary').click();
  await page.locator('#font-pair').selectOption('precise');
  assert.equal((await page.locator('#detail-palette .identity-card').getAttribute('style')).split('--canvas:')[1],palette.split('--canvas:')[1]);

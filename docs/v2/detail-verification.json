@@ -1,15 +1,15 @@
 {
-  "checkedAt": "2026-11-30T01:43:39.488Z",
+  "checkedAt": "2026-11-30T02:44:57.500Z",
   "exactFit": true,
   "automaticNearbyFallback": true,
   "carouselSelection": true,
   "keyboardSelection": true,
   "racingSelection": true,
-  "tuneHandoff": true,
+  "noSettingsDetour": true,
   "searchHandoff": true,
   "comDefault": true,
   "offlineFit": true,
-  "fixtureRegistryChecks": 48,
+  "fixtureRegistryChecks": 72,
   "mobileOverflow": false,
   "pageErrors": [],
   "axeViolations": []

@@ -24,7 +24,7 @@ try {
     if(!await page.locator('#composer-wrap').evaluate(el=>el.open))await page.locator('.composer-summary').click();
     if(section&&!await page.locator('#tune-'+section).evaluate(el=>el.open))await page.locator('#tune-'+section+' > summary').click();
   };
-  await page.evaluate(()=>bne.configure({settings:{mood:'calm',length:7,seed:1234},checked:false}));
+  await page.evaluate(()=>bne.configure({settings:{mood:'calm',length:7,seed:1234},checked:true}));
   await submit('');await settled();
   const plain=await page.evaluate(()=>bne.history()[0]);
   assert.equal(plain.reference,undefined);assert.equal(plain.settings.seed,1234);
@@ -53,10 +53,10 @@ try {
   const edits=[
     async()=>{await tune('moods');await page.locator('[data-feeling="playful"]').click();},
     async()=>{await tune('sound');await page.locator('[data-tune-dial="weight"]').evaluate(el=>{el.value='8';el.dispatchEvent(new Event('input',{bubbles:true}));});},
-    async()=>{await tune('sound');await page.locator('[data-tune-shape="ending"]').selectOption('open');},
-    async()=>{await tune('browsing');await page.locator('#batch').fill('48');await page.locator('#batch').press('Tab');},
-    async()=>{await tune('browsing');await page.locator('#available').uncheck();},
-    async()=>{await tune('repeat');await page.locator('#tune-seed').fill('987');await page.locator('#tune-seed').press('Tab');},
+    async()=>{await tune('shape');await page.locator('[data-tune-shape="ending"]').selectOption('open');},
+    async()=>{await page.locator('.topbar [data-tab=settings]').click();await page.locator('#settings-count').fill('48');await page.locator('#settings-count').press('Tab');},
+    async()=>{await page.locator('.topbar [data-tab=settings]').click();await page.locator('#config-checked').uncheck();},
+    async()=>{await page.locator('.topbar [data-tab=settings]').click();await page.locator('#settings-generation summary').filter({hasText:'Reproduce a search'}).click();await page.locator('#config-seed').fill('987');await page.locator('#config-seed').press('Tab');},
     async()=>page.evaluate(()=>bne.configure({...bne.config(),page:2})),
   ];
   for(const edit of edits){
@@ -71,9 +71,9 @@ try {
   await page.evaluate(async()=>{const pending=bne.quickSearch('Claude');bne.configure({...bne.config(),settings:{mood:'calm',length:7,seed:987}});await pending;});
   assert.equal(await page.evaluate(()=>bne.history().length),before);
   assert.equal(await page.locator('#board-reference').inputValue(),'');
-  await tune('repeat');await page.locator('#tune-seed').fill('not-a-seed');await page.locator('#tune-seed').press('Tab');
-  assert.match(await page.locator('#tune-error').innerText(),/integer/);
-  await page.locator('#tune-seed').fill('988');await page.locator('#tune-seed').press('Tab');
+  await page.locator('.topbar [data-tab=settings]').click();await page.locator('#settings-generation summary').filter({hasText:'Reproduce a search'}).click();await page.locator('#config-seed').fill('not-a-seed');await page.locator('#config-seed').press('Tab');
+  assert.match(await page.locator('#settings-status').innerText(),/integer/);
+  await page.locator('#config-seed').fill('988');await page.locator('#config-seed').press('Tab');
   assert.equal(await page.locator('#tune-error').innerText(),'');
   // Import collisions preserve original queries even when the reference/config is the same.
   await page.evaluate(id=>{const imported=bne.backup();imported.collections=[imported.collections.find(c=>c.id===id)];imported.collections[0].referenceInput='Clawd';bne.importBackup(imported);},corrected.id);
@@ -91,6 +91,28 @@ try {
   await page.evaluate(()=>bne.preferences({randomOnStart:true}));await page.reload();await settled();
   assert.equal(await page.locator('#board-reference').inputValue(),'');
   assert.equal(await page.evaluate(()=>bne.history()[0].checked),true);
+  // All styles are pickable, replace the mix, and persist in history.
+  for(const style of ['regal','zen','nordic','island','strange']){
+    await tune('moods');await page.locator(`[data-style="${style}"]`).click();
+    assert.equal(await page.evaluate(()=>bne.config().settings.mood),style);
+    assert.equal(await page.locator('#mix-controls input').count(),0);
+    assert.equal(await page.locator('[data-feeling][aria-pressed=true]').count(),0);
+  }
+  await page.locator('[data-feeling="future"]').click();
+  assert.equal(await page.locator('[data-style][aria-pressed=true]').count(),0);
+  assert.ok(await page.evaluate(()=>bne.config().settings.feelingTarget.future>0));
+  assert.equal(await page.locator('#composer-wrap #available, #composer-wrap #batch, #composer-wrap #tune-seed').count(),0);
+  await page.locator('.topbar [data-tab=settings]').click();await page.locator('#settings-random').uncheck();
+  const historyCount=await page.evaluate(()=>bne.history().length), config=await page.evaluate(()=>bne.config());
+  await page.reload();await page.waitForFunction(()=>!!window.bne);
+  assert.equal(await page.evaluate(()=>bne.history().length),historyCount);assert.deepEqual(await page.evaluate(()=>bne.config()),config);
+  assert.equal(await page.locator('footer, #about-dialog').count(),0);
+  // Mouse clicks do not leave an input-shaped focus box; keyboard users keep a capsule focus ring.
+  await page.locator('#board-reference').click();
+  assert.equal(await page.locator('#board-reference').evaluate(el=>getComputedStyle(el).outlineStyle),'none');
+  assert.equal(await page.locator('#generate-form').evaluate(el=>getComputedStyle(el).outlineStyle),'solid');
+  await page.locator('.generate-button').click();await settled();
+  assert.equal(await page.locator('.generate-button').evaluate(el=>el.matches(':focus-visible')),false);
   // Overflow counts and all folded summaries represent the current configuration.
   await page.evaluate(()=>bne.configure({settings:{feelingTarget:{calm:.8,playful:.4,airy:.3,round:.2},length:7,seed:1234,weight:8,energy:4,novelty:5,syllables:3,opening:'consonant',ending:'open'},count:48,page:2}));
   const axe=[];
@@ -102,7 +124,7 @@ try {
     const overflow=page.locator('[data-overflow]');
     assert.equal(await overflow.innerText(),'+'+await page.locator('#configuration-chips [data-section][hidden]').count());
     await overflow.click();assert.equal(await page.locator('#composer-wrap').evaluate(el=>el.open),true);
-    for(const fold of ['moods','sound','browsing','repeat'])assert.ok((await page.locator('#tune-'+fold+'-value').innerText()).length>0);
+    for(const fold of ['moods','shape','sound'])assert.ok((await page.locator('#tune-'+fold+'-value').innerText()).length>0);
     const rect=await page.locator('.composer-panel').boundingBox();
     assert.ok(rect.x>=0&&rect.x+rect.width<=width+1,`Tune bounds at ${width}`);
     if(width===1280||width===390)await page.screenshot({path:`docs/v2/screenshots/board-tune-${width}.png`});

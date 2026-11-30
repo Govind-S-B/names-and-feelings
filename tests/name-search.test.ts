@@ -6,12 +6,13 @@ import { parseSpelling } from '../core/inverter';
 import { generate } from '../core/generator';
 import { readConfig, searchFromFit } from '../core/workbench';
 
-test('representable spelling goes straight to fitted search with .com filtering on', async()=>{
+test('representable spelling uses default .com checks and respects explicit domain preferences', async()=>{
   const result=await nameSearch('Lumora',generatedImpression('Lumora').phones);
   assert.equal(result.kind,'exact'); if(result.kind!=='exact')return;
   const base=readConfig({settings:{feelingTarget:{bold:1},length:12,seed:123,opening:'cluster'},count:24,page:3,checked:false,filtered:false});
   const config=searchFromFit(result.fit,base);
-  assert.equal(config.checked,true);assert.equal(config.filtered,true);assert.equal(config.page,1);
+  assert.equal(config.checked,false);assert.equal(config.filtered,false);
+  assert.equal(searchFromFit(result.fit,readConfig()).checked,true);assert.equal(config.page,1);
   assert.equal(config.settings.length,6);assert.equal(config.settings.feelingTarget,undefined);
   assert.equal(config.settings.seed,123);assert.deepEqual(config.lookup,base.lookup);
   assert.equal(generate(config.settings,24).length,24);

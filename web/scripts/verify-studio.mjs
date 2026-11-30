@@ -57,7 +57,7 @@ try {
     path: "docs/v2/screenshots/explore-desktop.png",
     fullPage: true,
   });
-  assert.ok(await page.locator("#available").isChecked());
+  assert.ok(await page.locator("#config-checked").isChecked());
   assert.equal(await page.locator("#composer-wrap").getAttribute("open"), null);
   await page.locator(".composer-summary").click();
   await page.locator("#tune-sound > summary").click();
@@ -119,7 +119,7 @@ try {
     savedFirst.fontId,
   );
   assert.equal(await page.locator("#font-pair option").count(), 60);
-  await page.locator("#name-dialog .design-options > summary").click();
+  if(!await page.locator("#name-dialog .name-insights").evaluate(el=>el.open)) await page.locator("#name-dialog .name-insights > summary").click();
   await page.locator("#name-dialog .identity-editor > summary").click();
   await page.locator("#font-search").fill("mono");
   assert.ok((await page.locator("#font-pair option").count()) <= 4);
@@ -200,7 +200,7 @@ try {
     unsorted,
   );
   await page.locator("#results .name-open").first().click();
-  await page.locator("#name-dialog .design-options > summary").click();
+  if(!await page.locator("#name-dialog .name-insights").evaluate(el=>el.open)) await page.locator("#name-dialog .name-insights > summary").click();
   await page.locator("#name-dialog .identity-editor > summary").click();
   await page.locator("#name-dialog .contrast-report").waitFor();
   assert.equal(
@@ -228,14 +228,12 @@ try {
   await page.locator("#read-form button[type=submit]").click();
   await page.locator("#word-reading #search-from-name").waitFor();
   await page.locator("#word-reading .name-insights > summary").click();
-  await page.locator("#word-reading .evidence > summary").first().click();
   await page.locator("#word-reading .spectrum").waitFor();
   assert.equal(
     await page.locator("#word-reading .spectrum [role=meter]").count(),
     10,
   );
   assert.match(await page.locator("#word-reading").textContent(), /clerical/);
-  await page.locator("#word-reading .interpretation summary").click();
   await page
     .locator("#association-note")
     .fill("Friendly but precise — my interpretation.");
@@ -375,7 +373,6 @@ try {
   await page.locator("#read-form button[type=submit]").click();
   await page.locator("#word-reading #search-from-name").waitFor();
   await page.locator("#word-reading .name-insights > summary").click();
-  await page.locator("#word-reading .evidence > summary").first().click();
   await page.locator("#word-reading .spectrum").waitFor();
   assert.match(await page.locator("#word-reading").textContent(), /toxicity/);
   assert.ok(

@@ -33,15 +33,16 @@ try {
   await mkdir('docs/v2/screenshots',{recursive:true});
   await page.screenshot({path:'docs/v2/screenshots/detail-hierarchy-desktop.png'});
   await page.locator('#name-dialog [data-close]').click();
-  await page.locator('.topbar [data-tab=settings]').click();
-  assert.equal(await page.locator('#recipe-mood option').count(),15);
-  await page.locator('summary').filter({hasText:'Word shape'}).click();
-  await page.locator('#shape-opening').selectOption('vowel');
-  await page.locator('#shape-syllables').selectOption('3');
-  await page.locator('#settings summary').filter({hasText:'SoundSharpness'}).click();
-  await page.locator('#auto-weight').uncheck();
-  await page.locator('#dial-weight').evaluate(el=>{el.value='7.2';el.dispatchEvent(new Event('input',{bubbles:true}));});
+  await page.locator('.composer-summary').click();
+  await page.locator('#tune-shape > summary').click();
+  await page.locator('[data-tune-shape="opening"]').selectOption('vowel');
+  await page.locator('[data-tune-shape="syllables"]').selectOption('3');
+  await page.locator('#tune-sound > summary').click();
+  await page.locator('[data-tune-auto="weight"]').uncheck();
+  await page.locator('[data-tune-dial="weight"]').evaluate(el=>{el.value='7.2';el.dispatchEvent(new Event('input',{bubbles:true}));});
   assert.equal(await page.evaluate(()=>bne.config().settings.weight),7.2);
+  await page.locator('.topbar [data-tab=settings]').click();
+  assert.equal(await page.locator('#recipe-blend option').count(),16);
   await page.locator('#preset-name').fill('Vowel-led calm');await page.locator('#preset-form button').click();
   const preset=await page.evaluate(()=>bne.presets()[0]);assert.equal(preset.config.settings.opening,'vowel');
   await page.locator('#settings-explore').click();await settled(24);
@@ -59,10 +60,10 @@ try {
   await page.locator('#read-word').fill('Figma');await page.locator('#read-form button[type=submit]').click();
   await page.locator('#word-reading #search-from-name').waitFor();
   const reverse=JSON.parse(await page.locator('#reverse-config').textContent());
-  assert.equal(reverse.settings.length,5);assert.ok(reverse.settings.mood);assert.equal(reverse.checked,true);
+  assert.equal(reverse.settings.length,5);assert.ok(reverse.settings.mood);assert.equal(reverse.checked,false);
   await page.locator('#search-from-name').click();await settled(24);
   const similar=await page.evaluate(()=>bne.history()[0]);
-  assert.equal(similar.reference,'Figma');assert.deepEqual(similar.settings,reverse.settings);assert.equal(similar.checked,true);
+  assert.equal(similar.reference,'Figma');assert.deepEqual(similar.settings,reverse.settings);assert.equal(similar.checked,false);
   assert.equal(similar.settings.opening,reverse.settings.opening);assert.equal(similar.settings.syllables,reverse.settings.syllables);
   await page.evaluate(async()=>{
     const name=bne.history()[0].items[0].name;
@@ -87,8 +88,8 @@ try {
   await page.locator('.topbar [data-tab=collections]').click();
   await page.locator('#collection-select').selectOption('identities');
   await page.locator('#collection-results .pin-open').first().click();
-  await page.locator('#name-detail .search-context > summary').click();
-  assert.match(await page.locator('#name-detail .search-context .compact-facts').innerText(),/1234/);
+  await page.locator('#name-detail .name-insights > summary').click();
+  assert.match(await page.locator('#name-detail .source-evidence .compact-facts').innerText(),/1234/);
   await page.locator('#name-dialog [data-close]').click();
   const beforeBad=await page.evaluate(()=>bne.config());
   assert.ok(await page.evaluate(()=>{try{bne.configure({settings:{oops:1}});return false;}catch{return true;}}));
@@ -123,7 +124,7 @@ try {
   try { await settled(24); } catch(error) { console.error(await page.evaluate(()=>({status:bne.status(),text:document.querySelector('#search-status').textContent,notice:document.querySelector('#notice').textContent})));throw error; }
   assert.equal(await page.locator('#results .domain-status.available').count(),24);
   assert.deepEqual(errors,[]);assert.deepEqual(axe,[]);
-  const report={checkedAt:new Date().toISOString(),settings:true,customPresets:true,historyReplay:true,reverseTransfer:true,randomReloadAndTitle:true,randomStartsChecked:true,autoLoadToggle:true,terseDetailContext:true,immediatePauseResume:true,offlineStartupPauses:true,staleOfflineEventIgnored:true,mobileOverflow:false,axeViolations:axe,pageErrors:errors};
+  const report={checkedAt:new Date().toISOString(),settings:true,customPresets:true,historyReplay:true,reverseTransfer:true,randomReloadAndTitle:true,domainPreferencesRespected:true,autoLoadToggle:true,terseDetailContext:true,immediatePauseResume:true,offlineStartupPauses:true,staleOfflineEventIgnored:true,mobileOverflow:false,axeViolations:axe,pageErrors:errors};
   await writeFile('docs/v2/workbench-verification.json',JSON.stringify(report,null,2)+'\n');
   console.log(report);
 }finally{await browser.close();}
