@@ -1,11 +1,4 @@
 import constants from "./constants.json";
-import {
-  FEELING_VERSION,
-  feelingFit,
-  impression,
-  phonesOfUnits,
-  validateMix,
-} from "./feelings";
 import prior from "./prior.json";
 import { PythonRandom } from "./random";
 import {
@@ -20,17 +13,17 @@ import {
 export { MOODS, DIALS, resolveProfile } from "./profile";
 export type { Dial, Opening, Ending, Profile, Settings } from "./profile";
 import {
-  MOODS,
   resolveProfile,
-  blendOf,
+  moodMixOf,
   moodWeights,
+  type Mood,
   type Profile,
   type Settings,
   type Opening,
 } from "./profile";
 
 /** Grammar/algorithm generation; bumped for structural changes. */
-export const ENGINE_VERSION = 3;
+export const ENGINE_VERSION = 4;
 /**
  * Identity of everything that decides a sequence: version plus a fingerprint
  * of the tuned constants and learned prior. Saved searches are keyed by it, so
@@ -38,7 +31,7 @@ export const ENGINE_VERSION = 3;
  */
 export const ENGINE_ID = (() => {
   let hash = 0x811c9dc5;
-  const text = JSON.stringify([constants, prior, FEELING_VERSION]);
+  const text = JSON.stringify([constants, prior]);
   for (let i = 0; i < text.length; i++)
     hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
   return `${ENGINE_VERSION}.${(hash >>> 0).toString(16)}`;
@@ -104,42 +97,15 @@ const NUMERIC = [
 ] as const;
 const MAPS = ["tags", "endings", "accent"] as const;
 const characters = constants.character as unknown as Record<string, Character>;
-function resolveCharacter(settings: Settings): Character {
-  if (settings.moodMix !== undefined) {
-    const weights = moodWeights(settings.moodMix);
-    if (weights.length === 1) return characters[weights[0][0]];
-    const result: Character = {...characters[weights[0][0]], tags: {}, endings: {}, accent: {}, signature: []};
-    for (const key of NUMERIC)
-      result[key] = weights.reduce((sum, [m, share]) => sum + characters[m][key] * share, 0);
-    result.focus = weights.reduce((sum, [m, share]) => sum + (characters[m].focus ?? 1) * share, 0);
-    for (const map of MAPS)
-      for (const [m, share] of weights)
-        for (const [key, value] of Object.entries(characters[m][map]))
-          result[map][key] = (result[map][key] ?? 0) + share * value;
-    return result;
-  }
-  const base = characters[settings.mood ?? "calm"],
-    result: Character = {
-      ...base,
-      tags: { ...base.tags },
-      endings: { ...base.endings },
-      accent: { ...base.accent },
-    },
-    blend = blendOf(settings);
-  if (blend) {
-    const other = characters[blend.mood],
-      mix = (a = 0, b = 0) => (1 - blend.amount) * a + blend.amount * b;
-    for (const key of NUMERIC) result[key] = mix(base[key], other[key]);
-    if (blend.amount > 0.5) result.signature = other.signature;
-    else if (blend.amount > 0.25)
-      result.signature = [...base.signature, ...other.signature];
-    for (const map of MAPS)
-      for (const key of new Set([
-        ...Object.keys(base[map]),
-        ...Object.keys(other[map]),
-      ]))
-        result[map][key] = mix(base[map][key], other[map][key]);
-  }
+function resolveCharacter(weights: [Mood, number][]): Character {
+  const result: Character = {...characters[weights[0][0]], tags: {}, endings: {}, accent: {}, signature: []};
+  for (const key of NUMERIC)
+    result[key] = weights.reduce((sum, [m, share]) => sum + characters[m][key] * share, 0);
+  result.focus = weights.reduce((sum, [m, share]) => sum + (characters[m].focus ?? 1) * share, 0);
+  for (const map of MAPS)
+    for (const [m, share] of weights)
+      for (const [key, value] of Object.entries(characters[m][map]))
+        result[map][key] = (result[map][key] ?? 0) + share * value;
   return result;
 }
 
@@ -282,8 +248,7 @@ export class MoodSpace {
   private reading: [number, number][];
   private signatures: [string[], number][];
   constructor(public settings: Settings = {}) {
-    if (settings.feelingTarget !== undefined)
-      validateMix(settings.feelingTarget);
+    const moodMix = moodMixOf(settings), weights = moodWeights(moodMix);
     const {
       length = 7,
       seed = 42,
@@ -302,26 +267,14 @@ export class MoodSpace {
     this.profile = resolveProfile(settings);
     this.above = Math.min(1, Math.max(0.35, 0.35 + 0.325 * (length - 6)));
     this.lengthOffset = lengthOffset(length);
-    const blend = blendOf(settings),
-      own = TEACHER.indexOf(settings.mood ?? "calm");
-    // Moods the teacher has no judgments for yet simply have no reading term.
-    this.reading = (
-      settings.moodMix !== undefined
-        ? moodWeights(settings.moodMix).map(([m, share]) => [TEACHER.indexOf(m), share])
-        : blend
-        ? [
-            [own, 1 - blend.amount],
-            [TEACHER.indexOf(blend.mood), blend.amount],
-          ]
-        : [[own, 1]]
-    ).filter(([k]) => k >= 0) as [number, number][];
+    // Moods without teacher judgments have no reading term.
+    this.reading = weights.map(([m, share]) => [TEACHER.indexOf(m), share] as [number, number])
+      .filter(([k]) => k >= 0);
     this.length = length;
     this.seed = seed;
     this.opening = opening;
-    const c = (this.character = resolveCharacter(settings));
-    this.signatures = settings.moodMix !== undefined
-      ? moodWeights(settings.moodMix).map(([m, share]) => [characters[m].signature, share])
-      : [[c.signature, 1]];
+    const c = (this.character = resolveCharacter(weights));
+    this.signatures = weights.map(([m, share]) => [characters[m].signature, share]);
     const target = (this.target = [
       this.profile.energy,
       this.profile.weight,
@@ -333,11 +286,7 @@ export class MoodSpace {
     ].map((v) => (v - 5) / 5));
     // A dial moved away from the mood's own recipe is an explicit request, so
     // the offset gets its own, stronger gain than the recipe itself.
-    const recipe = resolveProfile({
-        mood: settings.mood,
-        moodMix: settings.moodMix,
-        blend: settings.blend,
-      }),
+    const recipe = resolveProfile({moodMix}),
       offset = [
         this.profile.energy - recipe.energy,
         this.profile.weight - recipe.weight,
@@ -759,7 +708,7 @@ export class MoodSpace {
     }
     // Past "clearly reads as the mood" more certainty buys only sameness.
     const reading = known
-        ? constants.gamma * (this.settings.moodMix !== undefined ? known : 1) * Math.min(read / known, Math.log(0.85))
+        ? constants.gamma * known * Math.min(read / known, Math.log(0.85))
         : 0,
       quality = constants.tau * lesson[TEACHER.length];
     return {
@@ -772,21 +721,6 @@ export class MoodSpace {
       // Only shortfalls count: chasing the most registered-looking spellings
       // would select exactly the names whose good versions are already taken.
       score:
-        (this.settings.feelingTarget
-          ? 8 *
-            Math.log(
-              Math.max(
-                0.01,
-                feelingFit(
-                  impression(text, {
-                    phones: phonesOfUnits(parts),
-                    source: "Generator reading assumption",
-                  }).feelings,
-                  this.settings.feelingTarget,
-                ),
-              ),
-            )
-          : 0) +
         mood +
         reading +
         quality +

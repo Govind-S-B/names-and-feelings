@@ -262,27 +262,3 @@ export function generatedImpression(word: string): Impression {
     source: "Generator reading assumption",
   });
 }
-// Targets and readings use the same scale. Missing qualities are unconstrained;
-// a complete word profile can therefore be reused without changing what its values mean.
-export function feelingFit(spectrum: Spectrum, mix: FeelingMix): number {
-  let distance = 0,
-    count = 0;
-  for (const f of FEELINGS)
-    if (mix[f] !== undefined) {
-      distance += (spectrum[f] - mix[f]!) ** 2;
-      count++;
-    }
-  return count ? Math.exp(-2 * Math.sqrt(distance / count)) : 0;
-}
-export function mixToSettings(mix: FeelingMix) {
-  validateMix(mix);
-  const selected = strongest(mix, 2),
-    total = selected.reduce((s, [, v]) => s + v, 0);
-  return {
-    mood: selected[0][0],
-    ...(selected[1]
-      ? { blend: `${selected[1][0]}:${selected[1][1] / total}` }
-      : {}),
-    feelingTarget: { ...mix },
-  };
-}

@@ -6,8 +6,6 @@ import {
   FEELINGS,
   generatedImpression,
   impression,
-  feelingFit,
-  mixToSettings,
   validateMix,
 } from "../core/feelings";
 import { generate } from "../core/generator";
@@ -207,68 +205,14 @@ test("LEX-ICON projection preserves neutral values and signals unsupported cover
     soundEvidence(["JH", "AH", "M"]).scales.every((s) => s.score === null),
   );
 });
-test("all requested feelings contribute; invalid targets are rejected", () => {
-  const p = generatedImpression("Lumora");
-  assert.notEqual(
-    feelingFit(p.feelings, { calm: 1 }),
-    feelingFit(p.feelings, { calm: 1, bold: 1 }),
-  );
-  assert.equal(
-    feelingFit(p.feelings, p.feelings),
-    1,
-    "a reading reused as a target retains its meaning",
-  );
-  assert.ok(
-    feelingFit(p.feelings, p.feelings) >
-      feelingFit(p.feelings, { ...p.feelings, bold: 1 }),
-  );
-  assert.notEqual(
-    feelingFit(p.feelings, { calm: 1 }),
-    feelingFit(p.feelings, { calm: 1, bold: 0 }),
-    "an explicit zero is not a missing constraint",
-  );
-  assert.equal(
-    mixToSettings({ calm: 0.8, playful: 0.3, bold: 0.2 }).feelingTarget.bold,
-    0.2,
-  );
-  for (const bad of [
-    {},
-    { calm: 0 },
-    { calm: NaN },
-    { calm: 2 },
-    { banana: 1 },
-    [],
-  ])
+test("invalid phonetic feeling mixes are rejected", () => {
+  for (const bad of [{}, {calm:0}, {calm:NaN}, {calm:2}, {banana:1}, []])
     assert.throws(() => validateMix(bad));
-  assert.throws(() => generate({ feelingTarget: { calm: 2 } }, 1));
 });
-test("changing only the feeling target steers a common proposal pool", () => {
-  const options = { mood: "calm", length: 7, seed: 42 };
-  const calm = generate({ ...options, feelingTarget: { calm: 1 } }, 30),
-    crisp = generate({ ...options, feelingTarget: { crisp: 1 } }, 30);
-  const mean = (names: string[], feeling: "calm" | "crisp") =>
-    names.reduce((s, n) => s + generatedImpression(n).feelings[feeling], 0) /
-    names.length;
-  assert.ok(mean(calm, "calm") > mean(crisp, "calm"));
-  assert.ok(mean(crisp, "crisp") > mean(calm, "crisp"));
-  assert.deepEqual(
-    calm,
-    generate({ ...options, feelingTarget: { calm: 1 } }, 30),
-  );
-});
-test("cache identity includes every feeling target", async () => {
-  const a = await sessionId({
-    mood: "calm",
-    feelingTarget: { calm: 1, bold: 0.2 },
-  });
-  assert.equal(
-    a,
-    await sessionId({ feelingTarget: { bold: 0.2, calm: 1 }, mood: "calm" }),
-  );
-  assert.notEqual(
-    a,
-    await sessionId({ mood: "calm", feelingTarget: { calm: 1, bold: 0.3 } }),
-  );
+test("cache identity includes every mood weight", async () => {
+  const a = await sessionId({moodMix: {calm:1, bold:0.2}});
+  assert.equal(a, await sessionId({moodMix: {bold:0.2, calm:1}}));
+  assert.notEqual(a, await sessionId({moodMix: {calm:1, bold:0.3}}));
 });
 test("actual sRGB contrast passes for every pair of feelings and 15 variations", () => {
   assert.equal(contrast("#000000", "#FFFFFF"), 21);
@@ -337,7 +281,7 @@ test("backups round-trip collections and reject malformed names, evidence and fe
     page: 1,
     count: 20,
     checked: true,
-    settings: { ...mixToSettings({ calm: 1 }), length: 7, seed: 42 },
+    settings: { moodMix: { calm: 1 }, length: 7, seed: 42 },
     items: [
       {
         name: "Lumora",
@@ -355,7 +299,7 @@ test("backups round-trip collections and reject malformed names, evidence and fe
   bad.collections[0].items[0].domain!.domain = "else.com";
   assert.equal(validState(bad), false);
   const invalid = structuredClone(state);
-  invalid.collections[0].settings!.feelingTarget = { calm: Infinity };
+  invalid.collections[0].settings!.moodMix = { calm: Infinity };
   assert.equal(validState(invalid), false);
   const duplicate = structuredClone(state);
   duplicate.collections.push(duplicate.collections[0]);

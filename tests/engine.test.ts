@@ -71,10 +71,10 @@ test("Dials move observable sound classes in the researched direction", () => {
   const rare = (names: string[]) => rareLetters(names.join("").toLowerCase()) / names.length;
   assert.ok(rare(at("novelty", 10)) > rare(at("novelty", 0)) + 0.2);
 });
-test("Blending moves a recipe toward the other mood", () => {
+test("Mixing moods moves the sound between the selected presets", () => {
   const stops = (names: string[]) => share(names, /[ktpbdgz]/g);
   const calm = stops(sample({ mood: "calm" })),
-    half = stops(sample({ mood: "calm", blend: "bold:0.5" })),
+    half = stops(sample({ moodMix: {calm:1, bold:1} })),
     bold = stops(sample({ mood: "bold" }));
   assert.ok(calm < half && half < bold, `${calm} ${half} ${bold}`);
 });
