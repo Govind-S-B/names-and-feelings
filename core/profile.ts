@@ -1,5 +1,4 @@
 import constants from "./constants.json";
-import type { FeelingMix } from "./feelings";
 export const MOODS = constants.moods;
 export type Mood = keyof typeof MOODS;
 export type MoodMix = Partial<Record<Mood, number>>;
@@ -41,11 +40,9 @@ export interface Profile {
 }
 export interface Settings {
   moodMix?: MoodMix;
-  feelingTarget?: FeelingMix;
   mood?: string;
   length?: number;
   seed?: string | number;
-  blend?: string;
   energy?: number;
   weight?: number;
   novelty?: number;
@@ -53,48 +50,30 @@ export interface Settings {
   ending?: Ending;
   opening?: Opening;
 }
-/** Parsed `--blend mood:fraction`, or undefined when no blend was requested. */
-export function blendOf(settings: Settings) {
-  if (!settings.blend) return;
-  const parts = settings.blend.split(":"),
-    amount = Number(parts[1]);
-  if (
-    parts.length !== 2 ||
-    !parts[1].trim() ||
-    !Object.hasOwn(MOODS, parts[0]) ||
-    !Number.isFinite(amount) ||
-    amount < 0 ||
-    amount > 1
-  )
-    throw new Error("Blend needs a known mood and a fraction from 0 to 1");
-  return { mood: parts[0], amount };
+/** Single-mood shorthand is accepted only at the settings boundary. */
+export function moodMixOf(settings: Settings = {}): MoodMix {
+  for (const key of ['blend', 'feelingTarget'])
+    if (Object.hasOwn(settings, key)) throw new Error(`${key} is no longer supported. Use moodMix.`);
+  if (settings.mood !== undefined && settings.moodMix !== undefined)
+    throw new Error('Use either mood or moodMix, not both.');
+  if (settings.mood !== undefined && (typeof settings.mood !== 'string' || !Object.hasOwn(MOODS, settings.mood)))
+    throw new Error(`unknown mood: ${settings.mood}`);
+  const mix = settings.moodMix !== undefined ? settings.moodMix : {[settings.mood ?? 'calm']: 1};
+  moodWeights(mix);
+  return mix;
 }
 export function resolveProfile(settings: Settings = {}): Profile {
-  const { mood = "calm", ending } = settings;
-  if (!Object.hasOwn(MOODS, mood)) throw new Error(`unknown mood: ${mood}`);
-  const base = MOODS[mood as keyof typeof MOODS];
+  const weights = moodWeights(moodMixOf(settings));
+  const endings = new Set(weights.map(([m]) => MOODS[m].ending));
   const result: Profile = {
-    energy: base.energy,
-    weight: base.weight,
-    novelty: base.novelty,
-    ending: base.ending as Ending,
+    energy: 0,
+    weight: 0,
+    novelty: 0,
+    ending: endings.size === 1 ? MOODS[weights[0][0]].ending as Ending : 'either',
   };
-  if (settings.moodMix !== undefined) {
-    if (settings.blend !== undefined || settings.feelingTarget !== undefined)
-      throw new Error('Use moodMix on its own, without legacy blend or feelingTarget.');
-    const weights = moodWeights(settings.moodMix);
-    for (const dial of DIALS)
-      result[dial] = weights.reduce((sum, [m, share]) => sum + MOODS[m][dial] * share, 0);
-    const endings = new Set(weights.map(([m]) => MOODS[m].ending));
-    result.ending = endings.size === 1 ? MOODS[weights[0][0]].ending as Ending : 'either';
-  }
-  const blend = blendOf(settings);
-  if (blend) {
-    const other = MOODS[blend.mood as keyof typeof MOODS];
-    for (const dial of DIALS)
-      result[dial] =
-        (1 - blend.amount) * result[dial] + blend.amount * other[dial];
-  }
+  for (const dial of DIALS)
+    result[dial] = weights.reduce((sum, [m, share]) => sum + MOODS[m][dial] * share, 0);
+  const { ending } = settings;
   for (const dial of DIALS) {
     const v = settings[dial];
     if (v !== undefined) {

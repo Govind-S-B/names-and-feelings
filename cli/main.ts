@@ -1,4 +1,3 @@
-import { strongestMoods } from "../core/profile";
 import { readConfig } from "../core/workbench";
 import { parseArgs } from "node:util";
 import { resolve } from "node:path";
@@ -29,8 +28,7 @@ bne substitute WORD [--reading ... | --phones ...]
 bne judge WORD [--mood calm ...]   score one spelling under a mood
 
 --config PATH                     Settings JSON; explicit flags override it
---mood calm                       recipe; --list-moods lists all 15
---blend playful:0.3                legacy two-preset blend
+--mood calm                       single mood; replaces the configured mix
 Use settings.moodMix in --config for weighted mixes of any of the 15 moods.
 --energy N --weight N --novelty N   explicit 0–10 dials
 --opening any|vowel|consonant|cluster --syllables 1..5
@@ -48,7 +46,6 @@ Saved checks/pages persist until --refresh; errors never mean available.`;
 const strings = [
   "config",
   "mood",
-  "blend",
   "energy",
   "weight",
   "novelty",
@@ -82,6 +79,8 @@ const flags = [
 const numeric = (value: string | boolean | undefined, fallback: number) =>
   value === undefined ? fallback : Number(value);
 async function main() {
+  if (process.argv.slice(2).some(arg => arg === '--blend' || arg.startsWith('--blend=')))
+    throw new Error('--blend is no longer supported. Use settings.moodMix in --config.');
   const { values, positionals } = parseArgs({
     options: Object.fromEntries([
       ...strings.map((k) => [k, { type: "string" as const }]),
@@ -130,15 +129,12 @@ async function main() {
     if (mode === "judge") {
       const settings: Settings = {
         ...config?.settings,
-        mood: String(v.mood ?? (config?.settings.moodMix ? strongestMoods(config.settings.moodMix)[0][0] : config?.settings.mood) ?? "calm"),
         length: word.length,
       };
-      if (v.mood !== undefined || v.blend !== undefined) {
+      if (v.mood !== undefined) {
         delete settings.moodMix;
-        delete settings.feelingTarget;
-        if (v.mood !== undefined) delete settings.blend;
+        settings.mood = String(v.mood);
       }
-      if (v.blend !== undefined) settings.blend = String(v.blend);
       for (const d of DIALS) if (v[d] !== undefined) settings[d] = Number(v[d]);
       const scored = new MoodSpace(settings).judge(word);
       if (!scored)
@@ -185,18 +181,15 @@ async function main() {
   }
   const settings: Settings = {
     ...config?.settings,
-    mood: String(v.mood ?? (config?.settings.moodMix ? strongestMoods(config.settings.moodMix)[0][0] : config?.settings.mood) ?? "calm"),
     length: numeric(v.length, config?.settings.length ?? 7),
     seed: String(v.seed ?? config?.settings.seed ?? "42"),
     opening: (v.opening ?? config?.settings.opening ?? "any") as Settings["opening"],
     syllables: v.syllables === undefined ? (config?.settings.syllables ?? null) : Number(v.syllables),
   };
-  if (v.mood !== undefined || v.blend !== undefined) {
+  if (v.mood !== undefined) {
     delete settings.moodMix;
-    delete settings.feelingTarget;
-    if (v.mood !== undefined) delete settings.blend;
+    settings.mood = String(v.mood);
   }
-  if (v.blend !== undefined) settings.blend = String(v.blend);
   if (v.ending !== undefined) settings.ending = v.ending as Settings["ending"];
   for (const d of DIALS) if (v[d] !== undefined) settings[d] = Number(v[d]);
   if (!/^-?\d+$/.test(String(settings.seed)))
@@ -213,7 +206,7 @@ async function main() {
           sources: Object.fromEntries(
             DIALS.map((d) => [
               d,
-              settings[d] !== undefined ? "explicit" : settings.moodMix ? "moodMix" : settings.blend ? "blend" : "mood",
+              settings[d] !== undefined ? "explicit" : "moodMix",
             ]),
           ),
           capacity: space.capacity,

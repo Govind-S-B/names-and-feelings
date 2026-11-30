@@ -6,11 +6,11 @@ import {readConfig, mixForSettings, visualMixForSettings, configTitle} from '../
 import {emptyState, readState, collectionConfig} from '../web/src/studio-state';
 
 for (const mood of MOOD_NAMES) test(`${mood}: a weighted singleton is exactly its tuned preset`,()=>{
-  const legacy={mood,length:7,seed:'9007199254740993'};
-  const mixed={moodMix:{[mood]:.35},length:7,seed:legacy.seed};
-  assert.deepEqual(resolveProfile(mixed),resolveProfile(legacy));
-  assert.deepEqual(generate(mixed,12,2),generate(legacy,12,2));
-  assert.deepEqual(new MoodSpace(mixed).judge('Lumoran'),new MoodSpace(legacy).judge('Lumoran'));
+  const shorthand={mood,length:7,seed:'9007199254740993'};
+  const mixed={moodMix:{[mood]:.35},length:7,seed:shorthand.seed};
+  assert.deepEqual(resolveProfile(mixed),resolveProfile(shorthand));
+  assert.deepEqual(generate(mixed,12,2),generate(shorthand,12,2));
+  assert.deepEqual(new MoodSpace(mixed).judge('Lumoran'),new MoodSpace(shorthand).judge('Lumoran'));
   assert.deepEqual(mixForSettings(mixed),{[mood]:.35});
 });
 
@@ -46,8 +46,19 @@ test('invalid and conflicting mixtures are rejected before saving or generating'
     assert.throws(()=>readConfig({settings:{moodMix}}));
     assert.throws(()=>new MoodSpace({moodMix:moodMix as MoodMix}));
   }
-  for(const legacy of [{blend:'calm:0.2'},{feelingTarget:{calm:1}}])
-    assert.throws(()=>readConfig({settings:{moodMix:{regal:1},...legacy}}));
+  for(const removed of [{blend:'calm:0.2'},{feelingTarget:{calm:1}}, {blend:undefined}, {feelingTarget:undefined}]) {
+    for(const settings of [removed, {moodMix:{regal:1},...removed}]) {
+      assert.throws(()=>readConfig({settings}), /blend|feelingTarget/);
+      assert.throws(()=>new MoodSpace(settings), /no longer supported/);
+    }
+  }
+  for(const settings of [{mood:'calm',moodMix:{calm:1}}, {mood:'regal',moodMix:{zen:1}}]) {
+    assert.throws(()=>readConfig({settings}), /either mood or moodMix/);
+    assert.throws(()=>new MoodSpace(settings), /either mood or moodMix/);
+  }
+  for(const mood of [null, ['calm'], 1, 'unknown'])
+    assert.throws(()=>readConfig({settings:{mood}}), /unknown mood/);
+  assert.deepEqual(readConfig().settings.moodMix,{calm:1});
 });
 
 test('full mix survives config, preset, draft, history and visual handoffs without substituting presets',()=>{
@@ -62,5 +73,4 @@ test('full mix survives config, preset, draft, history and visual handoffs witho
   assert.ok(Object.keys(visualMixForSettings(config.settings)).length);
   assert.deepEqual(config,before);
   assert.deepEqual(mixForSettings({mood:'regal'}),{regal:1});
-  assert.deepEqual(mixForSettings({mood:'regal',blend:'zen:0.25'}),{regal:.75,zen:.25});
 });

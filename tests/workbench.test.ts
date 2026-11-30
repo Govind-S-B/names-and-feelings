@@ -7,14 +7,14 @@ import {identityFor,readIdentity,validIdentity} from '../core/identity';
 import {emptyState,readState,collectionConfig} from '../web/src/studio-state';
 
 test('JSON configuration preserves every generation and lookup option and rejects unknown input',()=>{
-  const config=readConfig({settings:{feelingTarget:{calm:.8,playful:.3},length:7,seed:'-98765432123456789',energy:2.1,weight:6,novelty:4,opening:'vowel',ending:'open',syllables:3},count:24,page:2,checked:false,lookup:{dns:false,rdapConcurrency:2}});
+  const config=readConfig({settings:{moodMix:{calm:.8,playful:.3},length:7,seed:'-98765432123456789',energy:2.1,weight:6,novelty:4,opening:'vowel',ending:'open',syllables:3},count:24,page:2,checked:false,lookup:{dns:false,rdapConcurrency:2}});
   assert.equal(config.settings.energy,2.1);assert.equal(config.settings.seed,'-98765432123456789');
   assert.deepEqual(readConfig(JSON.parse(JSON.stringify(config))),config);
   for(const value of [{count:0},{page:0},{settings:{seed:1.5}},{settings:{opening:'something'}},{settings:{weight:11}},{settings:{vowel:'o'}},{lookup:{rdapConcurrency:7}},{lookup:{dns:'no'}},{checked:'yes'},{unknown:true}]) assert.throws(()=>readConfig(value));
   assert.deepEqual(generate(config.settings,5,2),generate(readConfig(config).settings,5,2));
 });
 test('random reload changes climate and seed without inheriting incompatible shape overrides',()=>{
-  const config=readConfig({settings:{feelingTarget:{calm:1},length:7,seed:42,opening:'cluster',syllables:1},count:48,checked:false});
+  const config=readConfig({settings:{moodMix:{calm:1},length:7,seed:42,opening:'cluster',syllables:1},count:48,checked:false});
   const random=freshConfig(config);
   assert.equal(random.count,48);assert.equal(random.checked,false);assert.equal(random.filtered,true);assert.equal(random.page,1);
   assert.equal(random.settings.opening,undefined);assert.equal(random.settings.syllables,undefined);
@@ -22,7 +22,8 @@ test('random reload changes climate and seed without inheriting incompatible sha
 });
 test('reverse search transfers the full sound reading and word shape while extra recipes remain available',()=>{
   const p=generatedImpression('Lumora'),config=similarConfig(p,123);
-  assert.deepEqual(config.settings.feelingTarget,p.feelings);assert.equal(config.settings.length,6);
+  assert.deepEqual(config.settings.moodMix,p.feelings);assert.equal(config.settings.length,6);
+  assert.equal(config.settings.mood,undefined);assert.equal(Object.keys(config.settings.moodMix!).length,10);
   assert.equal(config.settings.syllables,3);assert.equal(config.settings.opening,'consonant');assert.equal(config.settings.ending,'open');
   assert.equal(generate(config.settings,3).length,3);
   for(const mood of ['regal','zen','nordic','island','strange'])assert.ok(Object.keys(mixForSettings({mood})).length);
@@ -56,7 +57,7 @@ test('malformed optional settings cannot masquerade as absent backup data',()=>{
 
 
 test('configuration chips describe the active recipe and explicit constraints',()=>{
-  const chips=configurationChips(readConfig({settings:{mood:'nordic',blend:'zen:0.3',weight:8,syllables:3,opening:'vowel'},count:48,page:2,checked:false}));
+  const chips=configurationChips(readConfig({settings:{moodMix:{nordic:.7,zen:.3},weight:8,syllables:3,opening:'vowel'},count:48,page:2,checked:false}));
   assert.deepEqual(chips.slice(0,2),[{label:'Nordic',section:'moods'},{label:'Zen',section:'moods'}]);
   for(const [label,section] of [['Weight 8','sound'],['3 vowel groups','shape'],['Vowel opening','shape']])
     assert.ok(chips.some(c=>c.label===label&&c.section===section),label);
