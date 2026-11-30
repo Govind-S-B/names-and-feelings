@@ -35,7 +35,7 @@ npm run test:offline
 npm run test:studio:live
 ```
 
-`test:studio` expects the development server on port 5188 and installed Chrome. Set `BASE_URL` or `CHROME_PATH` to override. The older named browser scripts exercise the historical v1 UI, not this board. The CLI and existing generator/domain tests remain available.
+`test:studio` expects the development server on port 5188 and installed Chrome. Set `BASE_URL` or `CHROME_PATH` to override. All browser test scripts target the current Studio. The CLI and generator/domain tests are also available.
 
 ## What the model knows
 
@@ -45,7 +45,7 @@ Font and color associations are design judgments. Contrast is calculated, taste 
 
 ### Local and instant
 
-Word readings, font/palette recommendations and taste ranking run entirely in the browser. No model account, runtime AI call or inference server is used. The matcher keeps each word's distinctive cues: breathy sounds, open vowels, liquids, stop rhythms, clusters and recognizable lexical echoes. A sparse visual brief keeps broad calm/round defaults from overwhelming those differences. Saved colors, fonts and association notes remain data; wordmarks are rebuilt with the current renderer. There is no old-look mode or historical rendering fallback.
+Word readings, font/palette recommendations and taste ranking run entirely in the browser. No model account, runtime AI call or inference server is used. The matcher keeps each word's distinctive cues: breathy sounds, open vowels, liquids, stop rhythms, clusters and recognizable lexical echoes. A sparse visual brief keeps broad calm/round defaults from overwhelming those differences. Current identity snapshots retain their colors, fonts and wordmarks. Imports validate the current schema; older saved data, layouts and AI reading overrides are unsupported.
 
 The .com filter still uses DNS/registry requests. Local assets work offline once cached; the pronunciation dictionary is fetched from this app only when first needed. Supplied pronunciations work without the dictionary. These are editorial design rules, not measured human emotion predictions.
 
@@ -62,4 +62,4 @@ The .com filter still uses DNS/registry requests. Local assets work offline once
 - [Expanded font sources](docs/v2/font-library-sources.json) · [initial font sources](docs/v2/font-sources.json)
 - [Rendered font specimens](docs/v2/screenshots/fonts-01.png)
 
-This is a separate private v2 repository. The v1 checkout and public app were left untouched. Documents outside `docs/v2/` and the retained legacy UI modules describe the inherited baseline; their screenshots, deployment instructions, and measurements are historical. This repo has CI checks and no publishing workflow.
+This is a separate private v2 repository. The v1 checkout and public app were left untouched. Documents outside `docs/v2/` describe the inherited baseline; their screenshots, deployment instructions, and measurements are historical. The source tree contains only the current Studio UI. This repo has CI checks and no publishing workflow.

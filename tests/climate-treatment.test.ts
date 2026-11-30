@@ -1,12 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import directions from '../core/mood-directions.json';
-import previousBoard from '../docs/v2/app-look-review.json';
 import { FEELINGS, generatedImpression, type FeelingMix } from '../core/feelings';
 import { identityFor, identityId, validIdentity, readIdentity } from '../core/identity';
 import { normalizedBrief } from '../core/climate-treatment';
 import { colorCharacter, PALETTE_LIBRARY, paletteChecks } from '../core/palette';
-import { emptyState, readState, validState } from '../web/src/studio-state';
 
 const names=['Sholoma','Moppura','Clangar','Krottan','Sularon','Luvonar','Sifteca','Tifirex','Zuvenex','Tetivex','Zilivox','Zettivix'];
 const design=(name:string,brief:FeelingMix)=>identityFor(generatedImpression(name),0,undefined,undefined,brief);
@@ -61,22 +59,23 @@ test('Future never falls back to a reading serif, including unused or reordered 
   }
 });
 
-test('stored choices use the current presentation without keeping historical layouts',()=>{
-  const stored=structuredClone(previousBoard.batches[0].items[0].identity);
-  const current=readIdentity(stored);
-  assert.ok(validIdentity(current));
-  assert.deepEqual(current.palette,stored.palette);
-  assert.equal(current.fontId,stored.fontId);
-  assert.equal(current.name,stored.name);
-  assert.equal('designVersion' in current,false);
-  assert.deepEqual(Object.keys(current.wordmark).sort(),['casing','size','tracking']);
-  const state=emptyState();
-  state.savedIdentities=[design('Moppura',{calm:.8,playful:.4})];
-  assert.deepEqual(readState(JSON.parse(JSON.stringify(state))),state);
-  const source={...state,savedIdentities:[stored,stored]};
-  assert.deepEqual(readState(source).savedIdentities,[current]);
-  assert.equal(source.savedIdentities[0].designVersion,6);
-  assert.throws(()=>readState({...state,savedIdentities:[{...stored,palette:{...stored.palette,canvas:'red;display:none'}}]}));
+test('current identity snapshots round-trip without changing saved choices',()=>{
+  const stored=design('Moppura',{calm:.8,playful:.4});
+  const current=readIdentity(JSON.parse(JSON.stringify(stored)));
+  assert.deepEqual(current,stored);
+  assert.notEqual(current.palette,stored.palette);
+  assert.notEqual(current.wordmark,stored.wordmark);
+});
+
+test('identity reads reject incomplete, altered and unsupported snapshots',()=>{
+  const good=design('Moppura',{playful:1});
+  for(const patch of [{brief:undefined},{wordmark:undefined},{id:'altered'},
+    {reading:{}},{designVersion:6},{version:0}, {origin:false},
+    {palette:{...good.palette,canvas:'red;display:none'}}]) {
+    const bad={...good,...patch};
+    assert.equal(validIdentity(bad),false);
+    assert.throws(()=>readIdentity(bad),/Invalid identity/);
+  }
 });
 
 test('untrusted wordmark and brief fields cannot escape snapshot validation',()=>{
