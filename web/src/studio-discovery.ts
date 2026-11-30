@@ -15,7 +15,8 @@ export function mountDiscovery(host: HTMLElement, p: Impression, actions: {
 }) {
   let revision = 0, selected = -1, limitation = '';
   const fits = new Map<string, Promise<SpellingFit>>();
-  host.innerHTML = '<p class="discovery-status" role="status">Finding settings for this name…</p>';
+  const loading=(reference:string,message:string)=>`<div class="discovery-actions"><button class="primary" disabled>Search names like ${h(reference)} ↗</button></div><p class="search-scope" role="status">${h(message)}</p>`;
+  host.innerHTML = loading(p.word,'Finding settings for this name…');
   const live = (id: number) => host.isConnected && id === revision;
   const failure = (box: HTMLElement, error: unknown, retry: () => void) => {
     box.innerHTML = `<p class="tiny" role="status">${h((error as Error).message)}</p><button class="secondary">Try again</button>`;
@@ -25,7 +26,7 @@ export function mountDiscovery(host: HTMLElement, p: Impression, actions: {
     const config = searchFromFit(fit, actions.base);
     const box = host.querySelector<HTMLElement>('.fit-result')!;
     box.innerHTML = `<div class="discovery-actions"><button id="search-from-name" class="primary">Search names like ${h(reference)} ↗</button></div>
-      <p class="search-scope"><span class="fit-caption">${exact?'Exact spelling fit':'Close spelling'}</span> · ${fit.structure.length} letters · ${config.count} names · ${config.checked?(config.filtered?'.com filter on':'.com checks on'):'unchecked'}</p>`;
+      <p class="search-scope"><span class="fit-caption">${exact?'Exact spelling fit':'Close spelling'}</span> · ${fit.structure.length} letters · ${config.count} names${config.checked?` · ${config.filtered?'.com filter on':'.com checks on'}`:''}</p>`;
     actions.details.innerHTML = `<p class="tiny">${h(reference)} · Matched with ${h(cap(fit.mood))} preset dials. Estimated from the spelling, not recovered original settings.</p><dl class="fit-dials">${DIALS.map(d=>`<div><dt>${DIAL_LABELS[d]}</dt><dd>${fit.dials[d]}<small>/10</small></dd></div>`).join('')}</dl>${limitation?`<p class="tiny">${h(limitation)}</p>`:''}<details><summary>Search configuration JSON</summary><pre id="reverse-config">${h(JSON.stringify(config,null,2))}</pre></details>`;
     box.querySelector<HTMLButtonElement>('#search-from-name')!.onclick=()=>actions.search(config,reference);
   }
@@ -67,7 +68,7 @@ export function mountDiscovery(host: HTMLElement, p: Impression, actions: {
         host.querySelector<HTMLButtonElement>('[data-step="1"]')!.disabled=selected===alternatives.length-1;
         const box=host.querySelector<HTMLElement>('.fit-result')!;
         actions.details.replaceChildren();
-        box.innerHTML=`<p class="discovery-status" role="status">Fitting ${h(item.word)}…</p>`;
+        box.innerHTML=loading(item.word,`Fitting ${item.word}…`);
         try {
           if(!fits.has(item.word)) fits.set(item.word,actions.analyze('fit-search',item.word));
           const fit=await fits.get(item.word)!;

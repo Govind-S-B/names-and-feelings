@@ -129,7 +129,7 @@ main {max-width:1920px;padding:0 24px;margin:auto}
 .name-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:18px 12px;align-items:start}
 .name-card {min-width:0}
 .pin-art {position:relative;border-radius:var(--radius);overflow:hidden}
-.pin-art:has(:focus-visible) {outline:3px solid #456d96;outline-offset:3px}
+.pin-art:has(:focus-visible) {outline:3px solid var(--ink);outline-offset:3px}
 .pin-open {display:block;padding:0;width:100%;border:0;border-radius:0;text-align:inherit;font-weight:400}
 .pin-open:hover {background:none}
 .identity-card {position:relative;background:var(--canvas);color:var(--ink);aspect-ratio:1/1;display:flex;flex-direction:column;overflow:hidden;container-type:inline-size}
@@ -255,10 +255,6 @@ th {font-weight:600}
 .history-row {border-bottom:1px solid var(--line);padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .history-row h3 {font-size:14px;overflow-wrap:anywhere}
 .history-row p,.history-row small {font-size:11px;color:var(--muted)}
-.history-row .button-row {margin:0;flex-shrink:0}
-.history-row details {position:relative}
-.history-row details[open] {max-width:150px}
-.history-row summary {font-size:11px;padding:8px}
 pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radius:12px;overflow:auto;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
 #config-json {font-family:ui-monospace,monospace;font-size:11px}
 .inventory {font-size:12px;line-height:1.8;max-height:240px;overflow:auto}
@@ -297,8 +293,6 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
  .settings-nav {position:static;display:flex;flex-direction:row;flex-wrap:wrap;gap:2px;overflow:visible;margin-bottom:24px}
  .settings-nav a,.settings-nav button {white-space:nowrap;padding:10px;font-size:12px}
  .settings-content>section {margin-bottom:36px}
- .history-row {display:block}
- .history-row .button-row {margin-top:10px}
  #name-dialog {padding:12px;border-radius:20px;width:calc(100% - 16px)}
  .reading-columns {display:flex;gap:24px}
  .reading-info {padding:0 6px}
@@ -458,3 +452,32 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
  .advanced-moods input[type=number] {width:60px;padding:10px 6px}
  .generator-dials {grid-template-columns:1fr}
 }
+
+/* Secondary actions stay available to touch and keyboard users. */
+.row-title {padding:0;border:0;border-radius:3px;background:none;color:var(--ink);font:inherit;font-weight:600;text-align:left;overflow-wrap:anywhere}
+.row-title:hover {text-decoration:underline;text-underline-offset:3px}
+.history-row>div:first-child {min-width:0}
+.history-more {flex-shrink:0;font-size:22px;width:40px;height:40px;padding:0}
+.history-actions {position:fixed;inset:auto;margin:0;width:200px;padding:6px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 8px 30px #0002}
+.history-actions button {display:block;width:100%;text-align:left;padding:12px;border-radius:8px;font-size:12px}
+.history-actions button:hover {background:#f3f3f1}
+.history-actions button:last-child {border-top:1px solid var(--line);border-radius:0 0 8px 8px}
+.domain-options {border:0;padding:0 0 0 16px;margin:0;min-width:0}
+.domain-options:disabled {opacity:.5}
+.field-error {display:block;margin-top:6px;font-size:11px;color:#a02632;font-weight:400}
+[aria-invalid=true] {border-color:#a02632!important}
+#preset-form {flex-wrap:nowrap}
+#preset-form input {flex-basis:auto}
+@media (hover:hover) and (pointer:fine) {
+  .pin-art .save-identity[aria-pressed=false], .preset-row [data-delete-preset] {opacity:0}
+  .pin-art:hover .save-identity, .pin-art:focus-within .save-identity,
+  .preset-row:hover [data-delete-preset], .preset-row:focus-within [data-delete-preset] {opacity:1}
+}
+
+#cache-result:empty {display:none}
+
+.history-row:has(.history-actions:popover-open) .history-more {background:#efeee9}
+.form-grid {align-items:start}
+#name-dialog .dialog-top {justify-content:flex-end}
+
+.row-title[aria-current=true]::after {content:' ✓'}

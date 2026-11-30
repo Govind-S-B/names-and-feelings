@@ -18,8 +18,8 @@ try {
   await page.locator('.topbar [data-tab=settings]').click();
   const change=async(selector,value)=>{await page.locator(selector).fill(value);await page.locator(selector).press('Tab');};
   assert.equal(await page.locator('[data-generator-mood]').count(),15);
-  await change('[data-generator-mood=regal]','0.65');
-  await change('[data-generator-mood=nordic]','0.25');
+  await change('[data-generator-mood=regal]','65');
+  await change('[data-generator-mood=nordic]','25');
   await change('[data-generator-mood=calm]','0');
   await change('#config-length','9');
   await page.locator('[data-generator-setting=syllables]').selectOption('3');
@@ -30,6 +30,7 @@ try {
   await change('[data-generator-setting=novelty]','8.1');
   await page.getByText('Run settings',{exact:true}).click();
   await change('#settings-count','12');await change('#config-seed','900719925474099312345');await change('#config-page','4');
+  await page.locator('#config-checked').check();
   await page.locator('#config-filtered').uncheck();await page.locator('#config-refresh').check();
   await page.getByText('Lookup tuning',{exact:true}).click();await page.locator('#config-dns').uncheck();
   await change('[data-lookup=rdapConcurrency]','3');await change('[data-lookup=rdapRate]','41');
@@ -60,7 +61,7 @@ try {
   await page.evaluate(()=>bne.configure({settings:{moodMix:{regal:1}},checked:false}));
   await change('[data-generator-mood=regal]','0');
   assert.equal(await page.evaluate(()=>bne.config().settings.moodMix.regal),1);
-  assert.match(await page.locator('#settings-status').innerText(),/at least one mood/);
+  assert.match(await page.locator('[data-generator-mood=regal]').locator('..').innerText(),/at least one mood/);
   await page.locator(`[data-preset="${preset.id}"]`).click();
   await mkdir('docs/v2/screenshots',{recursive:true});
   const violations=[];

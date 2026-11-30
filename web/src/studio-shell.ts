@@ -23,7 +23,7 @@ export const studioShell = () => `
   </div></div>
 </section>
 <section id="read" class="page reverse-page" hidden><div class="page-heading"><h1>Find names like…</h1></div>
-<form id="read-form" class="read-form"><label for="read-word" class="sr-only">Word or name</label><div class="reverse-search"><input id="read-word" placeholder="Enter a name or word" maxlength="80" required autocomplete="off"><button class="primary" type="submit">Read ↗</button></div><details class="settings-fold"><summary>Pronunciation</summary><div class="field-pair fold-content"><label>Source<select id="reading-mode"><option value="dictionary">US English dictionary, then spelling</option><option value="reading">My syllable reading</option><option value="phones">ARPABET sounds</option></select></label><label>Pronunciation<input id="reading-value" placeholder="kler-fee, or K L ER F IY" maxlength="200"></label></div></details></form>
+<form id="read-form" class="read-form"><label for="read-word" class="sr-only">Word or name</label><div class="reverse-search"><input id="read-word" placeholder="Enter a name or word" maxlength="80" required autocomplete="off"><button class="primary" type="submit">Read</button></div><details class="settings-fold"><summary>Pronunciation</summary><div class="field-pair fold-content"><label>Source<select id="reading-mode"><option value="dictionary">US English dictionary, then spelling</option><option value="reading">My syllable reading</option><option value="phones">ARPABET sounds</option></select></label><label id="reading-custom" hidden><span id="reading-label">Syllables</span><input id="reading-value" placeholder="kler-fee" maxlength="200" disabled></label></div></details></form>
 <p id="read-status" class="status" role="status"></p><div id="word-reading"></div></section>
 <section id="collections" class="page" hidden><div class="page-heading"><h1>Saved</h1><div class="library-backup"><button id="export" class="quiet">Export backup</button><label class="file-button quiet">Import<input id="import" type="file" accept="application/json,.json"></label></div></div>
 
@@ -31,5 +31,5 @@ export const studioShell = () => `
 </section>
 ${settingsShell()}${docsShell()}
 </main>
-<dialog id="name-dialog" aria-labelledby="detail-title"><div class="dialog-top"><span>Name</span><button class="close" data-close aria-label="Close name details">×</button></div><div id="name-detail"></div></dialog>
+<dialog id="name-dialog" aria-labelledby="detail-title"><div class="dialog-top"><button class="close" data-close aria-label="Close name details">×</button></div><div id="name-detail"></div></dialog>
 `;

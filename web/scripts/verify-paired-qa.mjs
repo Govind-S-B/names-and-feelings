@@ -1,0 +1,98 @@
+import {chromium} from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+const out=process.env.QA_OUTPUT || '/private/tmp/nf-paired-after';
+await mkdir(out,{recursive:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
+const errors=[], violations=[];
+try {
+  const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
+  await context.addInitScript(()=>localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify({version:3,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}})));
+  await context.route('https://**/*',r=>r.abort());
+  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(process.env.BASE_URL || 'http://127.0.0.1:5194/');await page.waitForFunction(()=>!!window.bne);
+  const tab=async name=>page.locator(`.topbar [data-tab=${name}]`).click();
+  const change=async(selector,value)=>{await page.locator(selector).fill(value);await page.locator(selector).press('Tab');};
+  const shot=async name=>page.screenshot({path:`${out}/${name}.png`});
+  const axe=async name=>violations.push(...(await new AxeBuilder({page}).analyze()).violations.map(v=>({screen:name,id:v.id,nodes:v.nodes.map(n=>n.target)})));
+  for(const [mood,seed] of [['calm',42],['regal',45],['island',48],['nordic',50]]){
+    await page.evaluate(({mood,seed})=>bne.explore({settings:{moodMix:{[mood]:1},length:7,seed},count:12,checked:false}),{mood,seed});
+    await page.waitForFunction(()=>!bne.status().busy && bne.history()[0].items.length===12);
+    await page.evaluate(mood=>bne.savePreset(mood==='regal'?'Regal, familiar and flowing names for a new studio':mood+' names'),mood);
+  }
+  await page.evaluate(async()=>{for(const x of bne.history()[0].items.slice(0,2))await bne.save(x.name);await bne.flush()});
+  assert.equal(await page.locator('#results .domain-status').count(),0);
+  const unsaved=page.locator('#results .save-identity[aria-pressed=false]').first(), saved=page.locator('#results .save-identity[aria-pressed=true]').first();
+  await page.mouse.move(0,0);assert.equal(await unsaved.evaluate(e=>getComputedStyle(e).opacity),'0');assert.equal(await saved.evaluate(e=>getComputedStyle(e).opacity),'1');
+  await unsaved.locator('..').hover();assert.equal(await unsaved.evaluate(e=>getComputedStyle(e).opacity),'1');
+  await page.mouse.move(0,0);await unsaved.locator('..').locator('.pin-open').focus();assert.equal(await unsaved.evaluate(e=>getComputedStyle(e).opacity),'1');
+  await page.locator('.brand').focus();await shot('01-board');await axe('board');
+  await page.locator('.composer-summary').click();await shot('02-tune');
+  await tab('settings');await shot('03-settings-top');
+  assert.equal(await page.locator('#config-filtered').isDisabled(),true);
+  assert.equal(await page.locator('#cache-stats').isDisabled(),false);
+  await page.locator('#config-checked').check();assert.equal(await page.locator('#config-filtered').isEnabled(),true);await page.locator('#config-checked').uncheck();
+  await page.locator('.settings-nav a[href="#settings-presets"]').click();
+  await page.evaluate(()=>{
+    const config=bne.config();config.settings=Object.fromEntries(Object.entries(config.settings).reverse());
+    bne.configure(Object.fromEntries(Object.entries(config).reverse()));
+  });
+  assert.equal(await page.locator('[data-preset][aria-current=true]').count(),1);
+  const beforeDelete=await page.evaluate(()=>bne.presets());
+  const deletion=page.locator('[data-delete-preset]').first();await deletion.locator('..').hover();await deletion.click();
+  assert.equal(await page.evaluate(()=>bne.presets().length),beforeDelete.length-1);
+  await page.locator('#undo-preset').click();assert.deepEqual(await page.evaluate(()=>bne.presets()),beforeDelete);
+  await shot('04-presets-history');
+  const row=page.locator('.history-row').first(), more=row.locator('.history-more');
+  const before=await row.boundingBox();await more.click();
+  const menu=page.locator('.history-actions:popover-open');await menu.waitFor({state:'visible'});
+  assert.equal((await row.boundingBox()).height,before.height);await shot('05-history-more');
+  await page.keyboard.press('Escape');assert.equal(await page.locator('.history-actions:popover-open').count(),0);assert.equal(await more.evaluate(e=>e===document.activeElement),true);
+  await more.click();await page.locator('#history-query').click();assert.equal(await page.locator('.history-actions:popover-open').count(),0);
+  const original=await page.evaluate(()=>bne.history()[0]);
+  await more.click();await page.locator('.history-actions:popover-open [data-history-config]').click();
+  assert.equal(await page.evaluate(()=>bne.config().settings.seed),original.settings.seed);
+  await more.click();await page.locator('.history-actions:popover-open [data-history-replay]').click();
+  await page.waitForFunction(()=>!bne.status().busy && bne.history()[0].items.length===12);
+  assert.deepEqual(await page.evaluate(()=>bne.history()[0].items.map(i=>i.name)),original.items.map(i=>i.name));
+  await tab('settings');
+  const historyCount=await page.evaluate(()=>bne.history().length);
+  await row.locator('[data-history-open]').click();assert.equal(await page.locator('#explore').isVisible(),true);assert.equal(await page.evaluate(()=>bne.history().length),historyCount);
+  await tab('settings');await change('#config-length','20');
+  assert.equal(await page.locator('#config-length').inputValue(),'20');assert.equal(await page.locator('#config-length').getAttribute('aria-invalid'),'true');
+  const error=page.locator('#config-length').locator('..').locator('.field-error');assert.match(await error.textContent(),/14/);
+  await change('[data-generator-mood=regal]','65');assert.equal(await page.locator('#config-length').inputValue(),'20');
+  await page.locator('#settings-explore').click();assert.equal(await page.evaluate(()=>bne.history().length),historyCount);assert.equal(await page.locator('#config-length').evaluate(e=>e===document.activeElement),true);
+  await shot('06-invalid-setting');await axe('invalid-setting');
+  await page.locator('#preset-name').fill('Invalid should not save');
+  const presetCount=await page.evaluate(()=>bne.presets().length);
+  await page.locator('#preset-form button').click();assert.equal(await page.evaluate(()=>bne.presets().length),presetCount);
+  await tab('explore');await page.locator('#generate-form button[type=submit]').click();
+  assert.equal(await page.locator('#settings').isVisible(),true);assert.equal(await page.evaluate(()=>bne.history().length),historyCount);
+  await change('#config-length','8');assert.equal(await page.locator('.field-error').count(),0);assert.equal(await page.evaluate(()=>bne.config().settings.length),8);
+  assert.equal(await page.evaluate(()=>bne.config().settings.moodMix.regal),.65);
+  await tab('explore');await page.locator('.composer-summary').click();assert.equal(await page.locator('[data-mix=regal]').inputValue(),'65');assert.equal(await page.locator('#tune-error').textContent(),'');
+  await tab('read');await page.locator('#read-form details>summary').click();assert.equal(await page.locator('#reading-value').isVisible(),false);assert.equal(await page.locator('#reading-value').isDisabled(),true);
+  await page.locator('#reading-mode').selectOption('phones');assert.equal(await page.locator('#reading-value').isVisible(),true);await page.locator('#read-word').fill('Lumora');await page.locator('#reading-value').fill('L UW M AO R AH');await shot('07-reverse-pronunciation');
+  await page.locator('#read-form button[type=submit]').click();await page.locator('#search-from-name').waitFor();assert.match(await page.locator('.phones').textContent(),/UW/);await axe('reverse');await shot('08-reverse-result');
+  await tab('collections');await shot('09-saved');await axe('saved');
+  await page.locator('#collections .pin-open').first().click();await page.locator('#name-dialog').waitFor();await page.locator('#name-dialog #search-from-name').waitFor();
+  await page.locator('#name-dialog .reading-info > details > summary').click();
+  await shot('10-details');await axe('details');await page.locator('#name-dialog [data-close]').click();
+  for(const width of [390,320]){
+    await page.setViewportSize({width,height:844});await tab('settings');await page.locator('.settings-nav a[href="#settings-presets"]').click();await shot(`11-presets-${width}`);
+    await page.locator('.history-more').last().click();await page.locator('.history-actions:popover-open').waitFor({state:'visible'});
+    const bounds=await page.locator('.history-actions:popover-open').boundingBox();assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width);assert.ok(bounds.y>=0&&bounds.y+bounds.height<=764);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await shot(`12-menu-${width}`);await axe(`settings-${width}`);await page.keyboard.press('Escape');
+  }
+  // A real touch context must retain visible controls even with no hover.
+  const touch=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+  await touch.addInitScript(()=>localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify({version:3,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}})));
+  await touch.route('https://**/*',r=>r.abort());const mobile=await touch.newPage();await mobile.goto(process.env.BASE_URL || 'http://127.0.0.1:5194/');await mobile.waitForFunction(()=>!!window.bne);
+  await mobile.evaluate(()=>bne.explore({settings:{moodMix:{calm:1},length:7,seed:42},count:3,checked:false}));await mobile.waitForFunction(()=>!bne.status().busy&&bne.history()[0].items.length===3);
+  assert.equal(await mobile.locator('.save-identity').first().evaluate(e=>getComputedStyle(e).opacity),'1');await mobile.screenshot({path:`${out}/13-touch-board.png`});
+  assert.deepEqual(errors,[]);assert.deepEqual(violations,[]);
+  const report={historyNoReflow:true,nativeMenuDismissalAndFocus:true,historyOpenNoDuplicate:true,historyLoadAndReplay:true,presetUndo:true,inlineValidation:true,invalidPresetBlocked:true,invalidLaunchBlocked:true,moodScaleConsistent:true,domainDependencies:true,reverseModeSpecificInput:true,desktopHoverAndKeyboard:true,touchActionsVisible:true,widths:[1280,390,320],pageErrors:errors,axeViolations:violations};
+  await writeFile(`${out}/report.json`,JSON.stringify(report,null,2)+'\n');console.log(report);
+}finally{await browser.close()}

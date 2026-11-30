@@ -1,3 +1,4 @@
+import { clearFieldError, clearFieldErrors, showFieldError, focusFieldError } from './studio-field-errors';
 import { bindGeneratorSettings, renderGeneratorSettings } from './studio-generator-settings';
 import { loadStudioState, saveStudioState, flushStudioState } from './studio-storage';
 import { mountConfigChips } from './studio-config-chips';
@@ -325,7 +326,7 @@ function card(entry: Entry, ranked = false, scope = "results") {
   const domain = nameFrom(entry.name).domain,
     result = entry.domain,
     saved = !!identity && savedIdentities().some((i) => i.id === identity.id);
-  return `<article class="name-card pin" data-name="${h(entry.name)}" data-identity="${h(entry.identity?.id ?? "")}" data-preview-scope="${h(scope)}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)}">${identity ? paletteCard(identity, "pin-preview") : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button><button class="save-identity" data-save-identity aria-pressed="${saved}" aria-label="${saved ? "Unsave" : "Save"} ${h(entry.name)}" title="${saved ? "Saved" : "Save name"}">${saved ? "♥" : "♡"}</button></div><div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span><span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "not checked")}</span>${ranked && p ? `<p class="rank-reason">${h(tasteModel.reason(p))}</p>` : ""}</div></article>`;
+  return `<article class="name-card pin" data-name="${h(entry.name)}" data-identity="${h(entry.identity?.id ?? "")}" data-preview-scope="${h(scope)}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)}">${identity ? paletteCard(identity, "pin-preview") : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button><button class="save-identity" data-save-identity aria-pressed="${saved}" aria-label="${saved ? "Unsave" : "Save"} ${h(entry.name)}" title="${saved ? "Saved" : "Save name"}">${saved ? "♥" : "♡"}</button></div><div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span>${result?`<span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "")}</span>`:''}${ranked && p ? `<p class="rank-reason">${h(tasteModel.reason(p))}</p>` : ""}</div></article>`;
 }
 function renderResults() {
   document.body.classList.toggle("has-results", !!activeCollection);
@@ -531,6 +532,7 @@ async function quickSearch(raw: string) {
 $('#board-reference').oninput=()=>{boardSearchVersion++;setBoardBusy(false);$('#board-search-status').hidden=true;};
 $('#generate-form').onsubmit=async event=>{
   event.preventDefault();
+  if(revealInvalidField())return;
   const query=$<HTMLInputElement>('#board-reference').value.trim();
   if(query && query.toLowerCase()!==referenceName?.toLowerCase()) {
     if(await quickSearch(query)) lastDiscoverConfig=draft;
@@ -544,7 +546,7 @@ $('#generate-form').onsubmit=async event=>{
     lastDiscoverConfig=draft;
   } catch(error) { notice((error as Error).message); }
 };
-$('#tune-search').onclick=startFromControls;
+$('#tune-search').onclick=()=>{if(!revealInvalidField()) startFromControls();};
 function nextPage() {
   if(busy || paused || !activeCollection || activeCollection.exhausted) return;
   userScrolled=false; currentPage=activeCollection.page+1; runPage();
@@ -706,6 +708,13 @@ async function openEntry(entry: Entry, scope: string) {
     detailHost.textContent = (error as Error).message;
   }
 }
+function renderReadingMode() {
+  const mode=$<HTMLSelectElement>('#reading-mode').value, input=$<HTMLInputElement>('#reading-value');
+  $('#reading-custom').hidden=mode==='dictionary';input.disabled=mode==='dictionary';
+  $('#reading-label').textContent=mode==='phones'?'ARPABET sounds':'Syllables';
+  input.placeholder=mode==='phones'?'K L ER F IY':'kler-fee';
+}
+$('#reading-mode').onchange=renderReadingMode;
 $("#read-form").onsubmit = async (event) => {
   $("#name-detail").replaceChildren();
   event.preventDefault();
@@ -768,7 +777,7 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
 <p class="phones">${h(p.phones.join(' · '))}</p><p class="tiny">${h(p.source)}</p><button class="text-button" id="change-reading">Change pronunciation</button><div class="spectrum">${strongest(p.feelings,10).map(([f,v])=>`<div><span>${cap(f)}</span><div class="bar" role="meter" aria-label="${cap(f)} sound impression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v*100)}"><i style="width:${v*100}%"></i></div><small>${Math.round(v*100)}</small></div>`).join('')}</div><details><summary>Sound attributes</summary><dl class="compact-facts">${Object.entries(p.axes).map(([axis,value])=>`<div><dt>${h(({activity:'Quiet ↔ Active',weight:'Light ↔ Heavy',edge:'Soft ↔ Sharp',flow:'Clipped ↔ Flowing',brightness:'Dark ↔ Bright',novelty:'Familiar ↔ Unusual'} as Record<string,string>)[axis])}</dt><dd>${(value*10).toFixed(1)} / 10</dd></div>`).join('')}</dl></details><ul>${p.cues.map(c=>`<li>${h(c)}</li>`).join('')}</ul><details><summary>Limits & research</summary><p class="tiny">${h(p.research.note)}</p><ul>${p.uncertainty.map(c=>`<li>${h(c)}</li>`).join('')}</ul>${p.research.gaps.length?'':`<table><thead><tr><th>LEX-ICON dimension</th><th>Sound cue</th></tr></thead><tbody>${p.research.scales.filter(s=>!['Masculine-Feminine','Beautiful-Ugly'].includes(s.dimension)).map(s=>`<tr><td>${h(s.left)} ↔ ${h(s.right)}</td><td>${h(s.leans??'Neutral')} (${s.score!.toFixed(2)})</td></tr>`).join('')}</tbody></table>`}<p class="tiny">Sound associations, not meanings or measured emotion probabilities.</p></details></div></details>
   ${review?`<details class="meaning-note"><summary>Associations</summary><p>${h(review.note)}</p><p class="tiny">${h(review.tension)}</p></details>`:''}
   <details class="interpretation insight-section"><summary>Your interpretation ${own?'· saved':''}</summary><div class="insight-body"><div id="interpretation-sliders">${sliders(detailMix,'data-interpretation',true)}</div><label>Your associations<textarea id="association-note" maxlength="2000" rows="3" placeholder="What does it remind you of?">${h(own?.note??'')}</textarea></label><button class="secondary" id="save-interpretation">Save interpretation</button><button class="quiet" id="reset-interpretation">Reset to sound</button><p id="interpretation-status" role="status"></p></div></details>
-<div id="domain-evidence"></div><details class="insight-section"><summary>Search setup</summary><div id="detail-fit" class="insight-body" aria-live="polite"></div></details>  ${sourceConfig ? `<details class="source-evidence insight-section"><summary>Original search · ${h(identity?.origin?.title ?? detailCollection?.title ?? "Saved search")}</summary><div class="insight-body"><div class="trait-pills">${Object.entries(mixForSettings(sourceConfig.settings)).map(([f,v])=>`<span>${cap(f)} ${Math.round(v!*100)}</span>`).join('')}</div><p class="tiny">${sourceConfig.settings.length} letters · ${sourceConfig.settings.syllables ?? 'Auto'} vowel groups${detailCollection?.reference?` · Like ${h(detailCollection.reference)}`:''}</p><dl class="compact-facts">${DIALS.map(d=>`<div><dt>${d==='energy'?'Sharpness':cap(d)}</dt><dd>${resolveProfile(sourceConfig.settings)[d].toFixed(1)} / 10</dd></div>`).join('')}<div><dt>Opening</dt><dd>${h(sourceConfig.settings.opening ?? 'any')}</dd></div><div><dt>Ending</dt><dd>${h(resolveProfile(sourceConfig.settings).ending)}</dd></div><div><dt>Seed</dt><dd>${h(sourceConfig.settings.seed)}</dd></div></dl><details><summary>Full JSON</summary><pre>${h(JSON.stringify(sourceConfig,null,2))}</pre></details></div></details>` : ''}
+<div id="domain-evidence"></div><details class="insight-section"><summary>Fitted settings</summary><div id="detail-fit" class="insight-body" aria-live="polite"></div></details>  ${sourceConfig ? `<details class="source-evidence insight-section"><summary>Original search · ${h(identity?.origin?.title ?? detailCollection?.title ?? "Saved search")}</summary><div class="insight-body"><div class="trait-pills">${Object.entries(mixForSettings(sourceConfig.settings)).map(([f,v])=>`<span>${cap(f)} ${Math.round(v!*100)}</span>`).join('')}</div><p class="tiny">${sourceConfig.settings.length} letters · ${sourceConfig.settings.syllables ?? 'Auto'} vowel groups${detailCollection?.reference?` · Like ${h(detailCollection.reference)}`:''}</p><dl class="compact-facts">${DIALS.map(d=>`<div><dt>${d==='energy'?'Sharpness':cap(d)}</dt><dd>${resolveProfile(sourceConfig.settings)[d].toFixed(1)} / 10</dd></div>`).join('')}<div><dt>Opening</dt><dd>${h(sourceConfig.settings.opening ?? 'any')}</dd></div><div><dt>Ending</dt><dd>${h(resolveProfile(sourceConfig.settings).ending)}</dd></div><div><dt>Seed</dt><dd>${h(sourceConfig.settings.seed)}</dd></div></dl><details><summary>Full JSON</summary><pre>${h(JSON.stringify(sourceConfig,null,2))}</pre></details></div></details>` : ''}
 </div></details></section></div>`;
   renderDomain();
   renderPalette(true);
@@ -777,6 +786,7 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
     showTab("read");
     $<HTMLInputElement>("#read-word").value = entry.name;
     $<HTMLSelectElement>("#reading-mode").value = "phones";
+    renderReadingMode();
     $<HTMLInputElement>("#reading-value").value = p.phones.join(" ");
     $<HTMLDetailsElement>("#read-form details").open = true;
     $<HTMLInputElement>("#reading-value").focus();
@@ -840,7 +850,7 @@ function renderDomain() {
     row = detailEntry.domain;
   const box = detailHost.querySelector("#detail-domain")!;
   box.innerHTML = domain
-    ? `<p class="detail-domain-line"><span>${h(domain)} · ${h(row?.status ?? "not checked")}</span><button class="text-button" id="check-domain">${row ? "Recheck" : "Check .com"}</button></p>`
+    ? `<p class="detail-domain-line"><span>${h(domain)}${row?` · ${h(row.status)}`:''}</span><button class="text-button" id="check-domain">${row ? "Recheck" : "Check .com"}</button></p>`
     : '<p class="tiny">This reference is not a single .com label.</p>';
   const evidence=detailHost.querySelector('#domain-evidence');
   if(evidence) evidence.innerHTML=row?`<h3>Domain check</h3><p class="tiny">${h(row.source)} · ${h(new Date(row.checkedAt).toLocaleString())}. ${row.status==='possibly available'?'No registration found; confirm at a registrar.':''}</p>`:'';
@@ -1105,19 +1115,31 @@ function applyMood() {
   $('#tune-error').textContent='';
   state.draft=structuredClone(draft); persist();
 }
-function applyConfiguration(value: unknown) {
-  draft=readConfig(value); mix=mixForSettings(draft.settings);
+function applyConfiguration(value: unknown, preserveErrors=false) {
+  draft=readConfig(value); if(!preserveErrors) clearFieldErrors(); mix=mixForSettings(draft.settings);
   referenceName=undefined;referenceInput=undefined;boardSearchVersion++;setBoardBusy(false);syncBoardReference();
   $('#tune-error').textContent='';
   state.draft=structuredClone(draft); persist(); renderMix();
   return structuredClone(draft);
 }
-function updateConfig(change: Partial<SearchConfig>) {
-  try { applyConfiguration({...draft,...change}); $('#settings-status').textContent=''; $('#tune-error').textContent=''; }
-  catch(error) { $('#settings-status').textContent=(error as Error).message; $('#tune-error').textContent=(error as Error).message; renderConfiguration(); }
+function revealInvalidField() {
+  return focusFieldError(input=>{
+    const page=input.closest<HTMLElement>('main > .page');
+    if(page?.hidden) showTab(page.id);
+  });
+}
+function updateConfig(change: Partial<SearchConfig>, source?: HTMLInputElement | HTMLSelectElement) {
+  if(source) clearFieldError(source);
+  try {
+    if(source instanceof HTMLInputElement && (source.validity.rangeOverflow || source.validity.rangeUnderflow)) throw new Error(source.validationMessage);
+    applyConfiguration({...draft,...change},true); $('#settings-status').textContent=''; $('#tune-error').textContent=''; }
+  catch(error) {
+    if(source) showFieldError(source,(error as Error).message);
+    else {const target=$('#composer-wrap').contains(document.activeElement)?'#tune-error':'#settings-status'; $(target).textContent=(error as Error).message; renderConfiguration();}
+  }
 }
 function renderConfiguration() {
-  const set=(id:string,value:unknown)=> { $<HTMLInputElement>('#'+id).value=String(value ?? ''); };
+  const set=(id:string,value:unknown)=> { const input=$<HTMLInputElement>('#'+id); if(!input.hasAttribute('aria-invalid')) input.value=String(value ?? ''); };
   const profile=resolveProfile(draft.settings), overrides=DIALS.filter(d=>draft.settings[d]!==undefined).length;
   set('letters',draft.settings.length);set('settings-count',draft.count);
   $<HTMLButtonElement>('#letters-less').disabled=draft.settings.length!<=3;
@@ -1125,9 +1147,11 @@ function renderConfiguration() {
   set('config-seed',draft.settings.seed);set('config-page',draft.page);
   for(const key of ['checked','filtered','refresh'] as const) $<HTMLInputElement>('#config-'+key).checked=draft[key];
   $<HTMLInputElement>('#config-dns').checked=draft.lookup.dns;
-  for(const [key] of LOOKUP_FIELDS) $<HTMLInputElement>(`[data-lookup="${key}"]`).value=String(draft.lookup[key]);
+  for(const [key] of LOOKUP_FIELDS) {const input=$<HTMLInputElement>(`[data-lookup="${key}"]`);if(!input.hasAttribute('aria-invalid')) input.value=String(draft.lookup[key]);}
+  $<HTMLFieldSetElement>('#domain-options').disabled=!draft.checked;
   set('config-json',JSON.stringify(draft,null,2));
   renderGeneratorSettings($('#generator-settings'),draft.settings);
+  markCurrentPresets();
   $<HTMLInputElement>('#settings-auto-load').checked=preferences().autoLoad;
   $<HTMLInputElement>('#settings-random').checked=preferences().randomOnStart;
   renderChips(configurationChips(draft));
@@ -1142,38 +1166,46 @@ function renderConfiguration() {
   }
   for(const key of ['syllables','opening','ending'] as const) $<HTMLSelectElement>(`[data-tune-shape="${key}"]`).value=String(draft.settings[key] ?? (key==='opening'?'any':''));
 }
-bindGeneratorSettings($('#generator-settings'),()=>draft.settings,settings=>updateConfig({settings}));
-$('#letters').onchange=event=>updateConfig({settings:{...draft.settings,length:Number((event.target as HTMLInputElement).value)}});
-$('#settings-count').onchange=event=>updateConfig({count:Number((event.target as HTMLInputElement).value)});
+bindGeneratorSettings($('#generator-settings'),()=>draft.settings,(settings,source)=>updateConfig({settings},source));
+$('#letters').onchange=event=>updateConfig({settings:{...draft.settings,length:Number((event.target as HTMLInputElement).value)}},event.target as HTMLInputElement);
+$('#settings-count').onchange=event=>updateConfig({count:Number((event.target as HTMLInputElement).value)},event.target as HTMLInputElement);
 for(const d of DIALS) {
-  $(`[data-tune-reset="${d}"]`).onclick=()=>{const settings={...draft.settings};delete settings[d];updateConfig({settings});$<HTMLInputElement>(`[data-tune-dial="${d}"]`).focus();};
+  $(`[data-tune-reset="${d}"]`).onclick=()=>{const settings={...draft.settings};delete settings[d];clearFieldError($<HTMLInputElement>(`[data-generator-setting="${d}"]`));updateConfig({settings});$<HTMLInputElement>(`[data-tune-dial="${d}"]`).focus();};
   $(`[data-tune-dial="${d}"]`).oninput=event=>updateConfig({settings:{...draft.settings,[d]:Number((event.target as HTMLInputElement).value)}});
 }
 for(const key of ['syllables','opening','ending'] as const) $(`[data-tune-shape="${key}"]`).onchange=event=>{
   const value=(event.target as HTMLSelectElement).value;
   updateConfig({settings:{...draft.settings,[key]:key==='syllables'?(value?Number(value):undefined):(value||undefined)}});
 };
-for(const [id,delta] of [['letters-less',-1],['letters-more',1]] as const) $('#'+id).onclick=()=>updateConfig({settings:{...draft.settings,length:Math.max(3,Math.min(14,draft.settings.length!+delta))}});
+for(const [id,delta] of [['letters-less',-1],['letters-more',1]] as const) $('#'+id).onclick=()=>updateConfig({settings:{...draft.settings,length:Math.max(3,Math.min(14,draft.settings.length!+delta))}},$<HTMLInputElement>('#letters'));
 $('#settings-auto-load').onchange=event=>{preferences().autoLoad=(event.target as HTMLInputElement).checked;persist();userScrolled=false;};
 $('#settings-random').onchange=event=>{preferences().randomOnStart=(event.target as HTMLInputElement).checked;persist();};
-$('#config-seed').onchange=event=>{updateConfig({settings:{...draft.settings,seed:(event.target as HTMLInputElement).value}});};
-$('#config-page').onchange=event=>updateConfig({page:Number((event.target as HTMLInputElement).value)});
+$('#config-seed').onchange=event=>{updateConfig({settings:{...draft.settings,seed:(event.target as HTMLInputElement).value}},event.target as HTMLInputElement);};
+$('#config-page').onchange=event=>updateConfig({page:Number((event.target as HTMLInputElement).value)},event.target as HTMLInputElement);
 for(const key of ['checked','filtered','refresh'] as const) $('#config-'+key).onchange=event=>updateConfig({[key]:(event.target as HTMLInputElement).checked});
 $('#config-dns').onchange=event=>updateConfig({lookup:{...draft.lookup,dns:(event.target as HTMLInputElement).checked}});
-for(const [key] of LOOKUP_FIELDS) $(`[data-lookup="${key}"]`).onchange=event=>updateConfig({lookup:{...draft.lookup,[key]:Number((event.target as HTMLInputElement).value)}});
+for(const [key] of LOOKUP_FIELDS) $(`[data-lookup="${key}"]`).onchange=event=>updateConfig({lookup:{...draft.lookup,[key]:Number((event.target as HTMLInputElement).value)}},event.target as HTMLInputElement);
 $('#apply-json').onclick=()=>{
-  try {applyConfiguration(JSON.parse($<HTMLTextAreaElement>('#config-json').value));$('#settings-status').textContent='Configuration applied.';}
-  catch(error){$('#settings-status').textContent=(error as Error).message;}
+  try {applyConfiguration(JSON.parse($<HTMLTextAreaElement>('#config-json').value));$('#json-status').textContent='Configuration applied.';}
+  catch(error){$('#json-status').textContent=(error as Error).message;}
 };
 $('#export-config').onclick=()=>download('name-configuration.json',JSON.stringify(draft,null,2));
-$('#settings-explore').onclick=()=>{try {startSearch(draft,referenceName,referenceInput);}catch(error){$('#settings-status').textContent=(error as Error).message;}};
+$('#settings-explore').onclick=()=>{if(revealInvalidField())return;try {startSearch(draft,referenceName,referenceInput);}catch(error){$('#settings-status').textContent=(error as Error).message;}};
 function renderHistory() {
   const query=$<HTMLInputElement>('#history-query').value.trim().toLowerCase();
   const rows=state.collections.filter(c=>c.settings && (!query ||
     `${c.title} ${c.settings.seed} ${c.reference ?? ''} ${c.referenceInput ?? ''} ${c.items.map(i=>i.name).join(' ')}`.toLowerCase().includes(query))).slice(0,100);
-  $('#history-list').innerHTML=rows.length?rows.map(c=>`<article class="history-row"><div><h3>${h(c.title)}</h3><p>${c.reference?'Name-based':'Configuration'} · ${h(new Date(c.createdAt).toLocaleString())} · ${c.items.length} names</p><small>${c.settings!.length} letters · seed ${h(c.settings!.seed)}${c.reference?` · ${c.referenceInput && c.referenceInput.toLowerCase()!==c.reference.toLowerCase()?`${h(c.referenceInput)} → `:'from '}${h(c.reference)}`:''}</small></div><div class="button-row"><button data-history-open="${h(c.id)}" class="secondary">Open</button><button data-history-replay="${h(c.id)}" class="quiet">Run again</button><details><summary aria-label="More actions for ${h(c.title)}">More</summary><button data-history-config="${h(c.id)}">Load settings</button><button data-history-delete="${h(c.id)}">Remove from history</button></details></div></article>`).join(''):'<p class="section-note">No matching searches.</p>';
+  $('#history-list').innerHTML=rows.length?rows.map(c=>`<article class="history-row"><div><h3><button class="row-title" data-history-open="${h(c.id)}" aria-label="Open ${h(c.title)}">${h(c.title)}</button></h3><p>${c.items.length} names · ${h(new Date(c.createdAt).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}))}</p><small>${c.settings!.length} letters · seed ${h(c.settings!.seed)}${c.reference?` · ${c.referenceInput && c.referenceInput.toLowerCase()!==c.reference.toLowerCase()?`${h(c.referenceInput)} → `:'from '}${h(c.reference)}`:''}</small></div><button class="quiet history-more" popovertarget="history-actions-${h(c.id)}" aria-label="More actions for ${h(c.title)}">⋯</button><div popover id="history-actions-${h(c.id)}" class="history-actions"><button data-history-config="${h(c.id)}">Load settings</button><button data-history-replay="${h(c.id)}">Run again</button><button data-history-delete="${h(c.id)}">Remove from history</button></div></article>`).join(''):'<p class="section-note">No matching searches.</p>';
 }
 $('#history-query').oninput=renderHistory;
+let historyMenuAnchor:{button:HTMLElement;top:number;left:number}|undefined;
+const dismissHistoryMenus=()=>document.querySelectorAll<HTMLElement>('.history-actions:popover-open').forEach(menu=>menu.hidePopover());
+window.addEventListener('scroll',()=>{
+  if(!historyMenuAnchor)return;
+  const rect=historyMenuAnchor.button.getBoundingClientRect();
+  if(Math.abs(rect.top-historyMenuAnchor.top)>1 || Math.abs(rect.left-historyMenuAnchor.left)>1) dismissHistoryMenus();
+},{passive:true});
+window.addEventListener('resize',dismissHistoryMenus);
 function openCollection(id:string) {
   const c=state.collections.find(c=>c.id===id); if(!c) throw new Error('Search not found.');
   stopSearch();
@@ -1199,12 +1231,32 @@ function usePreset(id:string) {
   const config=applyConfiguration(p.config);$('#settings-status').textContent='';return config;
 }
 function deletePreset(id:string) {state.presets=state.presets?.filter(p=>p.id!==id);persist();renderPresets();}
-function renderPresets() {
-  $('#preset-list').innerHTML=(state.presets??[]).map(p=>`<div class="preset-row"><div><span>${h(p.name)}</span><small>${h(configTitle(p.config))} · ${p.config.settings.length} letters · ${p.config.count} names</small></div><button class="secondary" data-preset="${h(p.id)}">Use</button><button class="quiet" aria-label="Delete ${h(p.name)} preset" data-delete-preset="${h(p.id)}">×</button></div>`).join('');
+const configSignature=(config:SearchConfig)=>JSON.stringify(config,(_key,value)=>
+  value && typeof value==='object' && !Array.isArray(value)
+    ? Object.fromEntries(Object.entries(value).sort(([a],[b])=>a.localeCompare(b))) : value);
+function markCurrentPresets() {
+  for(const button of document.querySelectorAll<HTMLElement>('[data-preset]')) {
+    const preset=state.presets?.find(p=>p.id===button.dataset.preset);
+    if(preset && configSignature(preset.config)===configSignature(draft)) button.setAttribute('aria-current','true');
+    else button.removeAttribute('aria-current');
+  }
 }
-$('#preset-form').onsubmit=event=>{event.preventDefault();try{savePreset($<HTMLInputElement>('#preset-name').value);$<HTMLInputElement>('#preset-name').value='';}catch(error){$('#settings-status').textContent=(error as Error).message;}};
+function renderPresets() {
+  $('#preset-list').innerHTML=(state.presets??[]).map(p=>`<div class="preset-row"><div><button class="row-title" data-preset="${h(p.id)}" aria-label="Use ${h(p.name)} preset">${h(p.name)}</button><small>${h(configTitle(p.config))} · ${p.config.settings.length} letters · ${p.config.count} names</small></div><button class="quiet" aria-label="Delete ${h(p.name)} preset" data-delete-preset="${h(p.id)}">×</button></div>`).join('');
+  markCurrentPresets();
+}
+$('#preset-form').onsubmit=event=>{event.preventDefault();if(revealInvalidField())return;$('#preset-status').textContent='';try{savePreset($<HTMLInputElement>('#preset-name').value);$<HTMLInputElement>('#preset-name').value='';}catch(error){$('#preset-status').textContent=(error as Error).message;}};
 $('#settings').addEventListener('click',event=>{
   const b=(event.target as HTMLElement).closest<HTMLElement>('button');if(!b)return;
+  if(b.hasAttribute('popovertarget')) {
+    const menu=document.getElementById(b.getAttribute('popovertarget')!)!, rect=b.getBoundingClientRect();
+    historyMenuAnchor={button:b,top:rect.top,left:rect.left};
+    menu.style.left=`${Math.max(12,Math.min(rect.right-200,innerWidth-212))}px`;
+    const bottomNav=innerWidth<=700?80:16;
+    const top=rect.bottom+6+150<=innerHeight-bottomNav?rect.bottom+6:rect.top-150-6;
+    menu.style.top=`${Math.max(12,top)}px`;
+  }
+  b.closest<HTMLElement>('[popover]')?.hidePopover();
   try {
     if(b.dataset.historyOpen) openCollection(b.dataset.historyOpen);
     if(b.dataset.historyReplay) replayCollection(b.dataset.historyReplay);
@@ -1214,7 +1266,19 @@ $('#settings').addEventListener('click',event=>{
       state.collections=state.collections.filter(c=>c.id!==id);persist();renderHistory();
     }
     if(b.dataset.preset){usePreset(b.dataset.preset);$('#settings-generation').scrollIntoView();}
-    if(b.dataset.deletePreset) deletePreset(b.dataset.deletePreset);
+    if(b.dataset.deletePreset) {
+      const index=state.presets!.findIndex(p=>p.id===b.dataset.deletePreset), removed=state.presets![index];
+      if(!removed)return;
+      deletePreset(removed.id);
+      $('#preset-status').innerHTML='Preset removed. <button class="text-button" id="undo-preset">Undo</button>';
+      $('#undo-preset').onclick=()=>{
+        if((state.presets?.length ?? 0)>=100){$('#preset-status').textContent='Remove a preset before restoring this one.';return;}
+        if(!state.presets?.some(p=>p.id===removed.id)) (state.presets ??=[]).splice(index,0,removed);
+        persist();renderPresets();$('#preset-status').textContent='Preset restored.';
+        document.querySelector<HTMLElement>(`[data-preset="${removed.id}"]`)?.focus();
+      };
+      $('#undo-preset').focus();
+    }
   }catch(error){$('#settings-status').textContent=(error as Error).message;}
 });
 const workerRequests=new Map<number,{resolve:(value:any)=>void,reject:(error:Error)=>void}>();
