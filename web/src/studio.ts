@@ -1223,6 +1223,8 @@ function renderConfiguration() {
   const set=(id:string,value:unknown)=> { $<HTMLInputElement>('#'+id).value=String(value ?? ''); };
   const profile=resolveProfile(draft.settings), overrides=DIALS.filter(d=>draft.settings[d]!==undefined).length;
   set('letters',draft.settings.length);set('settings-count',draft.count);
+  $<HTMLButtonElement>('#letters-less').disabled=draft.settings.length!<=3;
+  $<HTMLButtonElement>('#letters-more').disabled=draft.settings.length!>=14;
   $('#tune-context').textContent=draft.settings.feelingTarget ? 'Saved sound target. Changing moods uses the preset mixer.' : '';
   set('config-seed',draft.settings.seed);set('config-page',draft.page);
   for(const key of ['checked','filtered','refresh'] as const) $<HTMLInputElement>('#config-'+key).checked=draft[key];
@@ -1237,8 +1239,8 @@ function renderConfiguration() {
   $('#tune-shape-value').textContent=`${draft.settings.syllables ?? 'Auto'} groups · ${draft.settings.opening ?? 'any'} opening · ${draft.settings.ending ?? 'auto'} ending`;
   for(const d of DIALS) {
     const auto=draft.settings[d]===undefined;
-    $<HTMLInputElement>(`[data-tune-auto="${d}"]`).checked=auto;
-    const input=$<HTMLInputElement>(`[data-tune-dial="${d}"]`);input.value=String(profile[d]);input.disabled=auto;
+    $<HTMLButtonElement>(`[data-tune-reset="${d}"]`).hidden=auto;
+    const input=$<HTMLInputElement>(`[data-tune-dial="${d}"]`);input.value=String(profile[d]);
     $('#tune-'+d+'-value').textContent=profile[d].toFixed(1);
   }
   for(const key of ['syllables','opening','ending'] as const) $<HTMLSelectElement>(`[data-tune-shape="${key}"]`).value=String(draft.settings[key] ?? (key==='opening'?'any':''));
@@ -1246,14 +1248,14 @@ function renderConfiguration() {
 $('#letters').onchange=event=>updateConfig({settings:{...draft.settings,length:Number((event.target as HTMLInputElement).value)}});
 $('#settings-count').onchange=event=>updateConfig({count:Number((event.target as HTMLInputElement).value)});
 for(const d of DIALS) {
-  $(`[data-tune-auto="${d}"]`).onchange=event=>{const settings={...draft.settings};if((event.target as HTMLInputElement).checked)delete settings[d];else settings[d]=resolveProfile(settings)[d];updateConfig({settings});};
+  $(`[data-tune-reset="${d}"]`).onclick=()=>{const settings={...draft.settings};delete settings[d];updateConfig({settings});$<HTMLInputElement>(`[data-tune-dial="${d}"]`).focus();};
   $(`[data-tune-dial="${d}"]`).oninput=event=>updateConfig({settings:{...draft.settings,[d]:Number((event.target as HTMLInputElement).value)}});
 }
 for(const key of ['syllables','opening','ending'] as const) $(`[data-tune-shape="${key}"]`).onchange=event=>{
   const value=(event.target as HTMLSelectElement).value;
   updateConfig({settings:{...draft.settings,[key]:key==='syllables'?(value?Number(value):undefined):(value||undefined)}});
 };
-$('#new-seed').onclick=()=>{updateConfig({settings:{...draft.settings,seed:nextSeed()},page:1});$('#tune-error').textContent='New seed ready.';};
+for(const [id,delta] of [['letters-less',-1],['letters-more',1]] as const) $('#'+id).onclick=()=>updateConfig({settings:{...draft.settings,length:Math.max(3,Math.min(14,draft.settings.length!+delta))}});
 $('#settings-auto-load').onchange=event=>{preferences().autoLoad=(event.target as HTMLInputElement).checked;persist();userScrolled=false;};
 $('#settings-random').onchange=event=>{preferences().randomOnStart=(event.target as HTMLInputElement).checked;persist();};
 $('#config-seed').onchange=event=>{updateConfig({settings:{...draft.settings,seed:(event.target as HTMLInputElement).value}});};

@@ -61,13 +61,13 @@ try {
   assert.equal(await page.locator("#composer-wrap").getAttribute("open"), null);
   await page.locator(".composer-summary").click();
   await page.locator("#tune-sound > summary").click();
-  await page.locator("#letters").selectOption("8");
+  await page.locator("#letters").fill("8");await page.locator("#letters").press("Tab");
   await page.locator("#letters").press("Escape");
   assert.equal(await page.locator("#composer-wrap").getAttribute("open"), null);
   assert.ok(await page.locator(".composer-summary").evaluate(el => el === document.activeElement));
   await page.locator(".composer-summary").click();
   assert.equal(await page.locator("#letters").inputValue(), "8");
-  await page.locator("#letters").selectOption("7");
+  await page.locator("#letters").fill("7");await page.locator("#letters").press("Tab");
   await page.locator(".brand").focus();
   await page.locator(".topbar").click({ position: { x: 300, y: 20 } });
   assert.equal(await page.locator("#composer-wrap").getAttribute("open"), null);

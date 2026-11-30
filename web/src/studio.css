@@ -360,7 +360,7 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 .configuration-chips [data-overflow] {background:#e2e2e2}
 .composer-actions {width:auto;margin:0}
 .composer-panel {width:440px;padding:20px 20px 0;max-height:calc(100dvh - 180px);overflow-y:auto}
-.tune-heading h2 {font-size:20px;margin-bottom:5px}
+.tune-heading h2 {font-size:20px;margin:0}
 #tune-context {margin:8px 0;color:var(--muted)}
 .tune-fold {border-bottom:1px solid var(--line)}
 .tune-fold>summary {display:flex;flex-direction:column;gap:3px;padding:15px 0;position:relative;padding-right:20px;list-style:none}
@@ -375,7 +375,11 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 .tune-dial {display:grid;grid-template-columns:1fr auto;gap:6px;font-size:12px;margin:10px 0 6px}
 .tune-dial input {grid-column:1/-1}
 .tune-dial output {font-size:11px;color:var(--muted)}
-.tune-auto {margin-bottom:16px}
+.tune-dial-value {display:flex;align-items:center;gap:4px;min-height:28px}
+.tune-dial-value button {padding:2px;min-width:28px;min-height:28px;font-size:17px}
+.tune-dial>label {align-self:center;margin:0}
+#tune-sound .dial-ends {margin-bottom:16px}
+#tune-moods[open]>summary #tune-moods-value {display:none}
 .tune-footer {position:sticky;bottom:0;padding:12px 0 16px;background:#fff}
 #tune-error:empty {display:none}
 #tune-error {font-size:12px;color:#922f28;margin:0 0 10px}
@@ -399,8 +403,11 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 .configuration-chips {padding:3px 0}
 .tune-heading {display:flex;justify-content:space-between;align-items:center;gap:24px}
 .tune-length {display:flex;align-items:center;gap:10px;font-size:12px;font-weight:400}
-.tune-length select {width:72px}
-.tune-links {display:flex;justify-content:space-between;padding:0 0 10px}
+.tune-length>label {margin:0;font-size:12px}
+.length-stepper {display:flex;align-items:center;background:#efefef;border-radius:24px;padding:2px}
+.length-stepper button {width:36px;height:36px;padding:0;border-radius:50%;font-size:18px}
+.length-stepper #letters {width:36px;padding:4px 0;border:0;background:transparent;text-align:center;font-size:13px;appearance:textfield;-moz-appearance:textfield}
+#letters::-webkit-inner-spin-button,#letters::-webkit-outer-spin-button {appearance:none;-webkit-appearance:none;margin:0}
 .palette-tools>.primary {background:#e60023}
 .palette-tools>.primary:hover {background:#ad081b}
 .design-options {border-top:0}

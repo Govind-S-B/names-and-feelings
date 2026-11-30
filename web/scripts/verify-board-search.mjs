@@ -32,7 +32,7 @@ try {
   await page.waitForFunction(()=>bne.history()[0].reference==='Lumora');await settled();
   const exact=await page.evaluate(()=>bne.history()[0]);
   assert.equal(exact.referenceInput,'Lumora');assert.equal(exact.checked,true);assert.equal(exact.filtered,true);
-  await tune('sound');await page.locator('#letters').selectOption('7');
+  await tune('sound');await page.locator('#letters').fill('7');await page.locator('#letters').press("Tab");
   assert.equal(await page.locator('#board-reference').inputValue(),'');
   await page.locator('#tune-search').click();await settled();
   assert.equal(await page.evaluate(()=>bne.history()[0].reference),undefined);
