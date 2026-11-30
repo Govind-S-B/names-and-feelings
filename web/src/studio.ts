@@ -1105,7 +1105,7 @@ function applyConfiguration(value: unknown) {
   return structuredClone(draft);
 }
 function updateConfig(change: Partial<SearchConfig>) {
-  try { applyConfiguration({...draft,...change}); $('#settings-status').textContent='Saved'; $('#tune-error').textContent=''; }
+  try { applyConfiguration({...draft,...change}); $('#settings-status').textContent=''; $('#tune-error').textContent=''; }
   catch(error) { $('#settings-status').textContent=(error as Error).message; $('#tune-error').textContent=(error as Error).message; renderConfiguration(); }
 }
 function renderConfiguration() {

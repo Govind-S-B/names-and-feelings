@@ -52,6 +52,7 @@ try {
   await page.locator('.topbar [data-tab=settings]').click();
   assert.equal(await page.locator('#config-length').inputValue(),'8');assert.equal(await page.locator('[data-generator-setting=weight]').inputValue(),'');
   await page.locator(`[data-preset="${preset.id}"]`).click();assert.deepEqual(await page.evaluate(()=>bne.config()),full);
+  await page.evaluate(()=>bne.flush());
   await page.reload();await page.waitForFunction(()=>!!window.bne);
   assert.deepEqual(await page.evaluate(()=>bne.config()),full);assert.deepEqual(await page.evaluate(()=>bne.presets()[0].config),full);
   await page.locator('.topbar [data-tab=settings]').click();
