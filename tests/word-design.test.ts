@@ -2,12 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { impression, generatedImpression } from '../core/feelings';
 import { wordDesign, TYPE_TRAITS } from '../core/word-design';
-import { FONT_PAIRS, identityFor, identityWithReading, cycleIdentity, validIdentity } from '../core/identity';
-import { paletteChecks, PALETTE_LIBRARY } from '../core/palette';
-import { validVisualReading, type VisualReading } from '../core/visual-reading';
-const input = { word: 'Moppura', phones: ['M','AA','P','UW','R','AA'] };
-const reading = (w: Pick<VisualReading, "word" | "phones"> = input): VisualReading => ({...w, version:1, qualities:['Bouncy','Cuddly'], summary:'The P interruption adds bounce to the rounded vowels.', caveat:'Mop is a possible echo, not an etymology.', fonts:['fredoka','soft','kalam'], palettes:['Sorbet','Pink lemonade','Apricot sage'], model:'fixture',readAt:123});
-
+import { FONT_PAIRS, identityFor, cycleIdentity, validIdentity } from '../core/identity';
+import { paletteChecks, PALETTE_LIBRARY, paletteFromLibrary } from '../core/palette';
 test('word structure survives identical broad feelings and reacts to pronunciation', () => {
   const a=generatedImpression('Clangar'), b=generatedImpression('Moppura');
   b.feelings={...a.feelings};
@@ -24,29 +20,18 @@ test('word structure survives identical broad feelings and reacts to pronunciati
 });
 test('font traits are bounded and every complete catalog palette passes actual role contrast', () => {
   for(const f of FONT_PAIRS) for(const k of TYPE_TRAITS) assert.ok(f.visual[k]>=0 && f.visual[k]<=1);
-  const i=identityFor(generatedImpression(input.word));
-  for(const p of PALETTE_LIBRARY) assert.ok(paletteChecks(identityWithReading(i,{...reading({word:i.name,phones:i.phones}),palettes:[p.name]}).palette).every(c=>c.pass));
+  const i=identityFor(generatedImpression('Moppura'));
+  for(const p of PALETTE_LIBRARY) assert.ok(paletteChecks(paletteFromLibrary(p,i.feelings)).every(c=>c.pass));
 });
-test('previously saved review selections cycle independently, preserve readings and survive saved snapshot validation', () => {
-  const original=identityFor(impression(input.word,{phones:input.phones,source:'supplied'}));
-  const refined=identityWithReading(original,reading());
-  const saved=structuredClone(refined), font=cycleIdentity(refined,'font'), palette=cycleIdentity(refined,'palette');
-  assert.equal(font.fontId,'soft');
-  assert.deepEqual(font.palette,refined.palette);
-  assert.equal(palette.fontId,refined.fontId);
-  assert.equal(palette.palette.note.split(':')[0],'Pink lemonade');
-  for(const i of [refined,font,palette]) {assert.ok(validIdentity(i));assert.deepEqual(i.reading,reading());}
-  let wrapped=refined;for(let n=0;n<3;n++)wrapped=cycleIdentity(wrapped,'palette');
-  assert.equal(wrapped.id,refined.id);
-  assert.deepEqual(refined,saved);
-  assert.equal(original.reading,undefined);
-});
-test('untrusted readings reject mismatches and unsupported metadata', () => {
-  for(const patch of [{fonts:['made-up']},{palettes:['bad']},{phones:['BAD']},{qualities:['a','a']},{model:'\n'},{summary:'x'.repeat(601)}])
-    assert.equal(validVisualReading({...reading(),...patch}),false);
-  const i=identityFor(generatedImpression(input.word));
-  assert.throws(()=>identityWithReading(i,{...reading(),word:'Another'}));
-  assert.throws(()=>identityWithReading(i,{...reading(),phones:['B','IY']}));
+test('manual font and palette changes stay independent and leave the source identity untouched', () => {
+  const original=identityFor(generatedImpression('Moppura'));
+  const saved=structuredClone(original), font=cycleIdentity(original,'font'), palette=cycleIdentity(original,'palette');
+  assert.notEqual(font.fontId,original.fontId);
+  assert.deepEqual(font.palette,original.palette);
+  assert.equal(palette.fontId,original.fontId);
+  assert.notDeepEqual(palette.palette,original.palette);
+  for(const i of [font,palette]) assert.ok(validIdentity(i));
+  assert.deepEqual(original,saved);
 });
 
 test('calm/playful treatments stay stable and preserve salient sound differences', () => {

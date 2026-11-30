@@ -54,7 +54,7 @@ try {const old=JSON.parse(await readFile(cataloguePath,'utf8'));assert.equal(old
 await writeFile(cataloguePath,JSON.stringify({...catalog,sha256:catalogueHash},null,2)+'\n');
 
 let fontCss='';
-for(const file of ['web/src/style.css','web/src/studio.css','web/src/font-library.css'])for(let block of (await readFile(file,'utf8')).match(/@font-face\s*\{[^}]*\}/g)??[]) {
+for(const file of ['web/src/studio.css','web/src/font-library.css'])for(let block of (await readFile(file,'utf8')).match(/@font-face\s*\{[^}]*\}/g)??[]) {
   const url=block.match(/url\(["']?\.\/fonts\/([^"')]+)/);if(!url)continue;
   const bytes=await readFile(`web/src/fonts/${url[1]}`);
   block=block.replace(url[0],`url("data:font/woff2;base64,${bytes.toString('base64')}`);

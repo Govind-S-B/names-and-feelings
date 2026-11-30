@@ -27,10 +27,9 @@ if (worker) {
   );
 }
 const all = await walk(root),
-  // The link-preview image is for crawlers, not for offline use.
   precache = all.filter(
     (p) =>
-      !p.endsWith(".bin") && !p.endsWith(".map") && p !== "social-preview.png",
+      !p.endsWith(".bin") && !p.endsWith(".map"),
   );
 const hash = createHash("sha256");
 for (const file of precache.sort())

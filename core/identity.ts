@@ -1,4 +1,4 @@
-import { readConfig, validConfig, type SearchConfig } from "./workbench";
+import { validConfig, type SearchConfig } from "./workbench";
 import {
   FEELINGS,
   strongest,
@@ -9,10 +9,9 @@ import {
 } from "./feelings";
 import { wordDesign, typeFit, type TypeTraits, type WordDesign } from "./word-design";
 import { visualFit } from "./visual-fit";
-import { climateTreatment, normalizedBrief, wordmarkFor, type Wordmark } from "./climate-treatment";
+import { climateTreatment, wordmarkFor, type Wordmark } from "./climate-treatment";
 import fontLibrary from "./font-library.json";
-import { validVisualReading, type VisualReading } from "./visual-reading";
-import { paletteChecks, paletteRecommendations, PALETTE_LIBRARY, paletteFromLibrary, type Palette } from "./palette";
+import { paletteChecks, paletteRecommendations, paletteFromLibrary, type Palette } from "./palette";
 import { validatePhones } from "./pronunciation";
 import { feedbackFor, learnTaste, tasteKey, type FeedbackMap } from "./taste";
 
@@ -44,7 +43,6 @@ export function fontRecommendations(feelings: FeelingMix, p?: Impression): FontP
 export interface Identity {
   id: string;
   version: 1;
-  reading?: VisualReading;
   origin?: { title: string; config: SearchConfig };
   brief: FeelingMix;
   wordmark: Wordmark;
@@ -68,40 +66,20 @@ export function identityFor(p: Impression, variant = 0, feelings: FeelingMix = p
     readingSource: p.source, feelings: {...feelings}, ...treatment, variant };
   return {...value, id:identityId(value), createdAt:Date.now()};
 }
-// Stored choices are data; presentation is always rebuilt by the current renderer.
 export function readIdentity(value: unknown): Identity {
-  const i = value as Identity;
-  const p = impression(i.name, {phones:i.phones,source:i.readingSource});
-  const brief = normalizedBrief(i.brief ?? Object.fromEntries(strongest(i.feelings,2)));
-  const current = {version:i.version,name:i.name,phones:[...i.phones],readingSource:i.readingSource,
-    feelings:{...i.feelings},brief,fontId:i.fontId,palette:structuredClone(i.palette),variant:i.variant,
-    createdAt:i.createdAt,...(i.origin !== undefined ? {origin:{title:i.origin.title,config:readConfig(i.origin.config)}} : {}),...(i.reading ? {reading:structuredClone(i.reading)} : {}),wordmark:wordmarkFor(p,i.fontId,brief)};
-  const identity = {...current,id:identityId(current)};
-  if (!validIdentity(identity)) throw new Error("Invalid identity.");
-  return identity;
-}
-export function identityWithReading(identity: Identity, reading: VisualReading): Identity {
-  if (!validVisualReading(reading) || reading.word !== identity.name || reading.phones.join(" ") !== identity.phones.join(" "))
-    throw new Error("The word reading does not match this identity.");
-  const next = { ...structuredClone(identity), reading: structuredClone(reading),
-    fontId: reading.fonts[0], variant: 0,
-    palette: paletteFromLibrary(PALETTE_LIBRARY.find(p => p.name === reading.palettes[0])!, identity.feelings),
-    createdAt: Date.now() };
-  next.wordmark = wordmarkFor(
-    impression(next.name, {phones:next.phones,source:next.readingSource}), next.fontId, next.brief);
-  next.id = identityId(next);
-  return next;
+  if (!validIdentity(value)) throw new Error("Invalid identity.");
+  return structuredClone(value);
 }
 export function cycleIdentity(identity: Identity, part: "font" | "palette"): Identity {
   const next = structuredClone(identity);
   const p = impression(identity.name, { phones: identity.phones, source: identity.readingSource });
   const design = wordDesign(p, identity.feelings);
   if (part === "font") {
-    const fonts = identity.reading ? identity.reading.fonts.map(id => FONT_PAIRS.find(f => f.id === id)!) : fontRecommendations(identity.feelings, p);
+    const fonts = fontRecommendations(identity.feelings, p);
     const index = fonts.findIndex((f) => f.id === identity.fontId);
     next.fontId = fonts[(index + 1) % fonts.length].id;
   } else {
-    const palettes = identity.reading ? identity.reading.palettes.map(name => PALETTE_LIBRARY.find(p => p.name === name)!) : paletteRecommendations(identity.feelings, design);
+    const palettes = paletteRecommendations(identity.feelings, design);
     const index = palettes.findIndex((p) =>
       p.colors[0] === identity.palette.canvas &&
       p.colors[1] === identity.palette.accent &&
@@ -120,6 +98,9 @@ export function validIdentity(value: unknown): value is Identity {
     const i = value as Identity;
     if (
       !i ||
+      typeof i !== "object" ||
+      Array.isArray(i) ||
+      Object.keys(i).some(k => !["id", "version", "origin", "brief", "wordmark", "name", "phones", "readingSource", "feelings", "palette", "fontId", "variant", "createdAt"].includes(k)) ||
       i.version !== 1 ||
       typeof i.name !== "string" ||
       !i.name.trim() ||
@@ -130,8 +111,7 @@ export function validIdentity(value: unknown): value is Identity {
       !FONT_PAIRS.some((f) => f.id === i.fontId) ||
       !Number.isSafeInteger(i.variant) ||
       i.variant < 0 ||
-      !Number.isFinite(i.createdAt) ||
-      (i.reading !== undefined && (!validVisualReading(i.reading) || i.reading.word !== i.name || i.reading.phones.join(" ") !== i.phones.join(" ")))
+      !Number.isFinite(i.createdAt)
     )
       return false;
     if(i.origin !== undefined) {
