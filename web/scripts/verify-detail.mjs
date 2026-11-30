@@ -26,6 +26,17 @@ try {
   assert.equal(await page.locator('#tune-from-name').count(),0);
   assert.equal(await page.locator('.reading-info').evaluate(el=>el.innerText.includes('recipe')),false);
   assert.equal(await page.locator('.name-insights').getAttribute('open'),null);
+  await page.locator('.name-insights > summary').click();
+  assert.equal(await page.locator('.insights-body > :first-child h3').innerText(),'Design');
+  await page.locator('.identity-editor > summary').click();
+  await page.locator('#font-pair').waitFor();
+  for(const width of [1280,390,320]) {
+    await page.setViewportSize({width,height:900});
+    assert.equal(await page.locator('#name-dialog').evaluate(el=>el.scrollWidth>el.clientWidth),false);
+    violations.push(...(await new AxeBuilder({page}).analyze()).violations.map(v=>({view:`expanded-design-${width}`,id:v.id})));
+  }
+  await page.setViewportSize({width:1280,height:900});
+  await page.locator('.name-insights > summary').click();
   const originalName=await page.locator('#detail-title').innerText();
   const exactConfig=JSON.parse(await page.locator('#reverse-config').textContent());
   assert.equal(exactConfig.checked,true);assert.equal(exactConfig.filtered,true);

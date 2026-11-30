@@ -109,6 +109,7 @@ try {
   await page.locator('#collection-select').selectOption('identities');
   await page.locator('#collection-results .pin-open').first().click();
   await page.locator('#name-detail .name-insights > summary').click();
+  await page.locator('#name-detail .source-evidence > summary').click();
   assert.match(await page.locator('#name-detail .source-evidence .compact-facts').innerText(),/1234/);
   await page.locator('#name-dialog [data-close]').click();
   const beforeBad=await page.evaluate(()=>bne.config());

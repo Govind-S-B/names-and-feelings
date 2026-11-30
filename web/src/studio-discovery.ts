@@ -26,7 +26,7 @@ export function mountDiscovery(host: HTMLElement, p: Impression, actions: {
     const box = host.querySelector<HTMLElement>('.fit-result')!;
     box.innerHTML = `<div class="discovery-actions"><button id="search-from-name" class="primary">Search names like ${h(reference)} ↗</button></div>
       <p class="search-scope"><span class="fit-caption">${exact?'Exact spelling fit':'Close spelling'}</span> · ${fit.structure.length} letters · ${config.count} names · ${config.checked?(config.filtered?'.com filter on':'.com checks on'):'unchecked'}</p>`;
-    actions.details.innerHTML = `<h3>Search setup</h3><p class="tiny">${h(reference)} · Matched with ${h(cap(fit.mood))} preset dials. Estimated from the spelling, not recovered original settings.</p><dl class="fit-dials">${DIALS.map(d=>`<div><dt>${DIAL_LABELS[d]}</dt><dd>${fit.dials[d]}<small>/10</small></dd></div>`).join('')}</dl>${limitation?`<p class="tiny">${h(limitation)}</p>`:''}<details><summary>Search configuration JSON</summary><pre id="reverse-config">${h(JSON.stringify(config,null,2))}</pre></details>`;
+    actions.details.innerHTML = `<p class="tiny">${h(reference)} · Matched with ${h(cap(fit.mood))} preset dials. Estimated from the spelling, not recovered original settings.</p><dl class="fit-dials">${DIALS.map(d=>`<div><dt>${DIAL_LABELS[d]}</dt><dd>${fit.dials[d]}<small>/10</small></dd></div>`).join('')}</dl>${limitation?`<p class="tiny">${h(limitation)}</p>`:''}<details><summary>Search configuration JSON</summary><pre id="reverse-config">${h(JSON.stringify(config,null,2))}</pre></details>`;
     box.querySelector<HTMLButtonElement>('#search-from-name')!.onclick=()=>actions.search(config,reference);
   }
   async function start() {

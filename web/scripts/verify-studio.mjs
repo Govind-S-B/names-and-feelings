@@ -113,6 +113,7 @@ try {
   );
   await page.locator("#results .pin-open").nth(1).click();
   await page.locator('#name-dialog .name-insights > summary').click();
+  await page.locator('#name-dialog .evidence > summary').click();
   await page.locator('#name-dialog [data-vote="1"]').click();
   assert.equal(
     await page.locator("#name-dialog #font-pair").inputValue(),
@@ -164,6 +165,7 @@ try {
   await page.locator("#name-dialog [data-close]").click();
   await page.locator("#results .pin-open").first().click();
   await page.locator('#name-dialog .name-insights > summary').click();
+  await page.locator('#name-dialog .evidence > summary').click();
   await page.locator('#name-dialog [data-vote="-1"]').click();
   await page.locator("#name-dialog [data-close]").click();
   await page.evaluate(() => document.fonts.ready);
@@ -228,12 +230,14 @@ try {
   await page.locator("#read-form button[type=submit]").click();
   await page.locator("#word-reading #search-from-name").waitFor();
   await page.locator("#word-reading .name-insights > summary").click();
+  await page.locator("#word-reading .evidence > summary").click();
   await page.locator("#word-reading .spectrum").waitFor();
   assert.equal(
     await page.locator("#word-reading .spectrum [role=meter]").count(),
     10,
   );
   assert.match(await page.locator("#word-reading").textContent(), /clerical/);
+  await page.locator("#word-reading .interpretation > summary").click();
   await page
     .locator("#association-note")
     .fill("Friendly but precise — my interpretation.");
@@ -373,6 +377,7 @@ try {
   await page.locator("#read-form button[type=submit]").click();
   await page.locator("#word-reading #search-from-name").waitFor();
   await page.locator("#word-reading .name-insights > summary").click();
+  await page.locator("#word-reading .evidence > summary").click();
   await page.locator("#word-reading .spectrum").waitFor();
   assert.match(await page.locator("#word-reading").textContent(), /toxicity/);
   assert.ok(
