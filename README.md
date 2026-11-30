@@ -8,7 +8,7 @@ A private brand identity workbench. Start with a combination of feelings, discov
 - **Simple Tune, deeper Settings:** all 15 recipes, sharpness/weight/novelty, vowel groups, consonant openings, endings, seed, pagination and domain controls. Save a combination as a custom preset. The tuned sound inventory is inspectable; its learned coefficients are not user-adjustable settings.
 - **Browse your way:** 24 names per batch by default. Optional load-on-scroll, with an explicit Load more button. Reloading or clicking the title starts a fresh mood configuration and seed; disable fresh reloads in Settings to reopen the last board.
 - **History:** search prior configurations by mood, seed or a name you remember. Open their collected boards or rerun the exact settings. Saved identities retain their originating configuration.
-- **Reverse:** read a reference word, inspect its character and shape, then find similar names. Exact spelling fit and nearby spellings are available deeper in the reading.
+- **Reverse:** fit a spelling and start a search. If the spelling cannot fit, choose a nearby spelling from the carousel. New searches check .com by default.
 - **Console & JSON:** browser `bne` commands and a built-in Docs page cover generation, reading, fit, spelling, ranking, history, presets, backup and cache. Export configuration JSON for `node dist/cli.mjs --config configuration.json`.
 - **Keep your work:** collections, saved choices, ratings, and personal interpretations persist in this browser. Export backups; import CSVs, text lists, or current backups.
 

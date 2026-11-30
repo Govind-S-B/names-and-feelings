@@ -6,6 +6,12 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
 const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
 const errors=[];
 try {
+  await context.route('https://**/*',route=>{
+    const url=new URL(route.request().url());
+    if(url.hostname==='rdap.verisign.com') return route.fulfill({status:404,contentType:'application/rdap+json',headers:{'access-control-allow-origin':'*'},body:'{"errorCode":404}'});
+    if(['dns.google','cloudflare-dns.com'].includes(url.hostname))return route.fulfill({status:200,contentType:'application/dns-json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({Status:3,Question:[{name:url.searchParams.get('name'),type:2}]})});
+    return route.abort();
+  });
   await context.addInitScript(()=>{
     if(!localStorage.getItem('bne.studio.v2'))localStorage.setItem('bne.studio.v2',JSON.stringify({version:2,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}}));
   });
@@ -51,12 +57,12 @@ try {
   assert.deepEqual(await page.locator('#results .name-open').allTextContents(),initial.items.map(i=>i.name));
   await page.locator('.topbar [data-tab=read]').click();
   await page.locator('#read-word').fill('Figma');await page.locator('#read-form button[type=submit]').click();
-  await page.locator('#word-reading #use-feelings').waitFor();
+  await page.locator('#word-reading #search-from-name').waitFor();
   const reverse=JSON.parse(await page.locator('#reverse-config').textContent());
-  assert.equal(reverse.settings.length,5);assert.ok(reverse.settings.feelingTarget);
-  await page.locator('#use-feelings').click();await settled(24);
+  assert.equal(reverse.settings.length,5);assert.ok(reverse.settings.mood);assert.equal(reverse.checked,true);
+  await page.locator('#search-from-name').click();await settled(24);
   const similar=await page.evaluate(()=>bne.history()[0]);
-  assert.equal(similar.reference,'Figma');assert.deepEqual(similar.settings.feelingTarget,reverse.settings.feelingTarget);
+  assert.equal(similar.reference,'Figma');assert.deepEqual(similar.settings,reverse.settings);assert.equal(similar.checked,true);
   assert.equal(similar.settings.opening,reverse.settings.opening);assert.equal(similar.settings.syllables,reverse.settings.syllables);
   await page.evaluate(async()=>{
     const name=bne.history()[0].items[0].name;
@@ -81,7 +87,7 @@ try {
   await page.locator('.topbar [data-tab=collections]').click();
   await page.locator('#collection-select').selectOption('identities');
   await page.locator('#collection-results .pin-open').first().click();
-  await page.locator('#name-detail .search-context > details > summary').click();
+  await page.locator('#name-detail .search-context > summary').click();
   assert.match(await page.locator('#name-detail .search-context .compact-facts').innerText(),/1234/);
   await page.locator('#name-dialog [data-close]').click();
   const beforeBad=await page.evaluate(()=>bne.config());
@@ -107,12 +113,6 @@ try {
   await context.setOffline(true);
   await page.evaluate(()=>bne.explore({...bne.config(),checked:true}));
   assert.deepEqual(await page.evaluate(()=>({paused:bne.status().paused,busy:bne.status().busy})),{paused:true,busy:false});
-  await context.route('https://**/*',route=>{
-    const url=new URL(route.request().url());
-    if(url.hostname==='rdap.verisign.com') return route.fulfill({status:404,contentType:'application/rdap+json',headers:{'access-control-allow-origin':'*'},body:'{"errorCode":404}'});
-    if(['dns.google','cloudflare-dns.com'].includes(url.hostname))return route.fulfill({status:200,contentType:'application/dns-json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({Status:3,Question:[{name:url.searchParams.get('name'),type:2}]})});
-    return route.abort();
-  });
   await context.setOffline(false);
   await page.waitForFunction(()=>navigator.onLine);
   await page.evaluate(()=>{bne.resume();bne.pause();});
@@ -123,7 +123,7 @@ try {
   try { await settled(24); } catch(error) { console.error(await page.evaluate(()=>({status:bne.status(),text:document.querySelector('#search-status').textContent,notice:document.querySelector('#notice').textContent})));throw error; }
   assert.equal(await page.locator('#results .domain-status.available').count(),24);
   assert.deepEqual(errors,[]);assert.deepEqual(axe,[]);
-  const report={checkedAt:new Date().toISOString(),settings:true,customPresets:true,historyReplay:true,reverseTransfer:true,randomReloadAndTitle:true,autoLoadToggle:true,terseDetailContext:true,immediatePauseResume:true,offlineStartupPauses:true,staleOfflineEventIgnored:true,mobileOverflow:false,axeViolations:axe,pageErrors:errors};
+  const report={checkedAt:new Date().toISOString(),settings:true,customPresets:true,historyReplay:true,reverseTransfer:true,randomReloadAndTitle:true,randomStartsChecked:true,autoLoadToggle:true,terseDetailContext:true,immediatePauseResume:true,offlineStartupPauses:true,staleOfflineEventIgnored:true,mobileOverflow:false,axeViolations:axe,pageErrors:errors};
   await writeFile('docs/v2/workbench-verification.json',JSON.stringify(report,null,2)+'\n');
   console.log(report);
 }finally{await browser.close();}

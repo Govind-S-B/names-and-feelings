@@ -187,7 +187,6 @@ dialog::backdrop {background:#19201a77;backdrop-filter:blur(3px)}
 .evidence,.meaning-note,.interpretation,.design-notes,.token-details,.contrast-report {border-top:1px solid var(--line);font-size:12px;line-height:1.6}
 .evidence ul {padding-left:18px}
 .interpretation textarea {margin-bottom:14px}
-.use-feelings {margin-top:22px}
 .palette-tools {display:flex;justify-content:space-between;align-items:center;margin:16px 0}
 .identity-controls {display:grid;gap:14px;margin-bottom:16px}
 .identity-controls > button {justify-self:start}
@@ -270,17 +269,14 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 .reading-info {min-width:0}
 .reading-head h2 {font-size:28px;margin-bottom:10px}
 .palette-section .identity-card {border-radius:18px;overflow:hidden}
-.palette-tools button,.use-feelings {border-radius:24px}
+.palette-tools button {border-radius:24px}
 #detail-domain {margin-bottom:22px}
-.search-context {margin:18px 0 22px}
-.search-context h3 {font-size:17px;margin:7px 0}
-.search-context details {font-size:12px}
+.search-context {font-size:12px;border-top:1px solid var(--line)}
 .word-character h3 {font-size:13px;margin-bottom:10px}
 .trait-pills {display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .trait-pills span {background:#f0f1eb;padding:7px 10px;border-radius:20px;font-size:11px}
 .shape-line {font-size:11px;color:var(--muted)}
 .detail-votes {margin:16px 0 20px;gap:8px}
-.use-feelings {margin:18px 0 0;width:100%}
 .compact-facts {display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:11px}
 .compact-facts div {min-width:0}
 .compact-facts dt {color:var(--muted)}
@@ -312,3 +308,39 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 
 .design-options {border-top:1px solid var(--line);font-size:12px}
 .design-options>#detail-design-options {padding-left:12px}
+
+/* Name details lead to a search; explanation stays below the handoff. */
+.word-character .eyebrow {font-size:10px;margin-bottom:6px}
+.word-character .trait-pills {margin:0 0 20px}
+#name-discovery {margin:0}
+.fit-caption {font-size:12px;color:var(--muted);margin:0 0 14px}
+.fit-caption strong {color:var(--ink);font-weight:600;margin-left:5px}
+.discovery-actions {display:flex;align-items:center;gap:18px}
+.discovery-actions .primary {border-radius:28px;flex:1;padding:14px 20px;font-size:14px}
+.discovery-actions .text-button {white-space:nowrap}
+.search-scope {font-size:11px;color:var(--muted);margin:10px 0 20px}
+.fitted-settings,.name-insights,.fit-limit {border-top:1px solid var(--line);font-size:12px}
+.name-insights>details {margin-left:12px}
+.fit-dials {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.fit-dials dt {font-size:11px;color:var(--muted)}
+.fit-dials dd {font-size:22px;margin:6px 0}
+.fit-dials small {font-size:11px;color:var(--muted);margin-left:3px}
+.nearby-heading {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nearby-heading h3 {font-size:16px;letter-spacing:-.3px}
+.carousel-controls {display:flex;align-items:center;gap:6px;flex-shrink:0}
+.carousel-controls button {width:30px;height:34px;text-decoration:none;font-size:18px}
+.carousel-count {font-size:10px;color:var(--muted);min-width:30px;text-align:center}
+.discovery-note,.discovery-status {font-size:12px;color:var(--muted);line-height:1.6;margin:6px 0 12px}
+.spelling-rail {position:relative;display:flex;gap:10px;overflow-x:auto;padding:3px 2px 12px;margin:10px 0 12px;scrollbar-width:thin}
+.spelling-card {flex:0 0 31%;min-width:0;display:flex;flex-direction:column;align-items:start;justify-content:center;gap:12px;min-height:104px;padding:14px;text-align:left;border:1px solid var(--line);border-radius:16px;background:#f6f6f2}
+.spelling-card[aria-pressed=true] {background:#e9efe5;border-color:#52614c;box-shadow:inset 0 0 0 1px #52614c}
+.spelling-card strong {font-size:22px;font-weight:600;overflow-wrap:anywhere}
+.spelling-card span {font-size:11px;font-weight:400;line-height:1.5;color:#51574e}
+.fit-result {min-height:130px}
+@media(max-width:700px) {
+ .discovery-actions {gap:14px}
+ .discovery-actions .primary {font-size:13px;padding:14px 16px}
+ .spelling-card {flex-basis:65%}
+}
+
+.spelling-card:focus-visible {outline:2px solid #2b3d31;outline-offset:2px}

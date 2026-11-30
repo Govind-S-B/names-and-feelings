@@ -2,6 +2,7 @@ import { FEELINGS, mixToSettings, strongest, validateMix, type Impression, type 
 import { MOODS, resolveProfile, type Settings } from './profile';
 import { pronunciation } from './pronunciation';
 import { DEFAULT_LOOKUP, type LookupOptions } from '../lookup/engine';
+import type { SpellingFit } from './name-search';
 
 export interface SearchConfig {
   settings: Settings;
@@ -14,6 +15,10 @@ export interface SearchConfig {
 }
 export interface Preferences { autoLoad: boolean; randomOnStart: boolean; }
 export interface Preset { id: string; name: string; config: SearchConfig; }
+export function searchFromFit(fit: SpellingFit, base: SearchConfig): SearchConfig {
+  return readConfig({ ...base, page: 1, checked: true, filtered: true, refresh: false,
+    settings: { ...fit.structure, ...fit.dials, mood: fit.mood, seed: base.settings.seed } });
+}
 export const LOOKUP_FIELDS = [
   ['rdapConcurrency','Registry connections',1,6], ['rdapRate','Registry attempts / sec',1,160],
   ['dnsConcurrency','DNS slots / provider',1,24], ['dnsRate','DNS queries / sec',1,160],
@@ -87,7 +92,7 @@ export function freshConfig(previous?: SearchConfig): SearchConfig {
   const first=(pool.length?pool:FEELINGS)[random[0]%(pool.length||FEELINGS.length)];
   const second=FEELINGS.filter(f=>f!==first)[random[1]%(FEELINGS.length-1)];
   const feelings:FeelingMix={[first]:.8,...(random[2]%2?{[second]:.4}:{})};
-  return readConfig({...previous,page:1,refresh:false,settings:{...mixToSettings(feelings),length:6+random[2]%3,seed:random[3]}});
+  return readConfig({...previous,page:1,refresh:false,checked:true,filtered:true,settings:{...mixToSettings(feelings),length:6+random[2]%3,seed:random[3]}});
 }
 export function similarConfig(p: Impression, seed: number|string=42): SearchConfig {
   const structure=pronunciation(p.phones,p.source).structure;

@@ -2,7 +2,13 @@
 
 The current app has one rendering path. The latest browser report checks the absence of the appearance switch, current rendering of saved choices, mobile color-band geometry, save/reload/import, and offline editing. Historical review notes below describe the earlier iterations, not retained compatibility requirements.
 
-## Current workbench · 2026-11-29
+## Current detail and reverse flow · 2026-11-29
+
+All **193 Node tests passed**. The detail flow now fits the spelling first and, when it cannot fit, presents nearby spellings for selection. `test:detail` verifies both routes, keyboard and rapid carousel selection, Tune/search handoffs, .com checks on by default, offline fitting, desktop/mobile layout and zero axe violations or page errors. Domain checks use DNS/RDAP fixtures; these are workflow checks, not fresh availability claims.
+
+The full Studio, workbench and offline browser workflows pass. Fresh random searches also enable .com filtering. Original configuration and interpretation remain preserved under disclosures; interpretation edits do not silently change the fitted spelling recipe. See `detail-verification.json` and `screenshots/detail-{exact,nearby}-{desktop,mobile}.png`.
+
+## Workbench · 2026-11-29
 
 All **190 Node tests passed**, together with TypeScript checking and the production build. The workbench browser workflow verifies nested settings, reusable generation presets, exact seed replay, saved search origins, reverse-to-search transfer, random title/reload behavior, optional scroll loading, offline startup and immediate pause/resume. A stale offline event after reconnect is ignored. Tested desktop and mobile views have no horizontal overflow, page errors or axe violations.
 

@@ -1,4 +1,5 @@
-import { readConfig, freshConfig, similarConfig, mixForSettings, configTitle, LOOKUP_FIELDS, type SearchConfig } from "../../core/workbench";
+import { mountDiscovery } from './studio-discovery';
+import { readConfig, freshConfig, similarConfig, searchFromFit, mixForSettings, configTitle, LOOKUP_FIELDS, type SearchConfig } from "../../core/workbench";
 import { DIALS, resolveProfile, type Settings } from "../../core/profile";
 import { pronunciation } from "../../core/pronunciation";
 import { collectionConfig } from "./studio-state";
@@ -100,7 +101,6 @@ let draft = state.draft ?? readConfig({settings:mixToSettings({calm:.8,playful:.
 const preferences = () => (state.preferences ??= {autoLoad:false,randomOnStart:true});
 let mix: FeelingMix = mixForSettings(draft.settings);
 let detailCollection: Collection | undefined;
-let readSearchConfig: SearchConfig | undefined;
 let referenceName: string | undefined;
 let userScrolled = false;
 let activeCollection: Collection | undefined,
@@ -792,7 +792,6 @@ $("#read-form").onsubmit = async (event) => {
       p = impression(entry.name, reading);
     profiles.set(key(entry), p);
     detailCollection=undefined;
-    readSearchConfig=similarConfig(p,crypto.getRandomValues(new Uint32Array(1))[0]);
     showReading(entry, p, $("#word-reading"), cardIdentity(entry, "read"));
     $("#read-status").textContent = "";
   } catch (error) {
@@ -818,21 +817,20 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
     : own
       ? { ...own.feelings }
       : { ...p.feelings };
-  if(host.id==='word-reading') readSearchConfig=similarConfig({...p,feelings:detailMix as Impression['feelings']},readSearchConfig?.settings.seed ?? 42);
   const sourceConfig=identity?.origin?.config ?? (detailCollection?.settings?collectionConfig(detailCollection):undefined);
   if(sourceConfig && detailIdentity) detailIdentity.origin={title:identity?.origin?.title ?? detailCollection?.title ?? 'Saved search',config:structuredClone(sourceConfig)};
   const shape=pronunciation(p.phones,p.source).structure;
   const headline=strongest(p.feelings,3);
   host.innerHTML = `<div class="reading-columns"><section class="palette-section"><div id="detail-palette"></div></section><section class="reading-info"><div class="reading-head"><div><h2 id="detail-title">${h(p.word)}</h2></div></div><div id="detail-domain"></div>
-  ${sourceConfig ? `<section class="search-context"><p class="eyebrow">From your search</p><h3>${h(identity?.origin?.title ?? detailCollection?.title ?? "Saved search")}</h3><div class="trait-pills">${Object.entries(sourceConfig.settings.feelingTarget ?? mixForSettings(sourceConfig.settings)).map(([f,v])=>`<span>${cap(f)} ${Math.round(v!*100)}</span>`).join('')}</div><p class="tiny">${sourceConfig.settings.length} letters · ${sourceConfig.settings.syllables ?? 'Auto'} vowel groups${detailCollection?.reference?` · Like ${h(detailCollection.reference)}`:''}</p><details><summary>Generation settings</summary><dl class="compact-facts">${DIALS.map(d=>`<div><dt>${d==='energy'?'Sharpness':cap(d)}</dt><dd>${resolveProfile(sourceConfig.settings)[d].toFixed(1)} / 10</dd></div>`).join('')}<div><dt>Opening</dt><dd>${h(sourceConfig.settings.opening ?? 'any')}</dd></div><div><dt>Ending</dt><dd>${h(resolveProfile(sourceConfig.settings).ending)}</dd></div><div><dt>Seed</dt><dd>${h(sourceConfig.settings.seed)}</dd></div></dl><details><summary>Full JSON</summary><pre>${h(JSON.stringify(sourceConfig,null,2))}</pre></details><button id="replay-detail" class="secondary">Run this search again</button></details></section>` : `<p class="eyebrow">${host.id==='word-reading'?'Reverse lookup':'Word character'}</p>`}
-  <section class="word-character"><h3>In this name</h3><div class="trait-pills">${headline.map(([f])=>`<span>${cap(f)}</span>`).join('')}</div><p class="shape-line">${shape.syllables} vowel groups · ${shape.opening==='cluster'?'Cluster opening':shape.opening==='vowel'?'Vowel opening':'Consonant opening'} · ${shape.ending==='open'?'Open ending':'Closed ending'}</p></section>
-  <button class="primary use-feelings" id="use-feelings">Find similar names ↗</button>
-  ${host.id==='word-reading'?`<details class="search-context"><summary>Suggested search</summary><p class="tiny">Uses this reading’s feelings, length, opening, ending and vowel groups.</p><pre id="reverse-config">${h(JSON.stringify(readSearchConfig,null,2))}</pre><button id="edit-reverse-config" class="secondary">Tune before searching</button></details>`:''}
+  <section class="word-character"><p class="eyebrow">Sound character</p><div class="trait-pills">${headline.map(([f])=>`<span>${cap(f)}</span>`).join('')}</div></section>
+  <section id="name-discovery" aria-label="Search from this name"></section>
+  ${sourceConfig ? `<details class="search-context"><summary>Original search · ${h(identity?.origin?.title ?? detailCollection?.title ?? "Saved search")}</summary><div class="trait-pills">${Object.entries(sourceConfig.settings.feelingTarget ?? mixForSettings(sourceConfig.settings)).map(([f,v])=>`<span>${cap(f)} ${Math.round(v!*100)}</span>`).join('')}</div><p class="tiny">${sourceConfig.settings.length} letters · ${sourceConfig.settings.syllables ?? 'Auto'} vowel groups${detailCollection?.reference?` · Like ${h(detailCollection.reference)}`:''}</p><dl class="compact-facts">${DIALS.map(d=>`<div><dt>${d==='energy'?'Sharpness':cap(d)}</dt><dd>${resolveProfile(sourceConfig.settings)[d].toFixed(1)} / 10</dd></div>`).join('')}<div><dt>Opening</dt><dd>${h(sourceConfig.settings.opening ?? 'any')}</dd></div><div><dt>Ending</dt><dd>${h(resolveProfile(sourceConfig.settings).ending)}</dd></div><div><dt>Seed</dt><dd>${h(sourceConfig.settings.seed)}</dd></div></dl><details><summary>Full JSON</summary><pre>${h(JSON.stringify(sourceConfig,null,2))}</pre></details><button id="replay-detail" class="secondary">Rerun original search</button></details>` : ''}
+  <details class="name-insights"><summary>About this name</summary><p class="shape-line">${shape.syllables} vowel groups · ${shape.opening==='cluster'?'Cluster opening':shape.opening==='vowel'?'Vowel opening':'Consonant opening'} · ${shape.ending==='open'?'Open ending':'Closed ending'}</p>
   <div id="detail-votes" class="detail-votes" data-name="${h(entry.name)}"></div>
-  <details class="evidence"><summary>Sound & pronunciation</summary><p class="phones">${h(p.phones.join(' · '))}</p><p class="tiny">${h(p.source)}</p><button class="text-button" id="change-reading">Change pronunciation</button><div class="spectrum">${strongest(p.feelings,10).map(([f,v])=>`<div><span>${cap(f)}</span><div class="bar" role="meter" aria-label="${cap(f)} sound impression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v*100)}"><i style="width:${v*100}%"></i></div><small>${Math.round(v*100)}</small></div>`).join('')}</div><details><summary>Sound attributes</summary><dl class="compact-facts">${Object.entries(p.axes).map(([axis,value])=>`<div><dt>${h(({activity:'Quiet ↔ Active',weight:'Light ↔ Heavy',edge:'Soft ↔ Sharp',flow:'Clipped ↔ Flowing',brightness:'Dark ↔ Bright',novelty:'Familiar ↔ Unusual'} as Record<string,string>)[axis])}</dt><dd>${(value*10).toFixed(1)} / 10</dd></div>`).join('')}</dl></details><ul>${p.cues.map(c=>`<li>${h(c)}</li>`).join('')}</ul><details><summary>Limits & research</summary><p class="tiny">${h(p.research.note)}</p><ul>${p.uncertainty.map(c=>`<li>${h(c)}</li>`).join('')}</ul>${p.research.gaps.length?'':`<table><thead><tr><th>LEX-ICON dimension</th><th>Sound cue</th></tr></thead><tbody>${p.research.scales.filter(s=>!['Masculine-Feminine','Beautiful-Ugly'].includes(s.dimension)).map(s=>`<tr><td>${h(s.left)} ↔ ${h(s.right)}</td><td>${h(s.leans??'Neutral')} (${s.score!.toFixed(2)})</td></tr>`).join('')}</tbody></table>`}<p class="tiny">Sound associations, not meanings or measured emotion probabilities.</p></details><details><summary>More reverse tools</summary><div class="button-row"><button id="fit-name" class="secondary">Fit spelling</button><button id="nearby-spellings" class="secondary">Nearby spellings</button></div><div id="reverse-tools-result" role="status"></div></details></details>
+  <details class="evidence"><summary>Sound & pronunciation</summary><p class="phones">${h(p.phones.join(' · '))}</p><p class="tiny">${h(p.source)}</p><button class="text-button" id="change-reading">Change pronunciation</button><div class="spectrum">${strongest(p.feelings,10).map(([f,v])=>`<div><span>${cap(f)}</span><div class="bar" role="meter" aria-label="${cap(f)} sound impression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v*100)}"><i style="width:${v*100}%"></i></div><small>${Math.round(v*100)}</small></div>`).join('')}</div><details><summary>Sound attributes</summary><dl class="compact-facts">${Object.entries(p.axes).map(([axis,value])=>`<div><dt>${h(({activity:'Quiet ↔ Active',weight:'Light ↔ Heavy',edge:'Soft ↔ Sharp',flow:'Clipped ↔ Flowing',brightness:'Dark ↔ Bright',novelty:'Familiar ↔ Unusual'} as Record<string,string>)[axis])}</dt><dd>${(value*10).toFixed(1)} / 10</dd></div>`).join('')}</dl></details><ul>${p.cues.map(c=>`<li>${h(c)}</li>`).join('')}</ul><details><summary>Limits & research</summary><p class="tiny">${h(p.research.note)}</p><ul>${p.uncertainty.map(c=>`<li>${h(c)}</li>`).join('')}</ul>${p.research.gaps.length?'':`<table><thead><tr><th>LEX-ICON dimension</th><th>Sound cue</th></tr></thead><tbody>${p.research.scales.filter(s=>!['Masculine-Feminine','Beautiful-Ugly'].includes(s.dimension)).map(s=>`<tr><td>${h(s.left)} ↔ ${h(s.right)}</td><td>${h(s.leans??'Neutral')} (${s.score!.toFixed(2)})</td></tr>`).join('')}</tbody></table>`}<p class="tiny">Sound associations, not meanings or measured emotion probabilities.</p></details></details>
   ${(wordReading || review)?`<details class="meaning-note"><summary>Associations</summary><p>${h(wordReading?.summary ?? review!.note)}</p><p class="tiny">${h(wordReading?.caveat ?? review!.tension)}</p></details>`:''}
   <details class="interpretation"><summary>Your interpretation ${own?'· saved':''}</summary><div id="interpretation-sliders">${sliders(detailMix,'data-interpretation',true)}</div><label>Your associations<textarea id="association-note" maxlength="2000" rows="3" placeholder="What does it remind you of?">${h(own?.note??'')}</textarea></label><button class="secondary" id="save-interpretation">Save interpretation</button><button class="quiet" id="reset-interpretation">Reset to sound</button><p id="interpretation-status" role="status"></p></details>
-  <details class="design-options"><summary>Design details</summary><div id="detail-design-options"></div></details></section></div>`;
+  </details><details class="design-options"><summary>Design details</summary><div id="detail-design-options"></div></details></section></div>`;
   renderVotes();
   renderDomain();
   renderPalette(true);
@@ -856,10 +854,6 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
     } else detailMix[f] = value;
     input.closest("label")!.querySelector("output")!.textContent = input.value;
     detailVariant = 0;
-    if(host.id==='word-reading') {
-      readSearchConfig=similarConfig({...p,feelings:detailMix as Impression['feelings']},readSearchConfig?.settings.seed ?? 42);
-      $('#reverse-config').textContent=JSON.stringify(readSearchConfig,null,2);
-    }
     renderPalette();
   };
   $("#save-interpretation").onclick = () => {
@@ -888,35 +882,21 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
     if(identity?.origin) reset.origin=structuredClone(identity.origin);
     showReading(entry, p, host, reset);
   };
-  const similar=()=>{
-    const config=similarConfig({...p,feelings:detailMix as Impression['feelings']},crypto.getRandomValues(new Uint32Array(1))[0]);
-    return {...config,checked:draft.checked,filtered:draft.filtered,count:draft.count,lookup:draft.lookup};
+  const search = (config: SearchConfig, reference: string) => {
+    try { startSearch(config, reference); $<HTMLDialogElement>('#name-dialog').close(); }
+    catch(error) { notice((error as Error).message); }
   };
-  $('#use-feelings').onclick=()=>{
-    try { $<HTMLDialogElement>('#name-dialog').close(); startSearch(similar(),p.word); }
-    catch(error){notice((error as Error).message);}
-  };
-  const edit=host.querySelector<HTMLButtonElement>('#edit-reverse-config');
-  if(edit) edit.onclick=()=>{applyConfiguration(similar());referenceName=p.word;showTab('settings');};
+  mountDiscovery(host.querySelector<HTMLElement>('#name-discovery')!, p, {
+    base: readConfig({...draft, settings:{...draft.settings,seed:nextSeed()}}),
+    analyze,
+    search,
+    tune: (config, reference) => {
+      applyConfiguration(config); referenceName=reference;
+      $<HTMLDialogElement>('#name-dialog').close(); showTab('settings');
+    },
+  });
   const replay=host.querySelector<HTMLButtonElement>('#replay-detail');
-  if(replay) replay.onclick=()=>{$<HTMLDialogElement>('#name-dialog').close();startSearch(sourceConfig!,detailCollection?.reference);};
-  const runTool=async(mode:string)=>{
-    const output=host.querySelector<HTMLElement>('#reverse-tools-result')!;
-    output.textContent='Reading…'; const epoch=detailEpoch;
-    try {
-      const result=await analyze(mode,p.word,mode==='substitutions'?{phones:p.phones.join(' '),count:10}:{});
-      if(epoch!==detailEpoch)return;
-      output.innerHTML=mode==='inverter'?`<p class="tiny">Estimated recipe, not the original configuration.</p><pre>${h(JSON.stringify(result,null,2))}</pre><button id="use-fit" class="secondary">Use fitted settings</button>`:`<pre>${h(JSON.stringify(result,null,2))}</pre>`;
-      const use=output.querySelector<HTMLButtonElement>('#use-fit');
-      if(use) use.onclick=()=>{
-        const [,dials,mood]=result.fits[0];
-        const config=readConfig({...draft,page:1,settings:{...result.parsed.structure,...dials,mood,seed:nextSeed()}});
-        $<HTMLDialogElement>('#name-dialog').close();startSearch(config,p.word);
-      };
-    }catch(error){if(epoch===detailEpoch)output.textContent=(error as Error).message;}
-  };
-  $('#fit-name').onclick=()=>void runTool('inverter');
-  $('#nearby-spellings').onclick=()=>void runTool('substitutions');
+  if(replay) replay.onclick=()=>{startSearch(sourceConfig!,detailCollection?.reference);$<HTMLDialogElement>('#name-dialog').close();};
 
 }
 function renderVotes() {
@@ -1319,6 +1299,14 @@ const consoleApi={
   status:()=>({busy,paused,collectionId:activeCollection?.id,page:activeCollection?.page ?? 0}),
   explore:(value:unknown=draft)=>startSearch(value), next:nextPage, pause:pauseSearch, resume:()=>{if(paused)runPage();}, random:randomSearch,
   read:readName, similar:async(word:string,options:{reading?:string;phones?:string}={})=>{const r=await readName(word,options);return startSearch(r.config,r.name);},
+  reverse:async(word:string,options:{reading?:string;phones?:string}={})=>{
+    const r=await readName(word,options);
+    return analyze('discovery',r.name,{phones:r.reading.phones});
+  },
+  searchFrom:async(word:string)=>{
+    const fit=await analyze('fit-search',nameFrom(word).name);
+    return startSearch(searchFromFit(fit,readConfig({...draft,settings:{...draft.settings,seed:nextSeed()}})),cap(fit.word));
+  },
   fit:(word:string)=>analyze('inverter',word), substitute:(word:string,options:Record<string,unknown>={})=>analyze('substitutions',word,options),
   judge:(word:string,settings:Settings=draft.settings)=>analyze('judge',word,{settings}),
   history:()=>structuredClone(state.collections), open:openCollection, replay:replayCollection,

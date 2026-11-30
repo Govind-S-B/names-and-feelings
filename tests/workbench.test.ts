@@ -16,7 +16,7 @@ test('JSON configuration preserves every generation and lookup option and reject
 test('random reload changes climate and seed without inheriting incompatible shape overrides',()=>{
   const config=readConfig({settings:{feelingTarget:{calm:1},length:7,seed:42,opening:'cluster',syllables:1},count:48,checked:false});
   const random=freshConfig(config);
-  assert.equal(random.count,48);assert.equal(random.checked,false);assert.equal(random.page,1);
+  assert.equal(random.count,48);assert.equal(random.checked,true);assert.equal(random.filtered,true);assert.equal(random.page,1);
   assert.equal(random.settings.opening,undefined);assert.equal(random.settings.syllables,undefined);
   assert.notEqual(Object.entries(random.settings.feelingTarget!).sort((a,b)=>b[1]-a[1])[0][0],'calm');assert.notEqual(random.settings.seed,42);
 });

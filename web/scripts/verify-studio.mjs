@@ -111,6 +111,7 @@ try {
     () => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities[0],
   );
   await page.locator("#results .pin-open").nth(1).click();
+  await page.locator('#name-dialog .name-insights > summary').click();
   await page.locator('#name-dialog [data-vote="1"]').click();
   assert.equal(
     await page.locator("#name-dialog #font-pair").inputValue(),
@@ -161,6 +162,7 @@ try {
   );
   await page.locator("#name-dialog [data-close]").click();
   await page.locator("#results .pin-open").first().click();
+  await page.locator('#name-dialog .name-insights > summary').click();
   await page.locator('#name-dialog [data-vote="-1"]').click();
   await page.locator("#name-dialog [data-close]").click();
   await page.evaluate(() => document.fonts.ready);
@@ -223,7 +225,8 @@ try {
   await page.locator('[data-tab="read"]').click();
   await page.locator("#read-word").fill("Clerfi");
   await page.locator("#read-form button[type=submit]").click();
-  await page.locator("#word-reading #use-feelings").waitFor();
+  await page.locator("#word-reading #search-from-name").waitFor();
+  await page.locator("#word-reading .name-insights > summary").click();
   await page.locator("#word-reading .evidence > summary").first().click();
   await page.locator("#word-reading .spectrum").waitFor();
   assert.equal(
@@ -238,9 +241,11 @@ try {
   await page.locator('[data-interpretation="playful"]').fill("85");
   await page.locator("#save-interpretation").click();
   const originalCollectionId=await page.evaluate(()=>bne.history()[0].id);
-  await page.locator("#use-feelings").click();
+  const fittedConfig=JSON.parse(await page.locator("#reverse-config").textContent());
+  await page.locator("#search-from-name").click();
   await page.waitForFunction(()=>!document.querySelector("#load-more").hidden);
-  assert.equal(await page.locator('[data-mix="playful"]').inputValue(), "85");
+  assert.deepEqual(await page.evaluate(()=>bne.config().settings),fittedConfig.settings);
+  assert.equal(await page.evaluate(()=>bne.config().checked),true);
   await page.locator('[data-tab="collections"]').click();
   await page.locator("#collection-select").selectOption(originalCollectionId);
   assert.equal(
@@ -366,7 +371,8 @@ try {
   await page.locator('[data-tab="read"]').click();
   await page.locator("#read-word").fill("Poison");
   await page.locator("#read-form button[type=submit]").click();
-  await page.locator("#word-reading #use-feelings").waitFor();
+  await page.locator("#word-reading #search-from-name").waitFor();
+  await page.locator("#word-reading .name-insights > summary").click();
   await page.locator("#word-reading .evidence > summary").first().click();
   await page.locator("#word-reading .spectrum").waitFor();
   assert.match(await page.locator("#word-reading").textContent(), /toxicity/);
