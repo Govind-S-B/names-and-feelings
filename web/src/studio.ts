@@ -1,6 +1,7 @@
+import { resetAppData, onDataReset, isDataResetPending, consumeResetStart } from './studio-reset';
 import { clearFieldError, clearFieldErrors, showFieldError, focusFieldError } from './studio-field-errors';
 import { bindGeneratorSettings, renderGeneratorSettings } from './studio-generator-settings';
-import { loadStudioState, saveStudioState, flushStudioState } from './studio-storage';
+import { loadStudioState, saveStudioState, flushStudioState, closeStudioStorage } from './studio-storage';
 import { mountConfigChips } from './studio-config-chips';
 import { mountDiscovery } from './studio-discovery';
 import { configurationChips, readConfig, freshConfig, similarConfig, searchFromFit, mixForSettings, visualMixForSettings, configTitle, LOOKUP_FIELDS, type SearchConfig } from "../../core/workbench";
@@ -68,7 +69,7 @@ try {
   state = loaded.state;
   if (loaded.warning) { storageNotice = loaded.warning; notice(storageNotice); }
 } catch {
-  storageNotice = "Browser storage is unavailable. New work is kept for this session; export a backup before leaving.";
+  storageNotice = isDataResetPending() ? "A data reset is unfinished. Retry Reset all app data in Settings → Data." : "Browser storage is unavailable. New work is kept for this session; export a backup before leaving.";
   notice(storageNotice);
 }
 async function persist() {
@@ -882,6 +883,26 @@ function renderPalette(preserve = false) {
       );
 }
 
+onDataReset(()=>{
+  stopSearch();analysisWorker?.terminate();analysisWorker=undefined;
+  boardSearchVersion++;detailEpoch++;
+  $('#app').inert=true;
+  const banner=document.createElement('div');banner.className='storage-reset-banner';banner.setAttribute('role','alert');
+  banner.append('App data is being reset in another tab. Reload when it finishes. ');
+  const reload=document.createElement('button');reload.className='secondary';reload.textContent='Reload';reload.onclick=()=>location.reload();
+  banner.append(reload);document.body.append(banner);reload.focus();
+});
+$('#settings-export').onclick=()=>download('names-and-feelings-backup.json',JSON.stringify(state,null,2));
+$('#reset-data').onclick=async()=>{
+  if(!confirm('Delete all names and feelings data in this browser? Saved names, history, presets, settings and offline caches will be removed. This cannot be undone.'))return;
+  const button=$<HTMLButtonElement>('#reset-data');button.disabled=true;
+  $('#reset-status').textContent='Resetting app data…';
+  $('#app').inert=true;
+  stopSearch();analysisWorker?.terminate();analysisWorker=undefined;boardSearchVersion++;detailEpoch++;
+  // Keep the reset controls usable for a blocked-storage retry, but stop all old callbacks from saving.
+  try {await resetAppData(closeStudioStorage);location.reload();}
+  catch(error){$('#app').inert=false;$('#reset-status').textContent=(error as Error).message;button.disabled=false;}
+};
 $("#export").onclick = () =>
   download("names-and-feelings-backup.json", JSON.stringify(state, null, 2));
 $("#import").onchange = async (event) => {
@@ -1235,7 +1256,7 @@ renderMix();
 renderResults();
 renderCollections();
 updateLibrary();
-if(preferences().randomOnStart) { try { randomSearch(); } catch(error) { notice((error as Error).message); } }
+if(preferences().randomOnStart && !consumeResetStart() && !isDataResetPending()) { try { randomSearch(); } catch(error) { notice((error as Error).message); } }
 else {
   activeCollection=state.collections.find(c=>c.settings);
   if(activeCollection){pageSize=activeCollection.count ?? 24;currentPage=activeCollection.page || activeCollection.startPage || 1;renderResults();}

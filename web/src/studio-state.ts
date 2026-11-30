@@ -1,7 +1,5 @@
 import { readConfig, validConfig, validateSettings, type SearchConfig, type Preferences, type Preset } from "../../core/workbench";
 import type { LookupOptions } from "../../lookup/engine";
-import { validateMix, type FeelingMix } from "../../core/feelings";
-import { validFeedback, type FeedbackMap } from "../../core/taste";
 import { validatePhones } from "../../core/pronunciation";
 import { type Settings } from "../../core/profile";
 import type { DomainRow } from "../../lookup/store";
@@ -32,25 +30,17 @@ export interface Collection {
   reference?: string;
   referenceInput?: string;
 }
-export interface Interpretation {
-  feelings: FeelingMix;
-  note: string;
-}
 export interface StudioState {
-  version: 3;
+  version: 4;
   collections: Collection[];
-  feedback: FeedbackMap;
-  interpretations: Record<string, Interpretation>;
   savedIdentities?: Identity[];
   preferences?: Preferences;
   draft?: SearchConfig;
   presets?: Preset[];
 }
 export const emptyState = (): StudioState => ({
-  version: 3,
+  version: 4,
   collections: [],
-  feedback: {},
-  interpretations: {},
   savedIdentities: [],
 });
 export function collectionFromText(
@@ -99,14 +89,10 @@ export function validState(value: unknown): value is StudioState {
     const s = value as StudioState;
     if (
       !s ||
-      s.version !== 3 ||
-      !validFeedback(s.feedback) ||
+      s.version !== 4 ||
+      Object.keys(s).some(key=>!['version','collections','savedIdentities','preferences','draft','presets'].includes(key)) ||
       !Array.isArray(s.collections) ||
-      s.collections.length > 500 ||
-      !s.interpretations ||
-      typeof s.interpretations !== "object" ||
-      Array.isArray(s.interpretations) ||
-      Object.keys(s.interpretations).length > 10000
+      s.collections.length > 500
     )
       return false;
     if(s.preferences !== undefined && (!s.preferences || typeof s.preferences!=='object' || Array.isArray(s.preferences) || typeof s.preferences.autoLoad!=='boolean' || typeof s.preferences.randomOnStart!=='boolean')) return false;
@@ -188,16 +174,6 @@ export function validState(value: unknown): value is StudioState {
         )
           return false;
       }
-    }
-    for (const [key, i] of Object.entries(s.interpretations)) {
-      if (
-        key.length > 500 ||
-        !i ||
-        typeof i.note !== "string" ||
-        i.note.length > 2000
-      )
-        return false;
-      validateMix(i.feelings);
     }
     return true;
   } catch {

@@ -7,12 +7,12 @@ import { join } from 'node:path';
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
 const base = process.env.BASE_URL || 'http://127.0.0.1:5199/';
 const dir = await mkdtemp(join(tmpdir(), 'names-feelings-storage-'));
-const initial = { version: 3, collections: [], savedIdentities: [], feedback: {}, interpretations: {}, preferences: { randomOnStart: false, autoLoad: false } };
+const initial = { version: 4, collections: [], savedIdentities: [], preferences: { randomOnStart: false, autoLoad: false } };
 const errors = [];
 async function open(seed = initial, script) {
   const context = await browser.newContext({ serviceWorkers: 'block' });
   await context.addInitScript(seed => {
-    if (seed !== null) localStorage.setItem('names-and-feelings.studio.v3', JSON.stringify(seed));
+    if (seed !== null) localStorage.setItem('names-and-feelings.studio.v4', JSON.stringify(seed));
   }, seed);
   if (script) await context.addInitScript(script);
   await context.route('https://**/*', route => route.abort());
@@ -41,7 +41,7 @@ try {
     catch (error) { window.quotaFailure = error.name; }
   });
   assert.equal(await page.evaluate(() => window.quotaFailure), 'QuotaExceededError');
-  assert.equal(await page.evaluate(() => localStorage.getItem('names-and-feelings.studio.v3')), null, 'current state source removed only after IndexedDB transfer');
+  assert.equal(await page.evaluate(() => localStorage.getItem('names-and-feelings.studio.v4')), null, 'current state source removed only after IndexedDB transfer');
   assert.equal(await page.evaluate(() => !!localStorage.getItem('quota-fixture-0')), true, 'unrelated browser data is untouched');
   await page.evaluate(() => bne.explore({ settings: { moodMix: { calm: .8, regal: .4 }, length: 7, seed: 102 }, checked: false }));
   await page.waitForFunction(() => !bne.status().busy && bne.history()[0]?.items.length === 24);
@@ -65,7 +65,7 @@ try {
   const downloading = page.waitForEvent('download'); await page.locator('#export').click();
   const download = await downloading, backupPath = join(dir, 'current-backup.json'); await download.saveAs(backupPath);
   const exported = JSON.parse(await readFile(backupPath, 'utf8'));
-  assert.equal(exported.version, 3);
+  assert.equal(exported.version, 4);
   const imported = await open();
   await imported.page.locator('[data-tab=collections]').click(); await imported.page.locator('#import').setInputFiles(backupPath);
   await imported.page.waitForFunction(() => document.querySelector('#notice').textContent === 'Backup imported.');
@@ -134,9 +134,9 @@ try {
 
   // Invalid/old local data is not converted, erased or allowed to disable new saves.
   const invalid = await open({ version: 2, impossible: true });
-  assert.equal(await invalid.page.evaluate(() => JSON.parse(localStorage.getItem('names-and-feelings.studio.v3')).version), 2);
+  assert.equal(await invalid.page.evaluate(() => JSON.parse(localStorage.getItem('names-and-feelings.studio.v4')).version), 2);
   await invalid.page.evaluate(async () => { bne.preferences({randomOnStart:false}); await bne.flush(); });
-  assert.equal((await stored(invalid.page)).version, 3);
+  assert.equal((await stored(invalid.page)).version, 4);
   assert.equal(await invalid.page.evaluate(async () => { try { await bne.importBackup({version:2}); return false; } catch { return true; } }), true);
   await invalid.context.close();
 
@@ -144,7 +144,7 @@ try {
     window.originalPut = IDBObjectStore.prototype.put;
     IDBObjectStore.prototype.put = function (...args) { const result = window.originalPut.apply(this, args); this.transaction.abort(); return result; };
   });
-  assert.ok(await failedTransfer.page.evaluate(() => localStorage.getItem('names-and-feelings.studio.v3')), 'aborted transfer retains its original source');
+  assert.ok(await failedTransfer.page.evaluate(() => localStorage.getItem('names-and-feelings.studio.v4')), 'aborted transfer retains its original source');
   assert.deepEqual(await failedTransfer.page.evaluate(() => bne.backup()), initial, 'failed transfer still exposes current saved work');
   await failedTransfer.page.evaluate(async () => { IDBObjectStore.prototype.put = window.originalPut; bne.preferences({autoLoad:true}); await bne.flush(); });
   assert.equal((await stored(failedTransfer.page)).preferences.autoLoad, true);
@@ -155,7 +155,7 @@ try {
   });
   assert.match(await unavailable.page.locator('#notice').innerText(), /storage is unavailable/);
   assert.deepEqual(await unavailable.page.evaluate(() => bne.backup()), initial, 'blocked database still loads available current saved data');
-  assert.ok(await unavailable.page.evaluate(() => localStorage.getItem('names-and-feelings.studio.v3')), 'unavailable IndexedDB must not delete the source');
+  assert.ok(await unavailable.page.evaluate(() => localStorage.getItem('names-and-feelings.studio.v4')), 'unavailable IndexedDB must not delete the source');
   await unavailable.context.close();
   assert.deepEqual(errors, []);
   console.log({quotaReproduced:true,currentFormatTransfer:true,largeBackupBytes:bytes,currentImportExport:true,reload:true,failedTransactionPreservesState:true,concurrentImportEditPreserved:true,failedRetryRolledBack:true,saveRecovers:true,oldFormatRejected:true,unavailableStorageReported:true,pageErrors:errors});
