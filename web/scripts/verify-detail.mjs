@@ -6,7 +6,7 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
 const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
 const errors=[],violations=[];let checks=0;
 try {
-  await context.addInitScript(()=>localStorage.setItem('bne.studio.v2',JSON.stringify({version:2,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{randomOnStart:false,autoLoad:false}})));
+  await context.addInitScript(()=>localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify({version:3,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{randomOnStart:false,autoLoad:false}})));
   await context.route('https://**/*',route=>{
     const url=new URL(route.request().url());
     if(url.hostname==='rdap.verisign.com'){checks++;return route.fulfill({status:404,contentType:'application/rdap+json',headers:{'access-control-allow-origin':'*'},body:'{"errorCode":404}'});}
@@ -17,7 +17,7 @@ try {
   await page.goto(process.env.BASE_URL || 'http://127.0.0.1:5195/');
   await page.waitForFunction(()=>!!window.bne);
   const settled=()=>page.waitForFunction(()=>document.querySelector('#results').dataset.count==='24'&&!bne.status().busy);
-  await page.evaluate(()=>bne.explore({settings:{feelingTarget:{calm:.8,playful:.4},length:7,seed:1234},checked:true}));await settled();
+  await page.evaluate(()=>bne.explore({settings:{moodMix:{calm:.8,playful:.4},length:7,seed:1234},checked:true}));await settled();
   await page.locator('#results .pin-open').first().click();
   await page.locator('#search-from-name').waitFor();
   assert.match(await page.locator('.fit-caption').innerText(),/Exact spelling fit/);

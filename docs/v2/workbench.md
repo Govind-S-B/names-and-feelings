@@ -12,7 +12,6 @@ Tune holds per-search choices: letters and a unified mood mix, with closed Shape
 | Letter count | Tune, always visible |
 | Vowel groups, opening, ending | Tune → Shape |
 | Sharpness, weight, novelty; inherit or override | Tune → Fine-tune sound |
-| New seed | Tune footer |
 | Batch size, auto-load, new configuration on reload | Settings → Browsing |
 | .com checking, hide registered, refresh, provider limits/cache | Settings → Domain checks |
 | Exact seed, page, JSON, sound inventory | Settings → Advanced search |
@@ -25,9 +24,11 @@ All fifteen moods are the same kind of tuned generator preset. Tune selects any 
 
 The ten sound-impression labels are a separate analysis vocabulary. They are not fifteen claimed psychological dimensions. Palette/font climate projects mood weights into these existing editorial directions; it never substitutes a different generator preset. Per-name sound, spelling and lexicon evidence still distinguish cards within that climate.
 
-Legacy `mood`, `blend` and `feelingTarget` configurations remain readable and use their original generation semantics for history, JSON and presets. Existing boards and seeds are retained. A saved target is identified in Tune; changing a mood or weight replaces it with `moodMix`. Sound-profile similarity can still use `feelingTarget` as an evidence target. A `moodMix` cannot be combined with `blend` or `feelingTarget`. There is no second mixing control in Settings. Engine version 3 separates cached searches for the new algorithm; existing single and legacy recipes keep their sequences.
+All searches use the unified mixer. `mood` is a single-preset shorthand and cannot be combined with `moodMix`. Sound-profile similarity maps the analysis weights into `moodMix`. Old `blend` and `feelingTarget` configurations are rejected; there is no old generator or migration path. Current browser data uses version 3 and a fresh storage namespace.
 
 ## Search identity and persistence
+
+Discover remains available during fitting and domain checks. Submitting again replaces the active request; stale responses cannot update the new board. Already-collected results stay in History.
 
 Every generation request records a new history entry, including repeated searches with the same seed. Configuration searches have no reference word. Name-based searches retain both the entered word and the actual reference spelling. Editing any generation parameter clears the field and detaches that reference for the next search; previous history entries stay intact. Auto-load is a browsing preference and does not detach the reference.
 
@@ -79,7 +80,7 @@ node dist/cli.mjs --config configuration.json --no-check-com
 node dist/cli.mjs --config configuration.json --seed 99 --count 48 --explain
 ```
 
-CLI flags override exported JSON. An explicit `--mood` replaces the mix and legacy blend/target; an explicit `--blend` replaces the mix/target with a legacy two-preset recipe. The CLI's cache is separate from browser storage. Browser-safe lookup limits are used in exported configurations; explicit CLI worker/rate flags retain the Node runtime's larger supported limits.
+CLI flags override exported JSON. An explicit `--mood` replaces the mix with one preset. The old `--blend` flag is not supported. The CLI's cache is separate from browser storage. Browser-safe lookup limits are used in exported configurations; explicit CLI worker/rate flags retain the Node runtime's larger supported limits.
 
 ## Verification
 

@@ -14,7 +14,7 @@ const context = await browser.newContext({
   serviceWorkers: "block",
 });
 async function fixtureRegistry(context) {
-  await context.addInitScript(()=>{if(!localStorage.getItem('bne.studio.v2'))localStorage.setItem('bne.studio.v2',JSON.stringify({version:2,collections:[],savedIdentities:[],feedback:{},interpretations:{},preferences:{autoLoad:false,randomOnStart:false}}));});
+  await context.addInitScript(()=>{if(!localStorage.getItem('names-and-feelings.studio.v3'))localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify({version:3,collections:[],savedIdentities:[],feedback:{},interpretations:{},preferences:{autoLoad:false,randomOnStart:false}}));});
   const stats = { rdapCalls: 0, registered: 0 };
   await context.route("https://**/*", async (route) => {
     const url = new URL(route.request().url());
@@ -105,11 +105,11 @@ try {
   await page.locator("#results [data-save-identity]").nth(1).click();
   await page.waitForFunction(
     () =>
-      JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities
+      JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities
         .length === 1,
   );
   const savedFirst = await page.evaluate(
-    () => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities[0],
+    () => JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities[0],
   );
   await page.locator("#results .pin-open").nth(1).click();
   await page.locator('#name-dialog .name-insights > summary').click();
@@ -143,7 +143,7 @@ try {
   await page.locator("#name-dialog [data-save-identity]").click();
   await page.waitForFunction(
     () =>
-      JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities
+      JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities
         .length === 2,
   );
   const identityDownload = page.waitForEvent("download");
@@ -153,7 +153,7 @@ try {
   );
   assert.equal(await page.locator("#collection-count").textContent(), "2");
   const savedSnapshots = await page.evaluate(
-    () => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities,
+    () => JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities,
   );
   assert.equal(identityExport.id, savedSnapshots[0].id);
   assert.deepEqual(
@@ -277,7 +277,7 @@ try {
   await page.locator("#collection-select").selectOption(originalCollectionId);
   assert.deepEqual(
     await page.evaluate(
-      () => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities,
+      () => JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities,
     ),
     savedSnapshots,
   );
@@ -423,9 +423,9 @@ try {
     colors: ["--canvas", "--ink", "--accent", "--support"].map(key => el.style.getPropertyValue(key)),
   }));
   const newAppearance = await appearance(compareCard);
-  const collectionBefore = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem('bne.studio.v2')).collections[0]);
+  const collectionBefore = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem('names-and-feelings.studio.v3')).collections[0]);
   await compareCard.locator("[data-save-identity]").click();
-  const newSaved = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities[0]);
+  const newSaved = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities[0]);
   assert.equal(await checkedPage.locator('[data-look], .look-switch').count(),0);
   await compareCard.locator('.pin-open').click();
   assert.equal(await checkedPage.locator('#font-pair').inputValue(),newAppearance.font);
@@ -442,16 +442,16 @@ try {
   assert.deepEqual(await appearance(checkedPage.locator('#collection-results .pin').first()), newAppearance);
   await checkedPage.reload();
   await checkedPage.locator('[data-tab="collections"]').click();
-  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities), currentSnapshots);
+  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities), currentSnapshots);
   // Collections must use their own brief, even for the same word and
   // after the user selects a different mood in Explore.
   const snapshot = currentSnapshots[0];
   await checkedPage.evaluate(({collection, snapshot}) => {
-    const state = JSON.parse(localStorage.getItem('bne.studio.v2'));
+    const state = JSON.parse(localStorage.getItem('names-and-feelings.studio.v3'));
     state.collections = ['calm', 'future'].map(mood => ({...collection, id:`climate-${mood}`,title:mood,
       settings:{length:collection.settings.length,seed:collection.settings.seed,moodMix:{[mood]:1}},
       items:[{name:snapshot.name,phones:snapshot.phones,source:snapshot.readingSource,identity:snapshot}]}));
-    localStorage.setItem('bne.studio.v2',JSON.stringify(state));
+    localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify(state));
   },{collection:collectionBefore,snapshot});
   await checkedPage.reload();
   await checkedPage.locator('[data-tab="collections"]').click();
@@ -467,19 +467,19 @@ try {
   await checkedPage.locator('[data-tab="collections"]').click();
   await checkedPage.locator('#collection-select').selectOption('climate-calm');
   assert.deepEqual(await appearance(checkedPage.locator('#collection-results .pin').first()),calmLook);
-  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("bne.studio.v2")).savedIdentities),currentSnapshots);
-  const beforeInvalidImport=await checkedPage.evaluate(()=>JSON.parse(localStorage.getItem('bne.studio.v2')));
+  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities),currentSnapshots);
+  const beforeInvalidImport=await checkedPage.evaluate(()=>JSON.parse(localStorage.getItem('names-and-feelings.studio.v3')));
   await checkedPage.locator("#import").setInputFiles({
     name: "invalid.json",
     mimeType: "application/json",
-    buffer: Buffer.from('{"version":2,"collections":"bad"}'),
+    buffer: Buffer.from('{"version":3,"collections":"bad"}'),
   });
   await checkedPage.waitForFunction(()=>document.querySelector('#notice').textContent.includes('not a valid'));
   assert.match(
     await checkedPage.locator("#notice").textContent(),
     /not a valid/,
   );
-  assert.deepEqual(await checkedPage.evaluate(()=>JSON.parse(localStorage.getItem('bne.studio.v2'))),beforeInvalidImport);
+  assert.deepEqual(await checkedPage.evaluate(()=>JSON.parse(localStorage.getItem('names-and-feelings.studio.v3'))),beforeInvalidImport);
   await checkedContext.close();
   assert.deepEqual(errors, []);
   const result = {

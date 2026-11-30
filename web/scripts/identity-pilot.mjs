@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { MoodSpace, ENGINE_ID } from '../../core/generator.ts';
-import { generatedImpression, mixToSettings } from '../../core/feelings.ts';
+import { generatedImpression } from '../../core/feelings.ts';
 import { runs, unit, traits } from '../../core/grammar.ts';
 import { base, isVowel } from '../../core/pronunciation.ts';
 import { LookupEngine } from '../../lookup/engine.ts';
@@ -60,7 +60,7 @@ async function collect() {
   const names=[], attempts=[];
   try {
     for(let b=0;b<mixes.length;b++)for(const length of [6,7,8]) {
-      const settings={...mixToSettings(mixes[b]),length,seed:2026112900+b*10+length};
+      const settings={moodMix:mixes[b],length,seed:2026112900+b*10+length};
       const space=new MoodSpace(settings);let accepted=0,examined=0;
       for(const name of space.names()) {
         if(++examined>600)throw Error(`No sufficiently distinct sample for ${b}/${length}`);

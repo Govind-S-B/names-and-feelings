@@ -13,12 +13,12 @@ try {
     return route.abort();
   });
   await context.addInitScript(()=>{
-    if(!localStorage.getItem('bne.studio.v2'))localStorage.setItem('bne.studio.v2',JSON.stringify({version:2,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}}));
+    if(!localStorage.getItem('names-and-feelings.studio.v3'))localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify({version:3,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}}));
   });
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   await page.goto(process.env.BASE_URL || 'http://127.0.0.1:5195/');
   await page.waitForFunction(()=>!!window.bne);
-  await page.evaluate(()=>bne.configure({settings:{feelingTarget:{calm:.8,playful:.35},length:7,seed:1234},checked:false}));
+  await page.evaluate(()=>bne.configure({settings:{moodMix:{calm:.8,playful:.35},length:7,seed:1234},checked:false}));
   await page.locator('.generate-button').click();
   const settled=async n=>page.waitForFunction(n=>document.querySelector('#results').dataset.count===String(n)&&!document.querySelector('#load-more').hidden,n);
   await settled(24);

@@ -59,7 +59,7 @@ try {
       { timeout: 120000 },
     );
     const collection = await page.evaluate(
-      () => JSON.parse(localStorage.getItem("bne.studio.v2")).collections[0],
+      () => JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).collections[0],
     );
     assert.equal(collection.checked, true);
     assert.equal(collection.items.length, 24);

@@ -361,7 +361,6 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 .composer-actions {width:auto;margin:0}
 .composer-panel {width:440px;padding:20px 20px 0;max-height:calc(100dvh - 180px);overflow-y:auto}
 .tune-heading h2 {font-size:20px;margin:0}
-#tune-context {margin:8px 0;color:var(--muted)}
 .tune-fold {border-bottom:1px solid var(--line)}
 .tune-fold>summary {display:flex;flex-direction:column;gap:3px;padding:15px 0;position:relative;padding-right:20px;list-style:none}
 .tune-fold>summary::-webkit-details-marker {display:none}

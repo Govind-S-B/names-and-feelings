@@ -5,13 +5,15 @@ import {mkdir} from 'node:fs/promises';
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
 try {
   const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
-  await context.route('https://**/*',route=>{
+  let checkGate;
+  await context.route('https://**/*',async route=>{
     const url=new URL(route.request().url());
+    if(url.hostname==='rdap.verisign.com' && checkGate)await checkGate;
     if(url.hostname==='rdap.verisign.com')return route.fulfill({status:404,contentType:'application/rdap+json',headers:{'access-control-allow-origin':'*'},body:'{"errorCode":404}'});
     if(['dns.google','cloudflare-dns.com'].includes(url.hostname))return route.fulfill({status:200,contentType:'application/dns-json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({Status:3,Question:[{name:url.searchParams.get('name'),type:2}]})});
     return route.abort();
   });
-  await context.addInitScript(()=>localStorage.setItem('bne.studio.v2',JSON.stringify({version:2,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}})));
+  await context.addInitScript(()=>localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify({version:3,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}})));
   const page=await context.newPage(),errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(process.env.BASE_URL || 'http://127.0.0.1:5197/');
@@ -87,6 +89,22 @@ try {
   const correctedRepeat=await page.evaluate(()=>bne.history()[0]);
   assert.equal(correctedRepeat.reference,corrected.reference);assert.equal(correctedRepeat.referenceInput,'Claude');
   assert.notEqual(correctedRepeat.settings.seed,corrected.settings.seed);
+  // A pending registry lookup must not lock Discover or leak results into its replacement.
+  let releaseChecks;
+  checkGate=new Promise(resolve=>{releaseChecks=resolve;});
+  await page.evaluate(()=>bne.configure({settings:{moodMix:{regal:1,zen:.4},length:7,seed:87654321},checked:true,refresh:true}));
+  await button.click();
+  await page.waitForFunction(()=>bne.status().busy);
+  const pending=await page.evaluate(()=>bne.history()[0]);
+  assert.equal(await button.isEnabled(),true);
+  await button.click();
+  const replacement=await page.evaluate(()=>bne.history()[0]);
+  assert.notEqual(replacement.id,pending.id);
+  assert.notEqual(replacement.settings.seed,pending.settings.seed);
+  assert.equal(await button.isEnabled(),true);
+  checkGate=undefined;releaseChecks();await settled();
+  assert.deepEqual(await page.evaluate(id=>bne.history().find(c=>c.id===id).items,pending.id),pending.items);
+  assert.equal(await page.evaluate(()=>bne.status().collectionId),replacement.id);
   await page.evaluate(id=>bne.replay(id),plain.id);await settled();
   const output=process.env.SCREENSHOT_DIR || '/tmp/names-and-feelings-discover';
   await mkdir(output,{recursive:true});

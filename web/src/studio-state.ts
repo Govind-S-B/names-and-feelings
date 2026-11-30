@@ -6,7 +6,7 @@ import { validatePhones } from "../../core/pronunciation";
 import { type Settings } from "../../core/profile";
 import type { DomainRow } from "../../lookup/store";
 import { nameFrom } from "./name-row";
-import { readIdentity, validIdentity, type Identity } from "../../core/identity";
+import { validIdentity, type Identity } from "../../core/identity";
 
 export interface Entry {
   name: string;
@@ -37,7 +37,7 @@ export interface Interpretation {
   note: string;
 }
 export interface StudioState {
-  version: 2;
+  version: 3;
   collections: Collection[];
   feedback: FeedbackMap;
   interpretations: Record<string, Interpretation>;
@@ -47,7 +47,7 @@ export interface StudioState {
   presets?: Preset[];
 }
 export const emptyState = (): StudioState => ({
-  version: 2,
+  version: 3,
   collections: [],
   feedback: {},
   interpretations: {},
@@ -91,31 +91,15 @@ export function collectionFromText(
   };
 }
 export function readState(value: unknown): StudioState {
-  try {
-    const state = structuredClone(value) as StudioState;
-    if(state.draft !== undefined) state.draft=readConfig(state.draft);
-    if(state.presets !== undefined) for(const preset of state.presets) preset.config=readConfig(preset.config);
-    const saved = new Map<string, Identity>();
-    for (const value of state.savedIdentities ?? []) {
-      const identity = readIdentity(value);
-      if (!saved.has(identity.id)) saved.set(identity.id, identity);
-    }
-    state.savedIdentities = [...saved.values()];
-    for (const collection of state.collections)
-      for (const entry of collection.items)
-        if (entry.identity !== undefined) entry.identity = readIdentity(entry.identity);
-    if (!validState(state)) throw new Error("This is not a valid backup. Nothing was imported.");
-    return state;
-  } catch {
-    throw new Error("This is not a valid backup. Nothing was imported.");
-  }
+  if (!validState(value)) throw new Error("This is not a valid backup. Nothing was imported.");
+  return structuredClone(value);
 }
 export function validState(value: unknown): value is StudioState {
   try {
     const s = value as StudioState;
     if (
       !s ||
-      s.version !== 2 ||
+      s.version !== 3 ||
       !validFeedback(s.feedback) ||
       !Array.isArray(s.collections) ||
       s.collections.length > 500 ||
