@@ -116,7 +116,6 @@ let currentPage = 1,
   activeRequest = 0;
 let worker: Worker | undefined;
 let resultsOrder: Entry[] | undefined,
-  collectionOrder: Entry[] | undefined,
   collectionLimit = 60;
 let detailEntry: Entry | undefined,
   detailProfile: Impression | undefined,
@@ -590,32 +589,25 @@ function collectionItems(): Entry[] {
 }
 function renderCollections() {
   updateLibrary();
-  const items = collectionOrder ?? collectionItems();
+  const items = collectionItems();
   $("#collection-results").innerHTML = items
     .slice(0, collectionLimit)
-    .map((e) => card(e, !!collectionOrder, "saved"))
+    .map((e) => card(e, false, "saved"))
     .join("");
   $("#collection-results").dataset.count = String(items.length);
   $("#collection-status").textContent = items.length
-    ? `${items.length} saved${collectionOrder ? " · ranked for you" : ""}`
+    ? `${items.length} saved`
     : "Save a name to find it here.";
   $("#collection-more").hidden = items.length <= collectionLimit;
-  $("#original-collection").hidden = !collectionOrder;
-  $<HTMLButtonElement>("#rerank-collection").disabled =
-    !items.length || !tasteModel.count;
 }
 $("#collection-more").onclick = () => {
   collectionLimit += 60;
   renderCollections();
 };
-async function rerank(where: "results" | "collection") {
-  const collectionId =
-    where === "results" ? activeCollection?.id : "saved";
-  const items =
-      where === "results"
-        ? [...(activeCollection?.items ?? [])]
-        : [...collectionItems()],
-    button = $<HTMLButtonElement>(`#rerank-${where}`);
+async function rerank() {
+  const collectionId = activeCollection?.id;
+  const items = [...(activeCollection?.items ?? [])],
+    button = $<HTMLButtonElement>("#rerank-results");
   button.disabled = true;
   button.textContent = "Reading your collection…";
   try {
@@ -630,7 +622,7 @@ async function rerank(where: "results" | "collection") {
     const sorted = items
       .map((item, index) => {
         const p = getProfile(item),
-          identity = cardIdentity(item, where === "results" ? "results" : "saved");
+          identity = cardIdentity(item, "results");
         return {
           item,
           index,
@@ -639,13 +631,8 @@ async function rerank(where: "results" | "collection") {
       })
       .sort((a, b) => b.score - a.score || a.index - b.index)
       .map((r) => r.item);
-    if (
-      collectionId !==
-      (where === "results" ? activeCollection?.id : "saved")
-    )
-      return;
-    if (where === "results") resultsOrder = sorted;
-    else collectionOrder = sorted;
+    if (collectionId !== activeCollection?.id) return;
+    resultsOrder = sorted;
     persist();
     renderResults();
     renderCollections();
@@ -654,15 +641,10 @@ async function rerank(where: "results" | "collection") {
     button.disabled = false;
   }
 }
-$("#rerank-results").onclick = () => void rerank("results");
-$("#rerank-collection").onclick = () => void rerank("collection");
+$("#rerank-results").onclick = () => void rerank();
 $("#original-results").onclick = () => {
   resultsOrder = undefined;
   renderResults();
-};
-$("#original-collection").onclick = () => {
-  collectionOrder = undefined;
-  renderCollections();
 };
 function findEntry(name: string, identityId?: string): Entry | undefined {
   if (identityId) {
@@ -895,7 +877,6 @@ async function saveIdentity(entry: Entry, snapshot?: Identity, scope?: string) {
       list.unshift(choice);
     }
     resultsOrder = undefined;
-    collectionOrder = undefined;
     await persist();
     updateLibrary();
     renderResults();
@@ -1085,7 +1066,6 @@ function mergeBackup(data:StudioState) {
       );
     resultsOrder = undefined;
     persist();
-    collectionOrder = undefined;
     renderCollections();
     renderResults();
     notice("Backup imported. Existing collections and feedback were kept.");
@@ -1260,7 +1240,7 @@ const consoleApi={
     if(value) {if(Object.entries(value).some(([k,v])=>!['autoLoad','randomOnStart'].includes(k)||typeof v!=='boolean'))throw new Error('Use boolean autoLoad and randomOnStart options.');Object.assign(preferences(),value);persist();renderConfiguration();}
     return {...preferences()};
   },
-  rank:(where:'results'|'collection'='results')=>{if(!['results','collection'].includes(where))throw new Error('Choose results or collection.');return rerank(where);},
+  rank:(where:'results'='results')=>{if(where!=='results')throw new Error('Rank the current results board.');return rerank();},
   save:async(name:string)=>{const {entry,scope}=visibleEntry(name);await saveIdentity(entry,cardIdentity(entry,scope),scope);},
   fonts:()=>structuredClone(FONT_PAIRS),
   backup:()=>structuredClone(state), importBackup:(value:unknown)=>mergeBackup(readState(value)),
