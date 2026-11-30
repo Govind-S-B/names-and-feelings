@@ -209,8 +209,6 @@ document
 document
   .querySelectorAll<HTMLButtonElement>("[data-close]")
   .forEach((b) => (b.onclick = () => b.closest("dialog")!.close()));
-$("#about-button").onclick = () =>
-  $<HTMLDialogElement>("#about-dialog").showModal();
 const composer = $<HTMLDetailsElement>("#composer-wrap");
 const renderChips=mountConfigChips($('#configuration-chips'),section=>{
   composer.open=true;
