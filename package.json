@@ -14,6 +14,7 @@
     "test:offline": "node --import tsx web/scripts/verify-offline-designs.mjs",
     "test:studio:live": "node web/scripts/verify-studio-live.mjs",
     "test:workbench": "node web/scripts/verify-workbench.mjs",
+    "test:design": "node web/scripts/verify-design-first.mjs",
     "test:detail": "node web/scripts/verify-detail.mjs",
     "test:discover": "node web/scripts/verify-discover.mjs",
     "test:ui": "node web/scripts/verify-paired-qa.mjs",

@@ -78,7 +78,7 @@ try {
   await page.locator('#read-form button[type=submit]').click();await page.locator('#search-from-name').waitFor();assert.match(await page.locator('.phones').textContent(),/UW/);await axe('reverse');await shot('08-reverse-result');
   await tab('collections');await shot('09-saved');await axe('saved');
   await page.locator('#collections .pin-open').first().click();await page.locator('#name-dialog').waitFor();await page.locator('#name-dialog #search-from-name').waitFor();
-  await page.locator('#name-dialog .reading-info > details > summary').click();
+  await page.locator('#show-name-details').click();
   await shot('10-details');await axe('details');await page.locator('#name-dialog [data-close]').click();
   for(const width of [390,320]){
     await page.setViewportSize({width,height:844});await tab('settings');await page.locator('.settings-nav a[href="#settings-presets"]').click();await shot(`11-presets-${width}`);

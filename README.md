@@ -2,15 +2,15 @@
 
 A private brand identity workbench. Start with a combination of feelings, discover names, and browse each one as a complete color and type study. Heart a card to save its name, palette and font.
 
-- **Feelings → names → feelings:** the same simultaneous qualities guide generation and describe a word. Inspect pronunciation, sound cues, conflicting associations, and your own interpretation; reuse the reading as a new search.
+- **Moods and sound character:** fifteen weighted recipes guide generation. Separate sound-analysis labels describe an existing name; inspect its pronunciation and sound cues, or use its fitted settings for a new search.
 - **Names first, colors and fonts alongside:** a Pinterest-like board with 60 tagged font pairings across 62 free families, 32 whole-palette treatments with Coolors references, and calculated contrast for exported text/background roles. One current card layout, with a full-width color band. Moods establish the art direction; each name’s sounds and shape guide its palette and type. Font and palette editing lives in the detail view.
 - **Simple Tune, deeper Settings:** all 15 recipes, sharpness/weight/novelty, vowel groups, consonant openings, endings, seed, pagination and domain controls. Save a combination as a custom preset. The tuned sound inventory is inspectable; its learned coefficients are not user-adjustable settings.
 - **Browse your way:** 24 names per batch by default. Optional load-on-scroll, with an explicit Load more button. Reloading or clicking the title starts a fresh mood configuration and seed; disable fresh reloads in Settings to reopen the last board.
 - **History:** search prior configurations by mood, seed or a name you remember. Open their collected boards or rerun the exact settings. Saved names retain their originating configuration.
-- **Reverse:** fit a spelling and start a search. If the spelling cannot fit, choose a nearby spelling from the carousel. New searches check .com by default.
+- **Reverse:** fit a spelling and start a search. If the spelling cannot fit, choose a nearby spelling from the carousel. Submitting Reverse checks the reference’s .com automatically with a fresh lookup. New generated searches check .com by default.
 - **Discover:** add an optional reference name or leave the field blank and click Discover to use the current setup. Repeated Discover clicks refresh the seed while keeping the same setup; the first click after a configuration edit honors its seed. A spelling correction is shown when needed. Editing generation settings clears the reference; History keeps both search types with their settings and seeds.
 - **Console & JSON:** browser `bne` commands and a built-in Docs page cover generation, reading, fit, spelling, history, presets, backup and cache. Export configuration JSON for `node dist/cli.mjs --config configuration.json`.
-- **Keep your work:** collections, saved choices, ratings, and personal interpretations persist in this browser. Export backups; import CSVs, text lists, or current backups.
+- **Keep your work:** collections, saved choices, presets and preferences persist in this browser. Export and import current-version backups. Settings → Data can reset all app data after confirmation.
 
 ## Run locally
 

@@ -36,7 +36,7 @@ function fontFit(feelings: FeelingMix, font: FontPair, design?: WordDesign) {
 }
 export function fontRecommendations(feelings: FeelingMix, p?: Impression): FontPair[] {
   validateMix(feelings);
-  const design = p ? wordDesign(p, feelings) : undefined;
+  const design = p ? wordDesign(p) : undefined;
   return [...FONT_PAIRS].sort((a, b) => fontFit(feelings, b, design) - fontFit(feelings, a, design));
 }
 export interface Identity {
@@ -72,7 +72,7 @@ export function readIdentity(value: unknown): Identity {
 export function cycleIdentity(identity: Identity, part: "font" | "palette"): Identity {
   const next = structuredClone(identity);
   const p = impression(identity.name, { phones: identity.phones, source: identity.readingSource });
-  const design = wordDesign(p, identity.feelings);
+  const design = wordDesign(p);
   if (part === "font") {
     const fonts = fontRecommendations(identity.feelings, p);
     const index = fonts.findIndex((f) => f.id === identity.fontId);

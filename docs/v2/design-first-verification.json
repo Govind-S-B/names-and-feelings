@@ -1,0 +1,19 @@
+{
+  "visiblePaletteAndTypography": true,
+  "independentSavedChoices": true,
+  "exportedContrastChecks": true,
+  "fullWidthDetailsJump": true,
+  "separateConfigurationAndAnalysis": true,
+  "automaticFreshReverseCom": true,
+  "completeLookupCacheClear": true,
+  "offlineReverse": true,
+  "noPersonalRankingOrInterpretation": true,
+  "currentSchema": 4,
+  "widths": [
+    1280,
+    390,
+    320
+  ],
+  "pageErrors": [],
+  "axeViolations": []
+}

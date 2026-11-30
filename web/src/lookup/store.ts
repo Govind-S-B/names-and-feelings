@@ -167,8 +167,8 @@ export class CacheStore implements SearchStore {
     );
   }
   clearCache() {
-    return this.write(["domains", "dns", "metadata"], (t) => {
-      for (const store of ["domains", "dns", "metadata"])
+    return this.write(["domains", "dns", "metadata", "sessions", "matches"], (t) => {
+      for (const store of ["domains", "dns", "metadata", "sessions", "matches"])
         t.objectStore(store).clear();
     });
   }

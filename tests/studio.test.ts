@@ -226,7 +226,6 @@ test("backups round-trip collections and reject malformed names and evidence", (
   const duplicate = structuredClone(state);
   duplicate.collections.push(duplicate.collections[0]);
   assert.equal(validState(duplicate), false);
-  assert.equal(validFeedback({ malformed: { features: [NaN] } }), false);
 });
 
 test("existing CSV and text lists import without claiming stale availability", () => {

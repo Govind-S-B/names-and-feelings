@@ -4,7 +4,7 @@ Settings → Data exposes Export backup and Reset all app data. Reset asks for e
 
 The storage schema is v4: no feedback or interpretation fields, no previous-version migration. Current-version backups transfer and save normally. Unreadable prior data remains in its existing source/recovery record until explicit reset.
 
-Verification in isolated Chrome with fixture data (`BASE_URL=http://127.0.0.1:5198/ npm run test:reset`):
+Verification in isolated Chrome with fixture data (`BASE_URL=http://127.0.0.1:5194/ npm run test:reset`):
 
 - Cancellation preserves the library.
 - Confirmed reset clears app keys, lookup database and shell/dictionary caches while preserving unrelated localStorage, IndexedDB and CacheStorage.
@@ -14,4 +14,4 @@ Verification in isolated Chrome with fixture data (`BASE_URL=http://127.0.0.1:51
 - A blocked database deletion reports close-other-tabs/retry and succeeds after release.
 - No page errors.
 
-Current-state unit tests pass (2/2), including rejection of v3 and removed personalization fields. Full integrated Studio type check/remaining browser tests are coordinated with the detail redesign, which removes now-invalid interpretation accesses.
+Current-state unit tests pass (2/2), including rejection of v3 and removed personalization fields. Integrated type checking, production build and all 205 unit tests pass. The detail redesign removes interpretation controls and their runtime accesses.

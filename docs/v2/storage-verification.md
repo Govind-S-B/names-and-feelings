@@ -1,10 +1,10 @@
 # Current-version browser storage
 
-The library now persists in IndexedDB, outside localStorage's small text quota. Startup awaits the current library. Valid version-3 data already in localStorage is copied without changing its format; the old source is removed only after the IndexedDB transaction commits. Unsupported data is not converted. Unreadable data is retained while new current-format work can save.
+The library now persists in IndexedDB, outside localStorage's small text quota. Startup awaits the current library. Valid version-4 data already in localStorage is copied without changing its format; the old source is removed only after the IndexedDB transaction commits. Unsupported data is not converted. Unreadable data is retained while new current-format work can save.
 
 Writes coalesce queued snapshots and resolve after commit. Current-version JSON backup import commits the combined library before changing the visible state. Failed transactions preserve the previous durable record. Import no longer rejects exports merely because they exceed 10 MB. Plain CSV/text and old backup versions are not import formats.
 
-`BASE_URL=http://127.0.0.1:5199/ npm run test:storage` passed in isolated Chrome:
+`BASE_URL=http://127.0.0.1:5194/ npm run test:storage` passed in isolated Chrome:
 
 - Reproduced localStorage `QuotaExceededError` while preserving unrelated origin storage.
 - Saved names, complete presets and search history persisted and survived reload.
@@ -16,4 +16,4 @@ Writes coalesce queued snapshots and resolve after commit. Current-version JSON 
 - Blocked IndexedDB reported failure while retaining and loading current localStorage data.
 - No page errors. No personal browser data or live domain services were used.
 
-208 unit tests and the production build passed.
+205 unit tests and the production build passed.

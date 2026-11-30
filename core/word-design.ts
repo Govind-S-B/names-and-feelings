@@ -29,7 +29,7 @@ const ASSOCIATIONS: { pattern: RegExp; note: string; type?: Partial<TypeTraits>;
 
 // Design heuristics grounded in observable word features. Coefficients are not
 // listener-study estimates, and the research projection in Impression is untouched.
-export function wordDesign(p: Impression, interpretation: FeelingMix = p.feelings): WordDesign {
+export function wordDesign(p: Impression): WordDesign {
   const phones = p.phones.map(base), consonants = phones.filter(x => !isVowel(x)), vowels = phones.filter(isVowel);
   const fraction = (items: string[], pattern: RegExp) => items.filter(x => pattern.test(x)).length / Math.max(1, items.length);
   const liquids = fraction(consonants, /^(L|R)$/), nasals = fraction(consonants, /^(M|N|NG)$/);
@@ -74,17 +74,7 @@ export function wordDesign(p: Impression, interpretation: FeelingMix = p.feeling
     chroma = association.chroma ?? chroma;
   }
   if (doubledStop) type.weight = clamp(type.weight + .18);
-  // Personal interpretation is a deliberate adjustment to this word's reading,
-  // not the search mix. Equal copies of the reading cause no change.
-  const delta = (f: keyof FeelingMix) => (interpretation[f] ?? p.feelings[f]) - p.feelings[f];
-  type.edge = clamp(type.edge + .6 * delta("crisp") + .25 * delta("future") - .4 * delta("round"));
-  type.weight = clamp(type.weight + .6 * delta("bold") + .4 * delta("grounded") - .4 * delta("airy"));
-  type.flow = clamp(type.flow + .6 * delta("lyrical") + .25 * delta("calm"));
-  type.bounce = clamp(type.bounce + .7 * delta("playful") - .3 * delta("calm"));
-  type.flourish = clamp(type.flourish + .4 * delta("lyrical") + .3 * delta("mystic"));
-  type.openness = clamp(type.openness + .6 * delta("airy"));
-  lightness = clamp(lightness + .4 * delta("airy") - .4 * delta("mystic") - .25 * delta("bold"));
-  chroma = clamp(chroma + .5 * delta("playful") + .3 * delta("bold") - .3 * delta("calm"));
+
   // Match the visual library to salient word structure, not the generator's
   // correlated ten-feeling projection. This is an editorial design translation.
   const paletteFeelings: FeelingMix = {};
@@ -107,9 +97,7 @@ export function wordDesign(p: Impression, interpretation: FeelingMix = p.feeling
   }
   if (type.bounce > .42) cues.push("Interrupted or repeated beats support a brighter accent; sustained nasals alone do not imply bounce.");
   if (!Object.keys(paletteFeelings).length) paletteFeelings.calm = .7;
-  for (const f of Object.keys(interpretation) as (keyof FeelingMix)[]) {
-    if (Math.abs(delta(f)) > 0) paletteFeelings[f] = clamp((paletteFeelings[f] ?? .5) + delta(f));
-  }
+
   const labels = [
     ["Angular", type.edge], ["Substantial", type.weight], ["Flowing", type.flow],
     ["Bouncy", type.bounce], ["Expressive", type.flourish], ["Open", type.openness],

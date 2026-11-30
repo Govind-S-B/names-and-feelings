@@ -20,23 +20,26 @@ try {
   await page.evaluate(()=>bne.explore({settings:{moodMix:{calm:.8,playful:.4},length:7,seed:1234},checked:true}));await settled();
   await page.locator('#results .pin-open').first().click();
   await page.locator('#search-from-name').waitFor();
-  assert.match(await page.locator('.fit-caption').innerText(),/Exact spelling fit/);
+  assert.match(await page.locator('#detail-fit').textContent(),/Exact spelling fit/);
   assert.equal(checks,24,'opening a card does not trigger more domain checks');
-  assert.equal(await page.locator('.reading-info > details').count(),1);
+  assert.equal(await page.locator('.reading-info > details').count(),0);
   assert.equal(await page.locator('#tune-from-name').count(),0);
   assert.equal(await page.locator('.reading-info').evaluate(el=>el.innerText.includes('recipe')),false);
-  assert.equal(await page.locator('.name-insights').getAttribute('open'),null);
-  await page.locator('.name-insights > summary').click();
-  assert.equal(await page.locator('.insights-body > :first-child h3').innerText(),'Design');
-  await page.locator('.identity-editor > summary').click();
-  await page.locator('#font-pair').waitFor();
+  assert.equal(await page.locator('.contrast-report,.interpretation,#domain-evidence').count(),0);
+  assert.equal(await page.locator('#detail-design-options').isVisible(),true);
+  assert.ok(await page.locator('[data-select-palette]').count()>=2);
+  assert.equal(await page.locator('[data-select-font]').count(),3);
+  await page.locator('#show-name-details').click();
+  assert.equal(await page.locator('#name-details').evaluate(el=>document.activeElement===el),true);
+  await page.locator('.source-evidence > summary').click();
   for(const width of [1280,390,320]) {
     await page.setViewportSize({width,height:900});
     assert.equal(await page.locator('#name-dialog').evaluate(el=>el.scrollWidth>el.clientWidth),false);
     violations.push(...(await new AxeBuilder({page}).analyze()).violations.map(v=>({view:`expanded-design-${width}`,id:v.id})));
   }
   await page.setViewportSize({width:1280,height:900});
-  await page.locator('.name-insights > summary').click();
+  await page.locator('.source-evidence > summary').click();
+  await page.locator('#name-dialog').evaluate(el=>el.scrollTo({top:0}));
   const originalName=await page.locator('#detail-title').innerText();
   const exactConfig=JSON.parse(await page.locator('#reverse-config').textContent());
   assert.equal(exactConfig.checked,true);assert.equal(exactConfig.filtered,true);
@@ -83,7 +86,7 @@ try {
   await page.locator('#name-dialog [data-close]').click();
   await context.setOffline(true);
   await page.locator('.topbar [data-tab=read]').click();await page.locator('#reading-mode').selectOption('dictionary');await page.locator('#read-word').fill('Lumora');await page.locator('#read-form button[type=submit]').click();
-  await page.locator('#search-from-name').waitFor();assert.match(await page.locator('.fit-caption').innerText(),/Exact spelling fit/);
+  await page.locator('#search-from-name').waitFor();assert.match(await page.locator('#detail-fit').textContent(),/Exact spelling fit/);
   await page.locator('#search-from-name').click();assert.equal(await page.evaluate(()=>bne.status().paused),true);
   assert.deepEqual(errors,[]);assert.deepEqual(violations,[]);
   const report={checkedAt:new Date().toISOString(),exactFit:true,automaticNearbyFallback:true,carouselSelection:true,keyboardSelection:true,racingSelection:true,noSettingsDetour:true,searchHandoff:true,comDefault:true,offlineFit:true,fixtureRegistryChecks:checks,mobileOverflow:false,pageErrors:errors,axeViolations:violations};
