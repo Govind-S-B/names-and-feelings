@@ -113,18 +113,15 @@ try {
     () => bne.backup().savedIdentities[0],
   );
   await page.locator("#results .pin-open").nth(1).click();
-  await page.locator('#name-dialog .name-insights > summary').click();
-  await page.locator('#name-dialog .evidence > summary').click();
+  assert.equal(await page.locator('#name-dialog #font-pair').isVisible(),true);
   assert.equal(await page.locator('[data-vote]').count(),0);
   assert.equal(
     await page.locator("#name-dialog #font-pair").inputValue(),
     savedFirst.fontId,
   );
   assert.equal(await page.locator("#font-pair option").count(), 60);
-  if(!await page.locator("#name-dialog .name-insights").evaluate(el=>el.open)) await page.locator("#name-dialog .name-insights > summary").click();
-  await page.locator("#name-dialog .identity-editor > summary").click();
-  await page.locator("#font-search").fill("mono");
-  assert.ok((await page.locator("#font-pair option").count()) <= 4);
+  assert.equal(await page.locator('#font-search, .interpretation').count(),0);
+  assert.ok(await page.locator('[data-select-font]').count() >= 2);
   await page.locator("#font-pair").selectOption("space-mono");
   await page.evaluate(() => document.fonts.ready);
   assert.ok(
@@ -132,16 +129,16 @@ try {
   );
   await page.locator("#font-pair").selectOption(savedFirst.fontId);
   const beforeColors = await page
-    .locator("#name-dialog .color-tokens code")
+    .locator("#name-dialog .color-values code")
     .allTextContents();
   await page
     .locator("#name-dialog #font-pair")
     .selectOption(savedFirst.fontId === "editorial" ? "precise" : "editorial");
   assert.deepEqual(
-    await page.locator("#name-dialog .color-tokens code").allTextContents(),
+    await page.locator("#name-dialog .color-values code").allTextContents(),
     beforeColors,
   );
-  await page.locator("#another-palette").click();
+  await page.locator("[data-select-palette][aria-pressed=false]").first().click();
   await page.locator("#name-dialog [data-save-identity]").click();
   await page.waitForFunction(
     () =>
@@ -158,6 +155,8 @@ try {
     () => bne.backup().savedIdentities,
   );
   assert.equal(identityExport.id, savedSnapshots[0].id);
+  assert.equal(identityExport.checks.length,5);
+  assert.ok(identityExport.checks.every(check=>check.pass));
   assert.deepEqual(
     savedSnapshots[1],
     savedFirst,
@@ -165,8 +164,7 @@ try {
   );
   await page.locator("#name-dialog [data-close]").click();
   await page.locator("#results .pin-open").first().click();
-  await page.locator('#name-dialog .name-insights > summary').click();
-  await page.locator('#name-dialog .evidence > summary').click();
+  assert.equal(await page.locator('#name-dialog #font-pair').isVisible(),true);
   assert.equal(await page.locator('[data-vote]').count(),0);
   await page.locator("#name-dialog [data-close]").click();
   await page.evaluate(() => document.fonts.ready);
@@ -193,26 +191,15 @@ try {
   assert.equal(await page.locator('#rerank-results, #original-results').count(), 0);
   assert.equal(await page.evaluate(() => typeof bne.rank), 'undefined');
   await page.locator("#results .name-open").first().click();
-  if(!await page.locator("#name-dialog .name-insights").evaluate(el=>el.open)) await page.locator("#name-dialog .name-insights > summary").click();
-  await page.locator("#name-dialog .identity-editor > summary").click();
-  await page.locator("#name-dialog .contrast-report").waitFor();
-  assert.equal(
-    await page.locator("#name-dialog .contrast-report tbody tr").count(),
-    5,
-  );
-  assert.ok(
-    (
-      await page.locator("#name-dialog .contrast-report").textContent()
-    ).includes("5/5"),
-  );
+  assert.equal(await page.locator('#font-pair').isVisible(),true);
+  assert.equal(await page.locator('.contrast-report').count(),0);
   const firstColor = await page
-    .locator("#name-dialog .color-tokens code")
+    .locator("#name-dialog .color-values code")
     .first()
     .textContent();
-  await page.locator("#another-palette").click();
-  await page.locator("#another-palette").click();
+  await page.locator("[data-select-palette][aria-pressed=false]").first().click();
   assert.notEqual(
-    await page.locator("#name-dialog .color-tokens code").first().textContent(),
+    await page.locator("#name-dialog .color-values code").first().textContent(),
     firstColor,
   );
   await page.locator("#name-dialog [data-close]").click();
@@ -220,13 +207,10 @@ try {
   await page.locator("#read-word").fill("Clerfi");
   await page.locator("#read-form button[type=submit]").click();
   await page.locator("#word-reading #search-from-name").waitFor();
-  await page.locator("#word-reading .name-insights > summary").click();
-  await page.locator("#word-reading .evidence > summary").click();
-  await page.locator("#word-reading .spectrum").waitFor();
-  assert.equal(
-    await page.locator("#word-reading .spectrum [role=meter]").count(),
-    10,
-  );
+  await page.locator('#word-reading #show-name-details').click();
+  await page.locator('#word-reading summary').filter({hasText:/^Sound profile$/}).click();
+  assert.equal(await page.locator("#word-reading .spectrum").count(),0);
+  assert.equal(await page.locator("#word-reading summary").filter({hasText:/^Sound profile$/}).locator("..").locator(".compact-facts > div").count(),6);
   assert.match(await page.locator("#word-reading").textContent(), /clerical/);
   const originalCollectionId=await page.evaluate(()=>bne.history()[0].id);
   const fittedConfig=JSON.parse(await page.locator("#reverse-config").textContent());
@@ -265,14 +249,14 @@ try {
     savedSnapshots[0].fontId,
   );
   assert.deepEqual(
-    await page.locator("#name-dialog .color-tokens code").allTextContents(),
+    await page.locator("#name-dialog .color-values code").allTextContents(),
     [
       "canvas",
       "ink",
       "accent",
+      "support",
       "accentText",
       "onAccent",
-      "support",
       "onSupport",
     ].map((k) => savedSnapshots[0].palette[k]),
   );
@@ -365,9 +349,9 @@ try {
   await page.locator("#read-word").fill("Poison");
   await page.locator("#read-form button[type=submit]").click();
   await page.locator("#word-reading #search-from-name").waitFor();
-  await page.locator("#word-reading .name-insights > summary").click();
-  await page.locator("#word-reading .evidence > summary").click();
-  await page.locator("#word-reading .spectrum").waitFor();
+  await page.locator('#word-reading #show-name-details').click();
+  await page.locator('#word-reading summary').filter({hasText:/^Sound profile$/}).click();
+  assert.equal(await page.locator("#word-reading .spectrum").count(),0);
   assert.match(await page.locator("#word-reading").textContent(), /toxicity/);
   assert.ok(
     await page.evaluate(
@@ -468,7 +452,7 @@ try {
   await checkedPage.locator("#import").setInputFiles({
     name: "invalid.json",
     mimeType: "application/json",
-    buffer: Buffer.from('{"version":3,"collections":"bad"}'),
+    buffer: Buffer.from('{"version":4,"collections":"bad"}'),
   });
   await checkedPage.waitForFunction(()=>document.querySelector('#notice').textContent.includes('not a valid'));
   assert.match(
@@ -493,7 +477,7 @@ try {
     originalDiscoveryOrder: true,
     backupAndReload: true,
     continueSearch: true,
-    multiFeelingReading: true,
+    readOnlySoundProfile: true,
     paletteVariation: true,
     meaningNotes: true,
     availabilityFilter: {

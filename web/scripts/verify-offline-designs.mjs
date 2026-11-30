@@ -14,7 +14,7 @@ const items=generate(config.settings,4).map(name=>{
 });
 const batch={id:'offline-board',title:'Calm + Playful',createdAt:1,items,settings:config.settings,page:1,count:24,checked:false};
 const saved=cycleIdentity(items[0].identity,'font');
-const initial={version:3,collections:[batch],savedIdentities:[saved],feedback:{},interpretations:{},preferences:{autoLoad:false,randomOnStart:false}};
+const initial={version:4,collections:[batch],savedIdentities:[saved],preferences:{autoLoad:false,randomOnStart:false}};
 const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block'});
 await context.addInitScript(s=>{if(!localStorage.getItem('names-and-feelings.studio.v4'))localStorage.setItem('names-and-feelings.studio.v4',JSON.stringify(s));},initial);
 const page=await context.newPage(), errors=[], apiRequests=[], externalRequests=[];
@@ -50,11 +50,11 @@ try {
  assert.notEqual(results[0].font,results[1].font);
  assert.notEqual(results[0].style.split('--canvas:')[1],results[1].style.split('--canvas:')[1]);
  const palette=await page.locator('#detail-palette .identity-card').getAttribute('style');
- await page.locator('.name-insights > summary').click();
- await page.locator('.identity-editor > summary').click();
+ assert.equal(await page.locator('#font-pair').isVisible(),true);
+ assert.equal(await page.locator('.contrast-report, .interpretation, #font-search').count(),0);
  await page.locator('#font-pair').selectOption('precise');
  assert.equal((await page.locator('#detail-palette .identity-card').getAttribute('style')).split('--canvas:')[1],palette.split('--canvas:')[1]);
- await page.locator('#another-palette').click();
+ await page.locator('[data-select-palette][aria-pressed=false]').first().click();
  assert.equal(await page.locator('#font-pair').inputValue(),'precise');
  await page.locator('#detail-palette [data-save-identity]').click();
  const stored=await page.evaluate(()=>bne.backup().savedIdentities);

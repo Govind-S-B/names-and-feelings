@@ -27,8 +27,10 @@ try {
   await page.locator('#results [data-save-identity]').first().click();
   assert.equal(await page.evaluate(()=>bne.backup().savedIdentities[0].origin.config.settings.seed),1234);
   await page.locator('#results .pin-open').first().click();
-  assert.match(await page.locator('#name-detail .search-context').innerText(),/Calm \+ Playful/);
-  assert.equal(await page.locator('#name-detail .evidence').getAttribute('open'),null);
+  assert.match(await page.locator('#name-detail .source-evidence > summary').innerText(),/Calm \+ Playful/);
+  assert.equal(await page.locator('#name-detail #font-pair').isVisible(),true);
+  assert.equal(await page.locator('#name-detail .search-context').count(),0);
+  assert.equal(await page.locator('#name-details details').filter({has:page.getByText('Sound profile',{exact:true})}).getAttribute('open'),null);
   assert.ok(!(await page.locator('#name-detail').innerText()).includes('No meaning review'));
   await mkdir('docs/v2/screenshots',{recursive:true});
   await page.screenshot({path:'docs/v2/screenshots/detail-hierarchy-desktop.png'});
@@ -84,6 +86,7 @@ try {
   await page.locator('.topbar [data-tab=read]').click();
   await page.locator('#read-word').fill('Figma');await page.locator('#read-form button[type=submit]').click();
   await page.locator('#word-reading #search-from-name').waitFor();
+  await page.waitForFunction(()=>document.querySelector('#word-reading #detail-domain').textContent.includes('possibly available'));
   const reverse=JSON.parse(await page.locator('#reverse-config').textContent());
   assert.equal(reverse.settings.length,5);assert.ok(reverse.settings.mood);assert.equal(reverse.checked,false);
   await page.locator('#search-from-name').click();await settled(24);
@@ -113,7 +116,8 @@ try {
   await page.locator('.topbar [data-tab=collections]').click();
   assert.equal(await page.locator('#collection-select, #taste-summary, [data-vote]').count(),0);
   await page.locator('#collection-results .pin-open').first().click();
-  await page.locator('#name-detail .name-insights > summary').click();
+  await page.locator('#name-detail #show-name-details').click();
+  assert.equal(await page.locator('#name-details').evaluate(el=>el===document.activeElement),true);
   await page.locator('#name-detail .source-evidence > summary').click();
   assert.match(await page.locator('#name-detail .source-evidence .compact-facts').innerText(),/1234/);
   await page.locator('#name-dialog [data-close]').click();
