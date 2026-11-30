@@ -16,6 +16,7 @@
     "test:workbench": "node web/scripts/verify-workbench.mjs",
     "test:detail": "node web/scripts/verify-detail.mjs",
     "test:discover": "node web/scripts/verify-discover.mjs",
+    "test:storage": "node web/scripts/verify-storage.mjs",
     "test:board": "node web/scripts/verify-board-search.mjs"
   },
   "devDependencies": {

@@ -1,4 +1,5 @@
 import { bindGeneratorSettings, renderGeneratorSettings } from './studio-generator-settings';
+import { loadStudioState, saveStudioState, flushStudioState } from './studio-storage';
 import { mountConfigChips } from './studio-config-chips';
 import { mountDiscovery } from './studio-discovery';
 import { configurationChips, readConfig, freshConfig, similarConfig, searchFromFit, mixForSettings, visualMixForSettings, configTitle, LOOKUP_FIELDS, type SearchConfig } from "../../core/workbench";
@@ -41,7 +42,6 @@ import {
   emptyState,
   validState,
   readState,
-  collectionFromText,
   type StudioState,
   type Collection,
   type Entry,
@@ -60,33 +60,35 @@ const h = (s: unknown) =>
       ]!,
   );
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
-const STORE = "names-and-feelings.studio.v3";
-let state: StudioState = emptyState(),
-  storageReadable = true;
+let state: StudioState = emptyState();
+let storageNotice = "";
+let stateRevision = 0;
+let importingBackup: Promise<void> | undefined;
 function notice(message: string) {
   $("#notice").hidden = !message;
   $("#notice").textContent = message;
 }
 try {
-  const raw = localStorage.getItem(STORE);
-  if (raw) {
-    state = readState(JSON.parse(raw));
-  }
+  const loaded = await loadStudioState();
+  state = loaded.state;
+  if (loaded.warning) { storageNotice = loaded.warning; notice(storageNotice); }
 } catch {
-  storageReadable = false;
-  notice(
-    "Saved data could not be read. It has been left untouched. Export any new work before leaving.",
-  );
+  storageNotice = "Browser storage is unavailable. New work is kept for this session; export a backup before leaving.";
+  notice(storageNotice);
 }
-function persist() {
-  if (!storageReadable) return false;
+async function persist() {
+  stateRevision++;
   try {
-    localStorage.setItem(STORE, JSON.stringify(state));
+    if (importingBackup) await importingBackup.catch(() => {});
+    await saveStudioState(state);
+    if (storageNotice && $("#notice").textContent === storageNotice) notice("");
+    storageNotice = "";
     return true;
-  } catch {
-    notice(
-      "Browser storage is full or unavailable. Export a backup to keep this work.",
-    );
+  } catch (error) {
+    storageNotice = (error as DOMException)?.name === "QuotaExceededError"
+      ? "Browser storage is full. Export a backup before clearing space."
+      : "Changes could not be saved in this browser. Export a backup before leaving.";
+    notice(storageNotice);
     return false;
   }
 }
@@ -792,7 +794,7 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
     detailVariant = 0;
     renderPalette();
   };
-  $("#save-interpretation").onclick = () => {
+  $("#save-interpretation").onclick = async () => {
     if (
       !Object.hasOwn(state.interpretations, readingKey()) &&
       Object.keys(state.interpretations).length >= 10000
@@ -806,7 +808,7 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
       feelings: { ...detailMix },
       note: $<HTMLTextAreaElement>("#association-note").value,
     };
-    const saved = persist();
+    const saved = await persist();
     $("#interpretation-status").textContent = saved
       ? "Your interpretation is saved in this browser."
       : "Kept for this session. Export a backup to save it.";
@@ -980,96 +982,122 @@ $("#import").onchange = async (event) => {
     file = input.files?.[0];
   if (!file) return;
   try {
-    if (file.size > 10000000)
-      throw new Error("Use a backup smaller than 10 MB.");
     const raw = await file.text(),
-      data = readState(/\.(csv|txt)$/i.test(file.name)
-        ? {
-            ...emptyState(),
-            collections: [
-              collectionFromText(raw, file.name.replace(/\.[^.]+$/, "")),
-            ],
-          }
-        : JSON.parse(raw));
-    mergeBackup(data);
+      data = readState(JSON.parse(raw));
+    await mergeBackup(data);
   } catch (error) {
     notice((error as Error).message);
   } finally {
     input.value = "";
   }
 };
-function mergeBackup(data:StudioState) {
-    const byId = new Map(state.collections.map((c) => [c.id, c]));
-    for (const c of data.collections) {
-      const own = byId.get(c.id);
-      if (!own) byId.set(c.id, c);
-      else if (
-        JSON.stringify(own.settings ? collectionConfig(own) : null) !== JSON.stringify(c.settings ? collectionConfig(c) : null) ||
-        own.checked !== c.checked || own.reference !== c.reference || own.referenceInput !== c.referenceInput
-      ) {
-        const id = crypto.randomUUID();
-        byId.set(id, {
-          ...c,
-          id,
-          title: (c.title + " (imported)").slice(0, 120),
-        });
-      } else {
-        const items = new Map(
-          own.items.map((e) => [e.name.toLowerCase(), e]),
-        );
-        for (const e of c.items)
-          if (!items.has(e.name.toLowerCase()))
-            items.set(e.name.toLowerCase(), e);
-        byId.set(c.id, {
-          ...own,
-          items: [...items.values()],
-          page: Math.max(own.page, c.page),
-        });
+function mergeBackup(data:StudioState): Promise<void> {
+  if (importingBackup) return Promise.reject(new Error("A backup is already being imported."));
+  pauseSearch();
+  boardSearchVersion++;
+  const prior = state;
+  const initialDraft = JSON.stringify(state.draft);
+  const initialPreferences = structuredClone(state.preferences);
+  const initialSaved = new Set(savedIdentities().map(i=>i.id));
+  const app = $("#app"), wasInert = app.inert;
+  app.inert = true;
+  let committed = false;
+  const run = async () => {
+    try {
+      for (;;) {
+        const revision = stateRevision;
+
+        const byId = new Map(state.collections.map((c) => [c.id, c]));
+        for (const c of data.collections) {
+          const own = byId.get(c.id);
+          if (!own) byId.set(c.id, c);
+          else if (
+            JSON.stringify(own.settings ? collectionConfig(own) : null) !== JSON.stringify(c.settings ? collectionConfig(c) : null) ||
+            own.checked !== c.checked || own.reference !== c.reference || own.referenceInput !== c.referenceInput
+          ) {
+            const id = crypto.randomUUID();
+            byId.set(id, {
+              ...c,
+              id,
+              title: (c.title + " (imported)").slice(0, 120),
+            });
+          } else {
+            const items = new Map(
+              own.items.map((e) => [e.name.toLowerCase(), e]),
+            );
+            for (const e of c.items)
+              if (!items.has(e.name.toLowerCase()))
+                items.set(e.name.toLowerCase(), e);
+            byId.set(c.id, {
+              ...own,
+              items: [...items.values()],
+              page: Math.max(own.page, c.page),
+            });
+          }
+        }
+        const feedback = { ...state.feedback };
+        for (const [id, f] of Object.entries(data.feedback))
+          if (!feedback[id] || f.at > feedback[id].at) feedback[id] = f;
+        const merged = {
+          ...state,
+          collections: [...byId.values()],
+          feedback,
+          interpretations: { ...data.interpretations, ...state.interpretations },
+          savedIdentities: [
+            ...new Map(
+              [...savedIdentities(), ...(data.savedIdentities ?? [])].map((i) => [
+                i.id,
+                i,
+              ]),
+            ).values(),
+          ],
+        };
+        if (!validState(merged))
+          throw new Error("The combined library exceeds supported limits.");
+        merged.preferences=structuredClone(data.preferences ?? state.preferences);
+        if (merged.preferences && state.preferences)
+          for (const key of ['autoLoad','randomOnStart'] as const)
+            if (state.preferences[key] !== initialPreferences?.[key]) merged.preferences[key]=state.preferences[key];
+        merged.draft=JSON.stringify(state.draft)!==initialDraft ? state.draft : data.draft ?? state.draft;
+        const currentSaved=new Set(savedIdentities().map(i=>i.id));
+        merged.savedIdentities=merged.savedIdentities.filter(i=>!initialSaved.has(i.id)||currentSaved.has(i.id));
+        if (merged.draft) merged.draft=readConfig(merged.draft);
+        const presets=new Map((state.presets??[]).map(p=>[p.id,p]));
+        for(const preset of data.presets??[]) {
+          const own=presets.get(preset.id);
+          if(!own) presets.set(preset.id,preset);
+          else if(JSON.stringify(own)!==JSON.stringify(preset)) {
+            const id=crypto.randomUUID();presets.set(id,{...preset,id,name:(preset.name+' (imported)').slice(0,80)});
+          }
+        }
+        merged.presets=[...presets.values()];
+        if(!validState(merged)) throw new Error('The combined library exceeds supported limits.');
+        await saveStudioState(merged);
+        committed = true;
+        if (revision !== stateRevision) continue;
+        state = merged;
+        if(state.draft) applyConfiguration(state.draft);
+        if (activeCollection)
+          activeCollection = state.collections.find(
+            (c) => c.id === activeCollection!.id,
+          );
+        resultsOrder = undefined;
+        renderCollections();
+        renderResults();
+        notice("Backup imported.");
+        break;
       }
+    } catch (error) {
+      // A provisional commit may have raced a new edit. Restore the live pre-import library on failure.
+      state = prior;
+      if (committed) await saveStudioState(prior);
+      throw error;
     }
-    const feedback = { ...state.feedback };
-    for (const [id, f] of Object.entries(data.feedback))
-      if (!feedback[id] || f.at > feedback[id].at) feedback[id] = f;
-    const merged = {
-      ...state,
-      collections: [...byId.values()],
-      feedback,
-      interpretations: { ...data.interpretations, ...state.interpretations },
-      savedIdentities: [
-        ...new Map(
-          [...savedIdentities(), ...(data.savedIdentities ?? [])].map((i) => [
-            i.id,
-            i,
-          ]),
-        ).values(),
-      ],
-    };
-    if (!validState(merged))
-      throw new Error("The combined library exceeds supported limits.");
-    merged.preferences=data.preferences ?? state.preferences;
-    merged.draft=data.draft ?? state.draft;
-    const presets=new Map((state.presets??[]).map(p=>[p.id,p]));
-    for(const preset of data.presets??[]) {
-      const own=presets.get(preset.id);
-      if(!own) presets.set(preset.id,preset);
-      else if(JSON.stringify(own)!==JSON.stringify(preset)) {
-        const id=crypto.randomUUID();presets.set(id,{...preset,id,name:(preset.name+' (imported)').slice(0,80)});
-      }
-    }
-    merged.presets=[...presets.values()];
-    if(!validState(merged)) throw new Error('The combined library exceeds supported limits.');
-    state = merged;
-    if(state.draft) applyConfiguration(state.draft);
-    if (activeCollection)
-      activeCollection = state.collections.find(
-        (c) => c.id === activeCollection!.id,
-      );
-    resultsOrder = undefined;
-    persist();
-    renderCollections();
-    renderResults();
-    notice("Backup imported. Existing collections and feedback were kept.");
+  };
+  importingBackup = run().finally(() => { importingBackup = undefined; app.inert = wasInert; });
+  return importingBackup;
 }
+
 function applyMood() {
   const {mood,moodMix,...rest}=draft.settings;
   draft=readConfig({...draft,settings:{...rest,moodMix:{...mix}}});
@@ -1243,6 +1271,7 @@ const consoleApi={
   rank:(where:'results'='results')=>{if(where!=='results')throw new Error('Rank the current results board.');return rerank();},
   save:async(name:string)=>{const {entry,scope}=visibleEntry(name);await saveIdentity(entry,cardIdentity(entry,scope),scope);},
   fonts:()=>structuredClone(FONT_PAIRS),
+  flush:async()=>{if(importingBackup) await importingBackup;await flushStudioState();return true;},
   backup:()=>structuredClone(state), importBackup:(value:unknown)=>mergeBackup(readState(value)),
   cache:{stats:()=>cacheCommand('stats'),clear:()=>cacheCommand('clear')},
 };
