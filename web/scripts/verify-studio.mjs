@@ -52,6 +52,7 @@ const base = process.env.BASE_URL || "http://127.0.0.1:5188/";
 await mkdir("docs/v2/screenshots", { recursive: true });
 try {
   await page.goto(base);
+  await page.waitForFunction(()=>!!window.bne);
   await page.locator(".generate-button").waitFor();
   await page.screenshot({
     path: "docs/v2/screenshots/explore-desktop.png",
@@ -105,16 +106,16 @@ try {
   await page.locator("#results [data-save-identity]").nth(1).click();
   await page.waitForFunction(
     () =>
-      JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities
+      bne.backup().savedIdentities
         .length === 1,
   );
   const savedFirst = await page.evaluate(
-    () => JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities[0],
+    () => bne.backup().savedIdentities[0],
   );
   await page.locator("#results .pin-open").nth(1).click();
   await page.locator('#name-dialog .name-insights > summary').click();
   await page.locator('#name-dialog .evidence > summary').click();
-  await page.locator('#name-dialog [data-vote="1"]').click();
+  assert.equal(await page.locator('[data-vote]').count(),0);
   assert.equal(
     await page.locator("#name-dialog #font-pair").inputValue(),
     savedFirst.fontId,
@@ -144,7 +145,7 @@ try {
   await page.locator("#name-dialog [data-save-identity]").click();
   await page.waitForFunction(
     () =>
-      JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities
+      bne.backup().savedIdentities
         .length === 2,
   );
   const identityDownload = page.waitForEvent("download");
@@ -154,7 +155,7 @@ try {
   );
   assert.equal(await page.locator("#collection-count").textContent(), "2");
   const savedSnapshots = await page.evaluate(
-    () => JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities,
+    () => bne.backup().savedIdentities,
   );
   assert.equal(identityExport.id, savedSnapshots[0].id);
   assert.deepEqual(
@@ -166,7 +167,7 @@ try {
   await page.locator("#results .pin-open").first().click();
   await page.locator('#name-dialog .name-insights > summary').click();
   await page.locator('#name-dialog .evidence > summary').click();
-  await page.locator('#name-dialog [data-vote="-1"]').click();
+  assert.equal(await page.locator('[data-vote]').count(),0);
   await page.locator("#name-dialog [data-close]").click();
   await page.evaluate(() => document.fonts.ready);
   assert.ok(
@@ -250,42 +251,34 @@ try {
   assert.deepEqual(await page.evaluate(()=>bne.config().settings),fittedConfig.settings);
   assert.equal(await page.evaluate(()=>bne.config().checked),true);
   await page.locator('[data-tab="collections"]').click();
-  await page.locator("#collection-select").selectOption(originalCollectionId);
+  await page.evaluate(id=>bne.open(id),originalCollectionId);
   assert.equal(
-    await page.locator("#collection-results").getAttribute("data-count"),
+    await page.locator("#results").getAttribute("data-count"),
     "48",
   );
-  await page.locator("#rerank-collection").click();
-  await page.locator("#original-collection").waitFor();
+  await page.locator("#rerank-results").click();
+  await page.locator("#original-results").waitFor();
   assert.equal(
-    await page.locator("#collection-results .name-open").first().textContent(),
+    await page.locator("#results .name-open").first().textContent(),
     second,
   );
+  await page.locator('[data-tab=collections]').click();
   const exported = page.waitForEvent("download");
   await page.locator("#export").click();
   const file = await exported;
   const backup = JSON.parse(await readFile(await file.path(), "utf8"));
   assert.equal(backup.collections.find(c=>c.id===originalCollectionId).items.length, 48);
-  assert.equal(Object.keys(backup.feedback).length, 2);
+  assert.deepEqual(backup.feedback, {});
   assert.equal(
     Object.values(backup.interpretations)[0].note,
     "Friendly but precise — my interpretation.",
   );
   assert.deepEqual(backup.savedIdentities, savedSnapshots);
-  await page.reload();
+  assert.equal(await page.evaluate(()=>bne.flush()),true);
+  await page.reload();await page.waitForFunction(()=>!!window.bne);
   await page.locator('[data-tab="collections"]').click();
-  assert.match(
-    await page.locator("#taste-summary").textContent(),
-    /1 liked · 1 passed/,
-  );
-  await page.locator("#collection-select").selectOption(originalCollectionId);
-  assert.deepEqual(
-    await page.evaluate(
-      () => JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities,
-    ),
-    savedSnapshots,
-  );
-  await page.locator("#collection-select").selectOption("identities");
+  assert.equal(await page.locator('#collection-select, #taste-summary, [data-vote]').count(),0);
+  assert.deepEqual(await page.evaluate(()=>bne.backup().savedIdentities),savedSnapshots);
   assert.equal(await page.locator("#collection-results .pin").count(), 2);
   await page.locator("#collection-results .pin-open").first().click();
   assert.equal(
@@ -305,8 +298,18 @@ try {
     ].map((k) => savedSnapshots[0].palette[k]),
   );
   await page.locator("#name-dialog [data-close]").click();
-  await page.locator("#collection-select").selectOption(originalCollectionId);
-  await page.locator("#continue-collection").click();
+  const toggledName=savedSnapshots[0].name;
+  await page.evaluate(name=>bne.save(name),toggledName);
+  assert.equal(await page.locator('#collection-results .pin').count(),1);
+  assert.equal(await page.evaluate(()=>bne.flush()),true);
+  await page.reload();await page.waitForFunction(()=>!!window.bne);
+  await page.locator('[data-tab="collections"]').click();
+  assert.equal(await page.locator('#collection-results .pin').count(),1);
+  // Restore the same snapshot through the current backup format.
+  await page.evaluate(backup=>bne.importBackup(backup),backup);
+  assert.equal(await page.locator('#collection-results .pin').count(),2);
+  await page.evaluate(id=>bne.open(id),originalCollectionId);
+  await page.locator("#load-more").click();
   await page.waitForFunction(
     () =>
       document.querySelector("#results").dataset.count === "72" &&
@@ -334,6 +337,13 @@ try {
   assert.equal(await page.locator('[data-look], .look-switch').count(), 0);
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });
+    const lefts=[];
+    for(const [tab,selector] of [['explore','#generate-form'],['read','#read-form'],['collections','#collections .page-heading']]) {
+      await page.locator(`.topbar [data-tab=${tab}]`).click();
+      lefts.push(await page.locator(selector).evaluate(el=>el.getBoundingClientRect().left));
+    }
+    assert.ok(Math.max(...lefts)-Math.min(...lefts)<1,'Reverse, Saved and Explore align to the same page edge');
+    await page.locator('.topbar [data-tab=explore]').click();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.ok(await page.locator('#results .identity-card').evaluateAll(cards => cards.every(card => {
       const frame=card.getBoundingClientRect(), band=card.querySelector('.identity-blocks').getBoundingClientRect();
@@ -408,6 +418,7 @@ try {
   const checkedPage = await checkedContext.newPage();
   checkedPage.on("pageerror", (e) => errors.push(e.message));
   await checkedPage.goto(base);
+  await checkedPage.waitForFunction(()=>!!window.bne);
   await checkedPage.locator(".generate-button").click();
   await checkedPage.waitForFunction(
     () =>
@@ -428,9 +439,9 @@ try {
     colors: ["--canvas", "--ink", "--accent", "--support"].map(key => el.style.getPropertyValue(key)),
   }));
   const newAppearance = await appearance(compareCard);
-  const collectionBefore = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem('names-and-feelings.studio.v3')).collections[0]);
+  const collectionBefore = await checkedPage.evaluate(() => bne.backup().collections[0]);
   await compareCard.locator("[data-save-identity]").click();
-  const newSaved = await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities[0]);
+  const newSaved = await checkedPage.evaluate(() => bne.backup().savedIdentities[0]);
   assert.equal(await checkedPage.locator('[data-look], .look-switch').count(),0);
   await compareCard.locator('.pin-open').click();
   assert.equal(await checkedPage.locator('#font-pair').inputValue(),newAppearance.font);
@@ -441,39 +452,40 @@ try {
   await checkedPage.waitForFunction(() => document.querySelector("#results").dataset.count === "48" && !document.querySelector("#load-more").hidden);
   assert.deepEqual(await appearance(compareCard), newAppearance);
   await checkedPage.locator('[data-tab="collections"]').click();
-  await checkedPage.locator("#collection-select").selectOption("identities");
   assert.equal(await checkedPage.locator('[data-look], .look-switch').count(),0);
   assert.equal(await checkedPage.locator('[data-cycle]').count(), 0);
   assert.deepEqual(await appearance(checkedPage.locator('#collection-results .pin').first()), newAppearance);
-  await checkedPage.reload();
+  assert.equal(await checkedPage.evaluate(()=>bne.flush()),true);
+  await checkedPage.reload();await checkedPage.waitForFunction(()=>!!window.bne);
   await checkedPage.locator('[data-tab="collections"]').click();
-  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities), currentSnapshots);
+  assert.deepEqual(await checkedPage.evaluate(() => bne.backup().savedIdentities), currentSnapshots);
   // Collections must use their own brief, even for the same word and
   // after the user selects a different mood in Explore.
   const snapshot = currentSnapshots[0];
-  await checkedPage.evaluate(({collection, snapshot}) => {
-    const state = JSON.parse(localStorage.getItem('names-and-feelings.studio.v3'));
+  await checkedPage.evaluate(async({collection, snapshot}) => {
+    const state = bne.backup();
     state.collections = ['calm', 'future'].map(mood => ({...collection, id:`climate-${mood}`,title:mood,
       settings:{length:collection.settings.length,seed:collection.settings.seed,moodMix:{[mood]:1}},
       items:[{name:snapshot.name,phones:snapshot.phones,source:snapshot.readingSource,identity:snapshot}]}));
-    localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify(state));
+    await bne.importBackup(state);
   },{collection:collectionBefore,snapshot});
-  await checkedPage.reload();
+  assert.equal(await checkedPage.evaluate(()=>bne.flush()),true);
+  await checkedPage.reload();await checkedPage.waitForFunction(()=>!!window.bne);
   await checkedPage.locator('[data-tab="collections"]').click();
-  await checkedPage.locator('#collection-select').selectOption('climate-calm');
-  const calmLook=await appearance(checkedPage.locator('#collection-results .pin').first());
-  await checkedPage.locator('#collection-select').selectOption('climate-future');
-  const futureLook=await appearance(checkedPage.locator('#collection-results .pin').first());
+  await checkedPage.evaluate(()=>bne.open('climate-calm'));
+  const calmLook=await appearance(checkedPage.locator('#results .pin').first());
+  await checkedPage.evaluate(()=>bne.open('climate-future'));
+  const futureLook=await appearance(checkedPage.locator('#results .pin').first());
   assert.notEqual(calmLook.font,futureLook.font);
   assert.notDeepEqual(calmLook.colors,futureLook.colors);
-  await checkedPage.locator('.topbar [data-tab="explore"]').click();
+  await checkedPage.evaluate(()=>bne.open('climate-calm'));
   await checkedPage.locator(".composer-summary").click();
   await checkedPage.locator('[data-mood="future"]').click();
+  assert.ok(await checkedPage.evaluate(()=>bne.config().settings.moodMix.future>0));
+  assert.deepEqual(await appearance(checkedPage.locator('#results .pin').first()),calmLook);
+  assert.deepEqual(await checkedPage.evaluate(() => bne.backup().savedIdentities),currentSnapshots);
+  const beforeInvalidImport=await checkedPage.evaluate(()=>bne.backup());
   await checkedPage.locator('[data-tab="collections"]').click();
-  await checkedPage.locator('#collection-select').selectOption('climate-calm');
-  assert.deepEqual(await appearance(checkedPage.locator('#collection-results .pin').first()),calmLook);
-  assert.deepEqual(await checkedPage.evaluate(() => JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).savedIdentities),currentSnapshots);
-  const beforeInvalidImport=await checkedPage.evaluate(()=>JSON.parse(localStorage.getItem('names-and-feelings.studio.v3')));
   await checkedPage.locator("#import").setInputFiles({
     name: "invalid.json",
     mimeType: "application/json",
@@ -484,7 +496,7 @@ try {
     await checkedPage.locator("#notice").textContent(),
     /not a valid/,
   );
-  assert.deepEqual(await checkedPage.evaluate(()=>JSON.parse(localStorage.getItem('names-and-feelings.studio.v3'))),beforeInvalidImport);
+  assert.deepEqual(await checkedPage.evaluate(()=>bne.backup()),beforeInvalidImport);
   await checkedContext.close();
   assert.deepEqual(errors, []);
   const result = {

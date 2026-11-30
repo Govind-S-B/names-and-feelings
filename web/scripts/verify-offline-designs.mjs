@@ -22,16 +22,17 @@ page.on('pageerror',e=>errors.push(e.message));
 page.on('request',r=>{const url=new URL(r.url());if(url.pathname.startsWith('/api/'))apiRequests.push(url.pathname);if(url.origin!==new URL(base).origin)externalRequests.push(r.url());});
 try {
  await page.goto(base);
+  await page.waitForFunction(()=>!!window.bne);
  assert.ok(await page.locator('#config-checked').isChecked());
  assert.equal(await page.locator('#refine-results, #refine-collection').count(),0);
  // Load local font assets first, then disable networking completely.
  await page.evaluate(async fonts=>{for(const f of fonts)await document.fonts.load(`${f.weight} 24px "${f.display}"`);await document.fonts.ready;},FONT_PAIRS);
  await context.setOffline(true);
- await page.locator('[data-tab=collections]').click();
- await page.locator('#collection-select').selectOption(batch.id);
+ await page.evaluate(id=>bne.open(id),batch.id);
  assert.equal(await page.locator('[data-cycle]').count(),0);
- await page.locator('#collection-results .pin').first().locator('[data-save-identity]').click();
- const afterCycle=await page.evaluate(()=>JSON.parse(localStorage.getItem('names-and-feelings.studio.v3')));
+ await page.locator('#results .pin').first().locator('[data-save-identity]').click();
+ await page.evaluate(()=>bne.flush());
+ const afterCycle=await page.evaluate(()=>bne.backup());
  assert.deepEqual(afterCycle.savedIdentities.find(i=>i.id===saved.id),saved);
  assert.ok(afterCycle.savedIdentities.some(i=>i.id!==saved.id && i.name===saved.name));
  await page.locator('[data-tab=read]').click();
@@ -56,12 +57,13 @@ try {
  await page.locator('#another-palette').click();
  assert.equal(await page.locator('#font-pair').inputValue(),'precise');
  await page.locator('#detail-palette [data-save-identity]').click();
- const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('names-and-feelings.studio.v3')).savedIdentities);
+ const stored=await page.evaluate(()=>bne.backup().savedIdentities);
  assert.ok(stored.some(i=>i.name==='Moppura' && !i.reading));
  assert.deepEqual(stored.find(i=>i.id===saved.id),saved);
  await context.setOffline(false);
- await page.reload();
- assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('names-and-feelings.studio.v3')).savedIdentities),stored);
+ assert.equal(await page.evaluate(()=>bne.flush()),true);
+  await page.reload();await page.waitForFunction(()=>!!window.bne);
+ assert.deepEqual(await page.evaluate(()=>bne.backup().savedIdentities),stored);
  assert.deepEqual(apiRequests,[]);assert.deepEqual(externalRequests,[]);assert.deepEqual(errors,[]);
  await writeFile('docs/v2/offline-verification.json',JSON.stringify({checkedAt:new Date().toISOString(),passed:true,filterEnabled:true,networkDisabledDuringReadingAndEditing:true,savedChoicesUseCurrentLayout:true,detailControls:true,apiRequests,externalRequests,errors},null,2)+'\n');
  console.log('Offline word reading, independent choices, current saved choices and persistence passed.');

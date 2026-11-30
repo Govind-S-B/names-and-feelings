@@ -54,9 +54,9 @@ try {
     async()=>{await tune('moods');await page.locator('[data-mood="playful"]').click();},
     async()=>{await tune('sound');await page.locator('[data-tune-dial="weight"]').evaluate(el=>{el.value='8';el.dispatchEvent(new Event('input',{bubbles:true}));});},
     async()=>{await tune('shape');await page.locator('[data-tune-shape="ending"]').selectOption('open');},
-    async()=>{await page.locator('.topbar [data-tab=settings]').click();await page.locator('#settings-count').fill('48');await page.locator('#settings-count').press('Tab');},
+    async()=>{await page.locator('.topbar [data-tab=settings]').click();await page.locator('#settings-count').evaluate(el=>el.closest('details').open=true);await page.locator('#settings-count').fill('48');await page.locator('#settings-count').press('Tab');},
     async()=>{await page.locator('.topbar [data-tab=settings]').click();await page.locator('#config-checked').uncheck();},
-    async()=>{await page.locator('.topbar [data-tab=settings]').click();await page.locator('#settings-generation summary').filter({hasText:'Reproduce a search'}).click();await page.locator('#config-seed').fill('987');await page.locator('#config-seed').press('Tab');},
+    async()=>{await page.locator('.topbar [data-tab=settings]').click();await page.locator('#config-seed').evaluate(el=>el.closest('details').open=true);await page.locator('#config-seed').fill('987');await page.locator('#config-seed').press('Tab');},
     async()=>page.evaluate(()=>bne.configure({...bne.config(),page:2})),
   ];
   for(const edit of edits){
@@ -64,6 +64,7 @@ try {
     await edit();assert.equal(await page.locator('#board-reference').inputValue(),'');
     assert.equal(await page.locator('#board-search-status').isVisible(),false);
   }
+  assert.equal(await page.evaluate(()=>bne.flush()),true);
   await page.reload();await page.waitForFunction(()=>!!window.bne);
   assert.equal(await page.locator('#board-reference').inputValue(),'');
   // An in-flight reverse result must not override a subsequent parameter edit.
@@ -71,12 +72,12 @@ try {
   await page.evaluate(async()=>{const pending=bne.quickSearch('Claude');bne.configure({...bne.config(),settings:{mood:'calm',length:7,seed:987}});await pending;});
   assert.equal(await page.evaluate(()=>bne.history().length),before);
   assert.equal(await page.locator('#board-reference').inputValue(),'');
-  await page.locator('.topbar [data-tab=settings]').click();await page.locator('#settings-generation summary').filter({hasText:'Reproduce a search'}).click();await page.locator('#config-seed').fill('not-a-seed');await page.locator('#config-seed').press('Tab');
+  await page.locator('.topbar [data-tab=settings]').click();await page.locator('#config-seed').evaluate(el=>el.closest('details').open=true);await page.locator('#config-seed').fill('not-a-seed');await page.locator('#config-seed').press('Tab');
   assert.match(await page.locator('#settings-status').innerText(),/integer/);
   await page.locator('#config-seed').fill('988');await page.locator('#config-seed').press('Tab');
   assert.equal(await page.locator('#tune-error').innerText(),'');
   // Import collisions preserve original queries even when the reference/config is the same.
-  await page.evaluate(id=>{const imported=bne.backup();imported.collections=[imported.collections.find(c=>c.id===id)];imported.collections[0].referenceInput='Clawd';bne.importBackup(imported);},corrected.id);
+  await page.evaluate(async id=>{const imported=bne.backup();imported.collections=[imported.collections.find(c=>c.id===id)];imported.collections[0].referenceInput='Clawd';await bne.importBackup(imported);},corrected.id);
   assert.ok(await page.evaluate(()=>bne.history().some(c=>c.referenceInput==='Clawd')));
   assert.ok(await page.evaluate(()=>bne.history().some(c=>c.referenceInput==='Claude')));
   await page.locator('.topbar [data-tab=settings]').click();
@@ -88,7 +89,8 @@ try {
   await page.locator('.brand').click();await settled();
   assert.equal(await page.locator('#board-reference').inputValue(),'');
   assert.equal(await page.evaluate(()=>bne.history()[0].reference),undefined);
-  await page.evaluate(()=>bne.preferences({randomOnStart:true}));await page.reload();await settled();
+  await page.evaluate(()=>bne.preferences({randomOnStart:true}));assert.equal(await page.evaluate(()=>bne.flush()),true);
+  await page.reload();await page.waitForFunction(()=>!!window.bne);await settled();
   assert.equal(await page.locator('#board-reference').inputValue(),'');
   assert.equal(await page.evaluate(()=>bne.history()[0].checked),true);
   // Every preset has equal selection and weight controls; no separate styles.
@@ -130,6 +132,7 @@ try {
   assert.equal(await page.locator('#composer-wrap #available, #composer-wrap #batch, #composer-wrap #tune-seed').count(),0);
   await page.locator('.topbar [data-tab=settings]').click();await page.locator('#settings-random').uncheck();
   const historyCount=await page.evaluate(()=>bne.history().length), config=await page.evaluate(()=>bne.config());
+  assert.equal(await page.evaluate(()=>bne.flush()),true);
   await page.reload();await page.waitForFunction(()=>!!window.bne);
   assert.equal(await page.evaluate(()=>bne.history().length),historyCount);assert.deepEqual(await page.evaluate(()=>bne.config()),config);
   assert.equal(await page.locator('footer, #about-dialog').count(),0);

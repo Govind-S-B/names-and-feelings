@@ -25,6 +25,7 @@ const batches = [];
 await mkdir("docs/v2/screenshots", { recursive: true });
 try {
   await page.goto(process.env.BASE_URL || "http://127.0.0.1:5188/");
+  await page.waitForFunction(()=>!!window.bne);
   const mixes = [
     { calm: 0.8, playful: 0.35 },
     { grounded: 0.9, bold: 0.55 },
@@ -59,7 +60,7 @@ try {
       { timeout: 120000 },
     );
     const collection = await page.evaluate(
-      () => JSON.parse(localStorage.getItem("names-and-feelings.studio.v3")).collections[0],
+      () => bne.backup().collections[0],
     );
     assert.equal(collection.checked, true);
     assert.equal(collection.items.length, 24);

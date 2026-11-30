@@ -76,6 +76,11 @@ try {
   await page.evaluate(()=>bne.preferences({autoLoad:false}));
   await page.evaluate(id=>bne.replay(id),initial.id);await settled(24);
   assert.deepEqual(await page.locator('#results .name-open').allTextContents(),initial.items.map(i=>i.name));
+  const historyBeforeOpen=await page.evaluate(()=>bne.history());
+  await page.evaluate(id=>bne.open(id),initial.id);
+  assert.deepEqual(await page.evaluate(()=>bne.history()),historyBeforeOpen,'Opening history must not start a generation');
+  assert.deepEqual(await page.locator('#results .name-open').allTextContents(),initial.items.map(i=>i.name));
+  assert.equal(await page.locator('#explore').isVisible(),true);
   await page.locator('.topbar [data-tab=read]').click();
   await page.locator('#read-word').fill('Figma');await page.locator('#read-form button[type=submit]').click();
   await page.locator('#word-reading #search-from-name').waitFor();
@@ -87,13 +92,12 @@ try {
   assert.equal(similar.settings.opening,reverse.settings.opening);assert.equal(similar.settings.syllables,reverse.settings.syllables);
   await page.evaluate(async()=>{
     const name=bne.history()[0].items[0].name;
-    await bne.vote(name,1);await bne.vote(name,1);
     const saved=bne.backup().savedIdentities.length;
     await bne.save(name);await bne.save(name);
     if(bne.backup().savedIdentities.length!==saved)throw Error('Console save toggle');
     const imported=bne.backup(), prior=imported.collections[0];
     prior.filtered=!prior.filtered;
-    bne.importBackup(imported);
+    await bne.importBackup(imported);
     if(bne.history().filter(c=>c.settings.seed===prior.settings.seed).length<2)throw Error('Import merged distinct filtering configurations');
   });
   const beforeRandom=await page.evaluate(()=>bne.history()[0]);
@@ -101,12 +105,13 @@ try {
   const afterRandom=await page.evaluate(()=>bne.history()[0]);
   assert.notEqual(afterRandom.settings.seed,beforeRandom.settings.seed);
   assert.notDeepEqual(afterRandom.settings.moodMix,beforeRandom.settings.moodMix);
-  await page.evaluate(()=>bne.preferences({randomOnStart:true}));await page.reload();await settled(24);
+  await page.evaluate(()=>bne.preferences({randomOnStart:true}));assert.equal(await page.evaluate(()=>bne.flush()),true);
+  await page.reload();await page.waitForFunction(()=>!!window.bne);await settled(24);
   assert.notEqual((await page.evaluate(()=>bne.history()[0])).settings.seed,afterRandom.settings.seed);
   assert.ok(await page.evaluate(id=>bne.history().some(c=>c.id===id),initial.id));
   assert.equal((await page.evaluate(()=>bne.presets())).length,1);
   await page.locator('.topbar [data-tab=collections]').click();
-  await page.locator('#collection-select').selectOption('identities');
+  assert.equal(await page.locator('#collection-select, #taste-summary, [data-vote]').count(),0);
   await page.locator('#collection-results .pin-open').first().click();
   await page.locator('#name-detail .name-insights > summary').click();
   await page.locator('#name-detail .source-evidence > summary').click();
