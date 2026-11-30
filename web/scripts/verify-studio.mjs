@@ -14,7 +14,7 @@ const context = await browser.newContext({
   serviceWorkers: "block",
 });
 async function fixtureRegistry(context) {
-  await context.addInitScript(()=>{if(!localStorage.getItem('names-and-feelings.studio.v3'))localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify({version:3,collections:[],savedIdentities:[],feedback:{},interpretations:{},preferences:{autoLoad:false,randomOnStart:false}}));});
+  await context.addInitScript(()=>{if(!localStorage.getItem('names-and-feelings.studio.v4'))localStorage.setItem('names-and-feelings.studio.v4',JSON.stringify({version:4,collections:[],savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}}));});
   const stats = { rdapCalls: 0, registered: 0 };
   await context.route("https://**/*", async (route) => {
     const url = new URL(route.request().url());
@@ -190,18 +190,8 @@ try {
       ),
     ),
   );
-  const unsorted = await page.locator("#results .name-open").allTextContents();
-  await page.locator("#rerank-results").click();
-  await page.locator("#original-results").waitFor();
-  assert.equal(
-    await page.locator("#results .name-open").first().textContent(),
-    second,
-  );
-  await page.locator("#original-results").click();
-  assert.deepEqual(
-    await page.locator("#results .name-open").allTextContents(),
-    unsorted,
-  );
+  assert.equal(await page.locator('#rerank-results, #original-results').count(), 0);
+  assert.equal(await page.evaluate(() => typeof bne.rank), 'undefined');
   await page.locator("#results .name-open").first().click();
   if(!await page.locator("#name-dialog .name-insights").evaluate(el=>el.open)) await page.locator("#name-dialog .name-insights > summary").click();
   await page.locator("#name-dialog .identity-editor > summary").click();
@@ -238,12 +228,6 @@ try {
     10,
   );
   assert.match(await page.locator("#word-reading").textContent(), /clerical/);
-  await page.locator("#word-reading .interpretation > summary").click();
-  await page
-    .locator("#association-note")
-    .fill("Friendly but precise — my interpretation.");
-  await page.locator('[data-interpretation="playful"]').fill("85");
-  await page.locator("#save-interpretation").click();
   const originalCollectionId=await page.evaluate(()=>bne.history()[0].id);
   const fittedConfig=JSON.parse(await page.locator("#reverse-config").textContent());
   await page.locator("#search-from-name").click();
@@ -256,11 +240,9 @@ try {
     await page.locator("#results").getAttribute("data-count"),
     "48",
   );
-  await page.locator("#rerank-results").click();
-  await page.locator("#original-results").waitFor();
-  assert.equal(
-    await page.locator("#results .name-open").first().textContent(),
-    second,
+  assert.deepEqual(
+    await page.locator('#results .name-card').evaluateAll(cards => cards.map(card => card.dataset.name)),
+    await page.evaluate(() => bne.history().find(c => c.id === bne.status().collectionId).items.map(item => item.name)),
   );
   await page.locator('[data-tab=collections]').click();
   const exported = page.waitForEvent("download");
@@ -268,11 +250,8 @@ try {
   const file = await exported;
   const backup = JSON.parse(await readFile(await file.path(), "utf8"));
   assert.equal(backup.collections.find(c=>c.id===originalCollectionId).items.length, 48);
-  assert.deepEqual(backup.feedback, {});
-  assert.equal(
-    Object.values(backup.interpretations)[0].note,
-    "Friendly but precise — my interpretation.",
-  );
+  assert.equal('feedback' in backup, false);
+  assert.equal('interpretations' in backup, false);
   assert.deepEqual(backup.savedIdentities, savedSnapshots);
   assert.equal(await page.evaluate(()=>bne.flush()),true);
   await page.reload();await page.waitForFunction(()=>!!window.bne);
@@ -511,7 +490,7 @@ try {
     compactLayout: { desktop: desktopLayout, tuneDismissal: true, mobileTuneOverflow: false },
     explicitLoadMore: true,
     scrollDoesNotLoad: true,
-    tasteSortAndRestore: true,
+    originalDiscoveryOrder: true,
     backupAndReload: true,
     continueSearch: true,
     multiFeelingReading: true,

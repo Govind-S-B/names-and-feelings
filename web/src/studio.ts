@@ -14,8 +14,6 @@ import {
   identityFor,
   identityId,
   cycleIdentity,
-  identityFeedback,
-  identityTaste,
   type Identity,
 } from "../../core/identity";
 import "./studio.css";
@@ -32,7 +30,6 @@ import {
 } from "../../core/feelings";
 import { wordmarkFor } from "../../core/climate-treatment";
 import { paletteChecks, type Palette } from "../../core/palette";
-import { tasteKey, learnTaste } from "../../core/taste";
 import { readWord } from "../../core/reading";
 import {
   installDictionary,
@@ -118,8 +115,7 @@ let currentPage = 1,
   request = 0,
   activeRequest = 0;
 let worker: Worker | undefined;
-let resultsOrder: Entry[] | undefined,
-  collectionLimit = 60;
+let collectionLimit = 60;
 let detailEntry: Entry | undefined,
   detailProfile: Impression | undefined,
   detailHost: HTMLElement | undefined;
@@ -131,17 +127,8 @@ let detailCardScope: string | undefined;
 const profiles = new Map<string, Impression>();
 const identityCache = new Map<string, Identity>();
 const savedIdentities = () => (state.savedIdentities ??= []);
-function effectiveFeedback() {
-  return identityFeedback(
-    savedIdentities(),
-    {},
-    (i) =>
-      getProfile({ name: i.name, phones: i.phones, source: i.readingSource })!,
-  );
-}
 const key = (entry: Entry) =>
   `${entry.name.toLowerCase()}|${entry.phones?.join(" ") ?? ""}`;
-let tasteModel = learnTaste(effectiveFeedback());
 function getProfile(entry: Entry): Impression | undefined {
   const cached = profiles.get(key(entry));
   if (cached) return cached;
@@ -320,26 +307,22 @@ function cardIdentity(entry: Entry, scope: string) {
   if (!identityCache.has(cacheKey)) identityCache.set(cacheKey, identityFor(p,0,feelings,undefined,brief));
   return identityCache.get(cacheKey);
 }
-function card(entry: Entry, ranked = false, scope = "results") {
-  const p = getProfile(entry),
-    identity = cardIdentity(entry, scope);
+function card(entry: Entry, scope = "results") {
+  const identity = cardIdentity(entry, scope);
   const domain = nameFrom(entry.name).domain,
     result = entry.domain,
     saved = !!identity && savedIdentities().some((i) => i.id === identity.id);
-  return `<article class="name-card pin" data-name="${h(entry.name)}" data-identity="${h(entry.identity?.id ?? "")}" data-preview-scope="${h(scope)}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)}">${identity ? paletteCard(identity, "pin-preview") : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button><button class="save-identity" data-save-identity aria-pressed="${saved}" aria-label="${saved ? "Unsave" : "Save"} ${h(entry.name)}" title="${saved ? "Saved" : "Save name"}">${saved ? "♥" : "♡"}</button></div><div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span>${result?`<span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "")}</span>`:''}${ranked && p ? `<p class="rank-reason">${h(tasteModel.reason(p))}</p>` : ""}</div></article>`;
+  return `<article class="name-card pin" data-name="${h(entry.name)}" data-identity="${h(entry.identity?.id ?? "")}" data-preview-scope="${h(scope)}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)}">${identity ? paletteCard(identity, "pin-preview") : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button><button class="save-identity" data-save-identity aria-pressed="${saved}" aria-label="${saved ? "Unsave" : "Save"} ${h(entry.name)}" title="${saved ? "Saved" : "Save name"}">${saved ? "♥" : "♡"}</button></div><div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span>${result?`<span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "")}</span>`:''}</div></article>`;
 }
 function renderResults() {
   document.body.classList.toggle("has-results", !!activeCollection);
   $("#target-preview").hidden = !!activeCollection;
-  const items = resultsOrder ?? activeCollection?.items ?? [];
-  $("#results").innerHTML = items.map((e) => card(e, !!resultsOrder)).join("");
+  const items = activeCollection?.items ?? [];
+  $("#results").innerHTML = items.map((e) => card(e)).join("");
   $("#results").dataset.count = String(items.length);
   $("#results-tools").hidden = !items.length;
   $("#results-count").textContent =
-    `${items.length} names${activeCollection?` · ${activeCollection.title}`:""}${resultsOrder ? " · ranked for you" : ""}`;
-  $("#original-results").hidden = !resultsOrder;
-  $<HTMLButtonElement>("#rerank-results").disabled =
-    busy || !items.length || !tasteModel.count;
+    `${items.length} names${activeCollection?` · ${activeCollection.title}`:""}`;
   $("#load-more").hidden =
     busy || paused || !activeCollection || !!activeCollection.exhausted;
   $("#pause").hidden = !busy;
@@ -350,7 +333,6 @@ function renderResults() {
 }
 function updateLibrary() {
   $("#collection-count").textContent = String(savedIdentities().length);
-  tasteModel = learnTaste(effectiveFeedback());
 }
 function workerForSearch() {
   if (worker) return worker;
@@ -459,7 +441,6 @@ function runPage() {
   }
   busy = true;
   paused = false;
-  resultsOrder = undefined;
   activeRequest = ++request;
   renderResults();
   $("#search-status").textContent = activeCollection.checked
@@ -596,7 +577,7 @@ function renderCollections() {
   const items = collectionItems();
   $("#collection-results").innerHTML = items
     .slice(0, collectionLimit)
-    .map((e) => card(e, false, "saved"))
+    .map((e) => card(e, "saved"))
     .join("");
   $("#collection-results").dataset.count = String(items.length);
   $("#collection-status").textContent = items.length
@@ -607,48 +588,6 @@ function renderCollections() {
 $("#collection-more").onclick = () => {
   collectionLimit += 60;
   renderCollections();
-};
-async function rerank() {
-  const collectionId = activeCollection?.id;
-  const items = [...(activeCollection?.items ?? [])],
-    button = $<HTMLButtonElement>("#rerank-results");
-  button.disabled = true;
-  button.textContent = "Reading your collection…";
-  try {
-    for (const item of items) {
-      try {
-        await resolveEntry(item);
-      } catch {
-        /* Unreadable names stay last, in their original order. */
-      }
-    }
-    const model = identityTaste(savedIdentities(), effectiveFeedback());
-    const sorted = items
-      .map((item, index) => {
-        const p = getProfile(item),
-          identity = cardIdentity(item, "results");
-        return {
-          item,
-          index,
-          score: p && identity ? model.score(identity, p) : -3,
-        };
-      })
-      .sort((a, b) => b.score - a.score || a.index - b.index)
-      .map((r) => r.item);
-    if (collectionId !== activeCollection?.id) return;
-    resultsOrder = sorted;
-    persist();
-    renderResults();
-    renderCollections();
-  } finally {
-    button.textContent = "Rank for my taste";
-    button.disabled = false;
-  }
-}
-$("#rerank-results").onclick = () => void rerank();
-$("#original-results").onclick = () => {
-  resultsOrder = undefined;
-  renderResults();
 };
 function findEntry(name: string, identityId?: string): Entry | undefined {
   if (identityId) {
@@ -888,7 +827,6 @@ async function saveIdentity(entry: Entry, snapshot?: Identity, scope?: string) {
       if(source?.settings) choice.origin={title:source.title,config:collectionConfig(source)};
       list.unshift(choice);
     }
-    resultsOrder = undefined;
     await persist();
     updateLibrary();
     renderResults();
@@ -1091,7 +1029,6 @@ function mergeBackup(data:StudioState): Promise<void> {
           activeCollection = state.collections.find(
             (c) => c.id === activeCollection!.id,
           );
-        resultsOrder = undefined;
         renderCollections();
         renderResults();
         notice("Backup imported.");
@@ -1211,7 +1148,7 @@ function openCollection(id:string) {
   stopSearch();
   boardSearchVersion++; setBoardBusy(false);
   if(c.settings) applyConfiguration(collectionConfig(c));
-  activeCollection=c; resultsOrder=undefined; userScrolled=false;
+  activeCollection=c; userScrolled=false;
   pageSize=c.count ?? 24; currentPage=c.page+1;
   referenceName=c.reference;referenceInput=c.referenceInput;syncBoardReference();
   $('#search-status').textContent='';
@@ -1332,7 +1269,6 @@ const consoleApi={
     if(value) {if(Object.entries(value).some(([k,v])=>!['autoLoad','randomOnStart'].includes(k)||typeof v!=='boolean'))throw new Error('Use boolean autoLoad and randomOnStart options.');Object.assign(preferences(),value);persist();renderConfiguration();}
     return {...preferences()};
   },
-  rank:(where:'results'='results')=>{if(where!=='results')throw new Error('Rank the current results board.');return rerank();},
   save:async(name:string)=>{const {entry,scope}=visibleEntry(name);await saveIdentity(entry,cardIdentity(entry,scope),scope);},
   fonts:()=>structuredClone(FONT_PAIRS),
   flush:async()=>{if(importingBackup) await importingBackup;await flushStudioState();return true;},

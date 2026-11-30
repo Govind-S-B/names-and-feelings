@@ -13,13 +13,6 @@ import { soundEvidence } from "../core/sound-evidence";
 import { assumedReading } from "../core/reading";
 import { paletteFor, paletteChecks, contrast, luminance, paletteRecommendations } from "../core/palette";
 import {
-  feedbackFor,
-  learnTaste,
-  rankByTaste,
-  tasteKey,
-  validFeedback,
-} from "../core/taste";
-import {
   emptyState,
   validState,
   collectionFromText,
@@ -31,8 +24,6 @@ import {
   type Identity,
   validIdentity,
   identityId,
-  identityFeedback,
-  identityTaste,
   fontRecommendations,
   FONT_PAIRS,
 } from "../core/identity";
@@ -118,35 +109,6 @@ test("type recommendations respond to both desired and avoided qualities", () =>
     fontRecommendations({ playful: 0, grounded: 1 })[0].id,
   );
 });
-test("feedback from long supported references remains valid after backup", () => {
-  const p = impression("a".repeat(80), {
-    phones: Array(80).fill("IY"),
-    source: "supplied",
-  });
-  assert.ok(validFeedback({ [tasteKey(p.word, p.phones)]: feedbackFor(p, 1) }));
-});
-test("saved identities seed taste and explicit name passes override their positive signal", () => {
-  const a = generatedImpression("Lumora"),
-    b = impression("Zekto", assumedReading("Zekto"));
-  const saved = [identityFor(a)],
-    profile = (i: (typeof saved)[number]) =>
-      impression(i.name, { phones: i.phones, source: i.readingSource });
-  const feedback = identityFeedback(saved, {}, profile),
-    model = identityTaste(saved, feedback);
-  assert.equal(model.count, 1);
-  assert.ok(model.score(saved[0], a) > model.score(identityFor(b), b));
-  const negative = identityFeedback(
-    saved,
-    { [tasteKey(a.word, a.phones)]: feedbackFor(a, -1) },
-    profile,
-  );
-  assert.equal(negative[tasteKey(a.word, a.phones)].vote, -1);
-  assert.ok(
-    identityTaste(saved, negative).score(saved[0], a) <
-      identityTaste(saved, negative).score(identityFor(b), b),
-  );
-  assert.equal(identityTaste([], {}).score(identityFor(b), b), 0);
-});
 
 test("a word has multiple impressions, independent of its generating intent", () => {
   const p = generatedImpression("Lumora");
@@ -231,48 +193,8 @@ test("actual sRGB contrast passes for every pair of feelings and 15 variations",
   assert.notDeepEqual(paletteFor({ calm: 1 }), paletteFor({ bold: 1 }));
   assert.notDeepEqual(paletteFor({ calm: 1 }, 0), paletteFor({ calm: 1 }, 1));
 });
-test("taste ranking has a cold start, learns explicit feedback and never mutates a list", () => {
-  const profiles = ["Lumora", "Tektak", "Meluna", "Zekto"].map((word) =>
-      impression(word, assumedReading(word)),
-    ),
-    original = [...profiles];
-  assert.deepEqual(
-    rankByTaste(profiles, (p) => p, {}),
-    profiles,
-  );
-  const feedback = {
-    [tasteKey(profiles[0].word, profiles[0].phones)]: feedbackFor(
-      profiles[0],
-      1,
-      1,
-    ),
-    [tasteKey(profiles[1].word, profiles[1].phones)]: feedbackFor(
-      profiles[1],
-      -1,
-      2,
-    ),
-  };
-  assert.ok(validFeedback(feedback));
-  const ranked = rankByTaste(profiles, (p) => p, feedback);
-  assert.equal(ranked[0].word, "Lumora");
-  assert.equal(ranked.at(-1)!.word, "Tektak");
-  assert.deepEqual(profiles, original);
-  assert.equal(learnTaste(feedback).count, 2);
-  const positiveOnly = {
-    [tasteKey(profiles[0].word, profiles[0].phones)]: feedbackFor(
-      profiles[0],
-      1,
-    ),
-  };
-  assert.ok(
-    learnTaste(positiveOnly).score(profiles[2]) >
-      learnTaste(positiveOnly).score(profiles[3]),
-  );
-  assert.equal(learnTaste(positiveOnly).dislikes, 0);
-  delete feedback[tasteKey(profiles[1].word, profiles[1].phones)];
-  assert.equal(learnTaste(feedback).dislikes, 0);
-});
-test("backups round-trip collections and reject malformed names, evidence and feedback", () => {
+
+test("backups round-trip collections and reject malformed names and evidence", () => {
   const state = emptyState();
   state.collections.push({
     id: "one",
@@ -355,15 +277,4 @@ test("firm clusters survive sonorant averaging without changing the research pro
   for (let n = 0; n < a.research.scales.length; n++)
     assert.ok(Math.abs(a.research.scales[n].score! - b.research.scales[n].score!) < 1e-12);
   assert.ok(a.feelings.bold > b.feelings.bold);
-});
-
-
-test("taste accepts current votes and rejects old feature versions", () => {
-  const p=generatedImpression('Moppura');
-  const feedback=feedbackFor(p,1), key=tasteKey(p.word,p.phones);
-  const before=structuredClone(feedback);
-  assert.equal(validFeedback({[key]:feedback}),true);
-  assert.equal(validFeedback({[key]:{...feedback,version:'taste-1'}}),false);
-  learnTaste({[key]:feedback}).score(p);
-  assert.deepEqual(feedback,before);
 });

@@ -28,13 +28,9 @@ All identity design is local. There is no saved AI-review format, review overrid
 
 The board shows one wordmark, a full-width two-color band and a heart. Domain evidence is compact and expanded in details. Font search, color values, contrast and reading evidence remain inspectable. The stylesheet replaces accumulated overrides; fixed card proportions remove the JavaScript masonry measurement loop.
 
-## Preference seed
+## Saved names and discovery order
 
-The taste reranker itself uses no neural model or LLM inference. `core/taste.ts` uses 41 features: six sound axes, length/shape features, and signed hashed spelling bigrams. Explicit positive and negative examples form separate centroids; the score compares distance to those centroids. Unrated names are never treated as negative. Current-version votes use their stored feature vectors directly. Other versions are rejected; there is no feature migration or recomputation path. A nearest-example explanation describes similarity, not causation or predicted probability.
-
-Saved names supply the app’s ranking examples. There are no separate Like or Pass actions or lists. `identityTaste` uses 75% name similarity, 17% RGB palette similarity, and 8% saved font frequency for unseen names. These weights are hand-chosen initial priorities. Unsave a name to remove its ranking signal. History boards open on Explore; Saved contains only hearted names and their selected designs.
-
-Sorting is optional, stable on ties, and leaves original collection order intact. New batches restore discovery order. Reset taste clears explicit name votes; the confirmation explains that saved identities remain positive examples until unsaved. The seed can overgeneralize with few examples, and centroid/RGB distances miss multimodal taste and perceptual color nuance.
+Saved contains hearted names and their selected designs. Saving or removing a name does not train a preference model or reorder a board. Boards retain the generator's discovery order. History opens those collected boards on Explore.
 
 ## Browser and data
 

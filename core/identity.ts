@@ -13,7 +13,6 @@ import { climateTreatment, wordmarkFor, type Wordmark } from "./climate-treatmen
 import fontLibrary from "./font-library.json";
 import { paletteChecks, paletteRecommendations, paletteFromLibrary, type Palette } from "./palette";
 import { validatePhones } from "./pronunciation";
-import { feedbackFor, learnTaste, tasteKey, type FeedbackMap } from "./taste";
 
 export interface FontPair {
   id: string;
@@ -142,52 +141,4 @@ export function validIdentity(value: unknown): value is Identity {
   } catch {
     return false;
   }
-}
-export function identityFeedback(
-  saved: Identity[],
-  explicit: FeedbackMap,
-  profile: (i: Identity) => Impression,
-): FeedbackMap {
-  const result: FeedbackMap = {};
-  for (const i of saved) {
-    const p = profile(i);
-    result[tasteKey(i.name, i.phones)] = feedbackFor(p, 1, i.createdAt);
-  }
-  return { ...result, ...explicit };
-}
-function colorFeatures(p: Palette) {
-  return [p.canvas, p.accent, p.support].flatMap((hex) =>
-    [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255),
-  );
-}
-// Names remain primary. Saved complete identities also supply a small color/type preference.
-export function identityTaste(saved: Identity[], feedback: FeedbackMap) {
-  const names = learnTaste(feedback),
-    mean = Array.from(
-      { length: 9 },
-      (_, n) =>
-        saved.reduce((s, i) => s + colorFeatures(i.palette)[n], 0) /
-        Math.max(1, saved.length),
-    );
-  const ids = new Set(saved.map((i) => i.id)),
-    fonts = new Map<string, number>();
-  for (const i of saved) fonts.set(i.fontId, (fonts.get(i.fontId) ?? 0) + 1);
-  return {
-    score(identity: Identity, p: Impression) {
-      const vote = feedback[tasteKey(p.word, p.phones)]?.vote;
-      if (vote === -1) return -2;
-      if (ids.has(identity.id)) return 3;
-      if (vote === 1) return 2;
-      const colors = colorFeatures(identity.palette),
-        color = Math.exp(
-          -colors.reduce((s, v, n) => s + (v - mean[n]) ** 2, 0) / 2,
-        );
-      const font =
-        (fonts.get(identity.fontId) ?? 0) / Math.max(1, saved.length);
-      return (
-        0.75 * names.score(p) + (saved.length ? 0.17 * color + 0.08 * font : 0)
-      );
-    },
-    count: names.count,
-  };
 }
