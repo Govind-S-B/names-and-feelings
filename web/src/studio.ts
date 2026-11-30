@@ -1,7 +1,7 @@
 import { mountConfigChips } from './studio-config-chips';
 import { mountDiscovery } from './studio-discovery';
-import { STYLE_MOODS, styleConfig, configurationChips, readConfig, freshConfig, similarConfig, searchFromFit, mixForSettings, configTitle, LOOKUP_FIELDS, type SearchConfig } from "../../core/workbench";
-import { DIALS, FEEL, resolveProfile, type Settings } from "../../core/profile";
+import { configurationChips, readConfig, freshConfig, similarConfig, searchFromFit, mixForSettings, visualMixForSettings, configTitle, LOOKUP_FIELDS, type SearchConfig } from "../../core/workbench";
+import { DIALS, FEEL, MOOD_NAMES, strongestMoods, resolveProfile, type Mood, type MoodMix, type Settings } from "../../core/profile";
 import { pronunciation } from "../../core/pronunciation";
 import { collectionConfig } from "./studio-state";
 import {
@@ -23,7 +23,6 @@ import {
   strongest,
   generatedImpression,
   impression,
-  mixToSettings,
   type Feeling,
   type FeelingMix,
   type Impression,
@@ -98,9 +97,9 @@ setDictionaryLoader(async () => {
     throw new Error("The pronunciation dictionary is unavailable.");
   installDictionary(new Uint8Array(await response.arrayBuffer()));
 });
-let draft = state.draft ?? readConfig({settings:mixToSettings({calm:.8,playful:.35})});
+let draft = state.draft ?? readConfig({settings:{moodMix:{calm:.8,playful:.35}}});
 const preferences = () => (state.preferences ??= {autoLoad:false,randomOnStart:true});
-let mix: FeelingMix = mixForSettings(draft.settings);
+let mix: MoodMix = mixForSettings(draft.settings);
 let detailCollection: Collection | undefined;
 let referenceName: string | undefined;
 let referenceInput: string | undefined;
@@ -174,7 +173,7 @@ function generatedEntry(name: string, domain?: DomainRow): Entry {
       phones: p.phones,
       source: p.source,
       domain,
-      identity: identityFor(p, 0, p.feelings, undefined, activeCollection?.settings ? mixForSettings(activeCollection.settings) : undefined),
+      identity: identityFor(p, 0, p.feelings, undefined, activeCollection?.settings ? visualMixForSettings(activeCollection.settings) : undefined),
     };
   profiles.set(key(entry), p);
   return entry;
@@ -235,22 +234,13 @@ function sliders(value: FeelingMix, attr: string, all = false) {
     .join("");
 }
 function renderMix() {
-  $("#mix-summary").textContent = strongest(mix)
+  $("#mix-summary").textContent = strongestMoods(mix)
     .map(([f]) => cap(f))
     .join(" + ");
-  $("#mix-controls").innerHTML = draft.settings.feelingTarget ? sliders(mix, "data-mix") : "";
-  document.querySelectorAll<HTMLElement>("[data-style]").forEach(b=>b.setAttribute("aria-pressed",String(!draft.settings.feelingTarget && draft.settings.mood===b.dataset.style)));
-  const style=STYLE_MOODS.includes(draft.settings.mood!)&&!draft.settings.feelingTarget;
-  $("#style-description").hidden=!style;
-  $("#style-description").textContent=style ? FEEL[draft.settings.mood!] : "";
-  document
-    .querySelectorAll<HTMLElement>("[data-feeling]")
-    .forEach((b) =>
-      b.setAttribute(
-        "aria-pressed",
-        String(!!draft.settings.feelingTarget && Object.hasOwn(mix, b.dataset.feeling as Feeling)),
-      ),
-    );
+  $("#mix-controls").innerHTML = MOOD_NAMES.filter(m=>(mix[m] ?? 0)>0).map(m=>
+    `<label class="mix-slider"><span title="${h(FEEL[m])}">${cap(m)}</span><output>${Math.round((mix[m] ?? 0)*100)}</output><input aria-label="${cap(m)} weight" type="range" min="0" max="100" step="5" value="${Math.round((mix[m] ?? 0)*100)}" data-mix="${m}"></label>`).join('');
+  document.querySelectorAll<HTMLElement>('[data-mood]').forEach(b=>
+    b.setAttribute('aria-pressed',String((mix[b.dataset.mood as Mood] ?? 0)>0)));
   renderTarget();
   renderConfiguration();
 }
@@ -260,46 +250,54 @@ function paletteCard(identity: Identity, cls = "") {
   return `<div class="identity-card ${cls} ${name.length > 14 ? "long-name" : ""}" data-casing="${wordmark.casing}" data-font="${font.id}" style="--word-size:${wordmark.size}cqw;--tracking:${wordmark.tracking}em;--display-font:'${font.display}';--display-weight:${font.weight};--canvas:${p.canvas};--ink:${p.ink};--accent:${p.accent};--accent-text:${p.accentText};--on-accent:${p.onAccent};--support:${p.support};--on-support:${p.onSupport}"><div class="identity-copy"><strong class="name-open">${h(name)}</strong></div><div class="identity-blocks" aria-hidden="true"><span class="accent-block"></span><span class="support-block"></span></div></div>`;
 }
 function renderTarget() {
-  $("#target-preview").innerHTML = `<div class="empty-board"><span aria-hidden="true">↗</span><p>Choose a few feelings. Explore names.</p></div>`;
+  $("#target-preview").innerHTML = `<div class="empty-board"><span aria-hidden="true">↗</span><p>Choose a few moods. Explore names.</p></div>`;
 }
 
-$("#feeling-picker").onclick = (event) => {
+$("#mood-picker").onclick = (event) => {
   const b = (event.target as HTMLElement).closest<HTMLElement>(
-    "[data-feeling]",
+    "[data-mood]",
   );
   if (!b) return;
-  const f = b.dataset.feeling as Feeling;
-  if (!draft.settings.feelingTarget) mix = {[f]:0.75};
-  else if (Object.hasOwn(mix, f) && Object.keys(mix).length === 1) return;
-  else if (Object.hasOwn(mix, f)) delete mix[f];
+  const f = b.dataset.mood as Mood;
+  if ((mix[f] ?? 0) > 0 && !Object.entries(mix).some(([m, weight])=>m !== f && weight > 0)) return;
+  else if ((mix[f] ?? 0) > 0) delete mix[f];
   else mix[f] = 0.75;
   applyMood();
   renderMix();
 };
 $("#mix-controls").oninput = (event) => {
   const input = event.target as HTMLInputElement,
-    f = input.dataset.mix as Feeling;
+    f = input.dataset.mix as Mood;
   if (!f) return;
   const value = Number(input.value) / 100;
-  if (value === 0 && Object.values(mix).filter(Boolean).length === 1) {
+  if (value === 0 && (mix[f] ?? 0) > 0 && Object.values(mix).filter(Boolean).length === 1) {
     input.value = "5";
     mix[f] = 0.05;
   } else mix[f] = value;
   input.closest("label")!.querySelector("output")!.textContent = input.value;
   document
-    .querySelectorAll<HTMLElement>("[data-feeling]")
+    .querySelectorAll<HTMLElement>("[data-mood]")
     .forEach((b) =>
       b.setAttribute(
         "aria-pressed",
-        String(!!draft.settings.feelingTarget && Object.hasOwn(mix, b.dataset.feeling as Feeling)),
+        String((mix[b.dataset.mood as Mood] ?? 0)>0),
       ),
     );
-  $("#mix-summary").textContent = strongest(mix)
+  $("#mix-summary").textContent = strongestMoods(mix)
     .map(([f]) => cap(f))
     .join(" + ");
   applyMood();
   renderTarget();
   renderConfiguration();
+};
+
+$("#mix-controls").onchange = (event) => {
+  const input=event.target as HTMLInputElement, mood=input.dataset.mix as Mood;
+  if (mood && mix[mood] === 0) {
+    delete mix[mood];
+    applyMood();
+    renderMix();
+  }
 };
 
 function entryIdentity(entry: Entry, p?: Impression, brief?: FeelingMix) {
@@ -313,7 +311,7 @@ function cardIdentity(entry: Entry, scope: string) {
   const p = getProfile(entry);
   if (!p) return undefined;
   const collection = scope === "results" ? activeCollection : state.collections.find(c => c.id === scope);
-  const brief = collection?.settings ? mixForSettings(collection.settings) : entry.identity?.brief;
+  const brief = collection?.settings ? visualMixForSettings(collection.settings) : entry.identity?.brief;
   const feelings = state.interpretations[tasteKey(p.word,p.phones)]?.feelings ?? p.feelings;
   const cacheKey = `${key(entry)}|${JSON.stringify(brief)}|${JSON.stringify(feelings)}`;
   if (!identityCache.has(cacheKey)) identityCache.set(cacheKey, identityFor(p,0,feelings,undefined,brief));
@@ -927,7 +925,7 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
   $("#reset-interpretation").onclick = () => {
     delete state.interpretations[readingKey()];
     persist();
-    const reset=identityFor(p,0,p.feelings,undefined,sourceConfig?mixForSettings(sourceConfig.settings):undefined);
+    const reset=identityFor(p,0,p.feelings,undefined,sourceConfig?visualMixForSettings(sourceConfig.settings):undefined);
     if(identity?.origin) reset.origin=structuredClone(identity.origin);
     showReading(entry, p, host, reset);
   };
@@ -1058,7 +1056,7 @@ function renderPalette(preserve = false) {
     target = detailHost.querySelector("#detail-palette")!,
     saved = savedIdentities().some((i) => i.id === detailIdentity!.id);
   const openDesign=[...detailHost.querySelectorAll<HTMLDetailsElement>("#detail-design-options details[open]")].map(d=>d.className);
-  const content = `${paletteCard(detailIdentity)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved ? "♥ Saved identity" : "♡ Save identity"}</button><button class="quiet" id="export-identity">Export identity</button></div><details class="identity-editor"><summary>Edit colors & type</summary><div class="identity-controls"><button class="secondary" id="another-palette">Next palette ↻</button><label>${FONT_PAIRS.length} free font pairings<input type="search" id="font-search" placeholder="Search serif, mono, playful, Sora…"></label><label>Font pairing<select id="font-pair">${fontOptions(font.id)}</select></label></div></details><details class="design-notes"><summary>Why this pairing?</summary>${detailIdentity.reading ? `<p>${h(detailIdentity.reading.summary)}</p><p class="muted">${h(detailIdentity.reading.caveat)}</p><p class="tiny">AI interpretation · ${h(detailIdentity.reading.model)} · not a listener study.</p>` : ""}<p class="font-explanation">Mood sets the direction. Sound and letter shape guide the pairing.</p>${detailIdentity.origin && STYLE_MOODS.includes(detailIdentity.origin.config.settings.mood!) && !detailIdentity.origin.config.settings.feelingTarget ? `<p class="tiny">${h(cap(detailIdentity.origin.config.settings.mood!))} uses the nearest visual direction: ${strongest(mixForSettings(detailIdentity.origin.config.settings)).map(([f])=>cap(f)).join(" + ")}.</p>` : ""}<p class="tiny">Editorial choices. Stable for this name and mood.</p><p class="font-tags">${font.tags.map((tag) => `<span>${h(tag)}</span>`).join("")}</p><p class="font-explanation">${h(font.character)}</p><p class="tiny">Display: ${h(font.display === "Funnel" ? "Funnel Display" : font.display)} · Body: ${h(font.body)}. Self-hosted, open-license fonts. Pairings are design judgments.</p><p class="muted">${h(p.note)}</p></details><details class="token-details"><summary>Color values</summary><div class="color-tokens">${(["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"] as const).map((role) => `<div><i style="background:${p[role]}" aria-hidden="true"></i><span>${role.replace(/([A-Z])/g, " $1").toLowerCase()}<code>${p[role]}</code></span></div>`).join("")}</div></details><details class="contrast-report"><summary>Readability · ${checks.filter((c) => c.pass).length}/${checks.length} pairs pass</summary><table><caption class="sr-only">Contrast for the roles used in this preview</caption><thead><tr><th>Used pair</th><th>Ratio</th><th>Result</th></tr></thead><tbody>${checks.map((c) => `<tr><td>${c.label}</td><td>${c.ratio.toFixed(2)}:1</td><td>${c.pass ? "Pass" : "Fail"} ≥ ${c.minimum}:1</td></tr>`).join("")}</tbody></table><p class="tiny">Text pairs need 4.5:1; control boundaries need 3:1. Decorative swatches are not text backgrounds.</p></details>`;
+  const content = `${paletteCard(detailIdentity)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved ? "♥ Saved identity" : "♡ Save identity"}</button><button class="quiet" id="export-identity">Export identity</button></div><details class="identity-editor"><summary>Edit colors & type</summary><div class="identity-controls"><button class="secondary" id="another-palette">Next palette ↻</button><label>${FONT_PAIRS.length} free font pairings<input type="search" id="font-search" placeholder="Search serif, mono, playful, Sora…"></label><label>Font pairing<select id="font-pair">${fontOptions(font.id)}</select></label></div></details><details class="design-notes"><summary>Why this pairing?</summary>${detailIdentity.reading ? `<p>${h(detailIdentity.reading.summary)}</p><p class="muted">${h(detailIdentity.reading.caveat)}</p><p class="tiny">AI interpretation · ${h(detailIdentity.reading.model)} · not a listener study.</p>` : ""}<p class="font-explanation">Mood sets the direction. Sound and letter shape guide the pairing.</p><p class="tiny">Editorial choices. Stable for this name and mood.</p><p class="font-tags">${font.tags.map((tag) => `<span>${h(tag)}</span>`).join("")}</p><p class="font-explanation">${h(font.character)}</p><p class="tiny">Display: ${h(font.display === "Funnel" ? "Funnel Display" : font.display)} · Body: ${h(font.body)}. Self-hosted, open-license fonts. Pairings are design judgments.</p><p class="muted">${h(p.note)}</p></details><details class="token-details"><summary>Color values</summary><div class="color-tokens">${(["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"] as const).map((role) => `<div><i style="background:${p[role]}" aria-hidden="true"></i><span>${role.replace(/([A-Z])/g, " $1").toLowerCase()}<code>${p[role]}</code></span></div>`).join("")}</div></details><details class="contrast-report"><summary>Readability · ${checks.filter((c) => c.pass).length}/${checks.length} pairs pass</summary><table><caption class="sr-only">Contrast for the roles used in this preview</caption><thead><tr><th>Used pair</th><th>Ratio</th><th>Result</th></tr></thead><tbody>${checks.map((c) => `<tr><td>${c.label}</td><td>${c.ratio.toFixed(2)}:1</td><td>${c.pass ? "Pass" : "Fail"} ≥ ${c.minimum}:1</td></tr>`).join("")}</tbody></table><p class="tiny">Text pairs need 4.5:1; control boundaries need 3:1. Decorative swatches are not text backgrounds.</p></details>`;
   const cut=content.indexOf('<details class="identity-editor">');
   target.innerHTML=content.slice(0,cut);
   detailHost.querySelector('#detail-design-options')!.innerHTML=content.slice(cut);
@@ -1194,8 +1192,8 @@ function mergeBackup(data:StudioState) {
     notice("Backup imported. Existing collections and feedback were kept.");
 }
 function applyMood() {
-  const {mood,blend,feelingTarget,...rest}=draft.settings;
-  draft=readConfig({...draft,settings:{...rest,...mixToSettings(mix)}});
+  const {mood,moodMix,blend,feelingTarget,...rest}=draft.settings;
+  draft=readConfig({...draft,settings:{...rest,moodMix:{...mix}}});
   referenceName=undefined; referenceInput=undefined; boardSearchVersion++;setBoardBusy(false);syncBoardReference();
   $('#tune-error').textContent='';
   state.draft=structuredClone(draft); persist();
@@ -1215,9 +1213,7 @@ function renderConfiguration() {
   const set=(id:string,value:unknown)=> { $<HTMLInputElement>('#'+id).value=String(value ?? ''); };
   const profile=resolveProfile(draft.settings), overrides=DIALS.filter(d=>draft.settings[d]!==undefined).length;
   set('letters',draft.settings.length);set('settings-count',draft.count);
-  $('#tune-context').textContent=!draft.settings.feelingTarget ? configTitle(draft)+(STYLE_MOODS.includes(draft.settings.mood!)?' style':' setup') : '';
-  $('#recipe-base').textContent=cap(draft.settings.mood ?? 'calm');
-  const blend=draft.settings.blend?.split(':');set('recipe-blend',blend?.[0]);set('recipe-amount',blend?.[1] ?? .3);
+  $('#tune-context').textContent=draft.settings.feelingTarget ? 'Saved sound target. Changing moods uses the preset mixer.' : '';
   set('config-seed',draft.settings.seed);set('config-page',draft.page);
   for(const key of ['checked','filtered','refresh'] as const) $<HTMLInputElement>('#config-'+key).checked=draft[key];
   $<HTMLInputElement>('#config-dns').checked=draft.lookup.dns;
@@ -1247,15 +1243,9 @@ for(const key of ['syllables','opening','ending'] as const) $(`[data-tune-shape=
   const value=(event.target as HTMLSelectElement).value;
   updateConfig({settings:{...draft.settings,[key]:key==='syllables'?(value?Number(value):undefined):(value||undefined)}});
 };
-for(const button of document.querySelectorAll<HTMLButtonElement>('[data-style]')) button.onclick=()=>applyConfiguration(styleConfig(draft,button.dataset.style!));
 $('#new-seed').onclick=()=>{updateConfig({settings:{...draft.settings,seed:nextSeed()},page:1});$('#tune-error').textContent='New seed ready.';};
 $('#settings-auto-load').onchange=event=>{preferences().autoLoad=(event.target as HTMLInputElement).checked;persist();userScrolled=false;};
 $('#settings-random').onchange=event=>{preferences().randomOnStart=(event.target as HTMLInputElement).checked;persist();};
-$('#apply-blend').onclick=()=>{
-  const {feelingTarget,blend,energy,weight,novelty,...settings}=draft.settings;
-  const other=$<HTMLSelectElement>('#recipe-blend').value;
-  updateConfig({settings:{...settings,...(other?{blend:other+':'+$<HTMLInputElement>('#recipe-amount').value}:{})}});
-};
 $('#config-seed').onchange=event=>{updateConfig({settings:{...draft.settings,seed:(event.target as HTMLInputElement).value}});};
 $('#config-page').onchange=event=>updateConfig({page:Number((event.target as HTMLInputElement).value)});
 for(const key of ['checked','filtered','refresh'] as const) $('#config-'+key).onchange=event=>updateConfig({[key]:(event.target as HTMLInputElement).checked});

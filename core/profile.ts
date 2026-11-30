@@ -1,6 +1,24 @@
 import constants from "./constants.json";
 import type { FeelingMix } from "./feelings";
 export const MOODS = constants.moods;
+export type Mood = keyof typeof MOODS;
+export type MoodMix = Partial<Record<Mood, number>>;
+export const MOOD_NAMES = Object.keys(MOODS) as Mood[];
+/** Canonical order makes a mix independent of JSON key insertion order. */
+export function moodWeights(value: unknown): [Mood, number][] {
+  if (!value || typeof value !== 'object' || Array.isArray(value) ||
+    Object.entries(value).some(([key, weight]) => !Object.hasOwn(MOODS, key) ||
+      typeof weight !== 'number' || !Number.isFinite(weight) || weight < 0 || weight > 1))
+    throw new Error('Choose known moods with weights from 0 to 1.');
+  const mix = value as MoodMix;
+  const entries = MOOD_NAMES.map(m => [m, mix[m] ?? 0] as [Mood, number]).filter(([, n]) => n > 0);
+  const total = entries.reduce((sum, [, n]) => sum + n, 0);
+  if (!total) throw new Error('Choose at least one mood with a positive weight.');
+  return entries.map(([m, n]) => [m, n / total]);
+}
+export function strongestMoods(mix: MoodMix): [Mood, number][] {
+  return moodWeights(mix).sort((a, b) => b[1] - a[1]);
+}
 /** Moods shown in the first row of the picker; the rest sit under "More moods". */
 export const FRONT: readonly string[] = constants.front;
 /** One plain line per mood: how its names are meant to feel. */
@@ -22,6 +40,7 @@ export interface Profile {
   ending: Ending;
 }
 export interface Settings {
+  moodMix?: MoodMix;
   feelingTarget?: FeelingMix;
   mood?: string;
   length?: number;
@@ -60,6 +79,15 @@ export function resolveProfile(settings: Settings = {}): Profile {
     novelty: base.novelty,
     ending: base.ending as Ending,
   };
+  if (settings.moodMix !== undefined) {
+    if (settings.blend !== undefined || settings.feelingTarget !== undefined)
+      throw new Error('Use moodMix on its own, without legacy blend or feelingTarget.');
+    const weights = moodWeights(settings.moodMix);
+    for (const dial of DIALS)
+      result[dial] = weights.reduce((sum, [m, share]) => sum + MOODS[m][dial] * share, 0);
+    const endings = new Set(weights.map(([m]) => MOODS[m].ending));
+    result.ending = endings.size === 1 ? MOODS[weights[0][0]].ending as Ending : 'either';
+  }
   const blend = blendOf(settings);
   if (blend) {
     const other = MOODS[blend.mood as keyof typeof MOODS];

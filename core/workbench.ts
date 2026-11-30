@@ -1,5 +1,5 @@
-import { FEELINGS, mixToSettings, strongest, validateMix, type Impression, type FeelingMix } from './feelings';
-import { DIALS, DIAL_LABELS, MOODS, resolveProfile, type Settings } from './profile';
+import { FEELINGS, mixToSettings, validateMix, type Impression, type FeelingMix } from './feelings';
+import { DIALS, DIAL_LABELS, MOODS, MOOD_NAMES, moodWeights, strongestMoods, resolveProfile, type MoodMix, type Settings } from './profile';
 import { pronunciation } from './pronunciation';
 import { DEFAULT_LOOKUP, type LookupOptions } from '../lookup/engine';
 import type { SpellingFit } from './name-search';
@@ -15,17 +15,10 @@ export interface SearchConfig {
 }
 export interface Preferences { autoLoad: boolean; randomOnStart: boolean; }
 export interface Preset { id: string; name: string; config: SearchConfig; }
-export const STYLE_MOODS = Object.keys(MOODS).filter(m=>!FEELINGS.includes(m as typeof FEELINGS[number]));
-export function styleConfig(config: SearchConfig, style: string) {
-  if(!STYLE_MOODS.includes(style)) throw new Error('Choose a supported style.');
-  const {feelingTarget,mood,blend,energy,weight,novelty,...shape}=config.settings;
-  return readConfig({...config,settings:{...shape,mood:style}});
-}
 export function configurationChips(config: SearchConfig) {
   const s=config.settings, cap=(value:string)=>value[0].toUpperCase()+value.slice(1);
   const chips: {label:string; section:'moods'|'letters'|'shape'|'sound'}[] =
-    s.feelingTarget ? strongest(s.feelingTarget,10).filter(([,value])=>value>0).map(([f])=>({label:cap(f),section:'moods'})) :
-      [{label:cap(s.mood ?? 'calm')+(STYLE_MOODS.includes(s.mood!)?' style':''),section:'moods'},...(s.blend?[{label:cap(s.blend.split(':')[0]),section:'moods' as const}]:[])];
+    strongestMoods(mixForSettings(s)).map(([m])=>({label:cap(m),section:'moods'}));
   chips.push({label:`${s.length} letters`,section:'letters'});
   for(const d of DIALS) if(s[d]!==undefined) chips.push({label:`${DIAL_LABELS[d]} ${s[d]}`,section:'sound'});
   if(s.syllables) chips.push({label:`${s.syllables} vowel groups`,section:'shape'});
@@ -43,7 +36,7 @@ export const LOOKUP_FIELDS = [
   ['dnsTimeout','DNS timeout (ms)',100,30000], ['rdapTimeout','Registry timeout (ms)',100,30000],
   ['hedgeDelay','Idle registry fallback (ms)',0,30000],
 ] as const;
-const settingsKeys = ['feelingTarget','mood','blend','energy','weight','novelty','length','seed','syllables','ending','opening'];
+const settingsKeys = ['moodMix','feelingTarget','mood','blend','energy','weight','novelty','length','seed','syllables','ending','opening'];
 function object(value: unknown): Record<string, any> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Use a JSON object.');
   return value as Record<string, any>;
@@ -69,7 +62,7 @@ export function readConfig(value: unknown = {}): SearchConfig {
   const v=object(value); keys(v,['settings','count','page','checked','filtered','refresh','lookup']);
   const supplied=object(v.settings ?? {});
   const inferred=supplied.feelingTarget ? mixToSettings(supplied.feelingTarget) : {};
-  const settings: Settings = {mood:'calm',length:7,seed:42,...inferred,...supplied};
+  const settings: Settings = {...(supplied.moodMix === undefined ? {mood:'calm'} : {}),length:7,seed:42,...inferred,...supplied};
   validateSettings(settings);
   const config={settings,count:24,page:1,checked:true,filtered:true,refresh:false,...v,
     lookup:{...DEFAULT_LOOKUP,...object(v.lookup ?? {})}} as SearchConfig;
@@ -88,7 +81,18 @@ export function validConfig(value: unknown): value is SearchConfig {
       ['dns',...LOOKUP_FIELDS.map(([key])=>key)].every(k=>Object.hasOwn(v.lookup,k));
   }catch{return false;}
 }
-export function mixForSettings(settings: Settings): FeelingMix {
+/** Picker state: preserve preset identities; legacy targets remain editable. */
+export function mixForSettings(settings: Settings): MoodMix {
+  resolveProfile(settings);
+  if (settings.moodMix !== undefined) return {...settings.moodMix};
+  if (settings.feelingTarget) return {...settings.feelingTarget};
+  const mood = (settings.mood ?? 'calm') as keyof typeof MOODS;
+  if (!settings.blend) return {[mood]:1};
+  const [other, fraction] = settings.blend.split(':');
+  return other === mood ? {[mood]:1} : {[mood]:1-Number(fraction),[other]:Number(fraction)};
+}
+/** Editorial projection only: the generator never substitutes a feeling for a preset. */
+export function visualMixForSettings(settings: Settings): FeelingMix {
   if(settings.feelingTarget) return {...settings.feelingTarget};
   resolveProfile(settings);
   const visualMood=(mood:string)=>{
@@ -98,19 +102,22 @@ export function mixForSettings(settings: Settings): FeelingMix {
       (['energy','weight','novelty'] as const).reduce((n,d)=>n+(MOODS[key][d]-p[d])**2,0);
     return FEELINGS.reduce((a,b)=>distance(a)<=distance(b)?a:b);
   };
-  const primary=visualMood(settings.mood ?? 'calm');
-  if(!settings.blend) return {[primary]:1};
-  const [mood,value]=settings.blend.split(':'),secondary=visualMood(mood),amount=Number(value);
-  return primary===secondary?{[primary]:1}:{[primary]:1-amount,[secondary]:amount};
+  const mix: FeelingMix = {};
+  for (const [mood, share] of moodWeights(mixForSettings(settings))) {
+    const direction = visualMood(mood) as typeof FEELINGS[number];
+    mix[direction] = Math.min(1, (mix[direction] ?? 0) + share);
+  }
+  return mix;
 }
+
 export function freshConfig(previous?: SearchConfig): SearchConfig {
   const random=crypto.getRandomValues(new Uint32Array(4));
-  const prior=previous?.settings.feelingTarget ?? {};
-  const pool=FEELINGS.filter(f=>!Object.hasOwn(prior,f));
-  const first=(pool.length?pool:FEELINGS)[random[0]%(pool.length||FEELINGS.length)];
-  const second=FEELINGS.filter(f=>f!==first)[random[1]%(FEELINGS.length-1)];
-  const feelings:FeelingMix={[first]:.8,...(random[2]%2?{[second]:.4}:{})};
-  return readConfig({...previous,page:1,refresh:false,settings:{...mixToSettings(feelings),length:6+random[2]%3,seed:random[3]}});
+  const prior=previous ? mixForSettings(previous.settings) : {};
+  const pool=MOOD_NAMES.filter(f=>!Object.hasOwn(prior,f));
+  const first=(pool.length?pool:MOOD_NAMES)[random[0]%(pool.length||MOOD_NAMES.length)];
+  const second=MOOD_NAMES.filter(f=>f!==first)[random[1]%(MOOD_NAMES.length-1)];
+  const moods:MoodMix={[first]:.8,...(random[2]%2?{[second]:.4}:{})};
+  return readConfig({...previous,page:1,refresh:false,settings:{moodMix:moods,length:6+random[2]%3,seed:random[3]}});
 }
 export function similarConfig(p: Impression, seed: number|string=42): SearchConfig {
   const structure=pronunciation(p.phones,p.source).structure;
@@ -119,6 +126,6 @@ export function similarConfig(p: Impression, seed: number|string=42): SearchConf
     ...(structure.syllables<=5?{syllables:structure.syllables}:{})}});
 }
 export function configTitle(config: SearchConfig) {
-  return config.settings.feelingTarget ? strongest(config.settings.feelingTarget).map(([f])=>f[0].toUpperCase()+f.slice(1)).join(' + ') :
-    (config.settings.mood ?? 'calm').replace(/^./,c=>c.toUpperCase());
+  const moods=strongestMoods(mixForSettings(config.settings));
+  return moods.slice(0,3).map(([m])=>m[0].toUpperCase()+m.slice(1)).join(' + ')+(moods.length>3 ? ` + ${moods.length-3} more` : '');
 }

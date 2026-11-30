@@ -62,3 +62,20 @@ test('CLI runs exported Settings JSON and explicit flags override it',()=>{
     const bad=run(['--config',path]);assert.equal(bad.status,1);assert.equal(bad.stdout,'');
   } finally {rmSync(dir,{recursive:true,force:true});}
 });
+
+test('CLI imports multiway moods, preserves dial overrides, and explicit mood replaces the mix',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'bne-moods-')),path=join(dir,'config.json');
+  try {
+    const config=readConfig({settings:{moodMix:{regal:1,zen:.5,island:.25},length:7,seed:'9007199254740993'},checked:false,count:4});
+    writeFileSync(path,JSON.stringify(config));
+    const result=run(['--config',path]);assert.equal(result.status,0,result.stderr);
+    assert.deepEqual(result.stdout.trim().split('\n'),generate(config.settings,4));
+    const overridden=run(['--config',path,'--mood','nordic']);assert.equal(overridden.status,0,overridden.stderr);
+    assert.deepEqual(overridden.stdout.trim().split('\n'),generate({mood:'nordic',seed:config.settings.seed},4));
+    const blend=run(['--config',path,'--mood','regal','--blend','zen:0.3']);assert.equal(blend.status,0,blend.stderr);
+    assert.deepEqual(blend.stdout.trim().split('\n'),generate({mood:'regal',blend:'zen:0.3',seed:config.settings.seed},4));
+    const judged=run(['judge','Lumoran','--config',path]);assert.equal(judged.status,0,judged.stderr);
+    const explain=run(['--config',path,'--weight','8','--explain']);assert.equal(explain.status,0,explain.stderr);
+    const info=JSON.parse(explain.stdout);assert.equal(info.profile.weight,8);assert.equal(info.sources.energy,'moodMix');
+  } finally {rmSync(dir,{recursive:true,force:true});}
+});

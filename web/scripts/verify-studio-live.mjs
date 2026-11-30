@@ -36,20 +36,20 @@ try {
     await page.locator('[data-tab="explore"]').click();
     await page.locator("#composer-wrap").evaluate((e) => (e.open = true));
     for (const feeling of Object.keys(mix)) {
-      const button = page.locator(`[data-feeling="${feeling}"]`);
+      const button = page.locator(`[data-mood="${feeling}"]`);
       if ((await button.getAttribute("aria-pressed")) !== "true")
         await button.click();
     }
     const selected = await page
-      .locator('[data-feeling][aria-pressed="true"]')
-      .evaluateAll((buttons) => buttons.map((b) => b.dataset.feeling));
+      .locator('[data-mood][aria-pressed="true"]')
+      .evaluateAll((buttons) => buttons.map((b) => b.dataset.mood));
     for (const feeling of selected)
       if (!(feeling in mix))
-        await page.locator(`[data-feeling="${feeling}"]`).click();
+        await page.locator(`[data-mood="${feeling}"]`).click();
     await page.locator("#composer-wrap").evaluate((e) => (e.open = true));
     for (const [f, strength] of Object.entries(mix))
       await page.locator(`[data-mix="${f}"]`).fill(String(strength * 100));
-    assert.ok(await page.locator("#available").isChecked());
+    assert.ok(await page.locator("#config-checked").isChecked());
     await page.locator(".generate-button").click();
     await page.waitForFunction(
       () =>

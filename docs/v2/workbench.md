@@ -2,25 +2,30 @@
 
 The board has an optional starting-name field, current search chips, and Tune. Leave the field blank to generate from the current setup. Enter a name to use its exact spelling fit, or the first nearby spelling when it cannot fit. The field shows the actual spelling used, with correction and Undo. Reverse remains available for comparing alternatives.
 
-Tune holds per-search choices: letters, mood and style, with closed Shape and Fine-tune sound folds. Settings holds browsing preferences, domain checks, advanced blending, reproducibility, presets, history and Docs. Controls are not duplicated between the two. The visual reference is [Pinterest on Banani](https://www.banani.co/references/apps/pinterest): neutral search surfaces, compact chips, a dominant pin visual and focused actions.
+Tune holds per-search choices: letters and a unified mood mix, with closed Shape and Fine-tune sound folds. Settings holds browsing preferences, domain checks, reproducibility, presets, history and Docs. Controls are not duplicated between the two. The visual reference is [Pinterest on Banani](https://www.banani.co/references/apps/pinterest): neutral search surfaces, compact chips, a dominant pin visual and focused actions.
 
 ## Capability map
 
 | Capability | Location |
 | --- | --- |
-| Ten mixable feelings with strengths | Tune → Mood |
-| Regal, Zen, Nordic, Island, Strange | Tune → Styles, in the Mood area |
+| All fifteen tuned presets with relative weights | Tune → Mood |
 | Letter count | Tune, always visible |
 | Vowel groups, opening, ending | Tune → Shape |
 | Sharpness, weight, novelty; inherit or override | Tune → Fine-tune sound |
 | New seed | Tune footer |
 | Batch size, auto-load, new configuration on reload | Settings → Browsing |
 | .com checking, hide registered, refresh, provider limits/cache | Settings → Domain checks |
-| Recipe blending, exact seed, page, JSON, sound inventory | Settings → Advanced search |
+| Exact seed, page, JSON, sound inventory | Settings → Advanced search |
 | Saved configurations and search replay | Settings → Presets / History |
 | Commands and complete configuration schema | Settings → Docs & console |
 
-The five styles are learned generator presets, not additional sound-impression axes. Selecting one clears the feeling target and sound-dial overrides while preserving shape, seed and lookup choices. Selecting a feeling replaces the style. Their visual direction comes from the nearest existing feeling; the original preset remains in the configuration and history. Advanced JSON can still select any of the fifteen generator presets directly. Random starts choose from the ten feelings.
+All fifteen moods are the same kind of tuned generator preset. Tune selects any subset with weights from 0 to 1; positive weights are normalized by their total. A zero weight is inactive and releasing its slider removes it; the last positive mood cannot be removed. Thus 0.8 Regal + 0.4 Zen means two-thirds Regal and one-third Zen. A lone Regal is exactly the original Regal generator, regardless of its positive weight. Every selected mood contributes, including the third and later members. Random starts choose from all fifteen.
+
+`settings.moodMix` drives weighted profile dials, character dimensions, tag/ending/accent maps, focus and signature penalties. Teacher log-scores are weighted across every selected mood with learned teacher coverage; absent teacher evidence contributes zero, rather than inflating the other moods. The shared token, spelling and quality priors remain active. Explicit dials and shape rules still override the recipe. All current presets have `either` endings; if future preset endings differ, a mix permits either unless explicitly constrained. Canonical mood ordering makes JSON key order irrelevant to seeded generation.
+
+The ten sound-impression labels are a separate analysis vocabulary. They are not fifteen claimed psychological dimensions. Palette/font climate projects mood weights into these existing editorial directions; it never substitutes a different generator preset. Per-name sound, spelling and lexicon evidence still distinguish cards within that climate.
+
+Legacy `mood`, `blend` and `feelingTarget` configurations remain readable and use their original generation semantics for history, JSON and presets. Existing boards and seeds are retained. A saved target is identified in Tune; changing a mood or weight replaces it with `moodMix`. Sound-profile similarity can still use `feelingTarget` as an evidence target. A `moodMix` cannot be combined with `blend` or `feelingTarget`. There is no second mixing control in Settings. Engine version 3 separates cached searches for the new algorithm; existing single and legacy recipes keep their sequences.
 
 ## Search identity and persistence
 
@@ -46,7 +51,7 @@ The in-app **Docs & console** page lists commands and every JSON field. Examples
 
 ```js
 bne.configure({
-  settings: { feelingTarget: { calm: .8, playful: .4 }, length: 7, seed: 42, opening: 'vowel' },
+  settings: { moodMix: { regal: .8, zen: .4, playful: .2 }, length: 7, seed: 42, opening: 'vowel' },
   count: 24,
   checked: false
 })
@@ -74,11 +79,11 @@ node dist/cli.mjs --config configuration.json --no-check-com
 node dist/cli.mjs --config configuration.json --seed 99 --count 48 --explain
 ```
 
-CLI flags override exported JSON. The CLI's cache is separate from browser storage. Browser-safe lookup limits are used in exported configurations; explicit CLI worker/rate flags retain the Node runtime's larger supported limits.
+CLI flags override exported JSON. An explicit `--mood` replaces the mix and legacy blend/target; an explicit `--blend` replaces the mix/target with a legacy two-preset recipe. The CLI's cache is separate from browser storage. Browser-safe lookup limits are used in exported configurations; explicit CLI worker/rate flags retain the Node runtime's larger supported limits.
 
 ## Verification
 
-`tests/workbench.test.ts` covers configuration validation, deterministic generation, random fresh starts, reverse transfer, history/preset round trips and saved search origins. CLI tests run actual processes using exported JSON and flag overrides. `web/scripts/verify-workbench.mjs` exercises controls, presets, exact replay, reverse-to-search, title/reload randomization, auto-load off/on, saved origins, responsive layout and axe checks in an isolated browser. The established Studio and offline suites cover saving, manual edits, imports, continuation and domain filtering with provider fixtures. These checks do not claim fresh live domain availability.
+`tests/mood-mix.test.ts` covers all fifteen exact singleton sequences, multiway contributions, normalization, key-order independence, deterministic paging, validation and complete persistence. `tests/workbench.test.ts` covers configuration validation, deterministic generation, random fresh starts, reverse transfer, history/preset round trips and saved search origins. CLI tests run actual processes using exported JSON and flag overrides. `web/scripts/verify-workbench.mjs` exercises controls, presets, exact replay, reverse-to-search, title/reload randomization, auto-load off/on, saved origins, responsive layout and axe checks in an isolated browser. The established Studio and offline suites cover saving, manual edits, imports, continuation and domain filtering with provider fixtures. These checks do not claim fresh live domain availability.
 
 `tests/name-search.test.ts` covers exact/fallback branching and fitted configurations with default checks and explicit domain preferences. `npm run test:detail` verifies automatic fitting, carousel and keyboard selection, rapid selection changes, direct search handoffs, offline fitting, mobile layout and axe checks with DNS/RDAP fixtures. Results are in `detail-verification.json`.
 
