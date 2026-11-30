@@ -1,0 +1,12 @@
+{
+  "all15MoodControls": true,
+  "allGeneratorFields": true,
+  "tuneSyncBothDirections": true,
+  "completePresetRoundtrip": true,
+  "reload": true,
+  "inheritanceReset": true,
+  "lastMoodValidation": true,
+  "mobileOverflow": false,
+  "pageErrors": [],
+  "axeViolations": []
+}

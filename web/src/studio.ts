@@ -1,3 +1,4 @@
+import { bindGeneratorSettings, renderGeneratorSettings } from './studio-generator-settings';
 import { mountConfigChips } from './studio-config-chips';
 import { mountDiscovery } from './studio-discovery';
 import { configurationChips, readConfig, freshConfig, similarConfig, searchFromFit, mixForSettings, visualMixForSettings, configTitle, LOOKUP_FIELDS, type SearchConfig } from "../../core/workbench";
@@ -1118,6 +1119,7 @@ function renderConfiguration() {
   $<HTMLInputElement>('#config-dns').checked=draft.lookup.dns;
   for(const [key] of LOOKUP_FIELDS) $<HTMLInputElement>(`[data-lookup="${key}"]`).value=String(draft.lookup[key]);
   set('config-json',JSON.stringify(draft,null,2));
+  renderGeneratorSettings($('#generator-settings'),draft.settings);
   $<HTMLInputElement>('#settings-auto-load').checked=preferences().autoLoad;
   $<HTMLInputElement>('#settings-random').checked=preferences().randomOnStart;
   renderChips(configurationChips(draft));
@@ -1132,6 +1134,7 @@ function renderConfiguration() {
   }
   for(const key of ['syllables','opening','ending'] as const) $<HTMLSelectElement>(`[data-tune-shape="${key}"]`).value=String(draft.settings[key] ?? (key==='opening'?'any':''));
 }
+bindGeneratorSettings($('#generator-settings'),()=>draft.settings,settings=>updateConfig({settings}));
 $('#letters').onchange=event=>updateConfig({settings:{...draft.settings,length:Number((event.target as HTMLInputElement).value)}});
 $('#settings-count').onchange=event=>updateConfig({count:Number((event.target as HTMLInputElement).value)});
 for(const d of DIALS) {
@@ -1185,11 +1188,11 @@ function savePreset(name:string) {
 }
 function usePreset(id:string) {
   const p=state.presets?.find(p=>p.id===id);if(!p) throw new Error('Preset not found.');
-  return applyConfiguration(p.config);
+  const config=applyConfiguration(p.config);$('#settings-status').textContent='';return config;
 }
 function deletePreset(id:string) {state.presets=state.presets?.filter(p=>p.id!==id);persist();renderPresets();}
 function renderPresets() {
-  $('#preset-list').innerHTML=(state.presets??[]).map(p=>`<div class="preset-row"><span>${h(p.name)}</span><button class="secondary" data-preset="${h(p.id)}">Use</button><button class="quiet" aria-label="Delete ${h(p.name)} preset" data-delete-preset="${h(p.id)}">×</button></div>`).join('');
+  $('#preset-list').innerHTML=(state.presets??[]).map(p=>`<div class="preset-row"><div><span>${h(p.name)}</span><small>${h(configTitle(p.config))} · ${p.config.settings.length} letters · ${p.config.count} names</small></div><button class="secondary" data-preset="${h(p.id)}">Use</button><button class="quiet" aria-label="Delete ${h(p.name)} preset" data-delete-preset="${h(p.id)}">×</button></div>`).join('');
 }
 $('#preset-form').onsubmit=event=>{event.preventDefault();try{savePreset($<HTMLInputElement>('#preset-name').value);$<HTMLInputElement>('#preset-name').value='';}catch(error){$('#settings-status').textContent=(error as Error).message;}};
 $('#settings').addEventListener('click',event=>{

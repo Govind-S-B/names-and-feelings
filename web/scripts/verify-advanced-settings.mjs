@@ -1,0 +1,75 @@
+import {chromium} from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
+const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
+try {
+  await context.addInitScript(()=>{
+    if(!localStorage.getItem('names-and-feelings.studio.v3'))localStorage.setItem('names-and-feelings.studio.v3',JSON.stringify({version:3,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}}));
+  });
+  await context.route('https://**/*',route=>route.abort());
+  const page=await context.newPage(), errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  await page.goto(process.env.BASE_URL || 'http://127.0.0.1:5197/');
+  await page.waitForFunction(()=>!!window.bne);
+  await page.evaluate(()=>bne.configure({settings:{moodMix:{calm:1}},checked:false}));
+  await page.locator('.topbar [data-tab=settings]').click();
+  const change=async(selector,value)=>{await page.locator(selector).fill(value);await page.locator(selector).press('Tab');};
+  assert.equal(await page.locator('[data-generator-mood]').count(),15);
+  await change('[data-generator-mood=regal]','0.65');
+  await change('[data-generator-mood=nordic]','0.25');
+  await change('[data-generator-mood=calm]','0');
+  await change('#config-length','9');
+  await page.locator('[data-generator-setting=syllables]').selectOption('3');
+  await page.locator('[data-generator-setting=opening]').selectOption('cluster');
+  await page.locator('[data-generator-setting=ending]').selectOption('closed');
+  await change('[data-generator-setting=energy]','7.4');
+  await change('[data-generator-setting=weight]','6.2');
+  await change('[data-generator-setting=novelty]','8.1');
+  await page.getByText('Run settings',{exact:true}).click();
+  await change('#settings-count','12');await change('#config-seed','900719925474099312345');await change('#config-page','4');
+  await page.locator('#config-filtered').uncheck();await page.locator('#config-refresh').check();
+  await page.getByText('Lookup tuning',{exact:true}).click();await page.locator('#config-dns').uncheck();
+  await change('[data-lookup=rdapConcurrency]','3');await change('[data-lookup=rdapRate]','41');
+  await change('[data-lookup=dnsConcurrency]','5');await change('[data-lookup=dnsRate]','43');
+  await change('[data-lookup=dnsTimeout]','2100');await change('[data-lookup=rdapTimeout]','3200');await change('[data-lookup=hedgeDelay]','600');
+  const full=await page.evaluate(()=>bne.config());
+  assert.equal(full.settings.seed,'900719925474099312345');assert.equal(full.settings.length,9);
+  assert.equal(full.settings.moodMix.regal,.65);assert.equal(full.settings.moodMix.nordic,.25);
+  assert.equal(full.count,12);assert.equal(full.page,4);assert.equal(full.lookup.rdapRate,41);assert.equal(full.settings.weight,6.2);
+  await page.locator('#preset-name').fill('Complete generator setup');await page.locator('#preset-form button').click();
+  const preset=await page.evaluate(()=>bne.presets()[0]);assert.deepEqual(preset.config,full);
+  await page.locator('.topbar [data-tab=explore]').click();await page.locator('.composer-summary').click();
+  assert.equal(await page.locator('#letters').inputValue(),'9');
+  assert.equal(await page.locator('[data-mood=regal]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('[data-mix=regal]').inputValue(),'65');
+  await page.locator('#tune-shape>summary').click();assert.equal(await page.locator('[data-tune-shape=opening]').inputValue(),'cluster');
+  await page.locator('#tune-sound>summary').click();assert.equal(await page.locator('[data-tune-dial=weight]').inputValue(),'6.2');
+  await page.locator('[data-tune-reset=weight]').click();
+  await page.locator('#letters').fill('8');await page.locator('#letters').press('Tab');
+  await page.locator('.topbar [data-tab=settings]').click();
+  assert.equal(await page.locator('#config-length').inputValue(),'8');assert.equal(await page.locator('[data-generator-setting=weight]').inputValue(),'');
+  await page.locator(`[data-preset="${preset.id}"]`).click();assert.deepEqual(await page.evaluate(()=>bne.config()),full);
+  await page.reload();await page.waitForFunction(()=>!!window.bne);
+  assert.deepEqual(await page.evaluate(()=>bne.config()),full);assert.deepEqual(await page.evaluate(()=>bne.presets()[0].config),full);
+  await page.locator('.topbar [data-tab=settings]').click();
+  await page.locator('[data-generator-reset=energy]').click();assert.equal(await page.evaluate(()=>bne.config().settings.energy),undefined);
+  await page.evaluate(()=>bne.configure({settings:{moodMix:{regal:1}},checked:false}));
+  await change('[data-generator-mood=regal]','0');
+  assert.equal(await page.evaluate(()=>bne.config().settings.moodMix.regal),1);
+  assert.match(await page.locator('#settings-status').innerText(),/at least one mood/);
+  await page.locator(`[data-preset="${preset.id}"]`).click();
+  await mkdir('docs/v2/screenshots',{recursive:true});
+  const violations=[];
+  for(const width of [1280,390,320]) {
+    await page.setViewportSize({width,height:900});await page.locator('#settings-generation').scrollIntoViewIfNeeded();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    violations.push(...(await new AxeBuilder({page}).analyze()).violations.map(v=>({width,id:v.id})));
+    await page.screenshot({path:`docs/v2/screenshots/advanced-settings-${width}.png`});
+  }
+  assert.deepEqual(errors,[]);assert.deepEqual(violations,[]);
+  const report={all15MoodControls:true,allGeneratorFields:true,tuneSyncBothDirections:true,completePresetRoundtrip:true,reload:true,inheritanceReset:true,lastMoodValidation:true,mobileOverflow:false,pageErrors:errors,axeViolations:violations};
+  await writeFile('docs/v2/advanced-settings-verification.json',JSON.stringify(report,null,2)+'\n');console.log(report);
+}finally{await browser.close()}
