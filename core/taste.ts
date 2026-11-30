@@ -122,7 +122,7 @@ export function learnTaste(feedback: FeedbackMap) {
       );
     },
     reason(profile: Impression) {
-      if (!rows.length) return "Like a few names to start learning your taste.";
+      if (!rows.length) return "Save a few names to rank similar ones.";
       const features = tasteFeatures(profile);
       let nearest = rows[0],
         best = -Infinity;
@@ -133,7 +133,7 @@ export function learnTaste(feedback: FeedbackMap) {
           nearest = row;
         }
       }
-      return `Shares sound or spelling features with ${nearest.name}, which you ${nearest.vote === 1 ? "liked" : "passed on"}.`;
+      return `Shares sound or spelling features with ${nearest.name}, which you ${nearest.vote === 1 ? "saved" : "passed on"}.`;
     },
   };
 }

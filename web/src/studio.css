@@ -153,7 +153,7 @@ main {max-width:1920px;padding:0 24px;margin:auto}
 .load-row button {padding:12px 32px}
 #notice {background:#fff1de;color:#714614;border:1px solid #d6b885;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:13px}
 /* Reverse and Saved share the board's quiet, rounded controls. */
-.reverse-page {max-width:1080px;margin:0 auto}
+
 .read-form {max-width:640px;margin:4px 0 32px}
 .reverse-search {display:flex;align-items:center;gap:4px;padding:4px 5px 4px 16px;background:#efefef;border-radius:28px}
 .reverse-search #read-word {border:0;background:transparent;padding:8px 0;outline:none;font-size:14px}
@@ -164,14 +164,11 @@ main {max-width:1920px;padding:0 24px;margin:auto}
 #collections .page-heading {display:flex;align-items:center;justify-content:space-between;gap:16px}
 .library-backup {display:flex;align-items:center;gap:4px}
 .collection-toolbar {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
-.collection-toolbar>label:first-child {flex:1;min-width:160px;max-width:360px}
-#collection-select {background:#efefef;border-color:transparent;border-radius:24px;min-height:44px;padding:10px 16px;font-weight:600}
-.collection-toolbar button,.library-backup button,.file-button,.taste-panel button,#continue-collection,#collection-more {border-radius:24px}
+.collection-toolbar button,.library-backup button,.file-button,#collection-more {border-radius:24px}
 .file-button {position:relative;cursor:pointer;border:1px solid transparent;padding:10px 14px;overflow:hidden}
 .file-button:hover {background:#efefef}
 .file-button input {position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .file-button:focus-within {outline:2px solid #111;outline-offset:3px}
-.taste-panel {display:flex;gap:16px;align-items:center;justify-content:space-between;padding:0 0 12px;font-size:12px;color:var(--muted);margin-bottom:12px;border-bottom:1px solid var(--line)}
 #collections:has(#collection-results:empty) .list-tools {min-height:240px;justify-content:center;text-align:center}
 #collections:has(#collection-results:empty) #collection-status {margin:0;color:var(--muted);font-size:14px}
 #collection-more {display:block;margin:32px auto}
@@ -183,8 +180,6 @@ dialog::backdrop {background:#19201a77;backdrop-filter:blur(3px)}
 .reading-head .eyebrow {display:none}
 .reading-head h2 {font-size:24px;margin-bottom:6px}
 .phones {font-size:11px;letter-spacing:.03em}
-.detail-votes {display:flex;gap:4px;flex-wrap:wrap}
-.detail-votes [aria-pressed=true] {background:#e4eadc;border-color:#aab79b}
 .detail-domain-line {display:flex;align-items:center;gap:14px;font-size:12px}
 #detail-domain {margin-bottom:24px}
 .reading-columns {display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
@@ -215,8 +210,8 @@ th {font-weight:600}
 @media(max-width:700px) {
   html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}.topbar{height:50px;padding:0 12px}.brand{font-size:18px}.topbar nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fff;border-top:1px solid var(--line);padding:8px 12px max(8px,env(safe-area-inset-bottom))}.topbar nav button{font-size:12px;padding:10px 8px}
   main{padding:0 12px}.page-heading{padding:16px 0}h1{font-size:24px}.composer{gap:10px;padding:0 0 10px}.feeling-picker{flex-basis:100%;flex-wrap:nowrap;overflow:auto;scrollbar-width:none;padding:4px 3px;margin:0 -3px}.feeling-picker::-webkit-scrollbar{display:none}.feeling-picker button{padding:9px 12px}.composer-actions{width:100%;justify-content:space-between;gap:8px}.composer-summary{padding:9px 12px!important}.composer-panel{left:0;right:auto;padding:18px}.generate-button{font-size:12px;padding:10px 16px}#generate-form{gap:10px}.list-tools{font-size:11px;gap:8px;margin-bottom:6px}.list-tools button{font-size:11px}.name-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.save-identity{top:6px;right:6px;width:34px;height:34px;font-size:22px}.pin-meta{font-size:11px;padding:6px 2px 0;gap:4px}.domain-status{font-size:10px}.empty-board{min-height:240px;font-size:12px}.load-row{margin:18px 0}
-  .read-form{grid-template-columns:minmax(0,1fr) auto}.read-form .field-pair{grid-template-columns:1fr}.collection-toolbar{gap:6px}.collection-toolbar button,.file-button{padding:8px;font-size:11px}.taste-panel{font-size:11px;gap:4px}.taste-panel button{padding:8px;white-space:nowrap}
-  dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px);padding:16px;border-radius:12px}.dialog-top{margin-bottom:12px}.reading-head{align-items:start;gap:12px}.reading-head h2{font-size:22px}.detail-votes{flex-direction:column}.detail-votes button{font-size:10px;padding:8px}.reading-columns{display:flex;flex-direction:column;gap:28px}.reading-columns>section{width:100%}.palette-section .identity-card{aspect-ratio:1.15/1}.phones{max-width:180px;overflow-wrap:anywhere}.detail-domain-line{flex-wrap:wrap;gap:4px 10px}#detail-domain{margin-bottom:20px}.spectrum{gap:14px}
+  .read-form .field-pair{grid-template-columns:1fr}.collection-toolbar{gap:6px}.collection-toolbar button,.file-button{padding:8px;font-size:11px}
+  dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px);padding:16px;border-radius:12px}.dialog-top{margin-bottom:12px}.reading-head{align-items:start;gap:12px}.reading-head h2{font-size:22px}.reading-columns{display:flex;flex-direction:column;gap:28px}.reading-columns>section{width:100%}.palette-section .identity-card{aspect-ratio:1.15/1}.phones{max-width:180px;overflow-wrap:anywhere}.detail-domain-line{flex-wrap:wrap;gap:4px 10px}#detail-domain{margin-bottom:20px}.spectrum{gap:14px}
 }
 @media(prefers-reduced-motion:no-preference) {.pin-art{transition:box-shadow .15s}.pin-art:hover{box-shadow:0 4px 18px #263b2718}}
 
@@ -287,7 +282,6 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 .trait-pills {display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .trait-pills span {background:#efefef;padding:7px 10px;border-radius:20px;font-size:11px}
 .shape-line {font-size:11px;color:var(--muted)}
-.detail-votes {margin:16px 0 20px;gap:8px}
 .compact-facts {display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:11px}
 .compact-facts div {min-width:0}
 .compact-facts dt {color:var(--muted)}

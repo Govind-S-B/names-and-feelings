@@ -29,7 +29,7 @@ import {
 } from "../../core/feelings";
 import { wordmarkFor } from "../../core/climate-treatment";
 import { paletteChecks, type Palette } from "../../core/palette";
-import { feedbackFor, tasteKey, learnTaste } from "../../core/taste";
+import { tasteKey, learnTaste } from "../../core/taste";
 import { readWord } from "../../core/reading";
 import {
   installDictionary,
@@ -106,8 +106,7 @@ let referenceInput: string | undefined;
 let boardSearchVersion = 0;
 let lastDiscoverConfig: SearchConfig | undefined;
 let userScrolled = false;
-let activeCollection: Collection | undefined,
-  selectedCollection = "identities";
+let activeCollection: Collection | undefined;
 let currentPage = 1,
   pageSize = 24,
   busy = false,
@@ -132,7 +131,7 @@ const savedIdentities = () => (state.savedIdentities ??= []);
 function effectiveFeedback() {
   return identityFeedback(
     savedIdentities(),
-    state.feedback,
+    {},
     (i) =>
       getProfile({ name: i.name, phones: i.phones, source: i.readingSource })!,
   );
@@ -308,7 +307,7 @@ function entryIdentity(entry: Entry, p?: Impression, brief?: FeelingMix) {
   return (entry.identity = identityFor(p, 0, own?.feelings ?? p.feelings, undefined, brief));
 }
 function cardIdentity(entry: Entry, scope: string) {
-  if (scope === "identities") return entry.identity;
+  if (scope === "saved") return entry.identity;
   const p = getProfile(entry);
   if (!p) return undefined;
   const collection = scope === "results" ? activeCollection : state.collections.find(c => c.id === scope);
@@ -324,7 +323,7 @@ function card(entry: Entry, ranked = false, scope = "results") {
   const domain = nameFrom(entry.name).domain,
     result = entry.domain,
     saved = !!identity && savedIdentities().some((i) => i.id === identity.id);
-  return `<article class="name-card pin" data-name="${h(entry.name)}" data-identity="${h(entry.identity?.id ?? "")}" data-preview-scope="${h(scope)}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)} identity">${identity ? paletteCard(identity, "pin-preview") : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button><button class="save-identity" data-save-identity aria-pressed="${saved}" aria-label="${saved ? "Unsave" : "Save"} ${h(entry.name)} identity" title="${saved ? "Saved" : "Save identity"}">${saved ? "♥" : "♡"}</button></div><div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span><span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "not checked")}</span>${ranked && p ? `<p class="rank-reason">${h(tasteModel.reason(p))}</p>` : ""}</div></article>`;
+  return `<article class="name-card pin" data-name="${h(entry.name)}" data-identity="${h(entry.identity?.id ?? "")}" data-preview-scope="${h(scope)}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)}">${identity ? paletteCard(identity, "pin-preview") : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button><button class="save-identity" data-save-identity aria-pressed="${saved}" aria-label="${saved ? "Unsave" : "Save"} ${h(entry.name)}" title="${saved ? "Saved" : "Save name"}">${saved ? "♥" : "♡"}</button></div><div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span><span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "not checked")}</span>${ranked && p ? `<p class="rank-reason">${h(tasteModel.reason(p))}</p>` : ""}</div></article>`;
 }
 function renderResults() {
   document.body.classList.toggle("has-results", !!activeCollection);
@@ -334,7 +333,7 @@ function renderResults() {
   $("#results").dataset.count = String(items.length);
   $("#results-tools").hidden = !items.length;
   $("#results-count").textContent =
-    `${items.length} identities${activeCollection?` · ${activeCollection.title}`:""}${resultsOrder ? " · ranked for you" : ""}`;
+    `${items.length} names${activeCollection?` · ${activeCollection.title}`:""}${resultsOrder ? " · ranked for you" : ""}`;
   $("#original-results").hidden = !resultsOrder;
   $<HTMLButtonElement>("#rerank-results").disabled =
     busy || !items.length || !tasteModel.count;
@@ -348,9 +347,7 @@ function renderResults() {
 }
 function updateLibrary() {
   $("#collection-count").textContent = String(savedIdentities().length);
-  const model = (tasteModel = learnTaste(effectiveFeedback()));
-  $("#taste-summary").textContent =
-    `${savedIdentities().length} saved · ${model.likes} liked · ${model.dislikes} passed`;
+  tasteModel = learnTaste(effectiveFeedback());
 }
 function workerForSearch() {
   if (worker) return worker;
@@ -581,90 +578,38 @@ window.addEventListener("offline", () => {
   }
 });
 
-function likes(): Entry[] {
-  return Object.values(state.feedback)
-    .filter((f) => f.vote === 1)
-    .sort((a, b) => b.at - a.at)
-    .map((f) => ({
-      name: f.name,
-      phones: f.phones,
-      source: "Pronunciation used for your rating",
-      domain: state.collections
-        .flatMap((c) => c.items)
-        .find((e) => e.name.toLowerCase() === f.name.toLowerCase())?.domain,
-    }));
-}
-function collectionItems() {
-  if (selectedCollection === "identities")
-    return savedIdentities().map((identity) => ({
-      name: identity.name,
-      phones: identity.phones,
-      source: identity.readingSource,
-      identity,
-      domain: state.collections
-        .flatMap((c) => c.items)
-        .find((e) => e.name.toLowerCase() === identity.name.toLowerCase())
-        ?.domain,
-    }));
-  return selectedCollection === "likes"
-    ? likes()
-    : (state.collections.find((c) => c.id === selectedCollection)?.items ?? []);
+function collectionItems(): Entry[] {
+  return savedIdentities().map((identity) => ({
+    name: identity.name,
+    phones: identity.phones,
+    source: identity.readingSource,
+    identity,
+    domain: state.collections.flatMap(c => c.items).find(e => e.name.toLowerCase() === identity.name.toLowerCase())?.domain,
+  }));
 }
 function renderCollections() {
   updateLibrary();
-  $("#collection-select").innerHTML =
-    `<option value="identities">Saved identities</option><option value="likes">Liked names</option>${state.collections.map((c) => `<option value="${h(c.id)}">${h(c.title)} · ${c.items.length} names · ${h(new Date(c.createdAt).toLocaleDateString())}</option>`).join("")}`;
-  if (
-    selectedCollection !== "identities" &&
-    selectedCollection !== "likes" &&
-    !state.collections.some((c) => c.id === selectedCollection)
-  )
-    selectedCollection = "identities";
-  $<HTMLSelectElement>("#collection-select").value = selectedCollection;
   const items = collectionOrder ?? collectionItems();
   $("#collection-results").innerHTML = items
     .slice(0, collectionLimit)
-    .map((e) => card(e, !!collectionOrder, selectedCollection))
+    .map((e) => card(e, !!collectionOrder, "saved"))
     .join("");
   $("#collection-results").dataset.count = String(items.length);
   $("#collection-status").textContent = items.length
-    ? `${items.length} names · ${collectionOrder ? "your taste" : "original order"}`
-    : "Heart an identity to save it here.";
+    ? `${items.length} saved${collectionOrder ? " · ranked for you" : ""}`
+    : "Save a name to find it here.";
   $("#collection-more").hidden = items.length <= collectionLimit;
   $("#original-collection").hidden = !collectionOrder;
-  const collection = state.collections.find((c) => c.id === selectedCollection);
-  $("#continue-collection").hidden =
-    !collection?.settings || !!collection.exhausted;
-  $<HTMLButtonElement>("#continue-collection").disabled = busy;
   $<HTMLButtonElement>("#rerank-collection").disabled =
     !items.length || !tasteModel.count;
 }
-$("#continue-collection").onclick = () => {
-  if (busy) return;
-  activeCollection = state.collections.find((c) => c.id === selectedCollection);
-  if (!activeCollection?.settings) return;
-  applyConfiguration(collectionConfig(activeCollection));
-  referenceName=activeCollection.reference;referenceInput=activeCollection.referenceInput;syncBoardReference();
-  pageSize = activeCollection.count ?? 24;
-  currentPage = activeCollection.page + 1;
-  $<HTMLDetailsElement>("#composer-wrap").open = false;
-  renderMix();
-  showTab("explore");
-  runPage();
-};
-$("#collection-select").onchange = () => {
-  selectedCollection = $<HTMLSelectElement>("#collection-select").value;
-  collectionOrder = undefined;
-  collectionLimit = 60;
-  renderCollections();
-};
 $("#collection-more").onclick = () => {
   collectionLimit += 60;
   renderCollections();
 };
 async function rerank(where: "results" | "collection") {
   const collectionId =
-    where === "results" ? activeCollection?.id : selectedCollection;
+    where === "results" ? activeCollection?.id : "saved";
   const items =
       where === "results"
         ? [...(activeCollection?.items ?? [])]
@@ -684,7 +629,7 @@ async function rerank(where: "results" | "collection") {
     const sorted = items
       .map((item, index) => {
         const p = getProfile(item),
-          identity = cardIdentity(item, where === "results" ? "results" : selectedCollection);
+          identity = cardIdentity(item, where === "results" ? "results" : "saved");
         return {
           item,
           index,
@@ -695,7 +640,7 @@ async function rerank(where: "results" | "collection") {
       .map((r) => r.item);
     if (
       collectionId !==
-      (where === "results" ? activeCollection?.id : selectedCollection)
+      (where === "results" ? activeCollection?.id : "saved")
     )
       return;
     if (where === "results") resultsOrder = sorted;
@@ -718,22 +663,6 @@ $("#original-collection").onclick = () => {
   collectionOrder = undefined;
   renderCollections();
 };
-$("#reset-taste").onclick = () => {
-  if (!tasteModel.count) return;
-  if (
-    !confirm(
-      "Reset explicit name likes and passes? Saved identities will still inform your taste. Unsave those separately to remove their signal.",
-    )
-  )
-    return;
-  state.feedback = {};
-  resultsOrder = undefined;
-  collectionOrder = undefined;
-  persist();
-  renderResults();
-  renderCollections();
-  if (detailEntry) renderVotes();
-};
 function findEntry(name: string, identityId?: string): Entry | undefined {
   if (identityId) {
     const exact = [
@@ -750,31 +679,9 @@ function findEntry(name: string, identityId?: string): Entry | undefined {
     state.collections.flatMap((c) => c.items).find((e) => e.name === name)
   );
 }
-async function vote(entry: Entry, value: 1 | -1) {
-  try {
-    const p = await resolveEntry(entry),
-      id = tasteKey(p.word, p.phones);
-    if (!state.feedback[id] && Object.keys(state.feedback).length >= 10000) {
-      notice(
-        "The taste model has reached 10,000 ratings. Export a backup before resetting it.",
-      );
-      return;
-    }
-    if (state.feedback[id]?.vote === value) delete state.feedback[id];
-    else state.feedback[id] = feedbackFor(p, value);
-    persist();
-    updateLibrary();
-    renderResults();
-    if (!$("#collections").hidden) renderCollections();
-    renderVotes();
-  } catch (error) {
-    notice((error as Error).message);
-  }
-}
 document.addEventListener("click", (event) => {
   const target = event.target as HTMLElement,
-    open = target.closest<HTMLElement>("[data-open]"),
-    voting = target.closest<HTMLElement>("[data-vote]");
+    open = target.closest<HTMLElement>("[data-open]");
   if (open) {
     const entry = findEntry(
       open.dataset.open!,
@@ -794,14 +701,7 @@ document.addEventListener("click", (event) => {
       void saveIdentity(entry, snapshot, scope);
     }
   }
-  if (voting) {
-    const entry = findEntry(
-      voting.closest<HTMLElement>("[data-name]")?.dataset.name ??
-        detailEntry?.name ??
-        "",
-    );
-    if (entry) void vote(entry, Number(voting.dataset.vote) as 1 | -1);
-  }
+
 });
 
 async function openEntry(entry: Entry, scope: string) {
@@ -880,13 +780,11 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
   <section id="name-discovery" aria-label="Search from this name"></section>
   ${sourceConfig ? `<p class="search-context">From your ${h(identity?.origin?.title ?? detailCollection?.title ?? 'saved search')} board <button id="replay-detail" class="text-button">Rerun</button></p>` : ''}
   <details class="name-insights"><summary>Details</summary><div class="insights-body"><section class="design-options"><h3>Design</h3><div id="detail-design-options"></div></section>  <details class="evidence insight-section"><summary>Sound & pronunciation</summary><div class="insight-body"><p class="shape-line">${shape.syllables} vowel groups · ${shape.opening==='cluster'?'Cluster opening':shape.opening==='vowel'?'Vowel opening':'Consonant opening'} · ${shape.ending==='open'?'Open ending':'Closed ending'}</p>
-  <div id="detail-votes" class="detail-votes" data-name="${h(entry.name)}"></div>
 <p class="phones">${h(p.phones.join(' · '))}</p><p class="tiny">${h(p.source)}</p><button class="text-button" id="change-reading">Change pronunciation</button><div class="spectrum">${strongest(p.feelings,10).map(([f,v])=>`<div><span>${cap(f)}</span><div class="bar" role="meter" aria-label="${cap(f)} sound impression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v*100)}"><i style="width:${v*100}%"></i></div><small>${Math.round(v*100)}</small></div>`).join('')}</div><details><summary>Sound attributes</summary><dl class="compact-facts">${Object.entries(p.axes).map(([axis,value])=>`<div><dt>${h(({activity:'Quiet ↔ Active',weight:'Light ↔ Heavy',edge:'Soft ↔ Sharp',flow:'Clipped ↔ Flowing',brightness:'Dark ↔ Bright',novelty:'Familiar ↔ Unusual'} as Record<string,string>)[axis])}</dt><dd>${(value*10).toFixed(1)} / 10</dd></div>`).join('')}</dl></details><ul>${p.cues.map(c=>`<li>${h(c)}</li>`).join('')}</ul><details><summary>Limits & research</summary><p class="tiny">${h(p.research.note)}</p><ul>${p.uncertainty.map(c=>`<li>${h(c)}</li>`).join('')}</ul>${p.research.gaps.length?'':`<table><thead><tr><th>LEX-ICON dimension</th><th>Sound cue</th></tr></thead><tbody>${p.research.scales.filter(s=>!['Masculine-Feminine','Beautiful-Ugly'].includes(s.dimension)).map(s=>`<tr><td>${h(s.left)} ↔ ${h(s.right)}</td><td>${h(s.leans??'Neutral')} (${s.score!.toFixed(2)})</td></tr>`).join('')}</tbody></table>`}<p class="tiny">Sound associations, not meanings or measured emotion probabilities.</p></details></div></details>
   ${review?`<details class="meaning-note"><summary>Associations</summary><p>${h(review.note)}</p><p class="tiny">${h(review.tension)}</p></details>`:''}
   <details class="interpretation insight-section"><summary>Your interpretation ${own?'· saved':''}</summary><div class="insight-body"><div id="interpretation-sliders">${sliders(detailMix,'data-interpretation',true)}</div><label>Your associations<textarea id="association-note" maxlength="2000" rows="3" placeholder="What does it remind you of?">${h(own?.note??'')}</textarea></label><button class="secondary" id="save-interpretation">Save interpretation</button><button class="quiet" id="reset-interpretation">Reset to sound</button><p id="interpretation-status" role="status"></p></div></details>
 <div id="domain-evidence"></div><details class="insight-section"><summary>Search setup</summary><div id="detail-fit" class="insight-body" aria-live="polite"></div></details>  ${sourceConfig ? `<details class="source-evidence insight-section"><summary>Original search · ${h(identity?.origin?.title ?? detailCollection?.title ?? "Saved search")}</summary><div class="insight-body"><div class="trait-pills">${Object.entries(mixForSettings(sourceConfig.settings)).map(([f,v])=>`<span>${cap(f)} ${Math.round(v!*100)}</span>`).join('')}</div><p class="tiny">${sourceConfig.settings.length} letters · ${sourceConfig.settings.syllables ?? 'Auto'} vowel groups${detailCollection?.reference?` · Like ${h(detailCollection.reference)}`:''}</p><dl class="compact-facts">${DIALS.map(d=>`<div><dt>${d==='energy'?'Sharpness':cap(d)}</dt><dd>${resolveProfile(sourceConfig.settings)[d].toFixed(1)} / 10</dd></div>`).join('')}<div><dt>Opening</dt><dd>${h(sourceConfig.settings.opening ?? 'any')}</dd></div><div><dt>Ending</dt><dd>${h(resolveProfile(sourceConfig.settings).ending)}</dd></div><div><dt>Seed</dt><dd>${h(sourceConfig.settings.seed)}</dd></div></dl><details><summary>Full JSON</summary><pre>${h(JSON.stringify(sourceConfig,null,2))}</pre></details></div></details>` : ''}
 </div></details></section></div>`;
-  renderVotes();
   renderDomain();
   renderPalette(true);
   $("#change-reading").onclick = () => {
@@ -951,12 +849,6 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
   if(replay) replay.onclick=()=>{startSearch(sourceConfig!,detailCollection?.reference,detailCollection?.referenceInput);$<HTMLDialogElement>('#name-dialog').close();};
 
 }
-function renderVotes() {
-  if (!detailProfile || !detailHost?.querySelector("#detail-votes")) return;
-  const v = state.feedback[readingKey()]?.vote;
-  detailHost.querySelector("#detail-votes")!.innerHTML =
-    `<button class="secondary" data-vote="1" aria-pressed="${v === 1}">${v === 1 ? "Name liked" : "Like name"}</button><button class="quiet" data-vote="-1" aria-pressed="${v === -1}">${v === -1 ? "Passed" : "Not for me"}</button>`;
-}
 function renderDomain() {
   if (!detailEntry || !detailHost?.querySelector("#detail-domain")) return;
   const domain = nameFrom(detailEntry.name).domain,
@@ -994,14 +886,16 @@ async function saveIdentity(entry: Entry, snapshot?: Identity, scope?: string) {
     else {
       if (list.length >= 10000)
         throw new Error(
-          "Export a backup before saving more than 10,000 identities.",
+          "Export a backup before saving more than 10,000 names.",
         );
       const choice=structuredClone(identity);
       const source=scope==='results'?activeCollection:scope?state.collections.find(c=>c.id===scope):detailCollection;
       if(source?.settings) choice.origin={title:source.title,config:collectionConfig(source)};
       list.unshift(choice);
     }
-    persist();
+    resultsOrder = undefined;
+    collectionOrder = undefined;
+    await persist();
     updateLibrary();
     renderResults();
     if (!$("#collections").hidden) renderCollections();
@@ -1060,7 +954,7 @@ function renderPalette(preserve = false) {
     target = detailHost.querySelector("#detail-palette")!,
     saved = savedIdentities().some((i) => i.id === detailIdentity!.id);
   const openDesign=[...detailHost.querySelectorAll<HTMLDetailsElement>("#detail-design-options details[open]")].map(d=>d.className);
-  const content = `${paletteCard(detailIdentity)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved ? "♥ Saved identity" : "♡ Save identity"}</button><button class="quiet" id="export-identity">Export identity</button></div><details class="identity-editor"><summary>Edit colors & type</summary><div class="identity-controls"><button class="secondary" id="another-palette">Next palette ↻</button><label>${FONT_PAIRS.length} free font pairings<input type="search" id="font-search" placeholder="Search serif, mono, playful, Sora…"></label><label>Font pairing<select id="font-pair">${fontOptions(font.id)}</select></label></div></details><details class="design-notes"><summary>Why this pairing?</summary><p class="font-explanation">Mood sets the direction. Sound and letter shape guide the pairing.</p><p class="tiny">Editorial choices. Stable for this name and mood.</p><p class="font-tags">${font.tags.map((tag) => `<span>${h(tag)}</span>`).join("")}</p><p class="font-explanation">${h(font.character)}</p><p class="tiny">Display: ${h(font.display === "Funnel" ? "Funnel Display" : font.display)} · Body: ${h(font.body)}. Self-hosted, open-license fonts. Pairings are design judgments.</p><p class="muted">${h(p.note)}</p></details><details class="token-details"><summary>Color values</summary><div class="color-tokens">${(["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"] as const).map((role) => `<div><i style="background:${p[role]}" aria-hidden="true"></i><span>${role.replace(/([A-Z])/g, " $1").toLowerCase()}<code>${p[role]}</code></span></div>`).join("")}</div></details><details class="contrast-report"><summary>Readability · ${checks.filter((c) => c.pass).length}/${checks.length} pairs pass</summary><table><caption class="sr-only">Contrast for the roles used in this preview</caption><thead><tr><th>Used pair</th><th>Ratio</th><th>Result</th></tr></thead><tbody>${checks.map((c) => `<tr><td>${c.label}</td><td>${c.ratio.toFixed(2)}:1</td><td>${c.pass ? "Pass" : "Fail"} ≥ ${c.minimum}:1</td></tr>`).join("")}</tbody></table><p class="tiny">Text pairs need 4.5:1; control boundaries need 3:1. Decorative swatches are not text backgrounds.</p></details>`;
+  const content = `${paletteCard(detailIdentity)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved ? "♥ Saved" : "♡ Save name"}</button><button class="quiet" id="export-identity">Export design</button></div><details class="identity-editor"><summary>Edit colors & type</summary><div class="identity-controls"><button class="secondary" id="another-palette">Next palette ↻</button><label>${FONT_PAIRS.length} free font pairings<input type="search" id="font-search" placeholder="Search serif, mono, playful, Sora…"></label><label>Font pairing<select id="font-pair">${fontOptions(font.id)}</select></label></div></details><details class="design-notes"><summary>Why this pairing?</summary><p class="font-explanation">Mood sets the direction. Sound and letter shape guide the pairing.</p><p class="tiny">Editorial choices. Stable for this name and mood.</p><p class="font-tags">${font.tags.map((tag) => `<span>${h(tag)}</span>`).join("")}</p><p class="font-explanation">${h(font.character)}</p><p class="tiny">Display: ${h(font.display === "Funnel" ? "Funnel Display" : font.display)} · Body: ${h(font.body)}. Self-hosted, open-license fonts. Pairings are design judgments.</p><p class="muted">${h(p.note)}</p></details><details class="token-details"><summary>Color values</summary><div class="color-tokens">${(["canvas", "ink", "accent", "accentText", "onAccent", "support", "onSupport"] as const).map((role) => `<div><i style="background:${p[role]}" aria-hidden="true"></i><span>${role.replace(/([A-Z])/g, " $1").toLowerCase()}<code>${p[role]}</code></span></div>`).join("")}</div></details><details class="contrast-report"><summary>Readability · ${checks.filter((c) => c.pass).length}/${checks.length} pairs pass</summary><table><caption class="sr-only">Contrast for the roles used in this preview</caption><thead><tr><th>Used pair</th><th>Ratio</th><th>Result</th></tr></thead><tbody>${checks.map((c) => `<tr><td>${c.label}</td><td>${c.ratio.toFixed(2)}:1</td><td>${c.pass ? "Pass" : "Fail"} ≥ ${c.minimum}:1</td></tr>`).join("")}</tbody></table><p class="tiny">Text pairs need 4.5:1; control boundaries need 3:1. Decorative swatches are not text backgrounds.</p></details>`;
   const cut=content.indexOf('<details class="identity-editor">');
   target.innerHTML=content.slice(0,cut);
   detailHost.querySelector('#detail-design-options')!.innerHTML=content.slice(cut);
@@ -1271,7 +1165,14 @@ function renderHistory() {
 $('#history-query').oninput=renderHistory;
 function openCollection(id:string) {
   const c=state.collections.find(c=>c.id===id); if(!c) throw new Error('Search not found.');
-  selectedCollection=id;collectionOrder=undefined;collectionLimit=60;showTab('collections');return structuredClone(c);
+  stopSearch();
+  boardSearchVersion++; setBoardBusy(false);
+  if(c.settings) applyConfiguration(collectionConfig(c));
+  activeCollection=c; resultsOrder=undefined; userScrolled=false;
+  pageSize=c.count ?? 24; currentPage=c.page+1;
+  referenceName=c.reference;referenceInput=c.referenceInput;syncBoardReference();
+  $('#search-status').textContent='';
+  showTab('explore');renderResults();return structuredClone(c);
 }
 function replayCollection(id:string) {
   const c=state.collections.find(c=>c.id===id);if(!c) throw new Error('Search not found.');
@@ -1297,7 +1198,7 @@ $('#settings').addEventListener('click',event=>{
     if(b.dataset.historyOpen) openCollection(b.dataset.historyOpen);
     if(b.dataset.historyReplay) replayCollection(b.dataset.historyReplay);
     if(b.dataset.historyConfig) {const c=state.collections.find(c=>c.id===b.dataset.historyConfig)!;applyConfiguration(collectionConfig(c));referenceName=c.reference;referenceInput=c.referenceInput;syncBoardReference();$('#settings-generation').scrollIntoView();}
-    if(b.dataset.historyDelete && confirm('Remove this search and its collected board? Saved identities stay. Export a backup to keep the search.')) {
+    if(b.dataset.historyDelete && confirm('Remove this search and its collected board? Saved names stay. Export a backup to keep the search.')) {
       const id=b.dataset.historyDelete;if(activeCollection?.id===id){stopSearch();activeCollection=undefined;renderResults();}
       state.collections=state.collections.filter(c=>c.id!==id);persist();renderHistory();
     }
@@ -1328,7 +1229,7 @@ async function readName(word:string,options:{reading?:string;phones?:string}={})
   return {name,reading,impression:p,config:similarConfig(p,crypto.getRandomValues(new Uint32Array(1))[0])};
 }
 function visibleEntry(name:string) {
-  const scope=!$('#collections').hidden?selectedCollection:'results';
+  const scope=!$('#collections').hidden?"saved":'results';
   const items=scope==='results'?(activeCollection?.items ?? []):collectionItems();
   const entry=items.find(e=>e.name.toLowerCase()===name.toLowerCase());
   if(!entry) throw new Error('Choose a name on the current board.');
@@ -1358,7 +1259,6 @@ const consoleApi={
   },
   rank:(where:'results'|'collection'='results')=>{if(!['results','collection'].includes(where))throw new Error('Choose results or collection.');return rerank(where);},
   save:async(name:string)=>{const {entry,scope}=visibleEntry(name);await saveIdentity(entry,cardIdentity(entry,scope),scope);},
-  vote:async(name:string,value:1|-1)=>{if(value!==1&&value!==-1)throw new Error('Use 1 for like or -1 for pass.');const {entry}=visibleEntry(name);await vote(entry,value);},
   fonts:()=>structuredClone(FONT_PAIRS),
   backup:()=>structuredClone(state), importBackup:(value:unknown)=>mergeBackup(readState(value)),
   cache:{stats:()=>cacheCommand('stats'),clear:()=>cacheCommand('clear')},
