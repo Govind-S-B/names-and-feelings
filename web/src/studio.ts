@@ -230,7 +230,7 @@ function paletteCard(identity: Identity, cls = "") {
   return `<div class="identity-card ${cls} ${name.length > 14 ? "long-name" : ""}" data-casing="${wordmark.casing}" data-font="${font.id}" style="--word-size:${wordmark.size}cqw;--tracking:${wordmark.tracking}em;--display-font:'${font.display}';--display-weight:${font.weight};--canvas:${p.canvas};--ink:${p.ink};--accent:${p.accent};--accent-text:${p.accentText};--on-accent:${p.onAccent};--support:${p.support};--on-support:${p.onSupport}"><div class="identity-copy"><strong class="name-open">${h(name)}</strong></div><div class="identity-blocks" aria-hidden="true"><span class="accent-block"></span><span class="support-block"></span></div></div>`;
 }
 function renderTarget() {
-  $("#target-preview").innerHTML = `<div class="empty-board"><span aria-hidden="true">↗</span><p>Choose a few moods. Explore names.</p></div>`;
+  $("#target-preview").innerHTML = `<div class="empty-board"><span aria-hidden="true">↗</span><p>Choose a few moods. Discover names.</p></div>`;
 }
 
 $("#mood-picker").onclick = (event) => {
@@ -398,14 +398,14 @@ function workerForSearch() {
     }
   };
   worker.onerror = () => {
-    for(const pending of workerRequests.values()) pending.reject(new Error('Search worker stopped.'));
+    for(const pending of workerRequests.values()) pending.reject(new Error('Discovery stopped.'));
     workerRequests.clear();
     busy = false;
     paused = true;
     worker?.terminate();
     worker = undefined;
     $("#search-status").textContent =
-      "The search worker stopped. Resume to retry this batch.";
+      "Discovery stopped. Resume to retry this batch.";
     persist();
     renderResults();
   };
@@ -450,13 +450,13 @@ function runPage() {
 }
 function stopSearch() {
   worker?.terminate(); worker=undefined;
-  for(const pending of workerRequests.values()) pending.reject(new Error('Search replaced.'));
+  for(const pending of workerRequests.values()) pending.reject(new Error('Discovery replaced.'));
   workerRequests.clear(); pendingChecks.clear();
   busy=false; paused=false; activeRequest=++request;
 }
 function startSearch(value: unknown = draft, reference?: string, originalReference = reference) {
   const config=readConfig(value);
-  if(state.collections.length>=500) throw new Error('500 searches saved. Export a backup and remove unneeded searches in History.');
+  if(state.collections.length>=500) throw new Error('History contains 500 boards. Export a backup and remove unneeded boards in History.');
   boardSearchVersion++; setBoardBusy(false);
   stopSearch();
   applyConfiguration(config);
@@ -691,20 +691,20 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
   const review = WORD_NOTES[p.word.toLowerCase()];
   detailMix = {...(identity?.feelings ?? p.feelings)};
   const sourceConfig=identity?.origin?.config ?? (detailCollection?.settings?collectionConfig(detailCollection):undefined);
-  if(sourceConfig && detailIdentity) detailIdentity.origin={title:identity?.origin?.title ?? detailCollection?.title ?? 'Saved search',config:structuredClone(sourceConfig)};
+  if(sourceConfig && detailIdentity) detailIdentity.origin={title:identity?.origin?.title ?? detailCollection?.title ?? 'Saved configuration',config:structuredClone(sourceConfig)};
   const shape=pronunciation(p.phones,p.source).structure;
   const headline=strongest(p.feelings,3);
   host.innerHTML = `<div class="reading-columns"><section class="palette-section"><div id="detail-palette"></div></section><section class="reading-info"><div class="reading-head"><h2 id="detail-title">${h(p.word)}</h2></div><div id="detail-domain"></div>
   <section class="word-character"><p class="eyebrow">Sound character</p><div class="trait-pills">${headline.map(([f])=>`<span>${cap(f)}</span>`).join('')}</div></section>
-  <section id="name-discovery" aria-label="Search from this name"></section>
+  <section id="name-discovery" aria-label="Discover from this name"></section>
   <section class="design-options" aria-label="Design"><div id="detail-design-options"></div></section>
   <button class="text-button details-jump" id="show-name-details">Details ↓</button></section></div>
   <section id="name-details" class="name-insights" tabindex="-1" aria-label="Name details"><h2>Details</h2><div class="detail-information">
   <section><h3>Configuration</h3><details class="insight-section"><summary>Fitted settings</summary><div id="detail-fit" class="insight-body" aria-live="polite"></div></details>
-  ${sourceConfig?`<details class="source-evidence insight-section"><summary>Original search · ${h(identity?.origin?.title ?? detailCollection?.title ?? 'Saved search')}</summary><div class="insight-body"><div class="trait-pills">${strongestMoods(mixForSettings(sourceConfig.settings)).map(([f,v])=>`<span>${cap(f)} · ${Math.round(v*100)}% of recipe</span>`).join('')}</div><dl class="compact-facts">${DIALS.map(d=>`<div><dt>${d==='energy'?'Sharpness':cap(d)}</dt><dd>${resolveProfile(sourceConfig.settings)[d].toFixed(1)} / 10</dd></div>`).join('')}<div><dt>Letters</dt><dd>${sourceConfig.settings.length}</dd></div><div><dt>Vowel groups</dt><dd>${sourceConfig.settings.syllables ?? 'Automatic'}</dd></div><div><dt>Opening</dt><dd>${h(sourceConfig.settings.opening ?? 'any')}</dd></div><div><dt>Ending</dt><dd>${h(resolveProfile(sourceConfig.settings).ending)}</dd></div><div><dt>Seed</dt><dd>${h(sourceConfig.settings.seed)}</dd></div></dl><button id="replay-detail" class="text-button">Rerun original search</button><details><summary>Configuration JSON</summary><pre>${h(JSON.stringify(sourceConfig,null,2))}</pre></details></div></details>`:''}</section>
+  ${sourceConfig?`<details class="source-evidence insight-section"><summary>Original configuration · ${h(identity?.origin?.title ?? detailCollection?.title ?? 'Saved configuration')}</summary><div class="insight-body"><div class="trait-pills">${strongestMoods(mixForSettings(sourceConfig.settings)).map(([f,v])=>`<span>${cap(f)} · ${Math.round(v*100)}% of recipe</span>`).join('')}</div><dl class="compact-facts">${DIALS.map(d=>`<div><dt>${d==='energy'?'Sharpness':cap(d)}</dt><dd>${resolveProfile(sourceConfig.settings)[d].toFixed(1)} / 10</dd></div>`).join('')}<div><dt>Letters</dt><dd>${sourceConfig.settings.length}</dd></div><div><dt>Vowel groups</dt><dd>${sourceConfig.settings.syllables ?? 'Automatic'}</dd></div><div><dt>Opening</dt><dd>${h(sourceConfig.settings.opening ?? 'any')}</dd></div><div><dt>Ending</dt><dd>${h(resolveProfile(sourceConfig.settings).ending)}</dd></div><div><dt>Seed</dt><dd>${h(sourceConfig.settings.seed)}</dd></div></dl><button id="replay-detail" class="primary">Discover with original settings ↗</button><details><summary>Configuration JSON</summary><pre>${h(JSON.stringify(sourceConfig,null,2))}</pre></details></div></details>`:''}</section>
   <section><h3>Sound analysis</h3><details class="insight-section"><summary>Pronunciation</summary><div class="insight-body"><p class="phones">${h(p.phones.join(' · '))}</p><p class="tiny">${h(p.source)}</p><p class="shape-line">${shape.syllables} vowel groups · ${shape.opening==='cluster'?'Cluster opening':shape.opening==='vowel'?'Vowel opening':'Consonant opening'} · ${shape.ending==='open'?'Open ending':'Closed ending'}</p><button class="text-button" id="change-reading">Change pronunciation</button></div></details>
-  <details class="insight-section"><summary>Sound profile</summary><div class="insight-body"><p class="tiny">Estimates from pronunciation, not generator settings.</p><h4>Sound attributes · score out of 10</h4><dl class="compact-facts">${Object.entries(p.axes).map(([axis,value])=>`<div><dt>${h(({activity:'Quiet ↔ Active',weight:'Light ↔ Heavy',edge:'Soft ↔ Sharp',flow:'Clipped ↔ Flowing',brightness:'Dark ↔ Bright',novelty:'Familiar ↔ Unusual'} as Record<string,string>)[axis])}</dt><dd>${(value*10).toFixed(1)}</dd></div>`).join('')}</dl><h4>Sound cues</h4><ul>${p.cues.map(c=>`<li>${h(c)}</li>`).join('')}</ul></div></details>
-  <details class="insight-section"><summary>Research & limits</summary><div class="insight-body"><p class="tiny">${h(p.research.note)}</p><ul>${p.uncertainty.map(c=>`<li>${h(c)}</li>`).join('')}</ul>${p.research.gaps.length?'':`<div class="research-table"><table><thead><tr><th>LEX-ICON dimension</th><th>Sound cue</th></tr></thead><tbody>${p.research.scales.filter(s=>!['Masculine-Feminine','Beautiful-Ugly'].includes(s.dimension)).map(s=>`<tr><td>${h(s.left)} ↔ ${h(s.right)}</td><td>${h(s.leans??'Neutral')} (${s.score!.toFixed(2)})</td></tr>`).join('')}</tbody></table></div>`}<p class="tiny">Sound associations, not meanings or measured emotion probabilities.</p></div></details>
+  <details class="insight-section"><summary>Sound profile</summary><div class="insight-body"><p class="tiny">Estimates from pronunciation, separate from fitted settings.</p><h4>Sound attributes · score out of 10</h4><dl class="compact-facts">${Object.entries(p.axes).map(([axis,value])=>`<div><dt>${h(({activity:'Quiet ↔ Active',weight:'Light ↔ Heavy',edge:'Soft ↔ Sharp',flow:'Clipped ↔ Flowing',brightness:'Dark ↔ Bright',novelty:'Familiar ↔ Unusual'} as Record<string,string>)[axis])}</dt><dd>${(value*10).toFixed(1)}</dd></div>`).join('')}</dl><h4>Sound cues</h4><ul>${p.cues.map(c=>`<li>${h(c)}</li>`).join('')}</ul></div></details>
+  <details class="insight-section" id="lexicon-breakdown"><summary>Research & limits</summary><div class="insight-body"><p class="tiny">${h(p.research.note)}</p><ul>${p.uncertainty.map(c=>`<li>${h(c)}</li>`).join('')}</ul>${p.research.gaps.length?'':`<div class="research-table"><table><thead><tr><th>LEX-ICON dimension</th><th>Sound cue</th></tr></thead><tbody>${p.research.scales.filter(s=>!['Masculine-Feminine','Beautiful-Ugly'].includes(s.dimension)).map(s=>`<tr><td>${h(s.left)} ↔ ${h(s.right)}</td><td>${h(s.leans??'Neutral')} (${s.score!.toFixed(2)})</td></tr>`).join('')}</tbody></table></div>`}<p class="tiny">Sound associations, not meanings or measured emotion probabilities.</p></div></details>
   ${review?`<details class="insight-section"><summary>Associations</summary><div class="insight-body"><p>${h(review.note)}</p><p class="tiny">${h(review.tension)}</p></div></details>`:''}
   </section><section><h3>Design</h3><details class="insight-section"><summary>Design rationale</summary><div id="design-rationale" class="insight-body"></div></details></section></div></section>`;
   detailPaletteChoices=[];
@@ -1083,7 +1083,7 @@ function renderHistory() {
   const query=$<HTMLInputElement>('#history-query').value.trim().toLowerCase();
   const rows=state.collections.filter(c=>c.settings && (!query ||
     `${c.title} ${c.settings.seed} ${c.reference ?? ''} ${c.referenceInput ?? ''} ${c.items.map(i=>i.name).join(' ')}`.toLowerCase().includes(query))).slice(0,100);
-  $('#history-list').innerHTML=rows.length?rows.map(c=>`<article class="history-row"><div><h3><button class="row-title" data-history-open="${h(c.id)}" aria-label="Open ${h(c.title)}">${h(c.title)}</button></h3><p>${c.items.length} names · ${h(new Date(c.createdAt).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}))}</p><small>${c.settings!.length} letters · seed ${h(c.settings!.seed)}${c.reference?` · ${c.referenceInput && c.referenceInput.toLowerCase()!==c.reference.toLowerCase()?`${h(c.referenceInput)} → `:'from '}${h(c.reference)}`:''}</small></div><button class="quiet history-more" popovertarget="history-actions-${h(c.id)}" aria-label="More actions for ${h(c.title)}">⋯</button><div popover id="history-actions-${h(c.id)}" class="history-actions"><button data-history-config="${h(c.id)}">Load settings</button><button data-history-replay="${h(c.id)}">Run again</button><button data-history-delete="${h(c.id)}">Remove from history</button></div></article>`).join(''):'<p class="section-note">No matching searches.</p>';
+  $('#history-list').innerHTML=rows.length?rows.map(c=>`<article class="history-row"><div><h3><button class="row-title" data-history-open="${h(c.id)}" aria-label="Open ${h(c.title)}">${h(c.title)}</button></h3><p>${c.items.length} names · ${h(new Date(c.createdAt).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}))}</p><small>${c.settings!.length} letters · seed ${h(c.settings!.seed)}${c.reference?` · ${c.referenceInput && c.referenceInput.toLowerCase()!==c.reference.toLowerCase()?`${h(c.referenceInput)} → `:'from '}${h(c.reference)}`:''}</small></div><button class="quiet history-more" popovertarget="history-actions-${h(c.id)}" aria-label="More actions for ${h(c.title)}">⋯</button><div popover id="history-actions-${h(c.id)}" class="history-actions"><button data-history-config="${h(c.id)}">Load settings</button><button data-history-replay="${h(c.id)}">Discover again</button><button data-history-delete="${h(c.id)}">Remove from history</button></div></article>`).join(''):'<p class="section-note">No matching history.</p>';
 }
 $('#history-query').oninput=renderHistory;
 let historyMenuAnchor:{button:HTMLElement;top:number;left:number}|undefined;
@@ -1095,7 +1095,7 @@ window.addEventListener('scroll',()=>{
 },{passive:true});
 window.addEventListener('resize',dismissHistoryMenus);
 function openCollection(id:string) {
-  const c=state.collections.find(c=>c.id===id); if(!c) throw new Error('Search not found.');
+  const c=state.collections.find(c=>c.id===id); if(!c) throw new Error('Board not found.');
   stopSearch();
   boardSearchVersion++; setBoardBusy(false);
   if(c.settings) applyConfiguration(collectionConfig(c));
@@ -1106,7 +1106,7 @@ function openCollection(id:string) {
   showTab('explore');renderResults();return structuredClone(c);
 }
 function replayCollection(id:string) {
-  const c=state.collections.find(c=>c.id===id);if(!c) throw new Error('Search not found.');
+  const c=state.collections.find(c=>c.id===id);if(!c) throw new Error('Board not found.');
   return startSearch(collectionConfig(c),c.reference,c.referenceInput);
 }
 function savePreset(name:string) {
@@ -1149,7 +1149,7 @@ $('#settings').addEventListener('click',event=>{
     if(b.dataset.historyOpen) openCollection(b.dataset.historyOpen);
     if(b.dataset.historyReplay) replayCollection(b.dataset.historyReplay);
     if(b.dataset.historyConfig) {const c=state.collections.find(c=>c.id===b.dataset.historyConfig)!;applyConfiguration(collectionConfig(c));referenceName=c.reference;referenceInput=c.referenceInput;syncBoardReference();$('#settings-generation').scrollIntoView();}
-    if(b.dataset.historyDelete && confirm('Remove this search and its collected board? Saved names stay. Export a backup to keep the search.')) {
+    if(b.dataset.historyDelete && confirm('Remove this board from history? Saved names stay. Export a backup to keep the board.')) {
       const id=b.dataset.historyDelete;if(activeCollection?.id===id){stopSearch();activeCollection=undefined;renderResults();}
       state.collections=state.collections.filter(c=>c.id!==id);persist();renderHistory();
     }
@@ -1171,7 +1171,7 @@ $('#settings').addEventListener('click',event=>{
 });
 const workerRequests=new Map<number,{resolve:(value:any)=>void,reject:(error:Error)=>void}>();
 function cacheCommand(type:'stats'|'clear') {
-  if(busy && type==='clear') return Promise.reject(new Error('Pause the current search before clearing its cache.'));
+  if(busy && type==='clear') return Promise.reject(new Error('Pause discovery before clearing its cache.'));
   return new Promise((resolve,reject)=>{const id=++request;workerRequests.set(id,{resolve,reject});workerForSearch().postMessage({type,id});});
 }
 for(const [id,mode] of [['cache-stats','stats'],['cache-clear','clear']] as const) $('#'+id).onclick=async()=>{

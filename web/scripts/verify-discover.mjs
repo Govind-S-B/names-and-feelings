@@ -21,7 +21,7 @@ try {
   assert.equal(await page.title(),'Names and feelings');
   assert.equal(await page.locator('.brand').innerText(),'names and feelings');
   assert.equal(await page.locator('meta[name="application-name"]').getAttribute('content'),'names and feelings');
-  const button=page.getByRole('button',{name:'Discover',exact:true});
+  const button=page.locator('#generate-form').getByRole('button',{name:'Discover',exact:true});
   assert.equal(await button.count(),1);
   assert.equal(await button.locator('svg[aria-hidden=true]').count(),1);
   const input=page.getByRole('searchbox',{name:'Optional reference name'});

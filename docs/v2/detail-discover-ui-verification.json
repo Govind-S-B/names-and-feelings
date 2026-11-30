@@ -1,0 +1,22 @@
+{
+  "historyNoReflow": true,
+  "nativeMenuDismissalAndFocus": true,
+  "historyOpenNoDuplicate": true,
+  "historyLoadAndReplay": true,
+  "presetUndo": true,
+  "inlineValidation": true,
+  "invalidPresetBlocked": true,
+  "invalidLaunchBlocked": true,
+  "moodScaleConsistent": true,
+  "domainDependencies": true,
+  "reverseModeSpecificInput": true,
+  "desktopHoverAndKeyboard": true,
+  "touchActionsVisible": true,
+  "widths": [
+    1280,
+    390,
+    320
+  ],
+  "pageErrors": [],
+  "axeViolations": []
+}

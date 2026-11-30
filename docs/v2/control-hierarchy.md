@@ -34,9 +34,9 @@ Sharpness (internal key `energy`) also moves internal sharp +0.8 and flow −0.6
 
 ## Why fitted settings look different from sound scores
 
-“Search names like X” uses `fitProfiles` in `core/inverter.ts`. It chooses the single recipe under which the exact spelling is most probable, then tries 11 × 11 × 11 whole-number dial settings. A small penalty discourages departing far from the chosen recipe. It does not fit a fifteen-way blend and does not recover the original search.
+“Discover names like X” uses `fitProfiles` in `core/inverter.ts`. It chooses the single recipe under which the exact spelling is most probable, then tries 11 × 11 × 11 whole-number dial settings. A small penalty discourages departing far from the chosen recipe. It does not fit a fifteen-way blend and does not recover the original search.
 
-Consequently Fitted settings correctly shows one recipe at 100%, its three dials, and the spelling's structure. Original search shows the actual recipe mix/configuration stored with the board. Neither is the ten-feeling chart.
+Consequently Fitted settings correctly shows one recipe at 100%, its three dials, and the spelling's structure. Original configuration shows the actual recipe mix/configuration stored with the board. Neither is the ten-feeling chart.
 
 ## The analysis values
 

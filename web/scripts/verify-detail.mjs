@@ -32,13 +32,28 @@ try {
   await page.locator('#show-name-details').click();
   assert.equal(await page.locator('#name-details').evaluate(el=>document.activeElement===el),true);
   await page.locator('.source-evidence > summary').click();
+  await page.getByText('Fitted settings',{exact:true}).click();
+  assert.equal(await page.locator('#search-from-name').textContent(),await page.locator('#discover-from-fit').textContent());
+  assert.equal(await page.evaluate(()=>document.querySelector('#search-from-name').onclick===document.querySelector('#discover-from-fit').onclick),true);
+  await page.locator('#lexicon-breakdown > summary').click();
+  assert.equal(await page.locator('#lexicon-breakdown tbody tr').count(),22);
+  assert.match(await page.locator('#lexicon-breakdown tbody').innerText(),/abrupt ↔ continuous/);
   for(const width of [1280,390,320]) {
     await page.setViewportSize({width,height:900});
     assert.equal(await page.locator('#name-dialog').evaluate(el=>el.scrollWidth>el.clientWidth),false);
+    const sections=await page.locator('.detail-information>section').evaluateAll(elements=>elements.map(el=>{const r=el.getBoundingClientRect();return {left:r.left,width:r.width,top:r.top,bottom:r.bottom};}));
+    for(let i=1;i<sections.length;i++){
+      assert.equal(sections[i].left,sections[0].left);assert.equal(sections[i].width,sections[0].width);
+      assert.ok(sections[i].top-sections[i-1].bottom<=32,'folds remain a continuous stack without a neighboring-column gap');
+    }
+    await page.locator('#lexicon-breakdown').scrollIntoViewIfNeeded();
+    await page.screenshot({path:`docs/v2/screenshots/detail-lexicon-${width}.png`});
     violations.push(...(await new AxeBuilder({page}).analyze()).violations.map(v=>({view:`expanded-design-${width}`,id:v.id})));
   }
   await page.setViewportSize({width:1280,height:900});
   await page.locator('.source-evidence > summary').click();
+  await page.locator('#lexicon-breakdown > summary').click();
+  await page.getByText('Fitted settings',{exact:true}).click();
   await page.locator('#name-dialog').evaluate(el=>el.scrollTo({top:0}));
   const originalName=await page.locator('#detail-title').innerText();
   const exactConfig=JSON.parse(await page.locator('#reverse-config').textContent());
@@ -46,7 +61,10 @@ try {
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:'docs/v2/screenshots/detail-exact-desktop.png'});
   violations.push(...(await new AxeBuilder({page}).analyze()).violations.map(v=>({view:'exact',id:v.id})));
-  await page.locator('#search-from-name').click();await settled();
+  await page.getByText('Fitted settings',{exact:true}).click();
+  await page.locator('#discover-from-fit').scrollIntoViewIfNeeded();
+  await page.screenshot({path:'docs/v2/screenshots/detail-fitted-discover.png'});
+  await page.locator('#discover-from-fit').click();await settled();
   assert.ok(checks>=24);assert.equal(await page.locator('#results .domain-status.available').count(),24);
   const fitted=await page.evaluate(()=>bne.history()[0]);assert.equal(fitted.reference,originalName);assert.deepEqual(fitted.settings,exactConfig.settings);
   await page.locator('.topbar [data-tab=read]').click();
@@ -66,6 +84,8 @@ try {
   await page.locator('#search-from-name').waitFor();
   const selected=await page.locator('.spelling-card[aria-pressed=true] strong').innerText();
   assert.match(await page.locator('#search-from-name').innerText(),new RegExp(selected));
+  assert.equal(await page.locator('#search-from-name').textContent(),await page.locator('#discover-from-fit').textContent());
+  assert.equal(await page.evaluate(()=>document.querySelector('#search-from-name').onclick===document.querySelector('#discover-from-fit').onclick),true);
   await page.waitForFunction(()=>{const b=document.querySelector('.spelling-card[aria-pressed=true]').getBoundingClientRect(),r=document.querySelector('.spelling-rail').getBoundingClientRect();return b.left>=r.left-2&&b.right<=r.right+2;});
   const nearbyConfig=JSON.parse(await page.locator('#reverse-config').textContent());
   assert.equal(nearbyConfig.settings.length,selected.length);
@@ -89,6 +109,6 @@ try {
   await page.locator('#search-from-name').waitFor();assert.match(await page.locator('#detail-fit').textContent(),/Exact spelling fit/);
   await page.locator('#search-from-name').click();assert.equal(await page.evaluate(()=>bne.status().paused),true);
   assert.deepEqual(errors,[]);assert.deepEqual(violations,[]);
-  const report={checkedAt:new Date().toISOString(),exactFit:true,automaticNearbyFallback:true,carouselSelection:true,keyboardSelection:true,racingSelection:true,noSettingsDetour:true,searchHandoff:true,comDefault:true,offlineFit:true,fixtureRegistryChecks:checks,mobileOverflow:false,pageErrors:errors,axeViolations:violations};
+  const report={checkedAt:new Date().toISOString(),exactFit:true,automaticNearbyFallback:true,carouselSelection:true,keyboardSelection:true,racingSelection:true,noSettingsDetour:true,searchHandoff:true,sharedDiscoverAction:true,lexiconBreakdown:true,stackedExpansion:true,comDefault:true,offlineFit:true,fixtureRegistryChecks:checks,mobileOverflow:false,pageErrors:errors,axeViolations:violations};
   await writeFile('docs/v2/detail-verification.json',JSON.stringify(report,null,2)+'\n');console.log(report);
 }finally{await browser.close();}
