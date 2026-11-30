@@ -23,13 +23,14 @@ import {
   MOODS,
   resolveProfile,
   blendOf,
+  moodWeights,
   type Profile,
   type Settings,
   type Opening,
 } from "./profile";
 
 /** Grammar/algorithm generation; bumped for structural changes. */
-export const ENGINE_VERSION = 2;
+export const ENGINE_VERSION = 3;
 /**
  * Identity of everything that decides a sequence: version plus a fingerprint
  * of the tuned constants and learned prior. Saved searches are keyed by it, so
@@ -104,6 +105,19 @@ const NUMERIC = [
 const MAPS = ["tags", "endings", "accent"] as const;
 const characters = constants.character as unknown as Record<string, Character>;
 function resolveCharacter(settings: Settings): Character {
+  if (settings.moodMix !== undefined) {
+    const weights = moodWeights(settings.moodMix);
+    if (weights.length === 1) return characters[weights[0][0]];
+    const result: Character = {...characters[weights[0][0]], tags: {}, endings: {}, accent: {}, signature: []};
+    for (const key of NUMERIC)
+      result[key] = weights.reduce((sum, [m, share]) => sum + characters[m][key] * share, 0);
+    result.focus = weights.reduce((sum, [m, share]) => sum + (characters[m].focus ?? 1) * share, 0);
+    for (const map of MAPS)
+      for (const [m, share] of weights)
+        for (const [key, value] of Object.entries(characters[m][map]))
+          result[map][key] = (result[map][key] ?? 0) + share * value;
+    return result;
+  }
   const base = characters[settings.mood ?? "calm"],
     result: Character = {
       ...base,
@@ -135,8 +149,8 @@ const priorTokens = prior.tokens as Record<string, Record<string, number>>;
 const priorGlobal = prior.global as Record<string, number>;
 /**
  * Teacher layer: how blind judges read mood and rate quality, distilled from
- * data/teacher-judgments.tsv by scripts/build-prior.ts. Index 0..6 are the
- * moods in TEACHER order, index 7 is quality.
+ * data/teacher-judgments.tsv by scripts/build-prior.ts. Mood indexes follow
+ * TEACHER order; the final index is quality.
  */
 const teacher = prior.teacher as {
   quality: Record<string, number>;
@@ -264,8 +278,9 @@ export class MoodSpace {
   private tokens: Record<Position, Token[]>;
   private above: number;
   private lengthOffset: number;
-  /** Teacher mood indexes and their shares (two entries when blending). */
+  /** Learned teacher contributions from every selected preset. */
   private reading: [number, number][];
+  private signatures: [string[], number][];
   constructor(public settings: Settings = {}) {
     if (settings.feelingTarget !== undefined)
       validateMix(settings.feelingTarget);
@@ -291,7 +306,9 @@ export class MoodSpace {
       own = TEACHER.indexOf(settings.mood ?? "calm");
     // Moods the teacher has no judgments for yet simply have no reading term.
     this.reading = (
-      blend
+      settings.moodMix !== undefined
+        ? moodWeights(settings.moodMix).map(([m, share]) => [TEACHER.indexOf(m), share])
+        : blend
         ? [
             [own, 1 - blend.amount],
             [TEACHER.indexOf(blend.mood), blend.amount],
@@ -302,6 +319,9 @@ export class MoodSpace {
     this.seed = seed;
     this.opening = opening;
     const c = (this.character = resolveCharacter(settings));
+    this.signatures = settings.moodMix !== undefined
+      ? moodWeights(settings.moodMix).map(([m, share]) => [characters[m].signature, share])
+      : [[c.signature, 1]];
     const target = (this.target = [
       this.profile.energy,
       this.profile.weight,
@@ -315,6 +335,7 @@ export class MoodSpace {
     // the offset gets its own, stronger gain than the recipe itself.
     const recipe = resolveProfile({
         mood: settings.mood,
+        moodMix: settings.moodMix,
         blend: settings.blend,
       }),
       offset = [
@@ -624,24 +645,26 @@ export class MoodSpace {
     }
     const rare = rareLetters(text);
     // Signature: the mood has to be audible, not merely not contradicted.
-    let carried = 0,
-      opens = false;
-    for (let i = 0, first = true; i < parts.length; i++) {
-      const p = parts[i];
-      // "=text" entries name a whole token (a cluster, or y as a vowel).
-      if (c.signature.includes("=" + p.text)) {
-        carried++;
-        if (first && !p.vowel) opens = true;
-      }
-      if (p.vowel) continue;
-      for (const s of p.sounds)
-        if (c.signature.includes(s)) {
+    const signaturePenalty = (sounds: string[]) => {
+      let carried = 0, opens = false;
+      for (let i = 0, first = true; i < parts.length; i++) {
+        const p = parts[i];
+        // "=text" entries name a whole token (a cluster, or y as a vowel).
+        if (sounds.includes("=" + p.text)) {
           carried++;
-          if (first) opens = true;
+          if (first && !p.vowel) opens = true;
         }
-      first = false;
-    }
-    const signature = carried ? (opens ? 0 : -0.7) : -2;
+        if (p.vowel) continue;
+        for (const s of p.sounds)
+          if (sounds.includes(s)) {
+            carried++;
+            if (first) opens = true;
+          }
+        first = false;
+      }
+      return carried ? (opens ? 0 : -0.7) : -2;
+    };
+    const signature = this.signatures.reduce((sum, [sounds, share]) => sum + share * signaturePenalty(sounds), 0);
     // Reading clarity: y is only a clean vowel right after the opening
     // consonant, before the final consonant (-ys, -yn) or at the very end; i/e/u openings and -er endings blur stress.
     let unclear = 0;
@@ -736,7 +759,7 @@ export class MoodSpace {
     }
     // Past "clearly reads as the mood" more certainty buys only sameness.
     const reading = known
-        ? constants.gamma * Math.min(read / known, Math.log(0.85))
+        ? constants.gamma * (this.settings.moodMix !== undefined ? known : 1) * Math.min(read / known, Math.log(0.85))
         : 0,
       quality = constants.tau * lesson[TEACHER.length];
     return {

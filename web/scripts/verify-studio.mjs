@@ -449,7 +449,7 @@ try {
   await checkedPage.evaluate(({collection, snapshot}) => {
     const state = JSON.parse(localStorage.getItem('bne.studio.v2'));
     state.collections = ['calm', 'future'].map(mood => ({...collection, id:`climate-${mood}`,title:mood,
-      settings:{...collection.settings,feelingTarget:{[mood]:1}},
+      settings:{length:collection.settings.length,seed:collection.settings.seed,moodMix:{[mood]:1}},
       items:[{name:snapshot.name,phones:snapshot.phones,source:snapshot.readingSource,identity:snapshot}]}));
     localStorage.setItem('bne.studio.v2',JSON.stringify(state));
   },{collection:collectionBefore,snapshot});
@@ -463,7 +463,7 @@ try {
   assert.notDeepEqual(calmLook.colors,futureLook.colors);
   await checkedPage.locator('.topbar [data-tab="explore"]').click();
   await checkedPage.locator(".composer-summary").click();
-  await checkedPage.locator('[data-feeling="future"]').click();
+  await checkedPage.locator('[data-mood="future"]').click();
   await checkedPage.locator('[data-tab="collections"]').click();
   await checkedPage.locator('#collection-select').selectOption('climate-calm');
   assert.deepEqual(await appearance(checkedPage.locator('#collection-results .pin').first()),calmLook);

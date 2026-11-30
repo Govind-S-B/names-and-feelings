@@ -1,3 +1,4 @@
+import { strongestMoods } from "../core/profile";
 import { readConfig } from "../core/workbench";
 import { parseArgs } from "node:util";
 import { resolve } from "node:path";
@@ -29,7 +30,8 @@ bne judge WORD [--mood calm ...]   score one spelling under a mood
 
 --config PATH                     Settings JSON; explicit flags override it
 --mood calm                       recipe; --list-moods lists all 15
---blend playful:0.3                blend recipe dials
+--blend playful:0.3                legacy two-preset blend
+Use settings.moodMix in --config for weighted mixes of any of the 15 moods.
 --energy N --weight N --novelty N   explicit 0–10 dials
 --opening any|vowel|consonant|cluster --syllables 1..5
 --ending open|closed|either --length 3..14 (default 7)
@@ -128,9 +130,14 @@ async function main() {
     if (mode === "judge") {
       const settings: Settings = {
         ...config?.settings,
-        mood: String(v.mood ?? config?.settings.mood ?? "calm"),
+        mood: String(v.mood ?? (config?.settings.moodMix ? strongestMoods(config.settings.moodMix)[0][0] : config?.settings.mood) ?? "calm"),
         length: word.length,
       };
+      if (v.mood !== undefined || v.blend !== undefined) {
+        delete settings.moodMix;
+        delete settings.feelingTarget;
+        if (v.mood !== undefined) delete settings.blend;
+      }
       if (v.blend !== undefined) settings.blend = String(v.blend);
       for (const d of DIALS) if (v[d] !== undefined) settings[d] = Number(v[d]);
       const scored = new MoodSpace(settings).judge(word);
@@ -178,12 +185,17 @@ async function main() {
   }
   const settings: Settings = {
     ...config?.settings,
-    mood: String(v.mood ?? config?.settings.mood ?? "calm"),
+    mood: String(v.mood ?? (config?.settings.moodMix ? strongestMoods(config.settings.moodMix)[0][0] : config?.settings.mood) ?? "calm"),
     length: numeric(v.length, config?.settings.length ?? 7),
     seed: String(v.seed ?? config?.settings.seed ?? "42"),
     opening: (v.opening ?? config?.settings.opening ?? "any") as Settings["opening"],
     syllables: v.syllables === undefined ? (config?.settings.syllables ?? null) : Number(v.syllables),
   };
+  if (v.mood !== undefined || v.blend !== undefined) {
+    delete settings.moodMix;
+    delete settings.feelingTarget;
+    if (v.mood !== undefined) delete settings.blend;
+  }
   if (v.blend !== undefined) settings.blend = String(v.blend);
   if (v.ending !== undefined) settings.ending = v.ending as Settings["ending"];
   for (const d of DIALS) if (v[d] !== undefined) settings[d] = Number(v[d]);
@@ -201,7 +213,7 @@ async function main() {
           sources: Object.fromEntries(
             DIALS.map((d) => [
               d,
-              settings[d] !== undefined ? "explicit" : settings.blend ? "blend" : "mood",
+              settings[d] !== undefined ? "explicit" : settings.moodMix ? "moodMix" : settings.blend ? "blend" : "mood",
             ]),
           ),
           capacity: space.capacity,

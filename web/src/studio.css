@@ -401,9 +401,6 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 .tune-length {display:flex;align-items:center;gap:10px;font-size:12px;font-weight:400}
 .tune-length select {width:72px}
 .tune-links {display:flex;justify-content:space-between;padding:0 0 10px}
-.style-picker {margin-top:22px}
-.style-picker>.tiny {margin-bottom:10px}
-.style-picker .feeling-picker {margin-bottom:6px}
 .palette-tools>.primary {background:#e60023}
 .palette-tools>.primary:hover {background:#ad081b}
 .design-options {border-top:0}

@@ -51,7 +51,7 @@ try {
   assert.deepEqual(replay.settings,corrected.settings);assert.deepEqual(replay.items.map(i=>i.name),corrected.items.map(i=>i.name));
   // Every generation-parameter edit detaches the reference, including deep settings and console changes.
   const edits=[
-    async()=>{await tune('moods');await page.locator('[data-feeling="playful"]').click();},
+    async()=>{await tune('moods');await page.locator('[data-mood="playful"]').click();},
     async()=>{await tune('sound');await page.locator('[data-tune-dial="weight"]').evaluate(el=>{el.value='8';el.dispatchEvent(new Event('input',{bubbles:true}));});},
     async()=>{await tune('shape');await page.locator('[data-tune-shape="ending"]').selectOption('open');},
     async()=>{await page.locator('.topbar [data-tab=settings]').click();await page.locator('#settings-count').fill('48');await page.locator('#settings-count').press('Tab');},
@@ -91,16 +91,42 @@ try {
   await page.evaluate(()=>bne.preferences({randomOnStart:true}));await page.reload();await settled();
   assert.equal(await page.locator('#board-reference').inputValue(),'');
   assert.equal(await page.evaluate(()=>bne.history()[0].checked),true);
-  // All styles are pickable, replace the mix, and persist in history.
-  for(const style of ['regal','zen','nordic','island','strange']){
-    await tune('moods');await page.locator(`[data-style="${style}"]`).click();
-    assert.equal(await page.evaluate(()=>bne.config().settings.mood),style);
-    assert.equal(await page.locator('#mix-controls input').count(),0);
-    assert.equal(await page.locator('[data-feeling][aria-pressed=true]').count(),0);
+  // Every preset has equal selection and weight controls; no separate styles.
+  await page.evaluate(()=>bne.configure({settings:{moodMix:{calm:1},length:7,seed:321},checked:false}));
+  await tune('moods');
+  assert.equal(await page.locator('[data-mood]').count(),15);
+  assert.equal(await page.locator('[data-style], #recipe-blend, #apply-blend').count(),0);
+  for(const mood of ['airy','lyrical','playful','bold','grounded','crisp','round','regal','zen','nordic','future','mystic','island','strange']){
+    await page.locator(`[data-mood="${mood}"]`).click();
+    assert.ok(await page.evaluate(m=>bne.config().settings.moodMix[m]>0,mood));
+    assert.equal(await page.locator(`[data-mix="${mood}"]`).count(),1);
   }
-  await page.locator('[data-feeling="future"]').click();
-  assert.equal(await page.locator('[data-style][aria-pressed=true]').count(),0);
-  assert.ok(await page.evaluate(()=>bne.config().settings.feelingTarget.future>0));
+  assert.equal(await page.locator('[data-mood][aria-pressed=true]').count(),15);
+  await page.locator('[data-mix="regal"]').evaluate(el=>{el.value='40';el.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await page.evaluate(()=>bne.config().settings.moodMix.regal),.4);
+  const allMoodsConfig=await page.evaluate(()=>bne.config());
+  await page.evaluate(()=>bne.configure({...bne.config(),settings:{moodMix:{regal:1,zen:0},seed:321,length:7}}));
+  await page.locator('[data-mood="regal"]').click();
+  assert.equal(await page.evaluate(()=>bne.config().settings.moodMix.regal),1);
+  await page.locator('[data-mix="regal"]').evaluate(el=>{el.value='0';el.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await page.evaluate(()=>bne.config().settings.moodMix.regal),.05);
+  assert.equal(await page.locator('[data-mood="zen"]').getAttribute('aria-pressed'),'false');
+  await page.locator('[data-mood="zen"]').click();
+  assert.equal(await page.locator('[data-mood="zen"]').getAttribute('aria-pressed'),'true');
+  await page.locator('[data-mix="zen"]').evaluate(el=>{el.value='0';el.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert.equal(await page.locator('[data-mood="zen"]').getAttribute('aria-pressed'),'false');
+  await page.locator('[data-mix="zen"]').dispatchEvent('change');
+  assert.equal(await page.locator('#mix-controls input').count(),1);
+  assert.equal(await page.evaluate(()=>bne.config().settings.moodMix.zen),undefined);
+  await page.evaluate(config=>bne.configure(config),allMoodsConfig);
+  // Keep all selected moods, raw weights, and the exact seed through preset, JSON, reload and replay.
+  await page.locator('#tune-search').click();await settled();
+  const mixed=await page.evaluate(()=>bne.history()[0]);
+  await page.evaluate(()=>bne.savePreset('All fifteen'));
+  await page.evaluate(()=>bne.configure(JSON.parse(JSON.stringify(bne.config()))));
+  await page.evaluate(id=>bne.replay(id),mixed.id);await settled();
+  assert.deepEqual(await page.evaluate(()=>bne.history()[0].items.map(i=>i.name)),mixed.items.map(i=>i.name));
+  assert.deepEqual(await page.evaluate(()=>bne.presets().find(p=>p.name==='All fifteen').config.settings),mixed.settings);
   assert.equal(await page.locator('#composer-wrap #available, #composer-wrap #batch, #composer-wrap #tune-seed').count(),0);
   await page.locator('.topbar [data-tab=settings]').click();await page.locator('#settings-random').uncheck();
   const historyCount=await page.evaluate(()=>bne.history().length), config=await page.evaluate(()=>bne.config());
@@ -114,7 +140,7 @@ try {
   await page.locator('.generate-button').click();await settled();
   assert.equal(await page.locator('.generate-button').evaluate(el=>el.matches(':focus-visible')),false);
   // Overflow counts and all folded summaries represent the current configuration.
-  await page.evaluate(()=>bne.configure({settings:{feelingTarget:{calm:.8,playful:.4,airy:.3,round:.2},length:7,seed:1234,weight:8,energy:4,novelty:5,syllables:3,opening:'consonant',ending:'open'},count:48,page:2}));
+  await page.evaluate(()=>bne.configure({settings:{moodMix:{regal:.8,zen:.4,island:.3,strange:.2},length:7,seed:1234,weight:8,energy:4,novelty:5,syllables:3,opening:'consonant',ending:'open'},count:48,page:2}));
   const axe=[];
   await mkdir('docs/v2/screenshots',{recursive:true});
   for(const width of [1280,768,390,320]){

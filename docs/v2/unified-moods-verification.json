@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "base": "feb04e9",
+  "branch": "feat/unified-moods",
+  "unitTests": {
+    "command": "npm test",
+    "passed": 216,
+    "failed": 0
+  },
+  "focusedTests": {
+    "command": "node --import tsx --test tests/mood-mix.test.ts tests/workbench.test.ts tests/cli.test.ts",
+    "passed": 31,
+    "failed": 0
+  },
+  "build": "npm run build passed",
+  "browser": {
+    "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "baseURL": "http://127.0.0.1:5196/",
+    "isolatedContexts": true,
+    "domainResponses": "DNS/RDAP fixtures; no personal browser storage",
+    "passed": [
+      "verify-board-search.mjs",
+      "verify-workbench.mjs",
+      "verify-detail.mjs",
+      "verify-offline-designs.mjs",
+      "verify-studio.mjs"
+    ],
+    "axeViolations": 0,
+    "pageErrors": []
+  },
+  "covered": [
+    "15 singleton presets preserve exact original generated sequences and judged scores",
+    "3rd and 4th members affect generated output and scoring",
+    "relative normalization, key order, zero members, paging and exact seed replay",
+    "all 15 selected together survive JSON, presets, history and reload",
+    "zero slider deactivates button and removes member on change; last positive member retained",
+    "legacy targets and blends readable and replayable",
+    "explicit CLI mood/blend overrides exported mixer",
+    "reference clearing, direct detail search, domain preferences, offline matching",
+    "responsive Tune at 1280, 768, 390 and 320px"
+  ],
+  "caveat": "Visual climate projects into the existing ten editorial directions; these never replace generator preset identities. No live domain availability claim."
+}

@@ -42,7 +42,7 @@ try {
   await page.locator('[data-tune-dial="weight"]').evaluate(el=>{el.value='7.2';el.dispatchEvent(new Event('input',{bubbles:true}));});
   assert.equal(await page.evaluate(()=>bne.config().settings.weight),7.2);
   await page.locator('.topbar [data-tab=settings]').click();
-  assert.equal(await page.locator('#recipe-blend option').count(),16);
+  assert.equal(await page.locator('#recipe-blend, #apply-blend').count(),0);
   await page.locator('#preset-name').fill('Vowel-led calm');await page.locator('#preset-form button').click();
   const preset=await page.evaluate(()=>bne.presets()[0]);assert.equal(preset.config.settings.opening,'vowel');
   await page.locator('#settings-explore').click();await settled(24);
@@ -80,7 +80,7 @@ try {
   await page.locator('.brand').click();await settled(24);
   const afterRandom=await page.evaluate(()=>bne.history()[0]);
   assert.notEqual(afterRandom.settings.seed,beforeRandom.settings.seed);
-  assert.notDeepEqual(afterRandom.settings.feelingTarget,beforeRandom.settings.feelingTarget);
+  assert.notDeepEqual(afterRandom.settings.moodMix,beforeRandom.settings.moodMix);
   await page.evaluate(()=>bne.preferences({randomOnStart:true}));await page.reload();await settled(24);
   assert.notEqual((await page.evaluate(()=>bne.history()[0])).settings.seed,afterRandom.settings.seed);
   assert.ok(await page.evaluate(id=>bne.history().some(c=>c.id===id),initial.id));

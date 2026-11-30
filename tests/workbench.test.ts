@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readConfig,freshConfig,similarConfig,mixForSettings,configurationChips,styleConfig,STYLE_MOODS} from '../core/workbench';
+import {readConfig,freshConfig,similarConfig,mixForSettings,configurationChips} from '../core/workbench';
 import {generatedImpression} from '../core/feelings';
 import {generate} from '../core/generator';
 import {identityFor,readIdentity,validIdentity} from '../core/identity';
@@ -18,7 +18,7 @@ test('random reload changes climate and seed without inheriting incompatible sha
   const random=freshConfig(config);
   assert.equal(random.count,48);assert.equal(random.checked,false);assert.equal(random.filtered,true);assert.equal(random.page,1);
   assert.equal(random.settings.opening,undefined);assert.equal(random.settings.syllables,undefined);
-  assert.notEqual(Object.entries(random.settings.feelingTarget!).sort((a,b)=>b[1]-a[1])[0][0],'calm');assert.notEqual(random.settings.seed,42);
+  assert.notEqual(Object.entries(random.settings.moodMix!).sort((a,b)=>b[1]-a[1])[0][0],'calm');assert.notEqual(random.settings.seed,42);
 });
 test('reverse search transfers the full sound reading and word shape while extra recipes remain available',()=>{
   const p=generatedImpression('Lumora'),config=similarConfig(p,123);
@@ -57,7 +57,7 @@ test('malformed optional settings cannot masquerade as absent backup data',()=>{
 
 test('configuration chips describe the active recipe and explicit constraints',()=>{
   const chips=configurationChips(readConfig({settings:{mood:'nordic',blend:'zen:0.3',weight:8,syllables:3,opening:'vowel'},count:48,page:2,checked:false}));
-  assert.deepEqual(chips.slice(0,2),[{label:'Nordic style',section:'moods'},{label:'Zen',section:'moods'}]);
+  assert.deepEqual(chips.slice(0,2),[{label:'Nordic',section:'moods'},{label:'Zen',section:'moods'}]);
   for(const [label,section] of [['Weight 8','sound'],['3 vowel groups','shape'],['Vowel opening','shape']])
     assert.ok(chips.some(c=>c.label===label&&c.section===section),label);
   assert.ok(!chips.some(c=>c.label.startsWith('Sharpness')));
@@ -69,17 +69,4 @@ test('history preserves original input and corrected reference independently',()
   assert.deepEqual(readState(JSON.parse(JSON.stringify(state))),state);
   assert.throws(()=>readState({...state,collections:[{...state.collections[0],reference:undefined}]}));
   assert.throws(()=>readState({...state,collections:[{...state.collections[0],referenceInput:123}]}));
-});
-
-test('styles keep their learned generator preset and replace the feeling mix',()=>{
-  const base=readConfig({settings:{feelingTarget:{calm:.8,playful:.4},weight:8,length:8,seed:987,opening:'vowel'},checked:false});
-  for(const style of STYLE_MOODS){
-    const config=styleConfig(base,style);
-    assert.equal(config.settings.mood,style);assert.equal(config.settings.feelingTarget,undefined);
-    assert.equal(config.settings.weight,undefined);assert.equal(config.settings.blend,undefined);
-    assert.equal(config.settings.seed,987);assert.equal(config.settings.length,8);assert.equal(config.settings.opening,'vowel');
-    assert.equal(config.checked,false);assert.equal(generate(config.settings,3).length,3);
-  }
-  assert.throws(()=>styleConfig(base,'not-a-style'));
-  assert.equal(base.settings.weight,8);
 });
