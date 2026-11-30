@@ -38,7 +38,7 @@ try {
   await page.locator('summary').filter({hasText:'Word shape'}).click();
   await page.locator('#shape-opening').selectOption('vowel');
   await page.locator('#shape-syllables').selectOption('3');
-  await page.locator('summary').filter({hasText:'SoundSharpness'}).click();
+  await page.locator('#settings summary').filter({hasText:'SoundSharpness'}).click();
   await page.locator('#auto-weight').uncheck();
   await page.locator('#dial-weight').evaluate(el=>{el.value='7.2';el.dispatchEvent(new Event('input',{bubbles:true}));});
   assert.equal(await page.evaluate(()=>bne.config().settings.weight),7.2);

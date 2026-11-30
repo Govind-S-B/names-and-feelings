@@ -21,3 +21,11 @@ export async function nameSearch(word: string, phones: string[]) {
 }
 export type NameSearch = Awaited<ReturnType<typeof nameSearch>>;
 
+export async function firstSearchFit(word: string, phones: string[]) {
+  const result = await nameSearch(word, phones);
+  if(result.kind==='exact') return {fit:result.fit, reference:word};
+  const first=result.results[0];
+  if(!first) throw new Error('No close spelling fits. Try another name or use Reverse to change the pronunciation.');
+  return {fit:fitSpelling(parseSpelling(first.word)),reference:first.word,correctedFrom:word};
+}
+

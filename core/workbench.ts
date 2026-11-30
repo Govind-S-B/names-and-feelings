@@ -1,5 +1,5 @@
 import { FEELINGS, mixToSettings, strongest, validateMix, type Impression, type FeelingMix } from './feelings';
-import { MOODS, resolveProfile, type Settings } from './profile';
+import { DIALS, DIAL_LABELS, MOODS, resolveProfile, type Settings } from './profile';
 import { pronunciation } from './pronunciation';
 import { DEFAULT_LOOKUP, type LookupOptions } from '../lookup/engine';
 import type { SpellingFit } from './name-search';
@@ -15,6 +15,22 @@ export interface SearchConfig {
 }
 export interface Preferences { autoLoad: boolean; randomOnStart: boolean; }
 export interface Preset { id: string; name: string; config: SearchConfig; }
+export function configurationChips(config: SearchConfig) {
+  const s=config.settings, cap=(value:string)=>value[0].toUpperCase()+value.slice(1);
+  const chips: {label:string; section:'moods'|'sound'|'browsing'|'repeat'}[] =
+    s.feelingTarget ? strongest(s.feelingTarget,10).filter(([,value])=>value>0).map(([f])=>({label:cap(f),section:'moods'})) :
+      [{label:cap(s.mood ?? 'calm'),section:'moods'},...(s.blend?[{label:cap(s.blend.split(':')[0]),section:'moods' as const}]:[])];
+  chips.push({label:`${s.length} letters`,section:'sound'});
+  if(!config.checked) chips.push({label:'Unchecked .com',section:'browsing'});
+  else if(!config.filtered) chips.push({label:'Includes registered',section:'browsing'});
+  for(const d of DIALS) if(s[d]!==undefined) chips.push({label:`${DIAL_LABELS[d]} ${s[d]}`,section:'sound'});
+  if(s.syllables) chips.push({label:`${s.syllables} vowel groups`,section:'sound'});
+  if(s.opening && s.opening!=='any') chips.push({label:`${cap(s.opening)} opening`,section:'sound'});
+  if(s.ending && s.ending!=='either') chips.push({label:`${cap(s.ending)} ending`,section:'sound'});
+  if(config.count!==24) chips.push({label:`${config.count} per batch`,section:'browsing'});
+  if(config.page!==1) chips.push({label:`Page ${config.page}`,section:'repeat'});
+  return chips;
+}
 export function searchFromFit(fit: SpellingFit, base: SearchConfig): SearchConfig {
   return readConfig({ ...base, page: 1, checked: true, filtered: true, refresh: false,
     settings: { ...fit.structure, ...fit.dials, mood: fit.mood, seed: base.settings.seed } });

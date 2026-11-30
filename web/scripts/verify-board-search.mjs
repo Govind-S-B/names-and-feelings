@@ -1,0 +1,117 @@
+import {chromium} from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
+const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
+const errors=[];
+try {
+  await context.route('https://**/*',route=>{
+    const url=new URL(route.request().url());
+    if(url.hostname==='rdap.verisign.com')return route.fulfill({status:404,contentType:'application/rdap+json',headers:{'access-control-allow-origin':'*'},body:'{"errorCode":404}'});
+    if(['dns.google','cloudflare-dns.com'].includes(url.hostname))return route.fulfill({status:200,contentType:'application/dns-json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({Status:3,Question:[{name:url.searchParams.get('name'),type:2}]})});
+    return route.abort();
+  });
+  await context.addInitScript(()=>{
+    if(!localStorage.getItem('bne.studio.v2'))localStorage.setItem('bne.studio.v2',JSON.stringify({version:2,collections:[],feedback:{},interpretations:{},savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}}));
+  });
+  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(process.env.BASE_URL || 'http://127.0.0.1:5195/');
+  await page.waitForFunction(()=>!!window.bne);
+  const settled=()=>page.waitForFunction(()=>document.querySelector('#results').dataset.count===String(bne.config().count)&&!bne.status().busy);
+  const submit=async word=>{await page.locator('#board-reference').fill(word);await page.locator('.generate-button').click();};
+  const tune=async section=>{
+    if(!await page.locator('#composer-wrap').evaluate(el=>el.open))await page.locator('.composer-summary').click();
+    if(section&&!await page.locator('#tune-'+section).evaluate(el=>el.open))await page.locator('#tune-'+section+' > summary').click();
+  };
+  await page.evaluate(()=>bne.configure({settings:{mood:'calm',length:7,seed:1234},checked:false}));
+  await submit('');await settled();
+  const plain=await page.evaluate(()=>bne.history()[0]);
+  assert.equal(plain.reference,undefined);assert.equal(plain.settings.seed,1234);
+  await submit('Lumora');
+  await page.waitForFunction(()=>bne.history()[0].reference==='Lumora');await settled();
+  const exact=await page.evaluate(()=>bne.history()[0]);
+  assert.equal(exact.referenceInput,'Lumora');assert.equal(exact.checked,true);assert.equal(exact.filtered,true);
+  await tune('sound');await page.locator('#letters').selectOption('7');
+  assert.equal(await page.locator('#board-reference').inputValue(),'');
+  await page.locator('#tune-search').click();await settled();
+  assert.equal(await page.evaluate(()=>bne.history()[0].reference),undefined);
+  assert.equal(await page.evaluate(id=>bne.history().find(c=>c.id===id).reference,exact.id),'Lumora');
+  await submit('Claude');
+  await page.waitForFunction(()=>bne.history()[0].referenceInput==='Claude');await settled();
+  const corrected=await page.evaluate(()=>bne.history()[0]);
+  const first=await page.evaluate(async()=>{const r=await bne.reverse('Claude');return r.results[0].word;});
+  assert.equal(corrected.reference,first);
+  assert.equal(await page.locator('#board-reference').inputValue(),first);
+  assert.match(await page.locator('#board-search-status').innerText(),/Claude/);
+  await page.locator('#undo-reference').click();assert.equal(await page.locator('#board-reference').inputValue(),'Claude');
+  await page.evaluate(id=>bne.replay(id),corrected.id);await settled();
+  const replay=await page.evaluate(()=>bne.history()[0]);
+  assert.equal(replay.referenceInput,'Claude');assert.equal(replay.reference,first);
+  assert.deepEqual(replay.settings,corrected.settings);assert.deepEqual(replay.items.map(i=>i.name),corrected.items.map(i=>i.name));
+  // Every generation-parameter edit detaches the reference, including deep settings and console changes.
+  const edits=[
+    async()=>{await tune('moods');await page.locator('[data-feeling="playful"]').click();},
+    async()=>{await tune('sound');await page.locator('[data-tune-dial="weight"]').evaluate(el=>{el.value='8';el.dispatchEvent(new Event('input',{bubbles:true}));});},
+    async()=>{await tune('sound');await page.locator('[data-tune-shape="ending"]').selectOption('open');},
+    async()=>{await tune('browsing');await page.locator('#batch').fill('48');await page.locator('#batch').press('Tab');},
+    async()=>{await tune('browsing');await page.locator('#available').uncheck();},
+    async()=>{await tune('repeat');await page.locator('#tune-seed').fill('987');await page.locator('#tune-seed').press('Tab');},
+    async()=>page.evaluate(()=>bne.configure({...bne.config(),page:2})),
+  ];
+  for(const edit of edits){
+    await page.evaluate(id=>bne.replay(id),corrected.id);await settled();
+    await edit();assert.equal(await page.locator('#board-reference').inputValue(),'');
+    assert.equal(await page.locator('#board-search-status').isVisible(),false);
+  }
+  await page.reload();await page.waitForFunction(()=>!!window.bne);
+  assert.equal(await page.locator('#board-reference').inputValue(),'');
+  // An in-flight reverse result must not override a subsequent parameter edit.
+  const before=await page.evaluate(()=>bne.history().length);
+  await page.evaluate(async()=>{const pending=bne.quickSearch('Claude');bne.configure({...bne.config(),settings:{mood:'calm',length:7,seed:987}});await pending;});
+  assert.equal(await page.evaluate(()=>bne.history().length),before);
+  assert.equal(await page.locator('#board-reference').inputValue(),'');
+  await tune('repeat');await page.locator('#tune-seed').fill('not-a-seed');await page.locator('#tune-seed').press('Tab');
+  assert.match(await page.locator('#tune-error').innerText(),/integer/);
+  await page.locator('#tune-seed').fill('988');await page.locator('#tune-seed').press('Tab');
+  assert.equal(await page.locator('#tune-error').innerText(),'');
+  // Import collisions preserve original queries even when the reference/config is the same.
+  await page.evaluate(id=>{const imported=bne.backup();imported.collections=[imported.collections.find(c=>c.id===id)];imported.collections[0].referenceInput='Clawd';bne.importBackup(imported);},corrected.id);
+  assert.ok(await page.evaluate(()=>bne.history().some(c=>c.referenceInput==='Clawd')));
+  assert.ok(await page.evaluate(()=>bne.history().some(c=>c.referenceInput==='Claude')));
+  await page.locator('.topbar [data-tab=settings]').click();
+  await page.locator('#history-query').fill('Claude');
+  assert.match(await page.locator('#history-list').innerText(),/Name-based/);
+  assert.match(await page.locator('#history-list').innerText(),/Claude →/);
+  await page.locator('#history-query').fill('1234');
+  assert.match(await page.locator('#history-list').innerText(),/Configuration/);
+  await page.locator('.brand').click();await settled();
+  assert.equal(await page.locator('#board-reference').inputValue(),'');
+  assert.equal(await page.evaluate(()=>bne.history()[0].reference),undefined);
+  await page.evaluate(()=>bne.preferences({randomOnStart:true}));await page.reload();await settled();
+  assert.equal(await page.locator('#board-reference').inputValue(),'');
+  assert.equal(await page.evaluate(()=>bne.history()[0].checked),true);
+  // Overflow counts and all folded summaries represent the current configuration.
+  await page.evaluate(()=>bne.configure({settings:{feelingTarget:{calm:.8,playful:.4,airy:.3,round:.2},length:7,seed:1234,weight:8,energy:4,novelty:5,syllables:3,opening:'consonant',ending:'open'},count:48,page:2}));
+  const axe=[];
+  await mkdir('docs/v2/screenshots',{recursive:true});
+  for(const width of [1280,768,390,320]){
+    await page.setViewportSize({width,height:900});await page.evaluate(()=>scrollTo(0,0));
+    await page.waitForTimeout(150);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`overflow at ${width}`);
+    const overflow=page.locator('[data-overflow]');
+    assert.equal(await overflow.innerText(),'+'+await page.locator('#configuration-chips [data-section][hidden]').count());
+    await overflow.click();assert.equal(await page.locator('#composer-wrap').evaluate(el=>el.open),true);
+    for(const fold of ['moods','sound','browsing','repeat'])assert.ok((await page.locator('#tune-'+fold+'-value').innerText()).length>0);
+    const rect=await page.locator('.composer-panel').boundingBox();
+    assert.ok(rect.x>=0&&rect.x+rect.width<=width+1,`Tune bounds at ${width}`);
+    if(width===1280||width===390)await page.screenshot({path:`docs/v2/screenshots/board-tune-${width}.png`});
+    if(width===1280||width===390)axe.push(...(await new AxeBuilder({page}).analyze()).violations.map(v=>({width,id:v.id,nodes:v.nodes.map(n=>n.target)})));
+    await page.locator('.composer-summary').press('Escape');
+    assert.equal(await page.locator('#composer-wrap').evaluate(el=>el.open),false);
+    if(width===1280||width===390)await page.screenshot({path:`docs/v2/screenshots/board-search-${width}.png`});
+  }
+  assert.deepEqual(axe,[]);assert.deepEqual(errors,[]);
+  await writeFile('docs/v2/board-search-verification.json',JSON.stringify({passed:true,widths:[1280,768,390,320],history:true,referenceClearing:true,correction:true,axe,errors},null,2));
+  console.log('Home search, correction, reference clearing, history, responsive Tune and accessibility passed.');
+} finally {await browser.close();}

@@ -30,6 +30,7 @@ export interface Collection {
   refresh?: boolean;
   lookup?: LookupOptions;
   reference?: string;
+  referenceInput?: string;
 }
 export interface Interpretation {
   feelings: FeelingMix;
@@ -167,8 +168,10 @@ export function validState(value: unknown): value is StudioState {
         validateSettings(c.settings);
         readConfig({settings:c.settings,count:c.count,page:c.startPage ?? 1,checked:c.checked,
           filtered:c.filtered ?? true,refresh:c.refresh ?? false,lookup:c.lookup ?? {}});
-        if(c.reference !== undefined && (typeof c.reference !== 'string' || c.reference.length>80)) return false;
       }
+      for(const key of ['reference','referenceInput'] as const)
+        if(c[key] !== undefined && (typeof c[key] !== 'string' || !c[key]!.trim() || c[key]!.length>80)) return false;
+      if(c.referenceInput !== undefined && !c.reference) return false;
       const names = new Set<string>();
       for (const item of c.items) {
         if (

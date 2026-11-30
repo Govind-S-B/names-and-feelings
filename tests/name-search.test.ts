@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nameSearch, fitSpelling } from '../core/name-search';
+import { nameSearch, fitSpelling, firstSearchFit } from '../core/name-search';
 import { generatedImpression } from '../core/feelings';
 import { parseSpelling } from '../core/inverter';
 import { generate } from '../core/generator';
@@ -31,4 +31,15 @@ test('unrepresentable spelling yields selectable nearby spellings that themselve
 
 test('invalid pronunciation in fallback remains an error rather than a fabricated fit',async()=>{
   await assert.rejects(()=>nameSearch('Claude',['NOTAPHONE']));
+});
+
+
+test('home search uses the exact word or the first fitted nearby spelling',async()=>{
+  const exact=await firstSearchFit('Lumora',generatedImpression('Lumora').phones);
+  assert.equal(exact.reference,'Lumora');assert.equal(exact.correctedFrom,undefined);
+  const choices=await nameSearch('Claude',['K','L','AO','D']);
+  assert.equal(choices.kind,'nearby');if(choices.kind!=='nearby')return;
+  const close=await firstSearchFit('Claude',['K','L','AO','D']);
+  assert.equal(close.reference,choices.results[0].word);assert.equal(close.correctedFrom,'Claude');
+  assert.deepEqual(close.fit,fitSpelling(parseSpelling(close.reference)));
 });

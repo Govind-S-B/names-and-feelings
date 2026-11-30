@@ -1,17 +1,17 @@
 # Settings, reverse lookup and history
 
-The board keeps its visual focus. Tune contains mood strengths, letter count, batch size (24 by default), and a load-on-scroll switch. Settings holds the remaining controls in nested sections, following the folded controls in the original build and the visual/action hierarchy of [Pinterest on Banani](https://www.banani.co/references/apps/pinterest). The pin and profile-menu references were inspected.
+The board has an optional starting-name field, active configuration chips, and Tune. Leave the field blank to generate from the current setup. Enter a name to use its exact spelling fit, or automatically use the first nearby spelling when it cannot fit. The field shows the spelling used, with a correction notice and Undo. The separate Reverse page remains available for comparing alternatives. Overflow configuration chips fold into +N; each chip opens the relevant Tune section. Tune folds Mood, Sound & shape, Results and Repeatability, with live values visible when closed. Batch size defaults to 24. Settings holds the remaining controls in nested sections, following the folded controls in the original build and the visual/action hierarchy of [Pinterest on Banani](https://www.banani.co/references/apps/pinterest). The pin and profile-menu references were inspected.
 
 ## Capability audit
 
 | Capability | Where it lives |
 | --- | --- |
-| Ten simultaneous feeling targets | Board chips and Tune strengths |
+| Ten simultaneous feeling targets | Active board chips; Tune → Mood picker and strengths |
 | All 15 original generator recipes, including Regal, Zen, Nordic, Island and Strange | Settings → Generation → Recipe & repeatability |
-| Sharpness (`energy`), weight and novelty, 0–10 | Settings → Sound; each can follow the recipe or be overridden |
-| Vowel-group count, vowel/consonant/cluster opening, open/closed ending | Settings → Word shape |
+| Sharpness (`energy`), weight and novelty, 0–10 | Tune → Sound & shape; also Settings → Sound |
+| Vowel-group count, vowel/consonant/cluster opening, open/closed ending | Tune → Sound & shape; also Settings → Word shape |
 | Actual vowel and consonant inventory | Word shape → Sound inventory; inspectable, fixed |
-| Exact seed and starting page | Recipe & repeatability |
+| Exact seed and starting page | Tune → Repeatability; also Settings → Recipe & repeatability |
 | Checks on/off, hide registered, refresh | Domain checks |
 | DNS pre-filter, connection/rate/timeout/hedge limits and cache | Domain checks → Lookup tuning |
 | Every exposed generator/lookup option as JSON | Configuration JSON; same parser as the console and CLI |
@@ -25,6 +25,8 @@ The board keeps its visual focus. Tune contains mood strengths, letter count, ba
 Learned name priors, phonetic coefficients and palette/font scoring remain implementation data, not new runtime editing knobs. No old renderer or alternate appearance mode was restored.
 
 ## Search identity and persistence
+
+Every generation request records a new history entry, including repeated searches with the same seed. Configuration searches have no reference word. Name-based searches retain both the entered word and the actual reference spelling. Editing any generation parameter clears the field and detaches that reference for the next search; previous history entries stay intact. Auto-load is a browsing preference and does not detach the reference.
 
 A search records its resolved settings, exact seed (including large integer strings), batch size, starting page, domain flags and lookup limits **before** work starts. Accepted names are persisted as they arrive. Settings changes apply to the next search; Load more continues the active search's recorded configuration. A paused or failed search does not auto-load.
 
@@ -56,6 +58,7 @@ bne.next()
 await bne.read('Figma')
 await bne.reverse('Figma') // Exact fit or nearby spellings
 await bne.searchFrom('Figma') // Start a checked search from a fitted spelling
+await bne.quickSearch('Claude') // Home flow: exact fit or first nearby spelling
 await bne.similar('Figma') // Optional sound-profile search
 await bne.fit('Lumora')
 await bne.substitute('Figma', { count: 10 })
@@ -66,7 +69,7 @@ bne.savePreset('Quiet and open')
 bne.backup()
 ```
 
-`configure` accepts a complete configuration or a partial object with defaults for omitted fields; it does not silently merge with a prior preset. Unknown fields and invalid limits are rejected before state changes. Console save/vote apply to names on the current board. Presets do not start searches until Explore is used. History Open does not rerun lookups.
+`configure` accepts a complete configuration or a partial object with defaults for omitted fields; it does not silently merge with a prior preset. Unknown fields and invalid limits are rejected before state changes. QuickSearch reports fitting errors inline and returns a collection ID on success, or undefined on error or cancellation. Console save/vote apply to names on the current board. Presets do not start searches until Explore is used. History Open does not rerun lookups.
 
 ```sh
 node dist/cli.mjs --config configuration.json --no-check-com
@@ -80,3 +83,5 @@ CLI flags override exported JSON. The CLI's cache is separate from browser stora
 `tests/workbench.test.ts` covers configuration validation, deterministic generation, random fresh starts, reverse transfer, history/preset round trips and saved search origins. CLI tests run actual processes using exported JSON and flag overrides. `web/scripts/verify-workbench.mjs` exercises controls, presets, exact replay, reverse-to-search, title/reload randomization, auto-load off/on, saved origins, responsive layout and axe checks in an isolated browser. The established Studio and offline suites cover saving, manual edits, imports, continuation and domain filtering with provider fixtures. These checks do not claim fresh live domain availability.
 
 `tests/name-search.test.ts` covers exact/fallback branching and fitted configurations with .com checks enabled. `npm run test:detail` verifies automatic fitting, carousel and keyboard selection, rapid selection changes, Tune/search handoffs, offline fitting, mobile layout and axe checks with DNS/RDAP fixtures. Results are in `detail-verification.json`.
+
+`npm run test:board` covers blank and name-based home searches, correction/Undo, clearing the reference after parameter edits, cancelled reverse requests, history replay/import, random starts, overflow chips and responsive Tune with axe checks. Domain responses are fixtures.

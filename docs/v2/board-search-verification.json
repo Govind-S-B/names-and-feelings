@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "widths": [
+    1280,
+    768,
+    390,
+    320
+  ],
+  "history": true,
+  "referenceClearing": true,
+  "correction": true,
+  "axe": [],
+  "errors": []
+}

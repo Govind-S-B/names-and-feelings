@@ -67,7 +67,7 @@ try {
   await page.screenshot({path:'docs/v2/screenshots/detail-nearby-mobile.png'});
   assert.equal(await page.locator('.spelling-rail').evaluate(el=>{const b=el.querySelector('[aria-pressed=true]').getBoundingClientRect(),r=el.getBoundingClientRect();return b.left>=r.left-2&&b.right<=r.right+2;}),true);
   await page.locator('#search-from-name').click();await settled();
-  const next=await page.evaluate(()=>bne.history()[0]);assert.equal(next.reference,selected);assert.equal(next.checked,true);assert.deepEqual(next.settings,nearbyConfig.settings);
+  const next=await page.evaluate(()=>bne.history()[0]);assert.equal(next.reference,selected);assert.equal(next.referenceInput,'Claude');assert.equal(next.checked,true);assert.deepEqual(next.settings,nearbyConfig.settings);
   await page.locator('#results .pin-open').first().click();await page.locator('#search-from-name').waitFor();
   await page.screenshot({path:'docs/v2/screenshots/detail-exact-mobile.png'});
   assert.equal(await page.locator('#name-dialog').evaluate(el=>el.scrollWidth>el.clientWidth),false);

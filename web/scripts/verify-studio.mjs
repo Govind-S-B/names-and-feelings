@@ -60,6 +60,7 @@ try {
   assert.ok(await page.locator("#available").isChecked());
   assert.equal(await page.locator("#composer-wrap").getAttribute("open"), null);
   await page.locator(".composer-summary").click();
+  await page.locator("#tune-sound > summary").click();
   await page.locator("#letters").selectOption("8");
   await page.locator("#letters").press("Escape");
   assert.equal(await page.locator("#composer-wrap").getAttribute("open"), null);
@@ -322,6 +323,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => scrollTo(0, 0));
   await page.locator(".composer-summary").click();
+  if(!await page.locator("#tune-sound").evaluate(el=>el.open)) await page.locator("#tune-sound > summary").click();
   assert.ok(await page.locator("#letters").isVisible());
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.locator("#letters").press("Escape");
@@ -463,6 +465,7 @@ try {
   assert.notEqual(calmLook.font,futureLook.font);
   assert.notDeepEqual(calmLook.colors,futureLook.colors);
   await checkedPage.locator('.topbar [data-tab="explore"]').click();
+  await checkedPage.locator(".composer-summary").click();
   await checkedPage.locator('[data-feeling="future"]').click();
   await checkedPage.locator('[data-tab="collections"]').click();
   await checkedPage.locator('#collection-select').selectOption('climate-calm');

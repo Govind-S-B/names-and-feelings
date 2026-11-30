@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readConfig,freshConfig,similarConfig,mixForSettings} from '../core/workbench';
+import {readConfig,freshConfig,similarConfig,mixForSettings,configurationChips} from '../core/workbench';
 import {generatedImpression} from '../core/feelings';
 import {generate} from '../core/generator';
 import {identityFor,readIdentity,validIdentity} from '../core/identity';
@@ -52,4 +52,21 @@ test('malformed optional settings cannot masquerade as absent backup data',()=>{
   const i=identityFor(generatedImpression('Lumora'));
   assert.equal(validIdentity({...i,origin:null}),false);
   assert.throws(()=>readIdentity({...i,origin:false}));
+});
+
+
+test('configuration chips describe the active recipe and explicit constraints',()=>{
+  const chips=configurationChips(readConfig({settings:{mood:'nordic',blend:'zen:0.3',weight:8,syllables:3,opening:'vowel'},count:48,page:2,checked:false}));
+  assert.deepEqual(chips.slice(0,2),[{label:'Nordic',section:'moods'},{label:'Zen',section:'moods'}]);
+  for(const [label,section] of [['Weight 8','sound'],['3 vowel groups','sound'],['Vowel opening','sound'],['48 per batch','browsing'],['Unchecked .com','browsing'],['Page 2','repeat']])
+    assert.ok(chips.some(c=>c.label===label&&c.section===section),label);
+  assert.ok(!chips.some(c=>c.label.startsWith('Sharpness')));
+});
+
+test('history preserves original input and corrected reference independently',()=>{
+  const state=emptyState(),config=readConfig();
+  state.collections=[{id:'ref',title:'Calm',createdAt:1,items:[],settings:config.settings,count:24,page:0,checked:true,reference:'Clad',referenceInput:'Claude'}];
+  assert.deepEqual(readState(JSON.parse(JSON.stringify(state))),state);
+  assert.throws(()=>readState({...state,collections:[{...state.collections[0],reference:undefined}]}));
+  assert.throws(()=>readState({...state,collections:[{...state.collections[0],referenceInput:123}]}));
 });

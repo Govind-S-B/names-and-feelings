@@ -1,5 +1,6 @@
+import { mountConfigChips } from './studio-config-chips';
 import { mountDiscovery } from './studio-discovery';
-import { readConfig, freshConfig, similarConfig, searchFromFit, mixForSettings, configTitle, LOOKUP_FIELDS, type SearchConfig } from "../../core/workbench";
+import { configurationChips, readConfig, freshConfig, similarConfig, searchFromFit, mixForSettings, configTitle, LOOKUP_FIELDS, type SearchConfig } from "../../core/workbench";
 import { DIALS, resolveProfile, type Settings } from "../../core/profile";
 import { pronunciation } from "../../core/pronunciation";
 import { collectionConfig } from "./studio-state";
@@ -102,6 +103,8 @@ const preferences = () => (state.preferences ??= {autoLoad:false,randomOnStart:t
 let mix: FeelingMix = mixForSettings(draft.settings);
 let detailCollection: Collection | undefined;
 let referenceName: string | undefined;
+let referenceInput: string | undefined;
+let boardSearchVersion = 0;
 let userScrolled = false;
 let activeCollection: Collection | undefined,
   selectedCollection = "identities";
@@ -209,6 +212,11 @@ document
 $("#about-button").onclick = () =>
   $<HTMLDialogElement>("#about-dialog").showModal();
 const composer = $<HTMLDetailsElement>("#composer-wrap");
+const renderChips=mountConfigChips($('#configuration-chips'),section=>{
+  composer.open=true;
+  if(section) {const fold=$<HTMLDetailsElement>('#tune-'+section);fold.open=true;fold.querySelector<HTMLElement>('summary')!.focus();}
+  else composer.querySelector<HTMLElement>('summary')!.focus();
+});
 document.addEventListener("pointerdown", (event) => {
   if (!composer.contains(event.target as Node)) composer.open = false;
 });
@@ -472,26 +480,62 @@ function stopSearch() {
   workerRequests.clear(); pendingChecks.clear();
   busy=false; paused=false; activeRequest=++request;
 }
-function startSearch(value: unknown = draft, reference?: string) {
+function startSearch(value: unknown = draft, reference?: string, originalReference = reference) {
   const config=readConfig(value);
   if(state.collections.length>=500) throw new Error('500 searches saved. Export a backup and remove unneeded searches in History.');
+  boardSearchVersion++; setBoardBusy(false);
   stopSearch();
   applyConfiguration(config);
-  referenceName=reference;
+  referenceName=reference; referenceInput=originalReference;
+  syncBoardReference();
   pageSize=config.count; currentPage=config.page; userScrolled=false;
   activeCollection={id:crypto.randomUUID(),title:configTitle(config),createdAt:Date.now(),items:[],
     settings:config.settings,page:config.page-1,startPage:config.page,count:config.count,checked:config.checked,
-    filtered:config.filtered,refresh:config.refresh,lookup:config.lookup,...(reference?{reference}:{})};
+    filtered:config.filtered,refresh:config.refresh,lookup:config.lookup,...(reference?{reference}:{}),...(originalReference?{referenceInput:originalReference}:{})};
   state.collections.unshift(activeCollection);
   persist(); updateLibrary(); showTab('explore'); runPage();
   return activeCollection.id;
 }
 function startFromControls() {
-  try { startSearch(draft,referenceName); }
+  try { startSearch(draft,referenceName,referenceInput); }
   catch(error) { notice((error as Error).message); }
 }
 function nextSeed() { return crypto.getRandomValues(new Uint32Array(1))[0]; }
-$("#generate-form").onsubmit = event => { event.preventDefault(); startFromControls(); };
+function setBoardBusy(value: boolean) {
+  $('#generate-form').setAttribute('aria-busy',String(value));
+  $<HTMLButtonElement>('.generate-button').disabled=value;
+}
+function syncBoardReference() {
+  $<HTMLInputElement>('#board-reference').value=referenceName ?? '';
+  const status=$('#board-search-status');
+  status.hidden=!referenceInput || referenceInput.toLowerCase()===referenceName?.toLowerCase();
+  status.innerHTML=status.hidden?'':`Using <strong>${h(referenceName)}</strong> for “${h(referenceInput)}”. <button id="undo-reference" class="text-button">Undo</button>`;
+  const undo=status.querySelector<HTMLButtonElement>('button');
+  if(undo) undo.onclick=()=>{boardSearchVersion++;setBoardBusy(false);$<HTMLInputElement>('#board-reference').value=referenceInput!;status.hidden=true;$('#board-reference').focus();};
+}
+async function quickSearch(raw: string) {
+  raw=raw.trim();
+  const version=++boardSearchVersion, status=$('#board-search-status');
+  $<HTMLInputElement>('#board-reference').value=raw;
+  setBoardBusy(true);status.hidden=false;status.textContent=`Finding a fit for ${raw}…`;
+  if(busy) pauseSearch();
+  try {
+    const reading=await readName(raw);
+    if(version!==boardSearchVersion) return;
+    const result=await analyze('quick-fit',reading.name,{phones:reading.reading.phones});
+    if(version!==boardSearchVersion) return;
+    return startSearch(searchFromFit(result.fit,readConfig({...draft,settings:{...draft.settings,seed:nextSeed()}})),result.reference,raw);
+  } catch(error) { if(version===boardSearchVersion) {status.textContent=(error as Error).message;status.hidden=false;} }
+  finally {if(version===boardSearchVersion)setBoardBusy(false);}
+}
+$('#board-reference').oninput=()=>{boardSearchVersion++;setBoardBusy(false);$('#board-search-status').hidden=true;};
+$('#generate-form').onsubmit=event=>{
+  event.preventDefault();
+  const query=$<HTMLInputElement>('#board-reference').value.trim();
+  if(query && query.toLowerCase()!==referenceName?.toLowerCase()) void quickSearch(query);
+  else {if(!query){referenceName=undefined;referenceInput=undefined;}startFromControls();}
+};
+$('#tune-search').onclick=startFromControls;
 function nextPage() {
   if(busy || paused || !activeCollection || activeCollection.exhausted) return;
   userScrolled=false; currentPage=activeCollection.page+1; runPage();
@@ -590,9 +634,9 @@ $("#continue-collection").onclick = () => {
   activeCollection = state.collections.find((c) => c.id === selectedCollection);
   if (!activeCollection?.settings) return;
   applyConfiguration(collectionConfig(activeCollection));
+  referenceName=activeCollection.reference;referenceInput=activeCollection.referenceInput;syncBoardReference();
   pageSize = activeCollection.count ?? 24;
   currentPage = activeCollection.page + 1;
-  mix = { ...(activeCollection.settings.feelingTarget ?? { calm: 1 }) };
   $<HTMLDetailsElement>("#composer-wrap").open = false;
   renderMix();
   showTab("explore");
@@ -883,7 +927,7 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
     showReading(entry, p, host, reset);
   };
   const search = (config: SearchConfig, reference: string) => {
-    try { startSearch(config, reference); $<HTMLDialogElement>('#name-dialog').close(); }
+    try { startSearch(config, reference, p.word); $<HTMLDialogElement>('#name-dialog').close(); }
     catch(error) { notice((error as Error).message); }
   };
   mountDiscovery(host.querySelector<HTMLElement>('#name-discovery')!, p, {
@@ -891,12 +935,12 @@ function showReading(entry: Entry, p: Impression, host: HTMLElement, identity = 
     analyze,
     search,
     tune: (config, reference) => {
-      applyConfiguration(config); referenceName=reference;
+      applyConfiguration(config); referenceName=reference;referenceInput=p.word;syncBoardReference();
       $<HTMLDialogElement>('#name-dialog').close(); showTab('settings');
     },
   });
   const replay=host.querySelector<HTMLButtonElement>('#replay-detail');
-  if(replay) replay.onclick=()=>{startSearch(sourceConfig!,detailCollection?.reference);$<HTMLDialogElement>('#name-dialog').close();};
+  if(replay) replay.onclick=()=>{startSearch(sourceConfig!,detailCollection?.reference,detailCollection?.referenceInput);$<HTMLDialogElement>('#name-dialog').close();};
 
 }
 function renderVotes() {
@@ -1079,7 +1123,7 @@ function mergeBackup(data:StudioState) {
       if (!own) byId.set(c.id, c);
       else if (
         JSON.stringify(own.settings ? collectionConfig(own) : null) !== JSON.stringify(c.settings ? collectionConfig(c) : null) ||
-        own.checked !== c.checked || own.reference !== c.reference
+        own.checked !== c.checked || own.reference !== c.reference || own.referenceInput !== c.referenceInput
       ) {
         const id = crypto.randomUUID();
         byId.set(id, {
@@ -1148,17 +1192,20 @@ function mergeBackup(data:StudioState) {
 function applyMood() {
   const {mood,blend,feelingTarget,...rest}=draft.settings;
   draft=readConfig({...draft,settings:{...rest,...mixToSettings(mix)}});
-  referenceName=undefined;
+  referenceName=undefined; referenceInput=undefined; boardSearchVersion++;setBoardBusy(false);syncBoardReference();
+  $('#tune-error').textContent='';
   state.draft=structuredClone(draft); persist();
 }
 function applyConfiguration(value: unknown) {
   draft=readConfig(value); mix=mixForSettings(draft.settings);
+  referenceName=undefined;referenceInput=undefined;boardSearchVersion++;setBoardBusy(false);syncBoardReference();
+  $('#tune-error').textContent='';
   state.draft=structuredClone(draft); persist(); renderMix();
   return structuredClone(draft);
 }
 function updateConfig(change: Partial<SearchConfig>) {
-  try { applyConfiguration({...draft,...change}); $('#settings-status').textContent='Saved'; }
-  catch(error) { $('#settings-status').textContent=(error as Error).message; renderConfiguration(); }
+  try { applyConfiguration({...draft,...change}); $('#settings-status').textContent='Saved'; $('#tune-error').textContent=''; }
+  catch(error) { $('#settings-status').textContent=(error as Error).message; $('#tune-error').textContent=(error as Error).message; renderConfiguration(); }
 }
 function renderConfiguration() {
   const set=(id:string,value:unknown)=> { $<HTMLInputElement>('#'+id).value=String(value ?? ''); };
@@ -1178,16 +1225,39 @@ function renderConfiguration() {
   set('shape-ending',draft.settings.ending); set('recipe-mood',draft.settings.mood ?? 'calm');
   const blend=draft.settings.blend?.split(':'); set('recipe-blend',blend?.[0]); set('recipe-amount',blend?.[1] ?? .3);
   set('config-seed',draft.settings.seed); set('config-page',draft.page);
+  set('tune-seed',draft.settings.seed); set('tune-page',draft.page);
   for(const key of ['checked','filtered','refresh'] as const) $<HTMLInputElement>('#config-'+key).checked=draft[key];
   $<HTMLInputElement>('#config-dns').checked=draft.lookup.dns;
   for(const [key] of LOOKUP_FIELDS) $<HTMLInputElement>(`[data-lookup="${key}"]`).value=String(draft.lookup[key]);
   set('config-json',JSON.stringify(draft,null,2));
   for(const id of ['auto-load','settings-auto-load']) $<HTMLInputElement>('#'+id).checked=preferences().autoLoad;
   $<HTMLInputElement>('#settings-random').checked=preferences().randomOnStart;
+  renderChips(configurationChips(draft));
+  $('#tune-moods-value').textContent=configTitle(draft);
+  $('#tune-sound-value').textContent=`${draft.settings.length} letters · ${overrides?'Custom sound':'From mood'} · ${draft.settings.syllables ?? 'Auto'} groups`;
+  $('#tune-browsing-value').textContent=`${draft.count} names · ${!draft.checked?'Unchecked':draft.filtered?'Available .com':'All .com'}${preferences().autoLoad?' · Auto-load':''}`;
+  $('#tune-repeat-value').textContent=`Seed ${String(draft.settings.seed).slice(0,14)}${String(draft.settings.seed).length>14?'…':''} · Page ${draft.page}`;
+  for(const d of DIALS) {
+    const auto=draft.settings[d]===undefined;
+    $<HTMLInputElement>(`[data-tune-auto="${d}"]`).checked=auto;
+    const input=$<HTMLInputElement>(`[data-tune-dial="${d}"]`);input.value=String(profile[d]);input.disabled=auto;
+    $('#tune-'+d+'-value').textContent=profile[d].toFixed(1);
+  }
+  for(const key of ['syllables','opening','ending'] as const) $<HTMLSelectElement>(`[data-tune-shape="${key}"]`).value=String(draft.settings[key] ?? (key==='opening'?'any':''));
 }
 for(const id of ['letters','settings-length']) $('#'+id).onchange=event=>updateConfig({settings:{...draft.settings,length:Number((event.target as HTMLInputElement).value)}});
 for(const id of ['batch','settings-count']) $('#'+id).onchange=event=>updateConfig({count:Number((event.target as HTMLInputElement).value)});
 $('#available').onchange=()=>updateConfig({checked:$<HTMLInputElement>('#available').checked,filtered:true});
+for(const d of DIALS) {
+  $(`[data-tune-auto="${d}"]`).onchange=event=>{const settings={...draft.settings};if((event.target as HTMLInputElement).checked)delete settings[d];else settings[d]=resolveProfile(settings)[d];updateConfig({settings});};
+  $(`[data-tune-dial="${d}"]`).oninput=event=>updateConfig({settings:{...draft.settings,[d]:Number((event.target as HTMLInputElement).value)}});
+}
+for(const key of ['syllables','opening','ending'] as const) $(`[data-tune-shape="${key}"]`).onchange=event=>{
+  const value=(event.target as HTMLSelectElement).value;
+  updateConfig({settings:{...draft.settings,[key]:key==='syllables'?(value?Number(value):undefined):(value||undefined)}});
+};
+$('#tune-seed').onchange=event=>updateConfig({settings:{...draft.settings,seed:(event.target as HTMLInputElement).value}});
+$('#tune-page').onchange=event=>updateConfig({page:Number((event.target as HTMLInputElement).value)});
 for(const id of ['auto-load','settings-auto-load']) $('#'+id).onchange=event=>{
   preferences().autoLoad=(event.target as HTMLInputElement).checked; persist();renderConfiguration();userScrolled=false;
 };
@@ -1221,12 +1291,12 @@ $('#apply-json').onclick=()=>{
   catch(error){$('#settings-status').textContent=(error as Error).message;}
 };
 $('#export-config').onclick=()=>download('name-configuration.json',JSON.stringify(draft,null,2));
-$('#settings-explore').onclick=()=>{try {startSearch(draft,referenceName);}catch(error){$('#settings-status').textContent=(error as Error).message;}};
+$('#settings-explore').onclick=()=>{try {startSearch(draft,referenceName,referenceInput);}catch(error){$('#settings-status').textContent=(error as Error).message;}};
 function renderHistory() {
   const query=$<HTMLInputElement>('#history-query').value.trim().toLowerCase();
   const rows=state.collections.filter(c=>c.settings && (!query ||
-    `${c.title} ${c.settings.seed} ${c.reference ?? ''} ${c.items.map(i=>i.name).join(' ')}`.toLowerCase().includes(query))).slice(0,100);
-  $('#history-list').innerHTML=rows.length?rows.map(c=>`<article class="history-row"><div><h3>${h(c.title)}</h3><p>${h(new Date(c.createdAt).toLocaleString())} · ${c.items.length} names</p><small>${c.settings!.length} letters · seed ${h(c.settings!.seed)}${c.reference?` · from ${h(c.reference)}`:''}</small></div><div class="button-row"><button data-history-open="${h(c.id)}" class="secondary">Open</button><button data-history-replay="${h(c.id)}" class="quiet">Run again</button><details><summary aria-label="More actions for ${h(c.title)}">More</summary><button data-history-config="${h(c.id)}">Load settings</button><button data-history-delete="${h(c.id)}">Remove from history</button></details></div></article>`).join(''):'<p class="section-note">No matching searches.</p>';
+    `${c.title} ${c.settings.seed} ${c.reference ?? ''} ${c.referenceInput ?? ''} ${c.items.map(i=>i.name).join(' ')}`.toLowerCase().includes(query))).slice(0,100);
+  $('#history-list').innerHTML=rows.length?rows.map(c=>`<article class="history-row"><div><h3>${h(c.title)}</h3><p>${c.reference?'Name-based':'Configuration'} · ${h(new Date(c.createdAt).toLocaleString())} · ${c.items.length} names</p><small>${c.settings!.length} letters · seed ${h(c.settings!.seed)}${c.reference?` · ${c.referenceInput && c.referenceInput.toLowerCase()!==c.reference.toLowerCase()?`${h(c.referenceInput)} → `:'from '}${h(c.reference)}`:''}</small></div><div class="button-row"><button data-history-open="${h(c.id)}" class="secondary">Open</button><button data-history-replay="${h(c.id)}" class="quiet">Run again</button><details><summary aria-label="More actions for ${h(c.title)}">More</summary><button data-history-config="${h(c.id)}">Load settings</button><button data-history-delete="${h(c.id)}">Remove from history</button></details></div></article>`).join(''):'<p class="section-note">No matching searches.</p>';
 }
 $('#history-query').oninput=renderHistory;
 function openCollection(id:string) {
@@ -1235,7 +1305,7 @@ function openCollection(id:string) {
 }
 function replayCollection(id:string) {
   const c=state.collections.find(c=>c.id===id);if(!c) throw new Error('Search not found.');
-  return startSearch(collectionConfig(c),c.reference);
+  return startSearch(collectionConfig(c),c.reference,c.referenceInput);
 }
 function savePreset(name:string) {
   if(typeof name!=='string' || !name.trim() || name.length>80) throw new Error('Use a preset name of 1–80 characters.');
@@ -1244,7 +1314,7 @@ function savePreset(name:string) {
 }
 function usePreset(id:string) {
   const p=state.presets?.find(p=>p.id===id);if(!p) throw new Error('Preset not found.');
-  referenceName=undefined;return applyConfiguration(p.config);
+  return applyConfiguration(p.config);
 }
 function deletePreset(id:string) {state.presets=state.presets?.filter(p=>p.id!==id);persist();renderPresets();}
 function renderPresets() {
@@ -1256,7 +1326,7 @@ $('#settings').addEventListener('click',event=>{
   try {
     if(b.dataset.historyOpen) openCollection(b.dataset.historyOpen);
     if(b.dataset.historyReplay) replayCollection(b.dataset.historyReplay);
-    if(b.dataset.historyConfig) {const c=state.collections.find(c=>c.id===b.dataset.historyConfig)!;applyConfiguration(collectionConfig(c));referenceName=c.reference;$('#settings-generation').scrollIntoView();}
+    if(b.dataset.historyConfig) {const c=state.collections.find(c=>c.id===b.dataset.historyConfig)!;applyConfiguration(collectionConfig(c));referenceName=c.reference;referenceInput=c.referenceInput;syncBoardReference();$('#settings-generation').scrollIntoView();}
     if(b.dataset.historyDelete && confirm('Remove this search and its collected board? Saved identities stay. Export a backup to keep the search.')) {
       const id=b.dataset.historyDelete;if(activeCollection?.id===id){stopSearch();activeCollection=undefined;renderResults();}
       state.collections=state.collections.filter(c=>c.id!==id);persist();renderHistory();
@@ -1295,6 +1365,7 @@ function visibleEntry(name:string) {
   return {entry,scope};
 }
 const consoleApi={
+  quickSearch,
   config:()=>structuredClone(draft), configure:applyConfiguration,
   status:()=>({busy,paused,collectionId:activeCollection?.id,page:activeCollection?.page ?? 0}),
   explore:(value:unknown=draft)=>startSearch(value), next:nextPage, pause:pauseSearch, resume:()=>{if(paused)runPage();}, random:randomSearch,

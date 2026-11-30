@@ -344,3 +344,45 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 }
 
 .spelling-card:focus-visible {outline:2px solid #2b3d31;outline-offset:2px}
+
+/* One search field, a compact view of the setup, and folded tuning. */
+.composer {display:grid;grid-template-columns:minmax(230px,.85fr) minmax(0,1fr) auto;gap:16px;align-items:center}
+#generate-form.board-search {display:flex;min-width:0;gap:4px;padding:4px 5px 4px 16px;border:1px solid var(--line);border-radius:28px;background:#f6f6f2}
+#board-reference {width:100%;min-width:0;border:0;background:transparent;padding:8px 0;outline-offset:2px;font-size:13px}
+.board-search .generate-button {display:grid;place-items:center;width:36px;height:36px;padding:8px;flex:none}
+.configuration-chips {display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;height:44px}
+.configuration-chips button {flex:none;border:1px solid var(--line);border-radius:24px;padding:9px 12px;font-size:12px;white-space:nowrap;background:#fff}
+.configuration-chips [data-section=moods] {background:#edf1e8;border-color:#b0bfa4;color:#26392c}
+.configuration-chips [data-overflow] {background:#f0f1ed}
+.composer-actions {width:auto;margin:0}
+.composer-panel {width:440px;padding:20px 20px 0;max-height:calc(100dvh - 180px);overflow-y:auto}
+.tune-heading h2 {font-size:20px;margin-bottom:5px}
+#tune-context {margin:8px 0;color:var(--muted)}
+.tune-fold {border-bottom:1px solid var(--line)}
+.tune-fold>summary {display:flex;flex-direction:column;gap:3px;padding:15px 0;position:relative;padding-right:20px;list-style:none}
+.tune-fold>summary::-webkit-details-marker {display:none}
+.tune-fold>summary::after {content:'+';position:absolute;right:0;top:20px;font-size:17px;color:var(--muted)}
+.tune-fold[open]>summary::after {content:'−'}
+.tune-fold>summary span {font-weight:400;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.tune-fold-body {padding:2px 0 18px}
+.composer-panel .feeling-picker {display:flex;flex-wrap:wrap;overflow:visible;gap:6px;margin:0 0 18px;padding:0}
+.composer-panel .feeling-picker button {font-size:11px;padding:8px 10px}
+#mix-controls {max-height:none;overflow:visible;margin-bottom:0;gap:16px}
+.tune-dial {display:grid;grid-template-columns:1fr auto;gap:6px;font-size:12px;margin:10px 0 6px}
+.tune-dial input {grid-column:1/-1}
+.tune-dial output {font-size:11px;color:var(--muted)}
+.tune-auto {margin-bottom:16px}
+.tune-footer {position:sticky;bottom:0;padding:12px 0 16px;background:#fff}
+#tune-error:empty {display:none}
+#tune-error {font-size:12px;color:#922f28;margin:0 0 10px}
+.tune-footer button {width:100%;border-radius:24px}
+.board-search-status {font-size:12px;line-height:1.6;margin:0 0 12px;color:var(--muted)}
+.board-search-status button {margin-left:8px}
+@media(max-width:700px) {
+ .composer {grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding-top:6px}
+ #generate-form.board-search {grid-column:1/-1}
+ .configuration-chips {height:42px}
+ .configuration-chips button {font-size:11px;padding:8px 10px}
+ .composer-actions {width:auto;margin:0}
+ .composer-panel {position:fixed;top:150px;left:12px;right:12px;width:auto;max-width:none;max-height:calc(100dvh - 230px);padding:16px 16px 0;z-index:12}
+}
