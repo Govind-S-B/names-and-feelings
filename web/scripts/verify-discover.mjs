@@ -26,19 +26,23 @@ try {
   assert.equal(await button.locator('svg[aria-hidden=true]').count(),1);
   const input=page.getByRole('searchbox',{name:'Optional reference name'});
   const settled=()=>page.waitForFunction(()=>document.querySelector('#results').dataset.count===String(bne.config().count)&&!bne.status().busy);
-  await page.evaluate(()=>bne.configure({settings:{mood:'calm',length:7,seed:1234},checked:true}));
+  await page.evaluate(()=>bne.explore({settings:{mood:'calm',length:7,seed:1234},checked:true}));await settled();
+  const restored=await page.evaluate(()=>bne.history()[0]);
+  await page.evaluate(()=>bne.flush());await page.reload();await page.waitForFunction(()=>!!window.bne);
+  assert.equal(await page.evaluate(()=>bne.config().settings.seed),1234);
   await button.click();await settled();
   const plain=await page.evaluate(()=>bne.history()[0]);
-  assert.equal(plain.reference,undefined);assert.equal(plain.settings.seed,1234);
+  assert.equal(plain.reference,undefined);assert.notEqual(plain.settings.seed,1234);
+  assert.notDeepEqual(plain.items.map(i=>i.name),restored.items.map(i=>i.name));
   await button.click();await settled();
   const repeatPlain=await page.evaluate(()=>bne.history()[0]);
   assert.notEqual(repeatPlain.settings.seed,plain.settings.seed);
   assert.deepEqual({...repeatPlain.settings,seed:plain.settings.seed},plain.settings);
   assert.notDeepEqual(repeatPlain.items.map(i=>i.name),plain.items.map(i=>i.name));
-  // Applying even the same explicit seed/config is a deliberate edit.
+  // Applying a configuration must not make the next home Discover repeat its seed.
   await page.evaluate(config=>bne.configure(config),await page.evaluate(()=>bne.config()));
   await button.click();await settled();
-  assert.equal(await page.evaluate(()=>bne.history()[0].settings.seed),repeatPlain.settings.seed);
+  assert.notEqual(await page.evaluate(()=>bne.history()[0].settings.seed),repeatPlain.settings.seed);
   await input.fill('Lumora');await button.click();await page.waitForFunction(()=>bne.history()[0].reference==='Lumora');await settled();
   const reference=await page.evaluate(()=>bne.history()[0]);
   assert.equal(reference.reference,'Lumora');assert.equal(reference.referenceInput,'Lumora');
@@ -52,7 +56,7 @@ try {
   assert.deepEqual(await page.evaluate(()=>bne.history()[0].items.map(i=>i.name)),reference.items.map(i=>i.name));
   await page.evaluate(()=>bne.configure({settings:{mood:'calm',length:7,seed:5678},checked:true}));
   await input.focus();await input.press('Enter');await settled();
-  assert.equal(await page.evaluate(()=>bne.history()[0].settings.seed),5678);
+  assert.notEqual(await page.evaluate(()=>bne.history()[0].settings.seed),5678);
   await input.fill('Lumora');await input.press('Enter');await page.waitForFunction(()=>bne.history()[0].reference==='Lumora');await settled();
   assert.equal(await page.evaluate(()=>bne.history()[0].reference),'Lumora');
   // Explicit history replay reproduces the saved seed and names.
@@ -60,11 +64,13 @@ try {
   const replay=await page.evaluate(()=>bne.history()[0]);
   assert.deepEqual(replay.settings,plain.settings);
   assert.deepEqual(replay.items.map(i=>i.name),plain.items.map(i=>i.name));
-  // A replay/configuration application honors its seed on the first Discover.
+  // The first home Discover after replay is fresh, as is the following click.
   await button.click();await settled();
-  assert.equal(await page.evaluate(()=>bne.history()[0].settings.seed),plain.settings.seed);
+  const afterReplay=await page.evaluate(()=>bne.history()[0]);
+  assert.notEqual(afterReplay.settings.seed,plain.settings.seed);
+  assert.notDeepEqual(afterReplay.items.map(i=>i.name),plain.items.map(i=>i.name));
   await button.click();await settled();
-  assert.notEqual(await page.evaluate(()=>bne.history()[0].settings.seed),plain.settings.seed);
+  assert.notEqual(await page.evaluate(()=>bne.history()[0].settings.seed),afterReplay.settings.seed);
   // The latest rapid reference submission wins without creating stale history.
   const historyCount=await page.evaluate(()=>bne.history().length);
   await page.evaluate(()=>{
@@ -80,7 +86,7 @@ try {
     bne.configure({settings:{mood:'calm',length:7,seed:2468},checked:true});
   });
   await button.click();await settled();
-  assert.equal(await page.evaluate(()=>bne.history()[0].settings.seed),2468);
+  assert.notEqual(await page.evaluate(()=>bne.history()[0].settings.seed),2468);
   assert.equal(await page.evaluate(()=>bne.history()[0].reference),undefined);
   await input.fill('Claude');await button.click();
   await page.waitForFunction(()=>bne.history()[0].referenceInput==='Claude');await settled();
@@ -132,5 +138,5 @@ try {
   const downloadPromise=page.waitForEvent('download');await page.locator('#export').click();
   assert.equal((await downloadPromise).suggestedFilename(),'names-and-feelings-backup.json');
   assert.deepEqual(errors,[]);
-  console.log('Discover: blank/reference clicks and repeats, Enter, explicit seed/history, branding/export, keyboard focus, 1280/768/390/320 layouts and axe passed.');
+  console.log('Discover: fresh first click after reload/configuration/replay, blank/reference repeats, Enter, deterministic history, branding/export, keyboard focus, 1280/768/390/320 layouts and axe passed.');
 } finally {await browser.close();}

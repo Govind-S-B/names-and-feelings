@@ -1,5 +1,7 @@
 # Discover and product naming
 
+**2026-11-30 correction:** the main Discover button now always chooses a fresh seed, including its first click after reload, configuration edits or history replay. The draft-identity repeat marker was removed. Explicit configuration launches and history replay still preserve their seeds. See [discover-seed-verification.md](discover-seed-verification.md) for the current regression coverage. The original implementation record below describes the superseded first-click policy.
+
 Verified on 2026-11-29 against the isolated `feat/generate-branding` branch based on `feb04e9`.
 
 The input capsule has a visible Discover button and decorative shuffle glyph. The reference is optional. An unchanged setup gets a new seed on repeated Discover clicks, including reference searches; moods, other settings and original/corrected reference provenance remain intact. The first Discover after a configuration edit or history replay uses that configuration's seed. Enter follows the same form handler. A newly entered reference retains the existing reverse-fit behavior, including its fresh seed. Tune's explicit search and history replay retain their exact configuration behavior.

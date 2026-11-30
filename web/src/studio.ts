@@ -103,7 +103,6 @@ let detailCollection: Collection | undefined;
 let referenceName: string | undefined;
 let referenceInput: string | undefined;
 let boardSearchVersion = 0;
-let lastDiscoverConfig: SearchConfig | undefined;
 let userScrolled = false;
 let activeCollection: Collection | undefined;
 let currentPage = 1,
@@ -507,15 +506,12 @@ $('#generate-form').onsubmit=async event=>{
   if(revealInvalidField())return;
   const query=$<HTMLInputElement>('#board-reference').value.trim();
   if(query && query.toLowerCase()!==referenceName?.toLowerCase()) {
-    if(await quickSearch(query)) lastDiscoverConfig=draft;
+    await quickSearch(query);
     return;
   }
-  // Configuration edits replace draft, so their explicit seed is honored once.
-  const repeat=draft===lastDiscoverConfig && query.toLowerCase()===(referenceName ?? '').toLowerCase();
-  const config=repeat?{...draft,settings:{...draft.settings,seed:nextSeed()}}:draft;
+  const config={...draft,settings:{...draft.settings,seed:nextSeed()}};
   try {
     startSearch(config,query?referenceName:undefined,query?referenceInput:undefined);
-    lastDiscoverConfig=draft;
   } catch(error) { notice((error as Error).message); }
 };
 $('#tune-search').onclick=()=>{if(!revealInvalidField()) startFromControls();};
