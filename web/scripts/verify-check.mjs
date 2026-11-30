@@ -521,7 +521,7 @@ try {
       await page.waitForFunction(() =>
         document
           .querySelector("#ns-note")
-          .textContent.includes("Another explorer tab"),
+          .textContent.includes("Another names and feelings tab"),
       );
       await page.evaluate(() => window.unlock());
       await check.click();

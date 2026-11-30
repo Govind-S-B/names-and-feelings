@@ -19,7 +19,7 @@ import {
 } from "../core/pronunciation";
 import { report, parseSpelling, fitProfiles } from "../core/inverter";
 import { suggest } from "../core/substitutions";
-const help = `Brand name explorer — sound-based names and RDAP-confirmed .com checks
+const help = `Names and feelings — sound-based names and RDAP-confirmed .com checks
 
 bne [options]                     generate and check names
 bne reverse WORD [--reading ... | --phones ...]

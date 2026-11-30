@@ -105,6 +105,7 @@ let detailCollection: Collection | undefined;
 let referenceName: string | undefined;
 let referenceInput: string | undefined;
 let boardSearchVersion = 0;
+let lastDiscoverConfig: SearchConfig | undefined;
 let userScrolled = false;
 let activeCollection: Collection | undefined,
   selectedCollection = "identities";
@@ -533,11 +534,20 @@ async function quickSearch(raw: string) {
   finally {if(version===boardSearchVersion)setBoardBusy(false);}
 }
 $('#board-reference').oninput=()=>{boardSearchVersion++;setBoardBusy(false);$('#board-search-status').hidden=true;};
-$('#generate-form').onsubmit=event=>{
+$('#generate-form').onsubmit=async event=>{
   event.preventDefault();
   const query=$<HTMLInputElement>('#board-reference').value.trim();
-  if(query && query.toLowerCase()!==referenceName?.toLowerCase()) void quickSearch(query);
-  else {if(!query){referenceName=undefined;referenceInput=undefined;}startFromControls();}
+  if(query && query.toLowerCase()!==referenceName?.toLowerCase()) {
+    if(await quickSearch(query)) lastDiscoverConfig=draft;
+    return;
+  }
+  // Configuration edits replace draft, so their explicit seed is honored once.
+  const repeat=draft===lastDiscoverConfig && query.toLowerCase()===(referenceName ?? '').toLowerCase();
+  const config=repeat?{...draft,settings:{...draft.settings,seed:nextSeed()}}:draft;
+  try {
+    startSearch(config,query?referenceName:undefined,query?referenceInput:undefined);
+    lastDiscoverConfig=draft;
+  } catch(error) { notice((error as Error).message); }
 };
 $('#tune-search').onclick=startFromControls;
 function nextPage() {
@@ -1096,7 +1106,7 @@ function renderPalette(preserve = false) {
 }
 
 $("#export").onclick = () =>
-  download("name-and-feeling-backup.json", JSON.stringify(state, null, 2));
+  download("names-and-feelings-backup.json", JSON.stringify(state, null, 2));
 $("#import").onchange = async (event) => {
   const input = event.target as HTMLInputElement,
     file = input.files?.[0];
