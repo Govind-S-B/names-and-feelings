@@ -1,4 +1,4 @@
-Fonts bundled with the brand name explorer web app
+Fonts bundled with the names and feelings web app
 
 Funnel Display (subset, static weight 500) — https://github.com/Dicotype/Funnel
 Copyright 2024 The Funnel Project Authors (https://github.com/Dicotype/Funnel)

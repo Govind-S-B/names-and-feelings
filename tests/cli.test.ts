@@ -62,3 +62,10 @@ test('CLI runs exported Settings JSON and explicit flags override it',()=>{
     const bad=run(['--config',path]);assert.equal(bad.status,1);assert.equal(bad.stdout,'');
   } finally {rmSync(dir,{recursive:true,force:true});}
 });
+
+test('CLI help uses the product name and retains the bne command', () => {
+  const result = run(['--help']);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /^Names and feelings —/);
+  assert.match(result.stdout, /bne \[options\]/);
+});

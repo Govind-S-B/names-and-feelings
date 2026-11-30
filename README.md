@@ -1,4 +1,4 @@
-# Name & feeling · v2
+# Names and feelings · v2
 
 A private brand identity workbench. Start with a combination of feelings, discover names, and browse each one as a complete color and type study. Heart a card to save its name, palette and font.
 
@@ -9,7 +9,7 @@ A private brand identity workbench. Start with a combination of feelings, discov
 - **Browse your way:** 24 names per batch by default. Optional load-on-scroll, with an explicit Load more button. Reloading or clicking the title starts a fresh mood configuration and seed; disable fresh reloads in Settings to reopen the last board.
 - **History:** search prior configurations by mood, seed or a name you remember. Open their collected boards or rerun the exact settings. Saved identities retain their originating configuration.
 - **Reverse:** fit a spelling and start a search. If the spelling cannot fit, choose a nearby spelling from the carousel. New searches check .com by default.
-- **Home search:** start from a name or leave the field blank to use the current setup. A spelling correction is shown when needed. Editing generation settings clears the reference; History keeps both search types with their settings and seeds.
+- **Discover:** add an optional reference name or leave the field blank and click Discover to use the current setup. Repeated Discover clicks refresh the seed while keeping the same setup; the first click after a configuration edit honors its seed. A spelling correction is shown when needed. Editing generation settings clears the reference; History keeps both search types with their settings and seeds.
 - **Console & JSON:** browser `bne` commands and a built-in Docs page cover generation, reading, fit, spelling, ranking, history, presets, backup and cache. Export configuration JSON for `node dist/cli.mjs --config configuration.json`.
 - **Keep your work:** collections, saved choices, ratings, and personal interpretations persist in this browser. Export backups; import CSVs, text lists, or current backups.
 
@@ -22,7 +22,7 @@ npm ci
 npm run dev -- --port 5188
 ```
 
-Open <http://127.0.0.1:5188/>. Choose feelings and Explore. The .com filter is enabled by default. Registry absence is shown as **possibly available**, never a guarantee of registration or trademark clearance.
+Open <http://127.0.0.1:5188/>. Choose feelings and click Discover. The .com filter is enabled by default. Registry absence is shown as **possibly available**, never a guarantee of registration or trademark clearance.
 
 ```sh
 npm test

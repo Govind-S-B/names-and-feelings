@@ -25,7 +25,7 @@ async function locked(work: () => Promise<void>) {
     async (lock) => {
       if (!lock)
         throw new Error(
-          "Another explorer tab is checking domains. Pause it before trying again here.",
+          "Another names and feelings tab is checking domains. Pause it before trying again here.",
         );
       await work();
     },

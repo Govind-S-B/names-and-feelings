@@ -27,7 +27,7 @@ export class CacheStore implements SearchStore {
         );
       request.onblocked = () =>
         reject(
-          new Error("Close another explorer tab to upgrade local storage."),
+          new Error("Close another names and feelings tab to upgrade local storage."),
         );
       request.onsuccess = () => {
         request.result.onversionchange = () => request.result.close();
