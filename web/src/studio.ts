@@ -1,5 +1,5 @@
 import { resetAppData, onDataReset, isDataResetPending, consumeResetStart } from './studio-reset';
-import { listProfiles, createProfile, loadProfileCards, updateProfileCard, importSavedCards } from './profile-library';
+import { listProfiles, createProfile, deleteProfile, loadProfileCards, updateProfileCard, importSavedCards } from './profile-library';
 import type { LibraryProfile, ProfileCard, Preference } from '../../core/library';
 import { clearFieldError, clearFieldErrors, showFieldError, focusFieldError } from './studio-field-errors';
 import { bindGeneratorSettings, renderGeneratorSettings } from './studio-generator-settings';
@@ -38,6 +38,7 @@ import {
 import { WORD_NOTES } from "../../core/word-notes";
 import {
   emptyState,
+  trimHistory,
   validState,
   readState,
   type StudioState,
@@ -69,9 +70,10 @@ function notice(message: string) {
 try {
   const loaded = await loadStudioState();
   state = loaded.state;
+  if (trimHistory(state)) await saveStudioState(state);
   if (loaded.warning) { storageNotice = loaded.warning; notice(storageNotice); }
 } catch {
-  storageNotice = isDataResetPending() ? "A data reset is unfinished. Retry Reset all app data in Settings → Data." : "Browser storage is unavailable. New work is kept for this session; export a backup before leaving.";
+  storageNotice = isDataResetPending() ? "A data reset is unfinished. Retry Reset browser data in Settings → Data." : "Browser history is unavailable. New searches are kept for this session.";
   notice(storageNotice);
 }
 async function persist() {
@@ -84,8 +86,8 @@ async function persist() {
     return true;
   } catch (error) {
     storageNotice = (error as DOMException)?.name === "QuotaExceededError"
-      ? "Browser storage is full. Export a backup before clearing space."
-      : "Changes could not be saved in this browser. Export a backup before leaving.";
+      ? "Browser storage is full. Clear history in Settings → Data to make space."
+      : "Browser history could not be saved. Check storage access before leaving.";
     notice(storageNotice);
     return false;
   }
@@ -141,22 +143,21 @@ function cardActions(identity?: Identity) {
   return `<div class="card-actions" role="group" aria-label="Decide on ${h(identity.name)}">${(['liked','disliked','saved'] as const).map(action => {
     const pressed = action === 'saved' ? !!row?.saved : row?.preference === action;
     const label = action === 'saved' ? (pressed ? 'Saved' : 'Save') : action === 'liked' ? 'Like' : 'Dislike';
-    const icon = action === 'liked' ? '♡' : action === 'disliked' ? '×' : '☆';
-    return `<button type="button" data-card-action="${action}" data-card-id="${h(identity.id)}" data-card-name="${h(identity.name)}" ${action==='saved'?'data-save-identity':''} aria-pressed="${pressed}" aria-label="${label} ${h(identity.name)}" title="${label} ${h(identity.name)}" ${!libraryReady || libraryBusy?'disabled':''}><span aria-hidden="true">${icon}</span><span class="action-label">${label}</span></button>`;
+    const path = action === 'liked' ? 'M10 17s-7-4.3-7-9a4 4 0 0 1 7-2.4A4 4 0 0 1 17 8c0 4.7-7 9-7 9Z' : action === 'disliked' ? 'M13 3H5L2 11v2h6l-1 4h2l4-6V3Zm0 0h4v8h-4' : 'M5 3h10v14l-5-3-5 3V3Z';
+    const icon = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${path}"/></svg>`;
+    return `<button type="button" data-card-action="${action}" data-card-id="${h(identity.id)}" data-card-name="${h(identity.name)}" ${action==='saved'?'data-save-identity':''} aria-pressed="${pressed}" aria-label="${label} ${h(identity.name)}" title="${label} ${h(identity.name)}" ${!libraryReady || !activeProfileId || libraryBusy?'disabled':''}>${icon}<span class="action-label">${label}</span></button>`;
   }).join('')}</div>`;
 }
 function refreshLibraryUI() {
   const selector = $<HTMLSelectElement>('#active-profile');
-  selector.innerHTML = libraryProfiles.length ? libraryProfiles.map(p=>`<option value="${h(p.id)}">${h(p.name)}</option>`).join('') : '<option>Profiles unavailable</option>';
+  selector.innerHTML = libraryProfiles.length ? libraryProfiles.map(p=>`<option value="${h(p.id)}">${h(p.name)}</option>`).join('') : `<option value="">${libraryReady ? 'No shortlist' : 'Loading…'}</option>`;
   selector.value = activeProfileId;
   selector.disabled = libraryBusy || !libraryProfiles.length;
-  $<HTMLButtonElement>('#new-profile').disabled = libraryBusy || !libraryProfiles.length;
-  $('#profile-status').textContent = libraryError || (libraryReady ? `Local user · ${libraryProfiles.find(p=>p.id===activeProfileId)?.name} · Cards stored in SQLite` : 'Loading profiles…');
+  $<HTMLButtonElement>('#new-profile').disabled = libraryBusy || !libraryReady;
+  $('#profile-status').textContent = libraryError;
+  $('#profile-status').hidden = !libraryError;
   $('#retry-profiles').hidden = !libraryError;
-  $('#legacy-saves').hidden = !(state.savedIdentities?.length);
-  $('#legacy-saves-message').textContent = `${state.savedIdentities?.length ?? 0} saved cards are still in this browser. Choose their destination profile above, then move them.`;
-  $<HTMLButtonElement>('#move-browser-saves').disabled = !libraryReady || libraryBusy;
-  $<HTMLButtonElement>('#export-profile').disabled = !libraryReady || libraryBusy;
+  $<HTMLButtonElement>('#delete-profile').disabled = !libraryReady || !activeProfileId || libraryBusy;
   document.querySelectorAll<HTMLButtonElement>('[data-card-action]').forEach(button => {
     const row = profileRow(button.dataset.cardId!);
     const action = button.dataset.cardAction!;
@@ -166,7 +167,7 @@ function refreshLibraryUI() {
     button.setAttribute('aria-label', `${label} ${button.dataset.cardName}`);
     button.title = `${label} ${button.dataset.cardName}`;
     button.querySelector('.action-label')!.textContent = label;
-    button.disabled = !libraryReady || libraryBusy;
+    button.disabled = !libraryReady || !activeProfileId || libraryBusy;
   });
   updateLibrary();
 }
@@ -179,8 +180,16 @@ async function selectLibraryProfile(id?: string) {
     libraryProfiles = data.profiles;
     let selected = id ?? activeProfileId;
     if (!selected) try { selected = localStorage.getItem('names-and-feelings.active-profile') ?? ''; } catch { /* Use first profile. */ }
-    selected = libraryProfiles.find(p=>p.id===selected)?.id ?? libraryProfiles[0].id;
-    const cards = await loadProfileCards(selected);
+    selected = libraryProfiles.find(p=>p.id===selected)?.id ?? libraryProfiles[0]?.id ?? '';
+    // One-time transfer of the current browser's saved cards; no migration controls or backup formats.
+    if (state.savedIdentities?.length && !selected) {
+      const recovered = await createProfile('Saved names');
+      libraryProfiles.push(recovered); selected = recovered.id;
+    }
+    const cards = state.savedIdentities?.length
+      ? await importSavedCards(selected, state.savedIdentities)
+      : selected ? await loadProfileCards(selected) : [];
+    if (state.savedIdentities !== undefined) { delete state.savedIdentities; await persist(); }
     activeProfileId = selected; libraryCards = cards; libraryReady = true; libraryError = '';
     try { localStorage.setItem('names-and-feelings.active-profile', selected); } catch { /* Session-only selection. */ }
     collectionLimit = 60;
@@ -210,22 +219,32 @@ $('#profile-form').onsubmit = async event => {
   } catch (error) { $('#profile-form-status').textContent = (error as Error).message; }
   finally { button.disabled = false; libraryBusy = false; refreshLibraryUI(); }
 };
-$('#move-browser-saves').onclick = async () => {
-  if (!libraryReady || libraryBusy) return;
-  libraryBusy = true; refreshLibraryUI();
-  const moving = [...(state.savedIdentities ?? [])];
-  try {
-    libraryCards = await importSavedCards(activeProfileId, moving);
-    const ids = new Set(moving.map(card=>card.id));
-    state.savedIdentities = (state.savedIdentities ?? []).filter(card=>!ids.has(card.id));
-    if (await persist()) notice('Browser saves moved to this profile.');
-    renderCollections();
-  } catch (error) { notice((error as Error).message); }
-  finally { libraryBusy = false; refreshLibraryUI(); }
+$('#delete-profile').onclick = () => {
+  const profile = libraryProfiles.find(p=>p.id===activeProfileId);
+  if (!profile || libraryBusy) return;
+  const dialog = $<HTMLDialogElement>('#delete-profile-dialog');
+  dialog.dataset.profileId = profile.id;
+  $('#delete-profile-title').textContent = `Delete “${profile.name}”?`;
+  $('#delete-profile-description').textContent = 'This removes the shortlist and its liked, disliked and saved cards. Other shortlists stay. This cannot be undone.';
+  $('#delete-profile-status').textContent = '';
+  dialog.showModal();
 };
-$('#export-profile').onclick = () => download('names-and-feelings-profile.json', JSON.stringify({
-  profile: libraryProfiles.find(p=>p.id===activeProfileId), cards: libraryCards,
-}, null, 2));
+$('#confirm-delete-profile').onclick = async () => {
+  if (libraryBusy) return;
+  const dialog = $<HTMLDialogElement>('#delete-profile-dialog');
+  const id = dialog.dataset.profileId!;
+  const button = $<HTMLButtonElement>('#confirm-delete-profile');
+  libraryBusy = true; button.disabled = true; refreshLibraryUI();
+  try {
+    await deleteProfile(id);
+    if (activeProfileId === id) { activeProfileId = ''; libraryCards = []; }
+    dialog.close();
+    libraryBusy = false;
+    await selectLibraryProfile();
+    $('#new-profile').focus();
+  } catch (error) { $('#delete-profile-status').textContent = (error as Error).message; }
+  finally { libraryBusy = false; button.disabled = false; refreshLibraryUI(); }
+};
 document.querySelectorAll<HTMLButtonElement>('[data-library-filter]').forEach(button => button.onclick = () => {
   libraryFilter = button.dataset.libraryFilter as typeof libraryFilter;
   collectionLimit = 60; renderCollections();
@@ -237,7 +256,6 @@ function setSwipeMode(enabled: boolean) {
   $('#results').classList.toggle('swipe-grid', enabled);
   $('#swipe-mode').setAttribute('aria-pressed', String(enabled));
   $<HTMLInputElement>('#settings-swipe').checked = enabled;
-  $('#swipe-help').hidden = !enabled;
   document.querySelectorAll<HTMLElement>('#results .pin').forEach(card=>card.tabIndex=enabled?0:-1);
   try { localStorage.setItem('names-and-feelings.swipe-mode', String(enabled)); } catch { /* Session-only view. */ }
 }
@@ -575,7 +593,6 @@ function stopSearch() {
 }
 function startSearch(value: unknown = draft, reference?: string, originalReference = reference) {
   const config=readConfig(value);
-  if(state.collections.length>=500) throw new Error('History contains 500 boards. Export a backup and remove unneeded boards in History.');
   boardSearchVersion++; setBoardBusy(false);
   stopSearch();
   applyConfiguration(config);
@@ -586,6 +603,7 @@ function startSearch(value: unknown = draft, reference?: string, originalReferen
     settings:config.settings,page:config.page-1,startPage:config.page,count:config.count,checked:config.checked,
     filtered:config.filtered,refresh:config.refresh,lookup:config.lookup,...(reference?{reference}:{}),...(originalReference?{referenceInput:originalReference}:{})};
   state.collections.unshift(activeCollection);
+  trimHistory(state);
   persist(); updateLibrary(); showTab('explore'); runPage();
   return activeCollection.id;
 }
@@ -893,7 +911,7 @@ function changeCard(entry: Entry, action: 'liked' | 'disliked' | 'saved', snapsh
   return libraryWrite;
 }
 async function performCardChange(entry: Entry, action: 'liked' | 'disliked' | 'saved', snapshot?: Identity, scope?: string, explicit?: Preference) {
-  if (!libraryReady || libraryBusy || isDataResetPending()) return false;
+  if (!libraryReady || !activeProfileId || libraryBusy || isDataResetPending()) return false;
   const profileId = activeProfileId;
   libraryBusy = true; refreshLibraryUI();
   try {
@@ -1037,9 +1055,8 @@ onDataReset(()=>{
   const reload=document.createElement('button');reload.className='secondary';reload.textContent='Reload';reload.onclick=()=>location.reload();
   banner.append(reload);document.body.append(banner);reload.focus();
 });
-$('#settings-export').onclick=()=>download('names-and-feelings-backup.json',JSON.stringify(state,null,2));
 $('#reset-data').onclick=async()=>{
-  if(!confirm('Reset this browser? Local history, unmoved browser saves, presets, settings and offline caches will be removed. SQLite profiles and cards will stay. This cannot be undone.'))return;
+  if(!confirm('Reset this browser? History, presets, settings and offline caches will be removed. Your shortlists and cards will stay. This cannot be undone.'))return;
   const button=$<HTMLButtonElement>('#reset-data');button.disabled=true;
   $('#reset-status').textContent='Resetting app data…';
   $('#app').inert=true;
@@ -1047,22 +1064,6 @@ $('#reset-data').onclick=async()=>{
   // Keep the reset controls usable for a blocked-storage retry, but stop all old callbacks from saving.
   try {await resetAppData(closeStudioStorage);location.reload();}
   catch(error){$('#app').inert=false;$('#reset-status').textContent=(error as Error).message;button.disabled=false;}
-};
-$("#export").onclick = () =>
-  download("names-and-feelings-backup.json", JSON.stringify(state, null, 2));
-$("#import").onchange = async (event) => {
-  const input = event.target as HTMLInputElement,
-    file = input.files?.[0];
-  if (!file) return;
-  try {
-    const raw = await file.text(),
-      data = readState(JSON.parse(raw));
-    await mergeBackup(data);
-  } catch (error) {
-    notice((error as Error).message);
-  } finally {
-    input.value = "";
-  }
 };
 function mergeBackup(data:StudioState): Promise<void> {
   if (importingBackup) return Promise.reject(new Error("A backup is already being imported."));
@@ -1108,7 +1109,7 @@ function mergeBackup(data:StudioState): Promise<void> {
             });
           }
         }
-        const merged = {
+        const merged: StudioState = {
           ...state,
           collections: [...byId.values()],
           savedIdentities: [
@@ -1128,7 +1129,7 @@ function mergeBackup(data:StudioState): Promise<void> {
             if (state.preferences[key] !== initialPreferences?.[key]) merged.preferences[key]=state.preferences[key];
         merged.draft=JSON.stringify(state.draft)!==initialDraft ? state.draft : data.draft ?? state.draft;
         const currentSaved=new Set((state.savedIdentities ?? []).map(i=>i.id));
-        merged.savedIdentities=merged.savedIdentities.filter(i=>!initialSaved.has(i.id)||currentSaved.has(i.id));
+        merged.savedIdentities=merged.savedIdentities!.filter(i=>!initialSaved.has(i.id)||currentSaved.has(i.id));
         if (merged.draft) merged.draft=readConfig(merged.draft);
         const presets=new Map((state.presets??[]).map(p=>[p.id,p]));
         for(const preset of data.presets??[]) {
@@ -1139,6 +1140,7 @@ function mergeBackup(data:StudioState): Promise<void> {
           }
         }
         merged.presets=[...presets.values()];
+        if (!merged.savedIdentities?.length) delete merged.savedIdentities;
         if(!validState(merged)) throw new Error('The combined library exceeds supported limits.');
         await saveStudioState(merged);
         committed = true;
@@ -1152,7 +1154,7 @@ function mergeBackup(data:StudioState): Promise<void> {
         renderCollections();
         renderResults();
         refreshLibraryUI();
-        notice("Browser backup imported. Any browser-saved cards can be moved to a profile from Saved.");
+        notice("Browser data updated.");
         break;
       }
     } catch (error) {
@@ -1319,7 +1321,7 @@ $('#settings').addEventListener('click',event=>{
     if(b.dataset.historyOpen) openCollection(b.dataset.historyOpen);
     if(b.dataset.historyReplay) replayCollection(b.dataset.historyReplay);
     if(b.dataset.historyConfig) {const c=state.collections.find(c=>c.id===b.dataset.historyConfig)!;applyConfiguration(collectionConfig(c));referenceName=c.reference;referenceInput=c.referenceInput;syncBoardReference();$('#settings-generation').scrollIntoView();}
-    if(b.dataset.historyDelete && confirm('Remove this board from history? Saved names stay. Export a backup to keep the board.')) {
+    if(b.dataset.historyDelete && confirm('Remove this search from history? Your shortlist cards stay.')) {
       const id=b.dataset.historyDelete;if(activeCollection?.id===id){stopSearch();activeCollection=undefined;renderResults();}
       state.collections=state.collections.filter(c=>c.id!==id);persist();renderHistory();
     }

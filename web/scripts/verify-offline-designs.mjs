@@ -1,4 +1,3 @@
-import { isolatedProfile } from './profile-test-helpers.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
@@ -18,16 +17,15 @@ const saved=cycleIdentity(items[0].identity,'font');
 const initial={version:4,collections:[batch],savedIdentities:[saved],preferences:{autoLoad:false,randomOnStart:false}};
 const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block'});
 await context.addInitScript(s=>{if(!localStorage.getItem('names-and-feelings.studio.v4'))localStorage.setItem('names-and-feelings.studio.v4',JSON.stringify(s));},initial);
+const testProfile=await (await fetch(new URL('api/profiles',base),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'Offline test '+Date.now()})})).json();
+await context.addInitScript(id=>localStorage.setItem('names-and-feelings.active-profile',id),testProfile.id);
 const page=await context.newPage(), errors=[], apiRequests=[], externalRequests=[];
 page.on('pageerror',e=>errors.push(e.message));
 page.on('request',r=>{const url=new URL(r.url());if(url.pathname.startsWith('/api/'))apiRequests.push(url.pathname);if(url.origin!==new URL(base).origin)externalRequests.push(r.url());});
 try {
  await page.goto(base);
   await page.waitForFunction(()=>!!window.bne);
-  await isolatedProfile(page);
- await page.locator('[data-tab=collections]').click();
- await page.locator('#move-browser-saves').click();await page.locator('#legacy-saves').waitFor({state:'hidden'});
- await page.locator('[data-tab=explore]').click();
+
  assert.ok(await page.locator('#config-checked').isChecked());
  assert.equal(await page.locator('#refine-results, #refine-collection').count(),0);
  // Load local font assets first, then disable networking completely.
@@ -35,6 +33,7 @@ try {
  await context.setOffline(true);
  await page.evaluate(id=>bne.open(id),batch.id);
  assert.equal(await page.locator('[data-cycle]').count(),0);
+ await page.locator('#results .pin').first().hover();
  await page.locator('#results .pin').first().locator('[data-save-identity]').click();await page.evaluate(()=>bne.flush());
  const afterCycle=await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).map(row=>row.card));
  assert.deepEqual(afterCycle,[saved], 'Offline saves fail visibly without altering the existing profile');

@@ -468,28 +468,40 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 .storage-reset-banner {position:fixed;inset:20px 20px auto;z-index:10000;padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px #0002;font-size:14px}
 
 /* The profile receives decisions; view mode only changes how cards are browsed. */
-.profile-switcher {display:flex;align-items:center;gap:4px;min-width:0}
-.profile-switcher select {width:auto;max-width:190px;border-radius:22px;font-size:12px;padding:8px 28px 8px 12px}
-.profile-switcher button {font-size:22px;padding:4px 10px;min-height:40px}
-#profile-dialog {max-width:400px}
-#profile-form {display:grid;gap:12px}
-#profile-form-status:empty {display:none}
+.profile-switcher {display:flex;align-items:center;gap:6px;min-width:0}
+.profile-select {position:relative;display:block;min-width:0;max-width:190px}
+.profile-switcher .profile-select select {appearance:none;-webkit-appearance:none;width:100%;height:38px;padding:0 34px 0 14px;border-radius:24px;font-size:12px;text-overflow:ellipsis;cursor:pointer}
+.profile-select>svg {position:absolute;right:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.icon-button {display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:50%;flex:none}
+.icon-button svg,.delete-shortlist svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.shortlist-dialog {width:min(400px,calc(100% - 32px));padding:28px;border-radius:20px;background:#fff;box-shadow:0 20px 80px #19201a22}
+.shortlist-dialog-heading {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.shortlist-dialog-heading h2 {font-size:22px;overflow-wrap:anywhere;min-width:0}
+.shortlist-dialog-heading .icon-button {border:0}
+#profile-form {display:grid;gap:10px}
+.shortlist-dialog #profile-name {border-radius:12px;padding:13px 14px;font-size:14px}
+.shortlist-dialog .status:empty {display:none}
+.shortlist-dialog .status {margin:8px 0 0}
+.shortlist-dialog-actions {display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.shortlist-dialog-actions button {border-radius:24px;padding:11px 18px;font-size:12px}
+#delete-profile-description {font-size:13px;color:var(--muted)}
+.danger-button {background:#9b3042;color:#fff}
+.danger-button:hover {background:#802337}
+.delete-shortlist {display:inline-flex;align-items:center;gap:7px;padding:10px 12px;border-radius:24px}
+#collections .page-heading {display:flex;align-items:center;justify-content:space-between;gap:12px}
 #swipe-mode {border:1px solid var(--line);border-radius:24px;white-space:nowrap;font-size:12px;padding:10px 12px}
 #swipe-mode[aria-pressed=true], .library-filters [aria-pressed=true] {background:#292b29;color:white}
 .library-filters {display:flex;gap:8px;margin-bottom:14px}
 .library-filters button {border:1px solid var(--line);border-radius:24px;padding:9px 18px}
-.library-backup {flex-wrap:wrap}
-.legacy-saves {padding:14px;border:1px solid var(--line);border-radius:12px;margin:16px 0;font-size:13px}
-.legacy-saves p {margin:0 0 10px}
 .card-actions {display:flex;gap:4px;margin-top:8px;justify-content:space-between}
 .card-actions button {display:flex;align-items:center;justify-content:center;gap:5px;flex:1;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:20px;font-size:11px;white-space:nowrap}
-.card-actions button>span:first-child {font-size:20px;line-height:1}
+.card-actions svg {width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .card-actions [aria-pressed=true] {background:#292b29;border-color:#292b29;color:#fff}
 .card-actions [data-card-action=liked][aria-pressed=true] {background:#80314a;border-color:#80314a}
 .card-actions button:disabled {opacity:.5;cursor:wait}
 .palette-tools {flex-wrap:wrap}
 .palette-tools .card-actions {flex:1;min-width:220px;margin:0}
-#results.swipe-grid {--swipe-height:clamp(350px,calc(100svh - 245px),760px);height:var(--swipe-height);display:flex;flex-direction:column;align-items:center;gap:0;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;touch-action:pan-y}
+#results.swipe-grid {--swipe-height:clamp(350px,calc(100svh - 215px),760px);height:var(--swipe-height);display:flex;flex-direction:column;align-items:center;gap:0;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;touch-action:pan-y}
 #results.swipe-grid:empty {height:0}
 .swipe-grid .pin {flex:none;width:min(100%,460px);height:var(--swipe-height);padding:12px 8px;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always;touch-action:pan-y;border-radius:14px}
 .swipe-grid .pin-art {width:100%;max-height:calc(var(--swipe-height) - 92px);aspect-ratio:1}
@@ -504,16 +516,33 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
 }
 @media(max-width:700px) {
   .topbar {gap:6px}
-  .profile-switcher select {max-width:125px;font-size:11px;padding-left:8px;padding-right:20px}
-  .profile-switcher button {padding:4px 8px}
+  .profile-select {max-width:125px}
+  .profile-switcher .profile-select select {font-size:11px;padding-left:10px;padding-right:30px}
   .card-actions {gap:3px}
   .card-actions button {padding:5px;min-height:40px}
   .name-grid:not(.swipe-grid) .action-label {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .swipe-grid .card-actions button {min-height:44px}
-  #swipe-help {font-size:10px;line-height:1.6}
 }
 @media(max-width:360px) {
   .brand {font-size:16px}
-  .profile-switcher select {max-width:105px}
-  .profile-switcher button {padding:4px}
+  .profile-select {max-width:105px}
+}
+
+/* Board actions sit on the artwork; swipe and detail actions stay below it. */
+.name-grid:not(.swipe-grid) .pin {position:relative}
+.name-grid:not(.swipe-grid) .card-actions {position:absolute;top:8px;right:8px;gap:5px;margin:0;z-index:1}
+.name-grid:not(.swipe-grid) .card-actions button {width:34px;height:34px;min-height:34px;flex:none;padding:0;border:0;border-radius:50%;background:#fff;color:#292b29;box-shadow:0 1px 6px #0002}
+.name-grid:not(.swipe-grid) .card-actions button[aria-pressed=true] {background:#292b29;color:#fff}
+.name-grid:not(.swipe-grid) .card-actions [data-card-action=liked][aria-pressed=true] {background:#80314a}
+.name-grid:not(.swipe-grid) .action-label {display:none}
+@media(hover:hover) and (pointer:fine) {
+  .name-grid:not(.swipe-grid) .card-actions {opacity:0;pointer-events:none}
+  .name-grid:not(.swipe-grid) .pin:hover .card-actions,.name-grid:not(.swipe-grid) .pin:focus-within .card-actions {opacity:1;pointer-events:auto}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .name-grid:not(.swipe-grid) .card-actions {transition:opacity .12s}
+}
+@media(max-width:400px) {
+  .shortlist-dialog {padding:22px}
+  .name-grid:not(.swipe-grid) .card-actions {top:6px;right:6px;gap:4px}
 }

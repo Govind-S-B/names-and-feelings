@@ -15,6 +15,7 @@ export async function libraryRequest<T>(path: string, method = 'GET', value?: un
 }
 export const listProfiles = () => libraryRequest<{ user: LibraryUser; profiles: LibraryProfile[] }>('profiles');
 export const createProfile = (name: string) => libraryRequest<LibraryProfile>('profiles', 'POST', { name });
+export const deleteProfile = (id: string) => libraryRequest<{ deleted: true }>(`profiles/${encodeURIComponent(id)}`, 'DELETE');
 export const loadProfileCards = (id: string) => libraryRequest<ProfileCard[]>(`profiles/${encodeURIComponent(id)}/cards`);
 export const updateProfileCard = (id: string, change: CardChange) => libraryRequest<ProfileCard | null>(`profiles/${encodeURIComponent(id)}/cards`, 'PATCH', change);
 export const importSavedCards = (id: string, cards: unknown) => libraryRequest<ProfileCard[]>(`profiles/${encodeURIComponent(id)}/import-saved`, 'POST', { cards });

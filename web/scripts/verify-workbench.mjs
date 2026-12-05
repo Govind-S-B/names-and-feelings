@@ -26,6 +26,7 @@ try {
   await settled(24);
   const initial=await page.evaluate(()=>bne.history()[0]);
   assert.equal(initial.settings.seed,1234);
+  await page.locator('#results .pin').first().hover();
   await page.locator('#results [data-save-identity]').first().click();await page.evaluate(()=>bne.flush());
   assert.equal(await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).map(row=>row.card)[0].origin.config.settings.seed),1234);
   await page.locator('#results .pin-open').first().click();

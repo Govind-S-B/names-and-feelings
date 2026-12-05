@@ -1,5 +1,5 @@
 import { assertDataWritable, onDataReset } from './studio-reset';
-import { emptyState, readState, type StudioState } from './studio-state';
+import { emptyState, readState, trimHistory, type StudioState } from './studio-state';
 
 export const CURRENT_STORAGE_KEY = 'names-and-feelings.studio.v4';
 const DATABASE = 'names-and-feelings-studio';
@@ -54,7 +54,7 @@ export async function loadStudioState(): Promise<{ state: StudioState; warning?:
     // A blocked database must not prevent recovering the current library still in localStorage.
     try {
       const raw = localStorage.getItem(CURRENT_STORAGE_KEY);
-      if (raw) return { state: readState(JSON.parse(raw)), warning: 'Browser storage is unavailable. Saved work was loaded for this session; export a backup before leaving.' };
+      if (raw) return { state: readState(JSON.parse(raw)), warning: 'Browser storage is unavailable. Existing history was loaded for this session. Allow browser storage to keep new searches.' };
     } catch { /* Keep inaccessible or invalid source data untouched. */ }
     throw error;
   }
@@ -74,7 +74,7 @@ export async function loadStudioState(): Promise<{ state: StudioState; warning?:
   try { state = readState(JSON.parse(raw)); }
   catch { return { state: emptyState(), warning: 'Unreadable saved data was left untouched. New work can still be saved.' }; }
   try { await commit(state); }
-  catch { return { state, warning: 'Saved work was loaded, but browser storage is unavailable. Export a backup before leaving.' }; }
+  catch { return { state, warning: 'Existing history was loaded, but new searches cannot be kept until browser storage is available.' }; }
   // Leave the source intact until the IndexedDB transaction has actually committed.
   try { localStorage.removeItem(CURRENT_STORAGE_KEY); } catch { /* IndexedDB already holds the complete library. */ }
   return { state };
@@ -86,6 +86,7 @@ let latestSave: Promise<void> = Promise.resolve();
 /** Coalesce snapshots while a write is running; callers wait for their data or a newer snapshot. */
 export function saveStudioState(state: StudioState): Promise<void> {
   try { assertDataWritable(); } catch(error) { latestSave=Promise.reject(error); return latestSave; }
+  trimHistory(state);
   const snapshot = structuredClone(state);
   latestSave = new Promise<void>((resolve, reject) => {
     if (pending) { pending.state = snapshot; pending.resolve.push(resolve); pending.reject.push(reject); }

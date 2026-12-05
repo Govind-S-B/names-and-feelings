@@ -43,6 +43,12 @@ export const emptyState = (): StudioState => ({
   collections: [],
   savedIdentities: [],
 });
+export const HISTORY_LIMIT = 100;
+export function trimHistory(state: StudioState): boolean {
+  if (state.collections.length <= HISTORY_LIMIT) return false;
+  state.collections.splice(HISTORY_LIMIT);
+  return true;
+}
 export function collectionFromText(
   text: string,
   title = "Imported names",

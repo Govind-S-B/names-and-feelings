@@ -33,6 +33,11 @@ export function libraryHandler(store: LibraryStore) {
     try {
       if (path === '/api/profiles' && request.method === 'GET') return send(200, { user: LOCAL_USER, profiles: store.profiles() });
       if (path === '/api/profiles' && request.method === 'POST') return send(201, store.createProfile((await body(request))?.name));
+      const profile = path.match(/^\/api\/profiles\/([^/]+)$/);
+      if (profile && request.method === 'DELETE') {
+        store.deleteProfile(decodeURIComponent(profile[1]));
+        return send(200, { deleted: true });
+      }
       const match = path.match(/^\/api\/profiles\/([^/]+)\/(cards|import-saved)$/);
       if (match) {
         const id = decodeURIComponent(match[1]);

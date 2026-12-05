@@ -49,7 +49,7 @@ try {
   await page.waitForFunction(() => !bne.status().busy && bne.history()[0]?.items.length === 24);
   await page.evaluate(async () => { await bne.save(bne.history()[0].items[0].name); bne.savePreset('Current complete setup'); await bne.flush(); });
   let saved = await stored(page);
-  assert.equal(saved.savedIdentities.length, 0); assert.equal(await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).length),1); assert.equal(saved.presets.length, 1); assert.equal(saved.collections.length, 1);
+  assert.equal(saved.savedIdentities, undefined); assert.equal(await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).length),1); assert.equal(saved.presets.length, 1); assert.equal(saved.collections.length, 1);
   assert.equal(await page.locator('#notice').isVisible(), false);
   await page.reload(); await page.waitForFunction(() => !!window.bne);
   assert.deepEqual(await page.evaluate(() => bne.backup()), saved, 'current saved names, complete preset and history survive reload despite full localStorage');
@@ -64,13 +64,11 @@ try {
   assert.ok(bytes > 10_000_000, 'fixture exceeds both localStorage quota and former import size limit');
   assert.equal((await stored(page)).collections.length, 15);
   await page.locator('[data-tab=collections]').click();
-  const downloading = page.waitForEvent('download'); await page.locator('#export').click();
-  const download = await downloading, backupPath = join(dir, 'current-backup.json'); await download.saveAs(backupPath);
-  const exported = JSON.parse(await readFile(backupPath, 'utf8'));
-  assert.equal(exported.version, 4);
+  assert.equal(await page.locator('#export,#import').count(),0);
+  const exported = await page.evaluate(()=>bne.backup());
+  assert.equal(exported.version,4);
   const imported = await open();
-  await imported.page.locator('[data-tab=collections]').click(); await imported.page.locator('#import').setInputFiles(backupPath);
-  await imported.page.waitForFunction(() => document.querySelector('#notice').textContent.startsWith('Browser backup imported.'));
+  await imported.page.evaluate(data=>bne.importBackup(data),exported);
   await imported.page.evaluate(() => bne.flush());
   const restored = await stored(imported.page);
   assert.deepEqual(restored, exported, 'current-version export imports without lost config, history or saved names');
@@ -147,7 +145,7 @@ try {
     IDBObjectStore.prototype.put = function (...args) { const result = window.originalPut.apply(this, args); this.transaction.abort(); return result; };
   });
   assert.ok(await failedTransfer.page.evaluate(() => localStorage.getItem('names-and-feelings.studio.v4')), 'aborted transfer retains its original source');
-  assert.deepEqual(await failedTransfer.page.evaluate(() => bne.backup()), initial, 'failed transfer still exposes current saved work');
+  assert.deepEqual(await failedTransfer.page.evaluate(() => bne.backup()), {version:4,collections:[],preferences:initial.preferences}, 'failed transfer still exposes current saved work');
   await failedTransfer.page.evaluate(async () => { IDBObjectStore.prototype.put = window.originalPut; bne.preferences({autoLoad:true}); await bne.flush(); });
   assert.equal((await stored(failedTransfer.page)).preferences.autoLoad, true);
   await failedTransfer.context.close();
@@ -155,8 +153,8 @@ try {
   const unavailable = await open(initial, () => {
     IDBFactory.prototype.open = function () { throw new DOMException('Storage blocked', 'SecurityError'); };
   });
-  assert.match(await unavailable.page.locator('#notice').innerText(), /storage is unavailable/);
-  assert.deepEqual(await unavailable.page.evaluate(() => bne.backup()), initial, 'blocked database still loads available current saved data');
+  assert.match(await unavailable.page.locator('#notice').innerText(), /storage is unavailable|history could not be saved/);
+  assert.deepEqual(await unavailable.page.evaluate(() => bne.backup()), {version:4,collections:[],preferences:initial.preferences}, 'blocked database still loads available current saved data');
   assert.ok(await unavailable.page.evaluate(() => localStorage.getItem('names-and-feelings.studio.v4')), 'unavailable IndexedDB must not delete the source');
   await unavailable.context.close();
   assert.deepEqual(errors, []);

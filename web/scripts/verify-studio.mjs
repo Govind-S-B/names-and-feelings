@@ -105,6 +105,7 @@ try {
     initial,
   );
   const second = await page.locator("#results .name-open").nth(1).textContent();
+  await page.locator("#results .pin").nth(1).hover();
   await page.locator("#results [data-save-identity]").nth(1).click();await page.evaluate(()=>bne.flush());
   await page.waitForFunction(
     () =>
@@ -231,14 +232,12 @@ try {
     await page.evaluate(() => bne.history().find(c => c.id === bne.status().collectionId).items.map(item => item.name)),
   );
   await page.locator('[data-tab=collections]').click();
-  const exported = page.waitForEvent("download");
-  await page.locator("#export").click();
-  const file = await exported;
-  const backup = JSON.parse(await readFile(await file.path(), "utf8"));
+  assert.equal(await page.locator('#export,#import,#export-profile').count(),0);
+  const backup = await page.evaluate(()=>bne.backup());
   assert.equal(backup.collections.find(c=>c.id===originalCollectionId).items.length, 48);
   assert.equal('feedback' in backup, false);
   assert.equal('interpretations' in backup, false);
-  assert.deepEqual(backup.savedIdentities, [], "Browser backup does not duplicate SQLite profile cards");
+  assert.equal(backup.savedIdentities, undefined, "Browser state does not duplicate SQLite profile cards");
   assert.equal(await page.evaluate(()=>bne.flush()),true);
   await page.reload();await page.waitForFunction(()=>!!window.bne);
   await page.locator('[data-tab="collections"]').click();
@@ -406,6 +405,7 @@ try {
   }));
   const newAppearance = await appearance(compareCard);
   const collectionBefore = await checkedPage.evaluate(() => bne.backup().collections[0]);
+  await compareCard.hover();
   await compareCard.locator("[data-save-identity]").click();await checkedPage.evaluate(()=>bne.flush());
   const newSaved = await checkedPage.evaluate(() => bne.library().cards.filter(row=>row.saved).map(row=>row.card)[0]);
   assert.equal(await checkedPage.locator('[data-look], .look-switch').count(),0);
@@ -452,16 +452,7 @@ try {
   assert.deepEqual(await checkedPage.evaluate(() => bne.library().cards.filter(row=>row.saved).map(row=>row.card)),currentSnapshots);
   const beforeInvalidImport=await checkedPage.evaluate(()=>bne.backup());
   await checkedPage.locator('[data-tab="collections"]').click();
-  await checkedPage.locator("#import").setInputFiles({
-    name: "invalid.json",
-    mimeType: "application/json",
-    buffer: Buffer.from('{"version":4,"collections":"bad"}'),
-  });
-  await checkedPage.waitForFunction(()=>document.querySelector('#notice').textContent.includes('not a valid'));
-  assert.match(
-    await checkedPage.locator("#notice").textContent(),
-    /not a valid/,
-  );
+  assert.equal(await checkedPage.evaluate(async()=>{try{await bne.importBackup({version:4,collections:'bad'});return false;}catch{return true;}}),true);
   assert.deepEqual(await checkedPage.evaluate(()=>bne.backup()),beforeInvalidImport);
   await checkedContext.close();
   assert.deepEqual(errors, []);

@@ -135,8 +135,7 @@ try {
     assert.deepEqual(violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),[]);
   }
   await page.locator('.topbar [data-tab=collections]').click();
-  const downloadPromise=page.waitForEvent('download');await page.locator('#export').click();
-  assert.equal((await downloadPromise).suggestedFilename(),'names-and-feelings-backup.json');
+  assert.equal(await page.locator('#export,#import,#export-profile,#legacy-saves').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('Discover: fresh first click after reload/configuration/replay, blank/reference repeats, Enter, deterministic history, branding/export, keyboard focus, 1280/768/390/320 layouts and axe passed.');
+  console.log('Discover: fresh first click after reload/configuration/replay, blank/reference repeats, Enter, deterministic history, clean Saved surface, keyboard focus, 1280/768/390/320 layouts and axe passed.');
 } finally {await browser.close();}

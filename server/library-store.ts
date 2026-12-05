@@ -29,8 +29,8 @@ export class LibraryStore {
         CHECK(preference IS NOT NULL OR saved = 1)
       );
     `);
-    this.db.prepare('INSERT OR IGNORE INTO users VALUES (?, ?)').run(LOCAL_USER.id, LOCAL_USER.name);
-    this.db.prepare('INSERT OR IGNORE INTO profiles VALUES (?, ?, ?)').run('default', LOCAL_USER.id, 'My shortlist');
+    const created = this.db.prepare('INSERT OR IGNORE INTO users VALUES (?, ?)').run(LOCAL_USER.id, LOCAL_USER.name);
+    if (created.changes) this.db.prepare('INSERT INTO profiles VALUES (?, ?, ?)').run('default', LOCAL_USER.id, 'My shortlist');
   }
   close() { this.db.close(); }
   profiles(userId = LOCAL_USER.id): LibraryProfile[] {
@@ -46,6 +46,15 @@ export class LibraryStore {
     const profile = { id: randomUUID(), userId, name: name.trim() };
     this.db.prepare('INSERT INTO profiles VALUES (?, ?, ?)').run(profile.id, userId, profile.name);
     return profile;
+  }
+  deleteProfile(id: string, userId = LOCAL_USER.id) {
+    this.requireProfile(id, userId);
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      this.db.prepare('DELETE FROM profile_cards WHERE profile_id = ?').run(id);
+      this.db.prepare('DELETE FROM profiles WHERE id = ? AND user_id = ?').run(id, userId);
+      this.db.exec('COMMIT');
+    } catch (error) { this.db.exec('ROLLBACK'); throw error; }
   }
   cards(profileId: string, userId = LOCAL_USER.id): ProfileCard[] {
     this.requireProfile(profileId, userId);

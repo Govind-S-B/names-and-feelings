@@ -22,13 +22,14 @@ The `user_id` records who set the current card state. For now the server supplie
 - Like, Dislike and Save are explicit writes; buttons change only after the server confirms them.
 - Only current card snapshots go to SQLite. Search history, full boards, presets and preferences remain in browser storage.
 - The single card's existing origin config may travel with it. Search history is not uploaded.
-- Browser saves from the previous version remain intact until **Move browser saves to this profile** is clicked. The import is atomic and repeatable; local copies are removed only after successful server storage.
-- Browser backup/import retains its existing format. Importing an old browser backup offers the same explicit move step. Browser reset leaves SQLite alone.
-- **Export profile** exports the current destination and all its card rows. For a complete database backup, stop the local server before copying `.local/profiles.sqlite`.
+- Any remaining saved cards in the current browser transfer automatically once. The transfer is atomic and repeatable; local copies are removed only after successful server storage. There are no migration controls in the interface.
+- Backup/import/export controls are absent from the app. Browser reset leaves SQLite alone.
+- History automatically keeps the latest 100 searches, on load and on each new search/save. Trimming history never deletes shortlist cards.
+- **Saved → Delete shortlist** removes that shortlist and its cards after confirmation. Deleting the last shortlist is allowed; it is not recreated on restart.
 
 ## Surfaces
 
-Board, Swipe mode, Reverse and card details share Like/Dislike/Save controls. Saved has Saved/Liked/Disliked filters. Profile switching updates those controls and lists without changing the search or Tune configuration.
+Board, Swipe mode, Reverse and card details share Like/Dislike/Save state. Board cards use three icon overlays shown on hover or keyboard focus; touch screens show the icons without hover. Swipe and detail views retain buttons. Saved has Saved/Liked/Disliked filters. Profile switching updates those controls and lists without changing the search or Tune configuration.
 
 Swipe mode is next to Tune and in Settings. Vertical scrolling is native browsing. Deliberate horizontal gestures set a preference and advance to the next card. Buttons and Left/Right arrows on a focused swipe card provide alternatives. Saving never implies liking. Repeating a selected preference button clears it; swiping sets the indicated preference.
 

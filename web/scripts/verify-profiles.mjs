@@ -25,7 +25,7 @@ try {
   });
   const legacy=cycleIdentity(items[0].identity,'font');
   const board={id:'profile-test-board',title:'Calm + Playful',createdAt:1,items,settings:config.settings,page:1,count:6,checked:false};
-  const initial={version:4,collections:[board],savedIdentities:[legacy],preferences:{autoLoad:false,randomOnStart:false}};
+  const initial={version:4,collections:[board],savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}};
   const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
   await context.addInitScript(state=>{
     if(!sessionStorage.getItem('profile-test-seeded')){
@@ -38,7 +38,7 @@ try {
   page.on('pageerror',error=>errors.push(error.message));
   const cards=async(id='default')=>(await (await fetch(`${base}/api/profiles/${id}/cards`)).json());
   const first=()=>page.locator('#results .pin').first();
-  const action=(card,name)=>card.locator(`[data-card-action=${name}]`);
+  const action=(card,name)=>({click:async()=>{await card.hover();await card.locator(`[data-card-action=${name}]`).click();},getAttribute:attribute=>card.locator(`[data-card-action=${name}]`).getAttribute(attribute)});
   const idle=()=>page.waitForFunction(()=>!document.querySelector('#active-profile').disabled);
   const waitRows=count=>page.waitForFunction(n=>bne.library().cards.length===n,count);
   await page.goto(base);await page.waitForFunction(()=>!!window.bne);await idle();
@@ -75,7 +75,10 @@ try {
   assert.equal(await page.locator('#detail-palette .identity-card').getAttribute('data-font'),variantFont);
   await page.locator('#name-dialog [data-close]').click();
 
-  await page.locator('#new-profile').click();await page.locator('#profile-name').fill('Second brand');
+  await page.locator('#new-profile').click();
+  assert.deepEqual((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id),[],'new shortlist dialog accessibility');
+  await page.screenshot({path:'/tmp/name-explorer-new-shortlist.png'});
+  await page.locator('#profile-name').fill('Second brand');
   await page.locator('#profile-form button[type=submit]').click();await page.locator('#profile-dialog').waitFor({state:'hidden'});await idle();
   const secondId=await page.locator('#active-profile').inputValue();assert.notEqual(secondId,'default');
   assert.deepEqual(await cards(secondId),[]);
@@ -85,12 +88,10 @@ try {
   await page.locator('[data-tab=collections]').click();
   await page.locator('[data-library-filter=disliked]').click();assert.equal(await page.locator('#collection-results .pin').count(),1);
   await page.locator('[data-library-filter=liked]').click();assert.equal(await page.locator('#collection-results .pin').count(),0);
-  await page.locator('#move-browser-saves').click();await page.locator('#legacy-saves').waitFor({state:'hidden'});await idle();
-  assert.equal((await cards(secondId)).filter(row=>row.saved).length,1);
-  assert.deepEqual(await page.evaluate(()=>bne.backup().savedIdentities),[]);
+  assert.equal(await page.locator('#legacy-saves,#move-browser-saves,#export,#import,#export-profile,#swipe-help').count(),0);
   await page.reload();await page.waitForFunction(()=>!!window.bne);await idle();
   assert.equal(await page.locator('#active-profile').inputValue(),secondId);
-  assert.equal((await cards(secondId)).length,2);
+  assert.equal((await cards(secondId)).length,1);
   assert.equal(await page.evaluate(()=>bne.history().length),1,'search history remains local');
 
   // Failed writes never pretend to have succeeded, and leave the existing snapshot intact.
@@ -134,7 +135,28 @@ try {
   await page.waitForFunction(()=>bne.history()[0].items.length===12&&!bne.status().busy);
   assert.deepEqual(await cards(),beforeMore,'loading another swipe batch must not store browsed cards');
   await page.evaluate(()=>{bne.preferences({autoLoad:false});bne.swipe(false);});
-  await page.setViewportSize({width:1280,height:900});await page.screenshot({path:'/tmp/name-explorer-profiles-desktop.png'});
+  await page.setViewportSize({width:1280,height:900});await page.mouse.move(1,1);
+  await page.locator('#swipe-mode').focus();
+  assert.equal(await first().locator('.card-actions').evaluate(el=>getComputedStyle(el).opacity),'0');
+  await first().hover();
+  assert.equal(await first().locator('.card-actions').evaluate(el=>getComputedStyle(el).opacity),'1');
+  assert.equal(await first().locator('.action-label').first().isVisible(),false,'board overlay uses icons only');
+  const overlay=await first().locator('.card-actions').boundingBox(), artwork=await first().locator('.pin-art').boundingBox();
+  assert.ok(overlay.x>=artwork.x&&overlay.x+overlay.width<=artwork.x+artwork.width&&overlay.y+overlay.height<artwork.y+artwork.height);
+  await page.screenshot({path:'/tmp/name-explorer-profiles-desktop.png'});
+  await page.locator('[data-tab=collections]').click();
+  assert.equal(await page.locator('#profile-status').isVisible(),false);
+  assert.equal((await page.locator('#collections').innerText()).includes('SQLite'),false);
+  await page.locator('#delete-profile').click();
+  assert.deepEqual((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id),[],'delete dialog accessibility');
+  await page.locator('#delete-profile-dialog').getByRole('button',{name:'Cancel',exact:true}).click();
+  assert.ok((await cards()).length>0,'cancel does not delete cards');
+  await page.locator('#active-profile').selectOption(secondId);await idle();
+  const kept=await cards();
+  await page.locator('#delete-profile').click();await page.locator('#confirm-delete-profile').click();
+  await page.locator('#delete-profile-dialog').waitFor({state:'hidden'});await idle();
+  assert.equal((await fetch(`${base}/api/profiles/${secondId}/cards`)).status,404);
+  assert.deepEqual(await cards(),kept,'deleting another shortlist preserves its neighbors');
   const mobileContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'});
   const mobileProfile=await (await fetch(`${base}/api/profiles`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'Touch test'})})).json();
   await mobileContext.addInitScript(({state,id})=>{
@@ -150,9 +172,10 @@ try {
     for(let step=1;step<=10;step++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*step/10,y:y+dy*step/10}]});
     await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   }
+  await mobile.locator('#results').evaluate(el=>{window.touchScrollEnded=false;el.addEventListener('scrollend',()=>window.touchScrollEnded=true,{once:true});});
   let touchArt=await mobile.locator('#results .pin-art').first().boundingBox();
   await gesture(touchArt.x+touchArt.width/2,touchArt.y+touchArt.height*.8,0,-170);
-  await mobile.waitForFunction(()=>document.querySelector('#results').scrollTop>0);
+  await mobile.waitForFunction(()=>window.touchScrollEnded&&document.querySelector('#results').scrollTop>0);
   assert.deepEqual(await cards(mobileProfile.id),[],'native vertical touch scrolling stores nothing');
   await mobile.locator('#results').evaluate(el=>el.scrollTo({top:0,behavior:'instant'}));
   await mobile.waitForFunction(()=>document.querySelector('#results').scrollTop<1);
@@ -166,8 +189,42 @@ try {
   assert.equal((await cards(mobileProfile.id)).length,2);
   assert.equal(await mobile.locator('#name-dialog').isVisible(),false);
   await mobileContext.close();
+  // A one-time transfer is automatic; no compatibility controls remain in the app.
+  const migrationProfile=await (await fetch(`${base}/api/profiles`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'Existing saves'})})).json();
+  const migration=await browser.newContext({serviceWorkers:'block'});
+  await migration.addInitScript(({state,id,legacy})=>{
+    if(sessionStorage.getItem('cleanup-seeded'))return;
+    sessionStorage.setItem('cleanup-seeded','1');
+    localStorage.setItem('names-and-feelings.active-profile',id);
+    localStorage.setItem('names-and-feelings.studio.v4',JSON.stringify({...state,savedIdentities:[legacy],collections:Array.from({length:121},(_,i)=>({...state.collections[0],id:'history-'+i,createdAt:121-i}))}));
+  },{state:initial,id:migrationProfile.id,legacy});
+  const migrated=await migration.newPage();await migrated.goto(base);await migrated.waitForFunction(()=>!!window.bne);
+  assert.equal((await cards(migrationProfile.id)).length,1);
+  assert.equal(await migrated.evaluate(()=>bne.backup().savedIdentities),undefined);
+  assert.equal(await migrated.evaluate(()=>bne.history().length),100);
+  assert.equal(await migrated.evaluate(()=>bne.history().at(-1).id),'history-99');
+  await migrated.evaluate(()=>bne.explore({settings:{mood:'calm',seed:999,length:7},count:1,checked:false}));
+  await migrated.waitForFunction(()=>!bne.status().busy);
+  assert.equal(await migrated.evaluate(()=>bne.history().length),100);
+  assert.equal(await migrated.evaluate(()=>bne.history().at(-1).id),'history-98');
+  await migrated.evaluate(()=>bne.flush());await migrated.reload();await migrated.waitForFunction(()=>!!window.bne);
+  assert.equal(await migrated.evaluate(()=>bne.history().length),100);
+  assert.equal((await cards(migrationProfile.id)).length,1,'pruning local history never deletes shortlist cards');
+  await migration.close();
+  // The final shortlist can be removed without leaving the user unable to create another.
+  for(const profile of (await (await fetch(`${base}/api/profiles`)).json()).profiles)
+    if(profile.id!=='default')await fetch(`${base}/api/profiles/${profile.id}`,{method:'DELETE'});
+  await page.reload();await page.waitForFunction(()=>!!window.bne);
+  await page.locator('[data-tab=collections]').click();
+  await page.locator('#delete-profile').click();await page.locator('#confirm-delete-profile').click();
+  await page.waitForFunction(()=>bne.library().profiles.length===0&&bne.library().ready);
+  assert.equal(await page.locator('#new-profile').isEnabled(),true);
+  assert.equal(await page.locator('#active-profile').inputValue(),'');
+  await page.locator('#new-profile').click();await page.locator('#profile-name').fill('Fresh start');
+  await page.locator('#profile-form button[type=submit]').click();await idle();
+  assert.equal(await page.locator('#active-profile option:checked').textContent(),'Fresh start');
   assert.deepEqual(errors,[]);
-  console.log('Profile checks passed: browse-only storage, independent actions, exact variants, profile isolation, legacy saves, reload, failures, swipe and responsive accessibility.');
+  console.log('Profile checks passed: browse-only storage, independent actions, exact variants, profile isolation, automatic transfer, deletion, 100-search retention, hover overlays, reload, failures, swipe and responsive accessibility.');
   await context.close();
 } finally {
   await browser?.close();await server.close();await rm(directory,{recursive:true,force:true});

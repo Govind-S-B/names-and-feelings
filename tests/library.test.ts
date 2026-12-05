@@ -58,6 +58,7 @@ test('variants retain independent full snapshots; invalid requests and foreign p
     const foreign = store.createProfile('Private', 'another-user');
     assert.throws(()=>store.cards(foreign.id), /Profile not found/);
     assert.throws(()=>store.update(foreign.id, { card, saved: true }), /Profile not found/);
+    assert.throws(()=>store.deleteProfile(foreign.id), /Profile not found/);
     assert.throws(()=>store.createProfile(' '));
     assert.throws(()=>store.importSaved('default', [card, { broken: true }]));
     assert.equal(store.cards('default').find(r=>r.card.id===card.id)!.saved, false);
@@ -65,6 +66,28 @@ test('variants retain independent full snapshots; invalid requests and foreign p
     assert.equal(store.cards('default').length, 2);
     assert.equal(store.cards('default').find(r=>r.card.id===card.id)!.preference, 'liked');
   } finally { store.close(); }
+});
+
+test('deleting a shortlist removes only its cards, including the last shortlist, without resurrection on restart', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'bne-delete-profile-'));
+  const path = join(directory, 'profiles.sqlite');
+  let store = new LibraryStore(path);
+  try {
+    const other = store.createProfile('Keep');
+    store.update('default', {card,saved:true,preference:'liked'});
+    store.update(other.id, {card,preference:'disliked'});
+    store.deleteProfile('default');
+    assert.equal(store.db.prepare("SELECT count(*) AS n FROM profile_cards WHERE profile_id='default'").get()!.n, 0);
+    assert.equal(store.cards(other.id)[0].preference, 'disliked');
+    store.close();store = new LibraryStore(path);
+    assert.deepEqual(store.profiles().map(p=>p.id),[other.id]);
+    store.deleteProfile(other.id);
+    store.close();store = new LibraryStore(path);
+    assert.deepEqual(store.profiles(),[]);
+    assert.equal(store.db.prepare('SELECT count(*) AS n FROM profile_cards').get()!.n,0);
+    const fresh = store.createProfile('Fresh start');
+    assert.deepEqual(store.cards(fresh.id),[]);
+  } finally { store.close();rmSync(directory,{recursive:true}); }
 });
 
 test('HTTP API validates writes, rejects cross-origin requests and never stores browsed cards', async () => {
@@ -92,6 +115,10 @@ test('HTTP API validates writes, rejects cross-origin requests and never stores 
     assert.deepEqual((await (await fetch(`${base}/api/profiles/default/cards`)).json())[0].card, card);
     assert.equal((await patch({card,preference:null})).status, 200);
     assert.deepEqual(store.cards('default'), []);
+    assert.equal((await fetch(`${base}/api/profiles/default`, {method:'DELETE',headers:{origin:'https://example.com'}})).status,403);
+    assert.equal(store.profiles().length,1);
+    assert.equal((await fetch(`${base}/api/profiles/default`, {method:'DELETE',headers:{origin:base}})).status,200);
+    assert.deepEqual(store.profiles(),[]);
   } finally {
     await new Promise<void>((resolve,reject)=>server.close(error=>error?reject(error):resolve()));
     store.close();
