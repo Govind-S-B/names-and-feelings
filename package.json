@@ -8,6 +8,8 @@
     "build": "tsc --noEmit && vite build web --config web/vite.config.ts && node scripts/build-cli.mjs && node web/scripts/build-sw.mjs",
     "test": "node --import tsx --test tests/*.test.ts",
     "cli": "node dist/cli.mjs",
+    "preview": "vite preview web --config web/vite.config.ts --host 127.0.0.1",
+    "test:profiles": "node --import tsx web/scripts/verify-profiles.mjs",
     "preview:pages": "node web/scripts/preview.mjs",
     "benchmark:core": "node --expose-gc --import tsx web/scripts/benchmark-core.ts",
     "test:studio": "node web/scripts/verify-studio.mjs",

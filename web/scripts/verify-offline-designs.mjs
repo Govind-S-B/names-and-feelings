@@ -1,3 +1,4 @@
+import { isolatedProfile } from './profile-test-helpers.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
@@ -23,6 +24,10 @@ page.on('request',r=>{const url=new URL(r.url());if(url.pathname.startsWith('/ap
 try {
  await page.goto(base);
   await page.waitForFunction(()=>!!window.bne);
+  await isolatedProfile(page);
+ await page.locator('[data-tab=collections]').click();
+ await page.locator('#move-browser-saves').click();await page.locator('#legacy-saves').waitFor({state:'hidden'});
+ await page.locator('[data-tab=explore]').click();
  assert.ok(await page.locator('#config-checked').isChecked());
  assert.equal(await page.locator('#refine-results, #refine-collection').count(),0);
  // Load local font assets first, then disable networking completely.
@@ -30,11 +35,10 @@ try {
  await context.setOffline(true);
  await page.evaluate(id=>bne.open(id),batch.id);
  assert.equal(await page.locator('[data-cycle]').count(),0);
- await page.locator('#results .pin').first().locator('[data-save-identity]').click();
- await page.evaluate(()=>bne.flush());
- const afterCycle=await page.evaluate(()=>bne.backup());
- assert.deepEqual(afterCycle.savedIdentities.find(i=>i.id===saved.id),saved);
- assert.ok(afterCycle.savedIdentities.some(i=>i.id!==saved.id && i.name===saved.name));
+ await page.locator('#results .pin').first().locator('[data-save-identity]').click();await page.evaluate(()=>bne.flush());
+ const afterCycle=await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).map(row=>row.card));
+ assert.deepEqual(afterCycle,[saved], 'Offline saves fail visibly without altering the existing profile');
+ assert.match(await page.locator('#notice').innerText(),/storage is unavailable/);
  await page.locator('[data-tab=read]').click();
  await page.locator('#read-form details').evaluate(e=>e.open=true);
  await page.locator('#reading-mode').selectOption('phones');
@@ -56,15 +60,18 @@ try {
  assert.equal((await page.locator('#detail-palette .identity-card').getAttribute('style')).split('--canvas:')[1],palette.split('--canvas:')[1]);
  await page.locator('[data-select-palette][aria-pressed=false]').first().click();
  assert.equal(await page.locator('#font-pair').inputValue(),'precise');
- await page.locator('#detail-palette [data-save-identity]').click();
- const stored=await page.evaluate(()=>bne.backup().savedIdentities);
- assert.ok(stored.some(i=>i.name==='Moppura' && !i.reading));
+ await page.locator('#detail-palette [data-save-identity]').click();await page.evaluate(()=>bne.flush());
+ const stored=await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).map(row=>row.card));
+ assert.equal(stored.some(i=>i.name==='Moppura'),false,'A failed offline write must not appear saved');
  assert.deepEqual(stored.find(i=>i.id===saved.id),saved);
  await context.setOffline(false);
+ await page.locator('#detail-palette [data-save-identity]').click();await page.evaluate(()=>bne.flush());
+ const onlineStored=await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).map(row=>row.card));
+ assert.ok(onlineStored.some(i=>i.name==='Moppura'&&!i.reading));
  assert.equal(await page.evaluate(()=>bne.flush()),true);
   await page.reload();await page.waitForFunction(()=>!!window.bne);
- assert.deepEqual(await page.evaluate(()=>bne.backup().savedIdentities),stored);
- assert.deepEqual(apiRequests,[]);assert.deepEqual(externalRequests,[]);assert.deepEqual(errors,[]);
+ assert.deepEqual(await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).map(row=>row.card)),onlineStored);
+ assert.ok(apiRequests.every(path=>path.startsWith('/api/profiles')));assert.deepEqual(externalRequests,[]);assert.deepEqual(errors,[]);
  await writeFile('docs/v2/offline-verification.json',JSON.stringify({checkedAt:new Date().toISOString(),passed:true,filterEnabled:true,networkDisabledDuringReadingAndEditing:true,savedChoicesUseCurrentLayout:true,detailControls:true,apiRequests,externalRequests,errors},null,2)+'\n');
- console.log('Offline word reading, independent choices, current saved choices and persistence passed.');
+ console.log('Offline reading/editing, explicit offline-save failure, and SQLite persistence after reconnect passed.');
 } finally {await browser.close();}

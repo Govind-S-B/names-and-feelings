@@ -1,3 +1,4 @@
+import { isolatedProfile } from './profile-test-helpers.mjs';
 import {chromium} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import assert from 'node:assert/strict';
@@ -16,6 +17,7 @@ try{
  });
  const page=await context.newPage(),errors=[],violations=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(process.env.BASE_URL||'http://127.0.0.1:5194/');await page.waitForFunction(()=>!!window.bne);
+  await isolatedProfile(page);
  await page.evaluate(()=>bne.explore({settings:{moodMix:{playful:1},length:8,seed:42},count:12,checked:false}));await page.waitForFunction(()=>!bne.status().busy&&bne.history()[0].items.length===12);
  assert.equal(await page.locator('#rerank-results,#original-results').count(),0);assert.equal(await page.evaluate(()=>typeof bne.rank),'undefined');
  await page.locator('#results .pin-open').first().click();await page.locator('#search-from-name').waitFor();
@@ -30,7 +32,7 @@ try{
  await page.locator('[data-select-palette="1"]').click();assert.notEqual(await page.locator('#detail-palette .identity-card').getAttribute('style'),art);
  const font=await page.locator('#font-pair').inputValue();await page.locator('[data-select-font]').nth(1).click();assert.notEqual(await page.locator('#font-pair').inputValue(),font);
  await page.locator('#detail-palette [data-save-identity]').click();await page.evaluate(()=>bne.flush());
- const saved=await page.evaluate(()=>bne.backup().savedIdentities[0]);assert.equal(saved.name,originalName);assert.equal(saved.fontId,await page.locator('#font-pair').inputValue());
+ const saved=await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).map(row=>row.card)[0]);assert.equal(saved.name,originalName);assert.equal(saved.fontId,await page.locator('#font-pair').inputValue());
  const download=page.waitForEvent('download');await page.locator('#export-identity').click();const file=await download;const {readFile}=await import('node:fs/promises');const exported=JSON.parse(await readFile(await file.path(),'utf8'));assert.ok(exported.checks.every(c=>c.pass));
  await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:out+'/detail-desktop.png'});
  await page.locator('#show-name-details').click();assert.equal(await page.locator('#name-details').evaluate(el=>document.activeElement===el),true);

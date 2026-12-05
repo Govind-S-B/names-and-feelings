@@ -1,10 +1,12 @@
 import { defineConfig } from "vite";
 import { studioShell as shell } from "./src/studio-shell";
+import { libraryPlugin } from '../server/library-api';
 export default defineConfig({
   base: "./",
   build: { target: "es2022", modulePreload: false },
   worker: { format: "es" },
   plugins: [
+    libraryPlugin(),
     {
       name: "static-app-shell",
       transformIndexHtml: (html) =>

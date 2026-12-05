@@ -1,3 +1,4 @@
+import { isolatedProfile } from './profile-test-helpers.mjs';
 import {chromium} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import assert from 'node:assert/strict';
@@ -18,14 +19,15 @@ try {
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   await page.goto(process.env.BASE_URL || 'http://127.0.0.1:5195/');
   await page.waitForFunction(()=>!!window.bne);
+  await isolatedProfile(page);
   await page.evaluate(()=>bne.configure({settings:{moodMix:{calm:.8,playful:.35},length:7,seed:1234},checked:false}));
   await page.locator('.generate-button').click();
   const settled=async n=>page.waitForFunction(n=>document.querySelector('#results').dataset.count===String(n)&&!document.querySelector('#load-more').hidden,n);
   await settled(24);
   const initial=await page.evaluate(()=>bne.history()[0]);
   assert.equal(initial.settings.seed,1234);
-  await page.locator('#results [data-save-identity]').first().click();
-  assert.equal(await page.evaluate(()=>bne.backup().savedIdentities[0].origin.config.settings.seed),1234);
+  await page.locator('#results [data-save-identity]').first().click();await page.evaluate(()=>bne.flush());
+  assert.equal(await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).map(row=>row.card)[0].origin.config.settings.seed),1234);
   await page.locator('#results .pin-open').first().click();
   assert.match(await page.locator('#name-detail .source-evidence > summary').innerText(),/Calm \+ Playful/);
   assert.equal(await page.locator('#name-detail #font-pair').isVisible(),true);
@@ -95,9 +97,9 @@ try {
   assert.equal(similar.settings.opening,reverse.settings.opening);assert.equal(similar.settings.syllables,reverse.settings.syllables);
   await page.evaluate(async()=>{
     const name=bne.history()[0].items[0].name;
-    const saved=bne.backup().savedIdentities.length;
+    const saved=bne.library().cards.filter(row=>row.saved).map(row=>row.card).length;
     await bne.save(name);await bne.save(name);
-    if(bne.backup().savedIdentities.length!==saved)throw Error('Console save toggle');
+    if(bne.library().cards.filter(row=>row.saved).map(row=>row.card).length!==saved)throw Error('Console save toggle');
     const imported=bne.backup(), prior=imported.collections[0];
     prior.filtered=!prior.filtered;
     await bne.importBackup(imported);

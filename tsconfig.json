@@ -10,5 +10,5 @@
     "allowImportingTsExtensions": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["core", "lookup", "cli", "web/src", "web/vite.config.ts"]
+  "include": ["core", "lookup", "cli", "server", "web/src", "web/vite.config.ts"]
 }

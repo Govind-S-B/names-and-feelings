@@ -1,7 +1,7 @@
 import { settingsShell, docsShell } from "./studio-settings-shell";
 import { DIALS, DIAL_LABELS, FEEL, MOOD_NAMES } from "../../core/profile";
 export const studioShell = () => `
-<header class="topbar"><a href="./" class="brand">names<span> and </span>feelings</a><nav aria-label="Main navigation"><button data-tab="explore" aria-current="page">Discover</button><button data-tab="read">Reverse</button><button data-tab="collections">Saved <span id="collection-count">0</span></button><button data-tab="settings">Settings</button></nav></header>
+<header class="topbar"><a href="./" class="brand">names<span> and </span>feelings</a><nav aria-label="Main navigation"><button data-tab="explore" aria-current="page">Discover</button><button data-tab="read">Reverse</button><button data-tab="collections">Saved <span id="collection-count">0</span></button><button data-tab="settings">Settings</button></nav><div class="profile-switcher"><label class="sr-only" for="active-profile">Save to profile</label><select id="active-profile" aria-label="Save to profile" disabled><option>Loading profiles…</option></select><button id="new-profile" class="quiet" aria-label="New profile" title="New profile" disabled>+</button></div></header>
 <main>
 <div id="notice" role="alert" hidden></div>
 <section id="explore" class="page">
@@ -15,21 +15,25 @@ export const studioShell = () => `
   <details class="tune-fold" id="tune-shape"><summary>Shape<span id="tune-shape-value"></span></summary><div class="tune-fold-body field-pair"><label>Vowel groups<select data-tune-shape="syllables"><option value="">Automatic</option>${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select></label><label>Opening<select data-tune-shape="opening"><option value="any">Any</option><option value="vowel">Vowel</option><option value="consonant">One consonant</option><option value="cluster">Cluster</option></select></label><label>Ending<select data-tune-shape="ending"><option value="">From mood</option><option value="open">Vowel</option><option value="closed">Consonant</option><option value="either">Either</option></select></label></div></details>
   <details class="tune-fold" id="tune-sound"><summary>Fine-tune sound<span id="tune-sound-value"></span></summary><div class="tune-fold-body">${DIALS.map((d,i)=>`<div class="tune-dial"><label for="tune-${d}">${DIAL_LABELS[d]}</label><div class="tune-dial-value"><output id="tune-${d}-value"></output><button data-tune-reset="${d}" type="button" class="quiet" aria-label="Reset ${DIAL_LABELS[d].toLowerCase()}" title="Reset ${DIAL_LABELS[d].toLowerCase()}" hidden>↺</button></div><input id="tune-${d}" data-tune-dial="${d}" type="range" min="0" max="10" step="0.1"></div><div class="dial-ends"><small>${['Soft','Light','Familiar'][i]}</small><small>${['Sharp','Heavy','Unusual'][i]}</small></div>`).join('')}</div></details>
   <div class="tune-footer"><p id="tune-error" role="status"></p><button id="tune-search" class="primary">Discover ↗</button></div>
-  </div></details></div></div><div id="board-search-status" class="board-search-status" role="status" aria-live="polite" hidden></div>
+  </div></details><button id="swipe-mode" class="quiet" type="button" aria-pressed="false">Swipe mode</button></div></div><div id="board-search-status" class="board-search-status" role="status" aria-live="polite" hidden></div>
   <div class="discovery"><h2 id="results-title" class="sr-only">Names</h2><div id="target-preview"></div>
   <div id="results-tools" class="list-tools" hidden><p id="results-count"></p></div>
-  <div id="results" class="name-grid"></div><p id="search-status" class="status" role="status" aria-live="polite"></p>
+  <p id="swipe-help" class="tiny" hidden>Scroll to browse · Swipe left to dislike · Swipe right to like · Save to shortlist</p><div id="results" class="name-grid" aria-label="Name cards"></div><p id="search-status" class="status" role="status" aria-live="polite"></p>
   <div class="load-row"><button id="load-more" class="secondary" hidden>Load more</button><button id="pause" class="quiet" hidden>Pause</button><button id="resume" class="secondary" hidden>Resume</button></div>
   </div></div>
 </section>
 <section id="read" class="page reverse-page" hidden><div class="page-heading"><h1>Discover names like…</h1></div>
 <form id="read-form" class="read-form"><label for="read-word" class="sr-only">Word or name</label><div class="reverse-search"><input id="read-word" placeholder="Enter a name or word" maxlength="80" required autocomplete="off"><button class="primary" type="submit">Read</button></div><details class="settings-fold"><summary>Pronunciation</summary><div class="field-pair fold-content"><label>Source<select id="reading-mode"><option value="dictionary">US English dictionary, then spelling</option><option value="reading">My syllable reading</option><option value="phones">ARPABET sounds</option></select></label><label id="reading-custom" hidden><span id="reading-label">Syllables</span><input id="reading-value" placeholder="kler-fee" maxlength="200" disabled></label></div></details></form>
 <p id="read-status" class="status" role="status"></p><div id="word-reading"></div></section>
-<section id="collections" class="page" hidden><div class="page-heading"><h1>Saved</h1><div class="library-backup"><button id="export" class="quiet">Export backup</button><label class="file-button quiet">Import<input id="import" type="file" accept="application/json,.json"></label></div></div>
+<section id="collections" class="page" hidden><div class="page-heading"><h1>Saved</h1><div class="library-backup"><button id="export-profile" class="quiet">Export profile</button><button id="export" class="quiet">Browser backup</button><label class="file-button quiet">Import browser backup<input id="import" type="file" accept="application/json,.json"></label></div></div>
 
+<div class="library-filters" role="group" aria-label="Profile cards"><button data-library-filter="saved" aria-pressed="true">Saved</button><button data-library-filter="liked" aria-pressed="false">Liked</button><button data-library-filter="disliked" aria-pressed="false">Disliked</button></div>
+<p id="profile-status" class="tiny" role="status"></p><button id="retry-profiles" class="secondary" hidden>Retry profile storage</button>
+<div id="legacy-saves" class="legacy-saves" hidden><p id="legacy-saves-message"></p><button id="move-browser-saves" class="secondary">Move browser saves to this profile</button></div>
 <div class="list-tools"><p id="collection-status" role="status"></p></div><div id="collection-results" class="name-grid"></div><button id="collection-more" class="secondary" hidden>Load more</button>
 </section>
 ${settingsShell()}${docsShell()}
 </main>
+<dialog id="profile-dialog" aria-labelledby="profile-dialog-title"><div class="dialog-top"><button class="close" data-close aria-label="Close new profile">×</button></div><h2 id="profile-dialog-title">New profile</h2><form id="profile-form"><label for="profile-name">Profile name</label><input id="profile-name" maxlength="80" required placeholder="Brand or project"><p id="profile-form-status" role="status"></p><button class="primary" type="submit">Create profile</button></form></dialog>
 <dialog id="name-dialog" aria-labelledby="detail-title"><div class="dialog-top"><button class="close" data-close aria-label="Close name details">×</button></div><div id="name-detail"></div></dialog>
 `;

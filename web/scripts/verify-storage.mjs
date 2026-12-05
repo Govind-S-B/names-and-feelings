@@ -1,3 +1,4 @@
+import { isolatedProfile } from './profile-test-helpers.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -20,6 +21,7 @@ async function open(seed = initial, script) {
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base);
   await page.waitForFunction(() => !!window.bne);
+  await isolatedProfile(page);
   return { context, page };
 }
 async function stored(page) {
@@ -47,7 +49,7 @@ try {
   await page.waitForFunction(() => !bne.status().busy && bne.history()[0]?.items.length === 24);
   await page.evaluate(async () => { await bne.save(bne.history()[0].items[0].name); bne.savePreset('Current complete setup'); await bne.flush(); });
   let saved = await stored(page);
-  assert.equal(saved.savedIdentities.length, 1); assert.equal(saved.presets.length, 1); assert.equal(saved.collections.length, 1);
+  assert.equal(saved.savedIdentities.length, 0); assert.equal(await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).length),1); assert.equal(saved.presets.length, 1); assert.equal(saved.collections.length, 1);
   assert.equal(await page.locator('#notice').isVisible(), false);
   await page.reload(); await page.waitForFunction(() => !!window.bne);
   assert.deepEqual(await page.evaluate(() => bne.backup()), saved, 'current saved names, complete preset and history survive reload despite full localStorage');
@@ -68,7 +70,7 @@ try {
   assert.equal(exported.version, 4);
   const imported = await open();
   await imported.page.locator('[data-tab=collections]').click(); await imported.page.locator('#import').setInputFiles(backupPath);
-  await imported.page.waitForFunction(() => document.querySelector('#notice').textContent === 'Backup imported.');
+  await imported.page.waitForFunction(() => document.querySelector('#notice').textContent.startsWith('Browser backup imported.'));
   await imported.page.evaluate(() => bne.flush());
   const restored = await stored(imported.page);
   assert.deepEqual(restored, exported, 'current-version export imports without lost config, history or saved names');

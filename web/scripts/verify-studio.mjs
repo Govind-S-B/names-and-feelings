@@ -1,3 +1,4 @@
+import { isolatedProfile } from './profile-test-helpers.mjs';
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import assert from "node:assert/strict";
@@ -53,6 +54,7 @@ await mkdir("docs/v2/screenshots", { recursive: true });
 try {
   await page.goto(base);
   await page.waitForFunction(()=>!!window.bne);
+  await isolatedProfile(page);
   await page.locator(".generate-button").waitFor();
   await page.screenshot({
     path: "docs/v2/screenshots/explore-desktop.png",
@@ -103,14 +105,14 @@ try {
     initial,
   );
   const second = await page.locator("#results .name-open").nth(1).textContent();
-  await page.locator("#results [data-save-identity]").nth(1).click();
+  await page.locator("#results [data-save-identity]").nth(1).click();await page.evaluate(()=>bne.flush());
   await page.waitForFunction(
     () =>
-      bne.backup().savedIdentities
+      bne.library().cards.filter(row=>row.saved).map(row=>row.card)
         .length === 1,
   );
   const savedFirst = await page.evaluate(
-    () => bne.backup().savedIdentities[0],
+    () => bne.library().cards.filter(row=>row.saved).map(row=>row.card)[0],
   );
   await page.locator("#results .pin-open").nth(1).click();
   assert.equal(await page.locator('#name-dialog #font-pair').isVisible(),true);
@@ -139,10 +141,10 @@ try {
     beforeColors,
   );
   await page.locator("[data-select-palette][aria-pressed=false]").first().click();
-  await page.locator("#name-dialog [data-save-identity]").click();
+  await page.locator("#name-dialog [data-save-identity]").click();await page.evaluate(()=>bne.flush());
   await page.waitForFunction(
     () =>
-      bne.backup().savedIdentities
+      bne.library().cards.filter(row=>row.saved).map(row=>row.card)
         .length === 2,
   );
   const identityDownload = page.waitForEvent("download");
@@ -152,7 +154,7 @@ try {
   );
   assert.equal(await page.locator("#collection-count").textContent(), "2");
   const savedSnapshots = await page.evaluate(
-    () => bne.backup().savedIdentities,
+    () => bne.library().cards.filter(row=>row.saved).map(row=>row.card),
   );
   assert.equal(identityExport.id, savedSnapshots[0].id);
   assert.equal(identityExport.checks.length,5);
@@ -236,12 +238,12 @@ try {
   assert.equal(backup.collections.find(c=>c.id===originalCollectionId).items.length, 48);
   assert.equal('feedback' in backup, false);
   assert.equal('interpretations' in backup, false);
-  assert.deepEqual(backup.savedIdentities, savedSnapshots);
+  assert.deepEqual(backup.savedIdentities, [], "Browser backup does not duplicate SQLite profile cards");
   assert.equal(await page.evaluate(()=>bne.flush()),true);
   await page.reload();await page.waitForFunction(()=>!!window.bne);
   await page.locator('[data-tab="collections"]').click();
   assert.equal(await page.locator('#collection-select, #taste-summary, [data-vote]').count(),0);
-  assert.deepEqual(await page.evaluate(()=>bne.backup().savedIdentities),savedSnapshots);
+  assert.deepEqual(await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).map(row=>row.card)),savedSnapshots);
   assert.equal(await page.locator("#collection-results .pin").count(), 2);
   await page.locator("#collection-results .pin-open").first().click();
   assert.equal(
@@ -382,6 +384,7 @@ try {
   checkedPage.on("pageerror", (e) => errors.push(e.message));
   await checkedPage.goto(base);
   await checkedPage.waitForFunction(()=>!!window.bne);
+  await isolatedProfile(checkedPage);
   await checkedPage.locator(".generate-button").click();
   await checkedPage.waitForFunction(
     () =>
@@ -403,8 +406,8 @@ try {
   }));
   const newAppearance = await appearance(compareCard);
   const collectionBefore = await checkedPage.evaluate(() => bne.backup().collections[0]);
-  await compareCard.locator("[data-save-identity]").click();
-  const newSaved = await checkedPage.evaluate(() => bne.backup().savedIdentities[0]);
+  await compareCard.locator("[data-save-identity]").click();await checkedPage.evaluate(()=>bne.flush());
+  const newSaved = await checkedPage.evaluate(() => bne.library().cards.filter(row=>row.saved).map(row=>row.card)[0]);
   assert.equal(await checkedPage.locator('[data-look], .look-switch').count(),0);
   await compareCard.locator('.pin-open').click();
   assert.equal(await checkedPage.locator('#font-pair').inputValue(),newAppearance.font);
@@ -421,7 +424,7 @@ try {
   assert.equal(await checkedPage.evaluate(()=>bne.flush()),true);
   await checkedPage.reload();await checkedPage.waitForFunction(()=>!!window.bne);
   await checkedPage.locator('[data-tab="collections"]').click();
-  assert.deepEqual(await checkedPage.evaluate(() => bne.backup().savedIdentities), currentSnapshots);
+  assert.deepEqual(await checkedPage.evaluate(() => bne.library().cards.filter(row=>row.saved).map(row=>row.card)), currentSnapshots);
   // Collections must use their own brief, even for the same word and
   // after the user selects a different mood in Explore.
   const snapshot = currentSnapshots[0];
@@ -446,7 +449,7 @@ try {
   await checkedPage.locator('[data-mood="future"]').click();
   assert.ok(await checkedPage.evaluate(()=>bne.config().settings.moodMix.future>0));
   assert.deepEqual(await appearance(checkedPage.locator('#results .pin').first()),calmLook);
-  assert.deepEqual(await checkedPage.evaluate(() => bne.backup().savedIdentities),currentSnapshots);
+  assert.deepEqual(await checkedPage.evaluate(() => bne.library().cards.filter(row=>row.saved).map(row=>row.card)),currentSnapshots);
   const beforeInvalidImport=await checkedPage.evaluate(()=>bne.backup());
   await checkedPage.locator('[data-tab="collections"]').click();
   await checkedPage.locator("#import").setInputFiles({

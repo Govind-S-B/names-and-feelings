@@ -1,3 +1,4 @@
+import { isolatedProfile } from './profile-test-helpers.mjs';
 import {chromium} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import assert from 'node:assert/strict';
@@ -12,6 +13,7 @@ try {
   await context.route('https://**/*',r=>r.abort());
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   await page.goto(process.env.BASE_URL || 'http://127.0.0.1:5194/');await page.waitForFunction(()=>!!window.bne);
+  await isolatedProfile(page);
   const tab=async name=>page.locator(`.topbar [data-tab=${name}]`).click();
   const change=async(selector,value)=>{await page.locator(selector).fill(value);await page.locator(selector).press('Tab');};
   const shot=async name=>page.screenshot({path:`${out}/${name}.png`});

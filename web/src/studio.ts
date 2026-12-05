@@ -1,4 +1,6 @@
 import { resetAppData, onDataReset, isDataResetPending, consumeResetStart } from './studio-reset';
+import { listProfiles, createProfile, loadProfileCards, updateProfileCard, importSavedCards } from './profile-library';
+import type { LibraryProfile, ProfileCard, Preference } from '../../core/library';
 import { clearFieldError, clearFieldErrors, showFieldError, focusFieldError } from './studio-field-errors';
 import { bindGeneratorSettings, renderGeneratorSettings } from './studio-generator-settings';
 import { loadStudioState, saveStudioState, flushStudioState, closeStudioStorage } from './studio-storage';
@@ -123,7 +125,124 @@ let detailIdentity: Identity | undefined, detailFontId: string | undefined;
 let detailCardScope: string | undefined;
 const profiles = new Map<string, Impression>();
 const identityCache = new Map<string, Identity>();
-const savedIdentities = () => (state.savedIdentities ??= []);
+let libraryProfiles: LibraryProfile[] = [];
+let libraryCards: ProfileCard[] = [];
+let activeProfileId = '';
+let libraryReady = false, libraryBusy = false;
+let libraryError = '';
+let libraryFilter: 'saved' | 'liked' | 'disliked' = 'saved';
+let swipeMode = false;
+try { swipeMode = localStorage.getItem('names-and-feelings.swipe-mode') === 'true'; } catch { /* Session-only settings remain usable. */ }
+const savedIdentities = () => libraryCards.filter(row => row.saved).map(row => row.card);
+const profileRow = (id: string) => libraryCards.find(row => row.card.id === id);
+function cardActions(identity?: Identity) {
+  if (!identity) return '';
+  const row = profileRow(identity.id);
+  return `<div class="card-actions" role="group" aria-label="Decide on ${h(identity.name)}">${(['liked','disliked','saved'] as const).map(action => {
+    const pressed = action === 'saved' ? !!row?.saved : row?.preference === action;
+    const label = action === 'saved' ? (pressed ? 'Saved' : 'Save') : action === 'liked' ? 'Like' : 'Dislike';
+    const icon = action === 'liked' ? '♡' : action === 'disliked' ? '×' : '☆';
+    return `<button type="button" data-card-action="${action}" data-card-id="${h(identity.id)}" data-card-name="${h(identity.name)}" ${action==='saved'?'data-save-identity':''} aria-pressed="${pressed}" aria-label="${label} ${h(identity.name)}" title="${label} ${h(identity.name)}" ${!libraryReady || libraryBusy?'disabled':''}><span aria-hidden="true">${icon}</span><span class="action-label">${label}</span></button>`;
+  }).join('')}</div>`;
+}
+function refreshLibraryUI() {
+  const selector = $<HTMLSelectElement>('#active-profile');
+  selector.innerHTML = libraryProfiles.length ? libraryProfiles.map(p=>`<option value="${h(p.id)}">${h(p.name)}</option>`).join('') : '<option>Profiles unavailable</option>';
+  selector.value = activeProfileId;
+  selector.disabled = libraryBusy || !libraryProfiles.length;
+  $<HTMLButtonElement>('#new-profile').disabled = libraryBusy || !libraryProfiles.length;
+  $('#profile-status').textContent = libraryError || (libraryReady ? `Local user · ${libraryProfiles.find(p=>p.id===activeProfileId)?.name} · Cards stored in SQLite` : 'Loading profiles…');
+  $('#retry-profiles').hidden = !libraryError;
+  $('#legacy-saves').hidden = !(state.savedIdentities?.length);
+  $('#legacy-saves-message').textContent = `${state.savedIdentities?.length ?? 0} saved cards are still in this browser. Choose their destination profile above, then move them.`;
+  $<HTMLButtonElement>('#move-browser-saves').disabled = !libraryReady || libraryBusy;
+  $<HTMLButtonElement>('#export-profile').disabled = !libraryReady || libraryBusy;
+  document.querySelectorAll<HTMLButtonElement>('[data-card-action]').forEach(button => {
+    const row = profileRow(button.dataset.cardId!);
+    const action = button.dataset.cardAction!;
+    const pressed = action === 'saved' ? !!row?.saved : row?.preference === action;
+    const label = action === 'saved' ? (pressed ? 'Saved' : 'Save') : action === 'liked' ? 'Like' : 'Dislike';
+    button.setAttribute('aria-pressed', String(pressed));
+    button.setAttribute('aria-label', `${label} ${button.dataset.cardName}`);
+    button.title = `${label} ${button.dataset.cardName}`;
+    button.querySelector('.action-label')!.textContent = label;
+    button.disabled = !libraryReady || libraryBusy;
+  });
+  updateLibrary();
+}
+async function selectLibraryProfile(id?: string) {
+  if (libraryBusy) return;
+  libraryBusy = true;
+  refreshLibraryUI();
+  try {
+    const data = await listProfiles();
+    libraryProfiles = data.profiles;
+    let selected = id ?? activeProfileId;
+    if (!selected) try { selected = localStorage.getItem('names-and-feelings.active-profile') ?? ''; } catch { /* Use first profile. */ }
+    selected = libraryProfiles.find(p=>p.id===selected)?.id ?? libraryProfiles[0].id;
+    const cards = await loadProfileCards(selected);
+    activeProfileId = selected; libraryCards = cards; libraryReady = true; libraryError = '';
+    try { localStorage.setItem('names-and-feelings.active-profile', selected); } catch { /* Session-only selection. */ }
+    collectionLimit = 60;
+  } catch (error) {
+    libraryError = (error as Error).message;
+    libraryReady = false;
+    notice(libraryError);
+  } finally { libraryBusy = false; refreshLibraryUI(); renderCollections(); }
+}
+$('#active-profile').onchange = event => void selectLibraryProfile((event.target as HTMLSelectElement).value);
+$('#retry-profiles').onclick = () => void selectLibraryProfile();
+$('#new-profile').onclick = () => {
+  $('#profile-form-status').textContent = '';
+  $<HTMLFormElement>('#profile-form').reset();
+  $<HTMLDialogElement>('#profile-dialog').showModal();
+};
+$('#profile-form').onsubmit = async event => {
+  event.preventDefault();
+  if (libraryBusy) return;
+  const button = $<HTMLButtonElement>('#profile-form button[type=submit]');
+  button.disabled = true; libraryBusy = true; refreshLibraryUI();
+  try {
+    const profile = await createProfile($<HTMLInputElement>('#profile-name').value);
+    $<HTMLDialogElement>('#profile-dialog').close();
+    libraryBusy = false;
+    await selectLibraryProfile(profile.id);
+  } catch (error) { $('#profile-form-status').textContent = (error as Error).message; }
+  finally { button.disabled = false; libraryBusy = false; refreshLibraryUI(); }
+};
+$('#move-browser-saves').onclick = async () => {
+  if (!libraryReady || libraryBusy) return;
+  libraryBusy = true; refreshLibraryUI();
+  const moving = [...(state.savedIdentities ?? [])];
+  try {
+    libraryCards = await importSavedCards(activeProfileId, moving);
+    const ids = new Set(moving.map(card=>card.id));
+    state.savedIdentities = (state.savedIdentities ?? []).filter(card=>!ids.has(card.id));
+    if (await persist()) notice('Browser saves moved to this profile.');
+    renderCollections();
+  } catch (error) { notice((error as Error).message); }
+  finally { libraryBusy = false; refreshLibraryUI(); }
+};
+$('#export-profile').onclick = () => download('names-and-feelings-profile.json', JSON.stringify({
+  profile: libraryProfiles.find(p=>p.id===activeProfileId), cards: libraryCards,
+}, null, 2));
+document.querySelectorAll<HTMLButtonElement>('[data-library-filter]').forEach(button => button.onclick = () => {
+  libraryFilter = button.dataset.libraryFilter as typeof libraryFilter;
+  collectionLimit = 60; renderCollections();
+});
+
+function setSwipeMode(enabled: boolean) {
+  swipeMode = enabled;
+  userScrolled = false;
+  $('#results').classList.toggle('swipe-grid', enabled);
+  $('#swipe-mode').setAttribute('aria-pressed', String(enabled));
+  $<HTMLInputElement>('#settings-swipe').checked = enabled;
+  $('#swipe-help').hidden = !enabled;
+  document.querySelectorAll<HTMLElement>('#results .pin').forEach(card=>card.tabIndex=enabled?0:-1);
+  try { localStorage.setItem('names-and-feelings.swipe-mode', String(enabled)); } catch { /* Session-only view. */ }
+}
+$('#swipe-mode').onclick = () => setSwipeMode(!swipeMode);
+$('#settings-swipe').onchange = event => setSwipeMode((event.target as HTMLInputElement).checked);
 const key = (entry: Entry) =>
   `${entry.name.toLowerCase()}|${entry.phones?.join(" ") ?? ""}`;
 function getProfile(entry: Entry): Impression | undefined {
@@ -298,15 +417,16 @@ function cardIdentity(entry: Entry, scope: string) {
 function card(entry: Entry, scope = "results") {
   const identity = cardIdentity(entry, scope);
   const domain = nameFrom(entry.name).domain,
-    result = entry.domain,
-    saved = !!identity && savedIdentities().some((i) => i.id === identity.id);
-  return `<article class="name-card pin" data-name="${h(entry.name)}" data-identity="${h(entry.identity?.id ?? "")}" data-preview-scope="${h(scope)}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)}">${identity ? paletteCard(identity, "pin-preview") : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button><button class="save-identity" data-save-identity aria-pressed="${saved}" aria-label="${saved ? "Unsave" : "Save"} ${h(entry.name)}" title="${saved ? "Saved" : "Save name"}">${saved ? "♥" : "♡"}</button></div><div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span>${result?`<span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "")}</span>`:''}</div></article>`;
+    result = entry.domain;
+  return `<article class="name-card pin" tabindex="${scope==='results' && swipeMode?0:-1}" data-name="${h(entry.name)}" data-identity="${h(identity?.id ?? '')}" data-preview-scope="${h(scope)}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)}">${identity ? paletteCard(identity, "pin-preview") : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button></div>${cardActions(identity)}<div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span>${result?`<span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "")}</span>`:''}</div></article>`;
 }
 function renderResults() {
   document.body.classList.toggle("has-results", !!activeCollection);
   $("#target-preview").hidden = !!activeCollection;
   const items = activeCollection?.items ?? [];
+  const scrollTop = $('#results').scrollTop;
   $("#results").innerHTML = items.map((e) => card(e)).join("");
+  if (swipeMode) $('#results').scrollTop = scrollTop;
   $("#results").dataset.count = String(items.length);
   $("#results-tools").hidden = !items.length;
   $("#results-count").textContent =
@@ -535,8 +655,11 @@ function maybeAutoLoad() {
   if(!preferences().autoLoad || !userScrolled || busy || paused || !activeCollection || activeCollection.exhausted ||
     $('#explore').hidden || document.querySelector('dialog[open]')) return;
   const button=$('#load-more');
-  if(!button.hidden && button.getBoundingClientRect().top < innerHeight+120) nextPage();
+  const scroller=$('#results');
+  const nearEnd=swipeMode ? scroller.scrollTop+scroller.clientHeight>=scroller.scrollHeight-120 : button.getBoundingClientRect().top < innerHeight+120;
+  if(!button.hidden && nearEnd) nextPage();
 }
+$('#results').addEventListener('scroll',()=>{if(swipeMode)requestAnimationFrame(maybeAutoLoad);},{passive:true});
 for(const name of ['wheel','touchmove'] as const) window.addEventListener(name,()=>{if($('#explore').hidden || document.querySelector('dialog[open]'))return;userScrolled=true;requestAnimationFrame(maybeAutoLoad);},{passive:true});
 window.addEventListener('keydown',event=>{if(['PageDown','End','ArrowDown',' '].includes(event.key) &&
   !(event.target as HTMLElement).closest('input,textarea,select,button,summary')) userScrolled=true;});
@@ -550,8 +673,8 @@ window.addEventListener("offline", () => {
   }
 });
 
-function collectionItems(): Entry[] {
-  return savedIdentities().map((identity) => ({
+function collectionItems(all = false): Entry[] {
+  return libraryCards.filter(row=>all || (libraryFilter==='saved'?row.saved:row.preference===libraryFilter)).map(({card: identity}) => ({
     name: identity.name,
     phones: identity.phones,
     source: identity.readingSource,
@@ -562,14 +685,16 @@ function collectionItems(): Entry[] {
 function renderCollections() {
   updateLibrary();
   const items = collectionItems();
+  document.querySelectorAll<HTMLButtonElement>('[data-library-filter]').forEach(button=>button.setAttribute('aria-pressed', String(button.dataset.libraryFilter===libraryFilter)));
+  $('#collections h1').textContent = cap(libraryFilter);
   $("#collection-results").innerHTML = items
     .slice(0, collectionLimit)
     .map((e) => card(e, "saved"))
     .join("");
   $("#collection-results").dataset.count = String(items.length);
   $("#collection-status").textContent = items.length
-    ? `${items.length} saved`
-    : "Save a name to find it here.";
+    ? `${items.length} ${libraryFilter}`
+    : !libraryReady ? 'Connect to profile storage to see your cards.' : `No ${libraryFilter} cards in this profile yet.`;
   $("#collection-more").hidden = items.length <= collectionLimit;
 }
 $("#collection-more").onclick = () => {
@@ -580,7 +705,7 @@ function findEntry(name: string, identityId?: string): Entry | undefined {
   if (identityId) {
     const exact = [
       ...(activeCollection?.items ?? []),
-      ...collectionItems(),
+      ...collectionItems(true),
       ...(detailEntry ? [detailEntry] : []),
     ].find((e) => e.identity?.id === identityId);
     if (exact) return exact;
@@ -588,7 +713,7 @@ function findEntry(name: string, identityId?: string): Entry | undefined {
   if (detailEntry?.name === name) return detailEntry;
   return (
     activeCollection?.items.find((e) => e.name === name) ??
-    collectionItems().find((e) => e.name === name) ??
+    collectionItems(true).find((e) => e.name === name) ??
     state.collections.flatMap((c) => c.items).find((e) => e.name === name)
   );
 }
@@ -602,16 +727,14 @@ document.addEventListener("click", (event) => {
     );
     if (entry) void openEntry(entry, open.closest<HTMLElement>(".pin")!.dataset.previewScope!);
   }
-  const save = target.closest<HTMLElement>("[data-save-identity]");
-  if (save) {
-    const article = save.closest<HTMLElement>("[data-name]"),
-      entry = article
-        ? findEntry(article.dataset.name!, article.dataset.identity)
-        : detailEntry;
+  const action = target.closest<HTMLButtonElement>('[data-card-action]');
+  if (action && !action.disabled) {
+    const article = action.closest<HTMLElement>('[data-name]');
+    const entry = article ? findEntry(article.dataset.name!, article.dataset.identity) : detailEntry;
     if (entry) {
-      const scope = article?.dataset.previewScope ?? detailCardScope,
-        snapshot = article ? cardIdentity(entry, scope!) : detailIdentity;
-      void saveIdentity(entry, snapshot, scope);
+      const scope = article?.dataset.previewScope ?? detailCardScope;
+      const snapshot = article ? cardIdentity(entry, scope!) : detailIdentity;
+      void changeCard(entry, action.dataset.cardAction as 'liked' | 'disliked' | 'saved', snapshot, scope);
     }
   }
 
@@ -763,32 +886,83 @@ function checkDetailDomain() {
   }
   button.disabled=true;button.textContent='Checking…';
 }
-async function saveIdentity(entry: Entry, snapshot?: Identity, scope?: string) {
+let libraryWrite: Promise<boolean> = Promise.resolve(true);
+function changeCard(entry: Entry, action: 'liked' | 'disliked' | 'saved', snapshot?: Identity, scope?: string, explicit?: Preference) {
+  if (libraryBusy) return Promise.resolve(false);
+  libraryWrite = performCardChange(entry, action, snapshot, scope, explicit);
+  return libraryWrite;
+}
+async function performCardChange(entry: Entry, action: 'liked' | 'disliked' | 'saved', snapshot?: Identity, scope?: string, explicit?: Preference) {
+  if (!libraryReady || libraryBusy || isDataResetPending()) return false;
+  const profileId = activeProfileId;
+  libraryBusy = true; refreshLibraryUI();
   try {
-    const p = await resolveEntry(entry),
-      identity = snapshot ?? entryIdentity(entry, p)!;
-    const list = savedIdentities(),
-      index = list.findIndex((i) => i.id === identity.id);
-    if (index >= 0) list.splice(index, 1);
-    else {
-      if (list.length >= 10000)
-        throw new Error(
-          "Export a backup before saving more than 10,000 names.",
-        );
-      const choice=structuredClone(identity);
-      const source=scope==='results'?activeCollection:scope?state.collections.find(c=>c.id===scope):detailCollection;
-      if(source?.settings) choice.origin={title:source.title,config:collectionConfig(source)};
-      list.unshift(choice);
-    }
-    await persist();
-    updateLibrary();
-    renderResults();
-    if (!$("#collections").hidden) renderCollections();
-    if (detailIdentity) renderPalette(true);
-  } catch (error) {
-    notice((error as Error).message);
+    const p = await resolveEntry(entry);
+    const identity = structuredClone(snapshot ?? entryIdentity(entry, p)!);
+    const source = scope==='results' ? activeCollection : scope ? state.collections.find(c=>c.id===scope) : detailCollection;
+    if (source?.settings && !identity.origin) identity.origin = { title: source.title, config: collectionConfig(source) };
+    const existing = profileRow(identity.id);
+    const change = action === 'saved' ? { saved: !existing?.saved } : { preference: explicit !== undefined ? explicit : existing?.preference === action ? null : action };
+    const result = await updateProfileCard(profileId, { card: identity, ...change });
+    libraryCards = libraryCards.filter(row=>row.card.id!==identity.id);
+    if (result) libraryCards.unshift(result);
+    libraryError = '';
+    if (!$('#collections').hidden) renderCollections();
+    return true;
+  } catch (error) { notice((error as Error).message); return false; }
+  finally { libraryBusy = false; refreshLibraryUI(); }
+}
+const saveIdentity = (entry: Entry, snapshot?: Identity, scope?: string) => changeCard(entry, 'saved', snapshot, scope);
+
+// Vertical gestures remain native scrolling. Only a deliberate horizontal gesture records a preference.
+let swipeStart: { x: number; y: number; pointerId: number; article: HTMLElement } | undefined;
+let suppressCardClickUntil = 0;
+const results = $('#results');
+results.addEventListener('pointerdown', event => {
+  if (!swipeMode || event.button !== 0 || !event.isPrimary || (event.target as HTMLElement).closest('.card-actions')) return;
+  const article = (event.target as HTMLElement).closest<HTMLElement>('.pin');
+  if (article) swipeStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId, article };
+});
+results.addEventListener('pointermove', event => {
+  if (!swipeStart || event.pointerId !== swipeStart.pointerId) return;
+  const dx=event.clientX-swipeStart.x, dy=event.clientY-swipeStart.y;
+  if (Math.abs(dx)>16 && Math.abs(dx)>Math.abs(dy)*1.5) {
+    swipeStart.article.setPointerCapture(event.pointerId);
+    swipeStart.article.style.transform=`translateX(${Math.max(-100,Math.min(100,dx))}px)`;
+    swipeStart.article.dataset.swipeDirection=dx>0?'liked':'disliked';
+  }
+});
+function clearSwipe() {
+  if (swipeStart) {
+    swipeStart.article.style.transform=''; delete swipeStart.article.dataset.swipeDirection;
+    if(swipeStart.article.hasPointerCapture(swipeStart.pointerId)) swipeStart.article.releasePointerCapture(swipeStart.pointerId);
+  }
+  swipeStart=undefined;
+}
+async function swipeCard(article: HTMLElement, preference: 'liked' | 'disliked') {
+  const entry=findEntry(article.dataset.name!,article.dataset.identity);
+  if (!entry) return;
+  if (await changeCard(entry,preference,cardIdentity(entry,'results'),'results',preference)) {
+    const next=article.nextElementSibling as HTMLElement | null;
+    if (next) { results.scrollTo({top:results.scrollTop+next.getBoundingClientRect().top-results.getBoundingClientRect().top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); next.focus({preventScroll:true}); }
   }
 }
+results.addEventListener('pointerup',event=>{
+  if(!swipeStart || swipeStart.pointerId!==event.pointerId)return;
+  const {x,y,article}=swipeStart, dx=event.clientX-x, dy=event.clientY-y;
+  clearSwipe();
+  if(Math.abs(dx)<60 || Math.abs(dx)<Math.abs(dy)*1.5)return;
+  suppressCardClickUntil=Date.now()+400;
+  void swipeCard(article,dx>0?'liked':'disliked');
+});
+results.addEventListener('pointercancel',clearSwipe);
+results.addEventListener('click',event=>{if(Date.now()<suppressCardClickUntil){event.preventDefault();event.stopPropagation();}},true);
+results.addEventListener('keydown',event=>{
+  const target=event.target as HTMLElement;
+  if(!swipeMode || !target.matches('.pin') || !['ArrowLeft','ArrowRight'].includes(event.key))return;
+  event.preventDefault();void swipeCard(target,event.key==='ArrowRight'?'liked':'disliked');
+});
+
 function fontOptions(selected: string) {
   const ranked=fontRecommendations(detailMix,detailProfile);
   const option=(f:(typeof FONT_PAIRS)[number])=>`<option value="${f.id}" ${f.id===selected?'selected':''}>${h(fontLabel(f))}</option>`;
@@ -812,14 +986,13 @@ function renderPalette(preserve = false) {
   const p = detailIdentity.palette,
     font = FONT_PAIRS.find((f) => f.id === detailIdentity!.fontId)!,
     checks = paletteChecks(p),
-    target = detailHost.querySelector("#detail-palette")!,
-    saved = savedIdentities().some((i) => i.id === detailIdentity!.id);
+    target = detailHost.querySelector("#detail-palette")!;
   if(!detailPaletteChoices.length) {
     const candidates=[p,...paletteRecommendations(detailMix,wordDesign(detailProfile)).map((palette,index)=>paletteFromLibrary(palette,detailMix,index))];
     detailPaletteChoices=candidates.filter((palette,index)=>candidates.findIndex(other=>other.note.split(':')[0]===palette.note.split(':')[0])===index);
     detailFontChoices=[font,...fontRecommendations(detailMix,detailProfile).filter(f=>f.id!==font.id)].slice(0,3);
   }
-  target.innerHTML=`${paletteCard(detailIdentity)}<div class="palette-tools"><button class="primary" data-save-identity aria-pressed="${saved}">${saved?'♥ Saved':'♡ Save name'}</button><button class="quiet" id="export-identity">Export design</button></div>`;
+  target.innerHTML=`${paletteCard(detailIdentity)}<div class="palette-tools">${cardActions(detailIdentity)}<button class="quiet" id="export-identity">Export design</button></div>`;
   detailHost.querySelector('#detail-design-options')!.innerHTML=`<div class="palette-picker"><h3>Palette</h3><div class="palette-choices" role="group" aria-label="Color palettes">${detailPaletteChoices.map((palette,index)=>`<button class="palette-choice" data-select-palette="${index}" aria-label="${h(palette.note.split(':')[0])}" aria-pressed="${palette.canvas===p.canvas && palette.accent===p.accent && palette.ink===p.ink && palette.support===p.support}" title="${h(palette.note.split(':')[0])}">${[palette.canvas,palette.ink,palette.accent,palette.support].map(color=>`<i style="background:${color}"></i>`).join('')}</button>`).join('')}</div><div class="color-values">${(['canvas','ink','accent','support'] as const).map(role=>`<span><i style="background:${p[role]}"></i><span>${cap(role)}</span><code>${p[role]}</code></span>`).join('')}</div></div>
   <div class="type-picker"><h3>Typography</h3><div class="type-choices" role="group" aria-label="Suggested font pairings">${detailFontChoices.map(f=>`<button data-select-font="${h(f.id)}" aria-label="Aa ${h(fontLabel(f))}" aria-pressed="${f.id===font.id}"><span class="type-sample" aria-hidden="true" style="font-family:'${h(f.display)}';font-weight:${f.weight}">Aa</span> <small>${h(f.display==='Funnel'?'Funnel Display':f.display)}</small></button>`).join('')}</div><label class="sr-only" for="font-pair">Font pairing</label><select id="font-pair">${fontOptions(font.id)}</select></div>`;
   detailHost.querySelector('#design-rationale')!.innerHTML=`<p>${h(font.character)}</p><p class="tiny">Display: ${h(font.display==='Funnel'?'Funnel Display':font.display)} · Body: ${h(font.body)}.</p><p class="tiny">${h(p.note)}</p><p class="tiny">Palette and typography are editorial choices guided by the name’s sound and shape.</p>`;
@@ -866,7 +1039,7 @@ onDataReset(()=>{
 });
 $('#settings-export').onclick=()=>download('names-and-feelings-backup.json',JSON.stringify(state,null,2));
 $('#reset-data').onclick=async()=>{
-  if(!confirm('Delete all names and feelings data in this browser? Saved names, history, presets, settings and offline caches will be removed. This cannot be undone.'))return;
+  if(!confirm('Reset this browser? Local history, unmoved browser saves, presets, settings and offline caches will be removed. SQLite profiles and cards will stay. This cannot be undone.'))return;
   const button=$<HTMLButtonElement>('#reset-data');button.disabled=true;
   $('#reset-status').textContent='Resetting app data…';
   $('#app').inert=true;
@@ -898,7 +1071,7 @@ function mergeBackup(data:StudioState): Promise<void> {
   const prior = state;
   const initialDraft = JSON.stringify(state.draft);
   const initialPreferences = structuredClone(state.preferences);
-  const initialSaved = new Set(savedIdentities().map(i=>i.id));
+  const initialSaved = new Set((state.savedIdentities ?? []).map(i=>i.id));
   const app = $("#app"), wasInert = app.inert;
   app.inert = true;
   let committed = false;
@@ -940,7 +1113,7 @@ function mergeBackup(data:StudioState): Promise<void> {
           collections: [...byId.values()],
           savedIdentities: [
             ...new Map(
-              [...savedIdentities(), ...(data.savedIdentities ?? [])].map((i) => [
+              [...(state.savedIdentities ?? []), ...(data.savedIdentities ?? [])].map((i) => [
                 i.id,
                 i,
               ]),
@@ -954,7 +1127,7 @@ function mergeBackup(data:StudioState): Promise<void> {
           for (const key of ['autoLoad','randomOnStart'] as const)
             if (state.preferences[key] !== initialPreferences?.[key]) merged.preferences[key]=state.preferences[key];
         merged.draft=JSON.stringify(state.draft)!==initialDraft ? state.draft : data.draft ?? state.draft;
-        const currentSaved=new Set(savedIdentities().map(i=>i.id));
+        const currentSaved=new Set((state.savedIdentities ?? []).map(i=>i.id));
         merged.savedIdentities=merged.savedIdentities.filter(i=>!initialSaved.has(i.id)||currentSaved.has(i.id));
         if (merged.draft) merged.draft=readConfig(merged.draft);
         const presets=new Map((state.presets??[]).map(p=>[p.id,p]));
@@ -978,7 +1151,8 @@ function mergeBackup(data:StudioState): Promise<void> {
           );
         renderCollections();
         renderResults();
-        notice("Backup imported.");
+        refreshLibraryUI();
+        notice("Browser backup imported. Any browser-saved cards can be moved to a profile from Saved.");
         break;
       }
     } catch (error) {
@@ -1216,12 +1390,19 @@ const consoleApi={
     if(value) {if(Object.entries(value).some(([k,v])=>!['autoLoad','randomOnStart'].includes(k)||typeof v!=='boolean'))throw new Error('Use boolean autoLoad and randomOnStart options.');Object.assign(preferences(),value);persist();renderConfiguration();}
     return {...preferences()};
   },
-  save:async(name:string)=>{const {entry,scope}=visibleEntry(name);await saveIdentity(entry,cardIdentity(entry,scope),scope);},
+  save:async(name:string)=>{const {entry,scope}=visibleEntry(name);return saveIdentity(entry,cardIdentity(entry,scope),scope);},
+  like:async(name:string)=>{const {entry,scope}=visibleEntry(name);return changeCard(entry,'liked',cardIdentity(entry,scope),scope);},
+  dislike:async(name:string)=>{const {entry,scope}=visibleEntry(name);return changeCard(entry,'disliked',cardIdentity(entry,scope),scope);},
+  library:()=>structuredClone({profiles:libraryProfiles,activeProfileId,cards:libraryCards,ready:libraryReady}),
+  selectProfile:selectLibraryProfile,
+  swipe:setSwipeMode,
   fonts:()=>structuredClone(FONT_PAIRS),
-  flush:async()=>{if(importingBackup) await importingBackup;await flushStudioState();return true;},
+  flush:async()=>{if(importingBackup) await importingBackup;await libraryWrite;await flushStudioState();return true;},
   backup:()=>structuredClone(state), importBackup:(value:unknown)=>mergeBackup(readState(value)),
   cache:{stats:()=>cacheCommand('stats'),clear:()=>cacheCommand('clear')},
 };
+setSwipeMode(swipeMode);
+await selectLibraryProfile();
 Object.defineProperty(window,'bne',{value:consoleApi,configurable:true});
 
 renderMix();
