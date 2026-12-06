@@ -225,7 +225,7 @@ $('#delete-profile').onclick = () => {
   const dialog = $<HTMLDialogElement>('#delete-profile-dialog');
   dialog.dataset.profileId = profile.id;
   $('#delete-profile-title').textContent = `Delete “${profile.name}”?`;
-  $('#delete-profile-description').textContent = 'This removes the shortlist and its liked, disliked and saved cards. Other shortlists stay. This cannot be undone.';
+  $('#delete-profile-description').textContent = 'This removes the shortlist from the app. Its liked, disliked and saved cards are kept for future analysis.';
   $('#delete-profile-status').textContent = '';
   dialog.showModal();
 };

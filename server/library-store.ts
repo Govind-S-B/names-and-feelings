@@ -16,7 +16,8 @@ export class LibraryStore {
       CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, name TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS profiles (
         id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id),
-        name TEXT NOT NULL CHECK(length(trim(name)) BETWEEN 1 AND 80)
+        name TEXT NOT NULL CHECK(length(trim(name)) BETWEEN 1 AND 80),
+        archived_at TEXT
       );
       CREATE TABLE IF NOT EXISTS profile_cards (
         profile_id TEXT NOT NULL REFERENCES profiles(id),
@@ -29,32 +30,30 @@ export class LibraryStore {
         CHECK(preference IS NOT NULL OR saved = 1)
       );
     `);
+    if (!this.db.prepare('PRAGMA table_info(profiles)').all().some(column => column.name === 'archived_at'))
+      this.db.exec('ALTER TABLE profiles ADD COLUMN archived_at TEXT');
     const created = this.db.prepare('INSERT OR IGNORE INTO users VALUES (?, ?)').run(LOCAL_USER.id, LOCAL_USER.name);
-    if (created.changes) this.db.prepare('INSERT INTO profiles VALUES (?, ?, ?)').run('default', LOCAL_USER.id, 'My shortlist');
+    if (created.changes) this.db.prepare('INSERT INTO profiles (id, user_id, name) VALUES (?, ?, ?)').run('default', LOCAL_USER.id, 'My shortlist');
   }
   close() { this.db.close(); }
   profiles(userId = LOCAL_USER.id): LibraryProfile[] {
-    return this.db.prepare('SELECT id, user_id AS userId, name FROM profiles WHERE user_id = ? ORDER BY rowid').all(userId) as unknown as LibraryProfile[];
+    return this.db.prepare('SELECT id, user_id AS userId, name FROM profiles WHERE user_id = ? AND archived_at IS NULL ORDER BY rowid').all(userId) as unknown as LibraryProfile[];
   }
   requireProfile(id: string, userId = LOCAL_USER.id) {
-    if (!this.db.prepare('SELECT id FROM profiles WHERE id = ? AND user_id = ?').get(id, userId))
+    if (!this.db.prepare('SELECT id FROM profiles WHERE id = ? AND user_id = ? AND archived_at IS NULL').get(id, userId))
       throw new Error('Profile not found.');
   }
   createProfile(name: unknown, userId = LOCAL_USER.id): LibraryProfile {
     if (typeof name !== 'string' || !name.trim() || name.trim().length > 80 || /[\p{C}\p{Zl}\p{Zp}]/u.test(name))
       throw new Error('Use a profile name between 1 and 80 characters.');
     const profile = { id: randomUUID(), userId, name: name.trim() };
-    this.db.prepare('INSERT INTO profiles VALUES (?, ?, ?)').run(profile.id, userId, profile.name);
+    this.db.prepare('INSERT INTO profiles (id, user_id, name) VALUES (?, ?, ?)').run(profile.id, userId, profile.name);
     return profile;
   }
   deleteProfile(id: string, userId = LOCAL_USER.id) {
     this.requireProfile(id, userId);
-    this.db.exec('BEGIN IMMEDIATE');
-    try {
-      this.db.prepare('DELETE FROM profile_cards WHERE profile_id = ?').run(id);
-      this.db.prepare('DELETE FROM profiles WHERE id = ? AND user_id = ?').run(id, userId);
-      this.db.exec('COMMIT');
-    } catch (error) { this.db.exec('ROLLBACK'); throw error; }
+    this.db.prepare('UPDATE profiles SET archived_at = ? WHERE id = ? AND user_id = ?')
+      .run(new Date().toISOString(), id, userId);
   }
   cards(profileId: string, userId = LOCAL_USER.id): ProfileCard[] {
     this.requireProfile(profileId, userId);

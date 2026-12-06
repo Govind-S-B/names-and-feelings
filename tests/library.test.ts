@@ -68,7 +68,7 @@ test('variants retain independent full snapshots; invalid requests and foreign p
   } finally { store.close(); }
 });
 
-test('deleting a shortlist removes only its cards, including the last shortlist, without resurrection on restart', () => {
+test('deleting a shortlist archives all its data, including the last shortlist, without resurrection on restart', () => {
   const directory = mkdtempSync(join(tmpdir(), 'bne-delete-profile-'));
   const path = join(directory, 'profiles.sqlite');
   let store = new LibraryStore(path);
@@ -76,18 +76,47 @@ test('deleting a shortlist removes only its cards, including the last shortlist,
     const other = store.createProfile('Keep');
     store.update('default', {card,saved:true,preference:'liked'});
     store.update(other.id, {card,preference:'disliked'});
+    const before = store.db.prepare('SELECT * FROM profile_cards ORDER BY profile_id, card_id').all();
     store.deleteProfile('default');
-    assert.equal(store.db.prepare("SELECT count(*) AS n FROM profile_cards WHERE profile_id='default'").get()!.n, 0);
+    const archived = store.db.prepare("SELECT * FROM profiles WHERE id='default'").get()!;
+    assert.equal(archived.name, 'My shortlist');
+    assert.equal(archived.user_id, 'local-user');
+    assert.ok(Number.isFinite(Date.parse(String(archived.archived_at))));
+    assert.deepEqual(store.db.prepare('SELECT * FROM profile_cards ORDER BY profile_id, card_id').all(), before);
+    assert.throws(()=>store.cards('default'), /Profile not found/);
+    assert.throws(()=>store.update('default', {card, saved:false}), /Profile not found/);
+    assert.throws(()=>store.importSaved('default', [card]), /Profile not found/);
+    assert.throws(()=>store.deleteProfile('default'), /Profile not found/);
     assert.equal(store.cards(other.id)[0].preference, 'disliked');
     store.close();store = new LibraryStore(path);
     assert.deepEqual(store.profiles().map(p=>p.id),[other.id]);
     store.deleteProfile(other.id);
     store.close();store = new LibraryStore(path);
     assert.deepEqual(store.profiles(),[]);
-    assert.equal(store.db.prepare('SELECT count(*) AS n FROM profile_cards').get()!.n,0);
+    assert.deepEqual(store.db.prepare('SELECT * FROM profile_cards ORDER BY profile_id, card_id').all(), before);
+    assert.equal(store.db.prepare('SELECT count(*) AS n FROM profiles WHERE archived_at IS NOT NULL').get()!.n,2);
     const fresh = store.createProfile('Fresh start');
     assert.deepEqual(store.cards(fresh.id),[]);
   } finally { store.close();rmSync(directory,{recursive:true}); }
+});
+
+test('existing databases gain archival support without changing profiles or cards', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'bne-archive-upgrade-'));
+  const path = join(directory, 'profiles.sqlite');
+  let store = new LibraryStore(path);
+  try {
+    store.update('default', {card, saved:true});
+    // Recreate the schema that shipped before shortlist archival.
+    store.db.exec('ALTER TABLE profiles DROP COLUMN archived_at');
+    store.close(); store = new LibraryStore(path);
+    assert.equal(store.profiles()[0].name, 'My shortlist');
+    assert.deepEqual(store.cards('default')[0].card, card);
+    assert.equal(store.db.prepare("SELECT archived_at FROM profiles WHERE id='default'").get()!.archived_at, null);
+    const fresh = store.createProfile('After upgrade');
+    assert.deepEqual(store.cards(fresh.id), []);
+    store.deleteProfile('default');
+    assert.equal(store.db.prepare('SELECT count(*) AS n FROM profile_cards').get()!.n, 1);
+  } finally { store.close(); rmSync(directory, {recursive:true}); }
 });
 
 test('HTTP API validates writes, rejects cross-origin requests and never stores browsed cards', async () => {
@@ -117,7 +146,11 @@ test('HTTP API validates writes, rejects cross-origin requests and never stores 
     assert.deepEqual(store.cards('default'), []);
     assert.equal((await fetch(`${base}/api/profiles/default`, {method:'DELETE',headers:{origin:'https://example.com'}})).status,403);
     assert.equal(store.profiles().length,1);
+    await patch({card,preference:'liked',saved:true});
     assert.equal((await fetch(`${base}/api/profiles/default`, {method:'DELETE',headers:{origin:base}})).status,200);
+    assert.equal((await patch({card,saved:false})).status,404);
+    assert.equal((await fetch(`${base}/api/profiles/default/cards`)).status,404);
+    assert.deepEqual(JSON.parse(String(store.db.prepare('SELECT card_data FROM profile_cards').get()!.card_data)), card);
     assert.deepEqual(store.profiles(),[]);
   } finally {
     await new Promise<void>((resolve,reject)=>server.close(error=>error?reject(error):resolve()));

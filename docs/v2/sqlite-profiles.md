@@ -7,7 +7,7 @@ One local **user** owns several **profiles**. The profile selector chooses the d
 | Table | Fields |
 | --- | --- |
 | `users` | `id`, `name` |
-| `profiles` | `id`, `user_id`, `name` |
+| `profiles` | `id`, `user_id`, `name`, `archived_at` |
 | `profile_cards` | `profile_id`, `card_id`, `user_id`, `card_data`, `preference`, `saved` |
 
 `(profile_id, card_id)` is unique. Preference is `liked`, `disliked` or null. Saved is an independent boolean. If preference is null and saved is false, the row is deleted. There is no action history, impression tracking, browsing log or recommendation model.
@@ -25,7 +25,7 @@ The `user_id` records who set the current card state. For now the server supplie
 - Any remaining saved cards in the current browser transfer automatically once. The transfer is atomic and repeatable; local copies are removed only after successful server storage. There are no migration controls in the interface.
 - Backup/import/export controls are absent from the app. Browser reset leaves SQLite alone.
 - History automatically keeps the latest 100 searches, on load and on each new search/save. Trimming history never deletes shortlist cards.
-- **Saved → Delete shortlist** removes that shortlist and its cards after confirmation. Deleting the last shortlist is allowed; it is not recreated on restart.
+- **Saved → Delete shortlist** archives the shortlist after confirmation. Its row, name, owner and all card data remain in SQLite for future analysis; `archived_at` records when it was removed. Archived shortlists are hidden from the app and reject further card reads/writes through the app API. Deleting the last shortlist is allowed; it is not recreated on restart. “My shortlist” is created only when the local user is first created. Existing databases gain the nullable archive column automatically without changing their cards.
 
 ## Surfaces
 
