@@ -9,15 +9,13 @@ crate-type = ["cdylib"]
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
-rmp-serde = "1"
 
 [build-dependencies]
 serde_json = { version = "1", features = ["preserve_order"] }
-rmp-serde = "1"
 base64 = "0.22"
 
 [profile.release]
-opt-level = 3
+opt-level = "s"
 lto = true
 codegen-units = 1
 panic = "abort"

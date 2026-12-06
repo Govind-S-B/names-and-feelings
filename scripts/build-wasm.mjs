@@ -7,6 +7,7 @@ import {
 } from "node:fs";
 import { createHash } from "node:crypto";
 const sourceFiles = [
+  "scripts/build-wasm.mjs",
   "engine/Cargo.toml",
   "engine/Cargo.lock",
   "engine/build.rs",
@@ -82,6 +83,13 @@ if (process.argv.includes("--check")) {
     JSON.stringify(
       {
         source: sourceHash(),
+        toolchain: spawnSync("rustc", ["--version"], {
+          encoding: "utf8",
+        }).stdout.trim(),
+        target: "wasm32-unknown-unknown",
+        profile: "release",
+        rustflags: process.env.RUSTFLAGS ?? "",
+        optLevelOverride: process.env.CARGO_PROFILE_RELEASE_OPT_LEVEL ?? null,
         binary: createHash("sha256")
           .update(readFileSync("engine/runtime.wasm"))
           .digest("hex"),

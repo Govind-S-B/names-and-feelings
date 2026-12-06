@@ -25,7 +25,7 @@
     "test:board": "node web/scripts/verify-board-search.mjs",
     "build:wasm": "node scripts/build-wasm.mjs",
     "test:wasm": "node --import tsx --test tests/wasm.test.ts",
-    "benchmark:wasm": "node --import tsx web/scripts/benchmark-wasm.mjs",
+    "benchmark:wasm": "node scripts/build-wasm.mjs --check && node --import tsx web/scripts/benchmark-wasm.mjs",
     "test:wasm:browser": "node --import tsx web/scripts/verify-wasm.mjs"
   },
   "devDependencies": {

@@ -68,7 +68,7 @@ fn dispatch(v: Value) -> Result<Value, String> {
             let indexes = grammar::trigram(text);
             let bits = include_bytes!(concat!(env!("OUT_DIR"), "/bits.bin"));
             Ok(json!(
-                indexes.iter().map(|i| bits[*i] as f64).sum::<f64>() / 16.0 / indexes.len() as f64
+                indexes.map(|i| bits[i] as f64).sum::<f64>() / 16.0 / (text.len() + 1) as f64
             ))
         }
         "stats" => Ok(SESSIONS.with(|s| json!({"sessions":s.borrow().len()}))),

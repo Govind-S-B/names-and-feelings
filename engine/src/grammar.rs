@@ -1,5 +1,4 @@
 use serde::{Deserialize, Serialize};
-use std::collections::{HashMap, HashSet};
 #[derive(Clone, Serialize, Deserialize)]
 pub struct Unit {
     pub text: String,
@@ -86,17 +85,27 @@ pub struct Traits {
     pub digraphs: f64,
     pub syllables: f64,
 }
+fn count<'a>(counts: &mut Vec<(&'a str, usize)>, key: &'a str) {
+    if let Some((_, n)) = counts.iter_mut().find(|(s, _)| *s == key) {
+        *n += 1;
+    } else {
+        counts.push((key, 1));
+    }
+}
 pub fn traits(parts: &[&Unit]) -> Traits {
     let mut t = Traits::default();
-    let (mut cons, mut vows) = (HashMap::<&str, usize>::new(), HashMap::<&str, usize>::new());
-    let mut manners = HashSet::new();
+    let (mut cons, mut vows): (Vec<(&str, usize)>, Vec<(&str, usize)>) = (
+        Vec::with_capacity(parts.len() * 3),
+        Vec::with_capacity(parts.len()),
+    );
+    let mut manners = 0u8;
     let (mut sounds, mut inward, mut last_place) = (0, 0i32, -1);
     for (i, p) in parts.iter().enumerate() {
         let next = parts.get(i + 1);
         let prev = i.checked_sub(1).and_then(|j| parts.get(j));
         if p.vowel {
             t.syllables += p.syllables as f64;
-            *vows.entry(&p.text).or_default() += 1;
+            count(&mut vows, &p.text);
             if p.text.len() > 1 {
                 t.digraphs += 1.0;
                 t.complexity += if p.tag("hi") && next.is_none() {
@@ -131,8 +140,8 @@ pub fn traits(parts: &[&Unit]) -> Traits {
                 t.double_after_long = true;
             }
             for s in &p.sounds {
-                *cons.entry(s).or_default() += 1;
-                manners.insert(manner(s));
+                count(&mut cons, s);
+                manners |= 1 << manner(s);
                 sounds += 1;
                 if ["s", "z", "sh", "ch", "j"].contains(&s.as_str()) {
                     t.sibilants += 1;
@@ -153,24 +162,31 @@ pub fn traits(parts: &[&Unit]) -> Traits {
             }
         }
     }
-    for n in cons.values() {
+    for (_, n) in &cons {
         t.echo_c += (*n - 1) as f64;
         t.max_c = t.max_c.max(*n);
     }
-    for n in vows.values() {
+    for (_, n) in &vows {
         t.echo_v += (*n - 1) as f64;
         t.max_v = t.max_v.max(*n);
     }
-    t.manners = if sounds >= 3 { manners.len().min(3) } else { 0 };
+    t.manners = if sounds >= 3 {
+        (manners.count_ones() as usize).min(3)
+    } else {
+        0
+    };
     t.inward = inward.signum() as f64;
     t
 }
-pub fn trigram(text: &str) -> Vec<usize> {
-    let mut chars = vec![0, 0];
-    chars.extend(text.bytes().map(|c| (c - b'a' + 1) as usize));
-    chars.push(27);
-    chars
-        .windows(3)
-        .map(|c| (c[0] * 28 + c[1]) * 28 + c[2])
-        .collect()
+pub fn trigram(text: &str) -> impl Iterator<Item = usize> + '_ {
+    let (mut a, mut b) = (0, 0);
+    text.bytes()
+        .map(|c| (c - b'a' + 1) as usize)
+        .chain(std::iter::once(27))
+        .map(move |c| {
+            let index = (a * 28 + b) * 28 + c;
+            a = b;
+            b = c;
+            index
+        })
 }
