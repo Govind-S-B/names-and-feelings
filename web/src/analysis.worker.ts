@@ -1,5 +1,10 @@
+import { loadRuntime } from "./runtime";
 import { MoodSpace } from "../../core/generator";
-import { nameSearch, fitSpelling, firstSearchFit } from "../../core/name-search";
+import {
+  nameSearch,
+  fitSpelling,
+  firstSearchFit,
+} from "../../core/name-search";
 import {
   report,
   fitProfiles,
@@ -26,6 +31,7 @@ self.onmessage = async (event: MessageEvent) => {
   const { id, mode, word, reading, phones, seed, count, boundaries } =
     event.data;
   try {
+    await loadRuntime();
     let result;
     if (mode === "quick-fit") {
       result = await firstSearchFit(word, event.data.phones);
@@ -34,7 +40,15 @@ self.onmessage = async (event: MessageEvent) => {
     } else if (mode === "fit-search") {
       result = fitSpelling(parseSpelling(word));
     } else if (mode === "judge") {
-      result=new MoodSpace({...event.data.settings,length:word.length}).judge(word);
+      const space = new MoodSpace({
+        ...event.data.settings,
+        length: word.length,
+      });
+      try {
+        result = space.judge(word);
+      } finally {
+        space.dispose();
+      }
     } else if (mode === "inverter") {
       result = spellingFit(word);
     } else if (mode === "name") {

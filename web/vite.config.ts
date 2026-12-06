@@ -1,11 +1,13 @@
+import { wasmPlugin } from "./wasm-plugin";
 import { defineConfig } from "vite";
 import { studioShell as shell } from "./src/studio-shell";
-import { libraryPlugin } from '../server/library-api';
+import { libraryPlugin } from "../server/library-api";
 export default defineConfig({
   base: "./",
-  build: { target: "es2022", modulePreload: false },
-  worker: { format: "es" },
+  build: { target: "es2022", modulePreload: false, sourcemap: false },
+  worker: { format: "es", plugins: () => [wasmPlugin()] },
   plugins: [
+    wasmPlugin(),
     libraryPlugin(),
     {
       name: "static-app-shell",

@@ -166,6 +166,7 @@ try {
   },{state:initial,id:mobileProfile.id});
   const mobile=await mobileContext.newPage();mobile.on('pageerror',error=>errors.push(error.message));
   await mobile.goto(base);await mobile.waitForFunction(()=>!!window.bne);
+  await mobile.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
   const touch=await mobileContext.newCDPSession(mobile);
   async function gesture(x,y,dx,dy){
     await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
@@ -174,7 +175,8 @@ try {
   }
   await mobile.locator('#results').evaluate(el=>{window.touchScrollEnded=false;el.addEventListener('scrollend',()=>window.touchScrollEnded=true,{once:true});});
   let touchArt=await mobile.locator('#results .pin-art').first().boundingBox();
-  await gesture(touchArt.x+touchArt.width/2,touchArt.y+touchArt.height*.8,0,-170);
+  // Cross the snap midpoint; a short drag can legitimately settle back on the first card.
+  await gesture(touchArt.x+touchArt.width/2,touchArt.y+touchArt.height*.85,0,-380);
   await mobile.waitForFunction(()=>window.touchScrollEnded&&document.querySelector('#results').scrollTop>0);
   assert.deepEqual(await cards(mobileProfile.id),[],'native vertical touch scrolling stores nothing');
   await mobile.locator('#results').evaluate(el=>el.scrollTo({top:0,behavior:'instant'}));

@@ -8,12 +8,17 @@ export interface Search {
   filtered: boolean;
   refresh: boolean;
 }
+export interface NameSource {
+  capacity: number;
+  read(index: number): { value?: string; done: boolean; pending?: boolean };
+}
 export async function searchNames(
   msg: Search,
   store: SearchStore,
   engine: LookupEngine,
   post: (type: string, data: Record<string, any>) => void,
   signal?: AbortSignal,
+  source?: NameSource,
 ) {
   let emitted = 0;
   const fresh = msg.refresh ? Date.now() : 0;
@@ -25,11 +30,11 @@ export async function searchNames(
     !Number.isSafeInteger(msg.page * msg.count)
   )
     throw new Error("Choose a positive count and page number");
-  const space = new MoodSpace(msg.settings),
+  const space = source ? undefined : new MoodSpace(msg.settings),
+    capacity = source?.capacity ?? space!.capacity,
     start = (msg.page - 1) * msg.count,
     stop = msg.page * msg.count;
-  if (start >= space.capacity)
-    throw new Error("Page is outside this name space");
+  if (start >= capacity) throw new Error("Page is outside this name space");
   const key = await sessionId(msg.settings),
     session = msg.filtered
       ? await store.startSession(key, msg.settings, msg.refresh)
@@ -44,21 +49,21 @@ export async function searchNames(
       post("done", {
         cursor: session.cursor,
         matches: session.matched,
-        capacity: space.capacity,
+        capacity,
         emitted,
       });
       return;
     }
   }
-  const names = space.names();
+  const names = space?.names();
   const cursor = session?.cursor ?? start;
-  for (let i = 0; i < cursor; i++) {
+  for (let i = 0; !source && i < cursor; i++) {
     if (i % 256 === 0) {
       await new Promise((r) => setTimeout(r, 0));
       if (signal?.aborted || engine.stopped)
         throw new DOMException("Paused", "AbortError");
     }
-    names.next();
+    names!.next();
   }
   let index = cursor,
     exhausted = false;
@@ -86,13 +91,20 @@ export async function searchNames(
         : stop - index;
       const take = Math.min(256 - pending.length, budget);
       for (let n = 0; n < take && !exhausted; n++) {
-        const next = names.next();
+        const next = source ? source.read(index) : names!.next();
+        if ("pending" in next && next.pending) {
+          await new Promise((r) => setTimeout(r, 0));
+          if (signal?.aborted || engine.stopped)
+            throw new DOMException("Paused", "AbortError");
+          n--;
+          continue;
+        }
         if (next.done) {
           exhausted = true;
           break;
         }
         const position = index++;
-        const domain = next.value.toLowerCase() + ".com";
+        const domain = next.value!.toLowerCase() + ".com";
         const promise = engine.get(domain, session?.freshSince ?? fresh);
         promise.then(
           (row) => {
@@ -144,7 +156,7 @@ export async function searchNames(
         post("progress", {
           cursor: session?.cursor ?? next.index + 1,
           matches: session?.matched,
-          capacity: space.capacity,
+          capacity,
         });
         lastPost = Date.now();
       }
@@ -155,7 +167,7 @@ export async function searchNames(
   post("done", {
     cursor: session?.cursor ?? index,
     matches: session?.matched,
-    capacity: space.capacity,
+    capacity,
     emitted,
   });
 }

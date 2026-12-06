@@ -1,7 +1,7 @@
 import { generatorSettingsShell } from './studio-generator-settings';
 import { MOODS } from '../../core/profile';
 import { LOOKUP_FIELDS } from '../../core/workbench';
-import { ONSETS, MIDDLES, CODAS } from '../../core/generator';
+import { ONSETS, MIDDLES, CODAS } from '../../core/generator-meta';
 import { UNITS } from '../../core/grammar';
 const field=(label:string,body:string)=>`<label>${label}${body}</label>`;
 const fold=(title:string,summary:string,body:string)=>`<details class="settings-fold"><summary>${title}${summary?`<small>${summary}</small>`:''}</summary><div class="fold-content">${body}</div></details>`;

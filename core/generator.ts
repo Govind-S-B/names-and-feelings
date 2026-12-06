@@ -1,3 +1,5 @@
+import { Shape } from "./generator-shape";
+export { Shape } from "./generator-shape";
 import constants from "./constants.json";
 import prior from "./prior.json";
 import { PythonRandom } from "./random";
@@ -36,35 +38,18 @@ export const ENGINE_ID = (() => {
     hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
   return `${ENGINE_VERSION}.${(hash >>> 0).toString(16)}`;
 })();
-export type Inventory = [string, string[]][];
-const inventory = (p: Position): Inventory =>
-  UNITS[p].map((u) => [u.text, u.sounds]);
-export const ONSETS = inventory("o");
-export const MIDDLES = inventory("m");
-export const CODAS = inventory("c");
-export const CONSONANT_PHONES = constants.consonant_phones as Record<
-  string,
-  string
->;
-export const VOWEL_PHONES = constants.vowel_phones as Record<string, string>;
-/** Nominal ARPABET reading of a token; vowel letters are read as plain qualities. */
-export const unitPhones = (u: Unit): string[] =>
-  u.sounds.map((s) => (u.vowel ? VOWEL_PHONES[s] : CONSONANT_PHONES[s]));
-export const capitalize = (s: string) => s[0].toUpperCase() + s.slice(1);
-export function sum(values: number[]): number {
-  let total = 0,
-    correction = 0;
-  for (const value of values) {
-    const next = total + value;
-    correction +=
-      Math.abs(total) >= Math.abs(value)
-        ? total - next + value
-        : value - next + total;
-    total = next;
-  }
-  return total + correction;
-}
-
+export type { Inventory } from "./generator-meta";
+export {
+  ONSETS,
+  MIDDLES,
+  CODAS,
+  CONSONANT_PHONES,
+  VOWEL_PHONES,
+  unitPhones,
+  capitalize,
+  sum,
+} from "./generator-meta";
+import { capitalize, sum } from "./generator-meta";
 /** Mood character beyond the three dials. Design values, see docs/sound-dials.md. */
 interface Character {
   sharp: number;
@@ -98,10 +83,22 @@ const NUMERIC = [
 const MAPS = ["tags", "endings", "accent"] as const;
 const characters = constants.character as unknown as Record<string, Character>;
 function resolveCharacter(weights: [Mood, number][]): Character {
-  const result: Character = {...characters[weights[0][0]], tags: {}, endings: {}, accent: {}, signature: []};
+  const result: Character = {
+    ...characters[weights[0][0]],
+    tags: {},
+    endings: {},
+    accent: {},
+    signature: [],
+  };
   for (const key of NUMERIC)
-    result[key] = weights.reduce((sum, [m, share]) => sum + characters[m][key] * share, 0);
-  result.focus = weights.reduce((sum, [m, share]) => sum + (characters[m].focus ?? 1) * share, 0);
+    result[key] = weights.reduce(
+      (sum, [m, share]) => sum + characters[m][key] * share,
+      0,
+    );
+  result.focus = weights.reduce(
+    (sum, [m, share]) => sum + (characters[m].focus ?? 1) * share,
+    0,
+  );
   for (const map of MAPS)
     for (const [m, share] of weights)
       for (const [key, value] of Object.entries(characters[m][map]))
@@ -191,42 +188,6 @@ function lengthOffset(length: number): number {
   return lengthOffsets[length];
 }
 
-export class Shape {
-  private memo = new Map<number, [number, number]>();
-  count: number;
-  mass: number;
-  constructor(
-    public slots: Token[][],
-    public length: number,
-    public syllables: number,
-    public prior: number,
-  ) {
-    [this.count, this.mass] = this.partition(0, length, syllables);
-  }
-  /** Count and weight of completions from a slot with letters and syllables left. */
-  partition(depth: number, left: number, syllables: number): [number, number] {
-    if (depth === this.slots.length)
-      return left === 0 && syllables === 0 ? [1, 1] : [0, 0];
-    if (left <= 0 || syllables < 0) return [0, 0];
-    const key = (depth * 16 + left) * 8 + syllables;
-    const saved = this.memo.get(key);
-    if (saved) return saved;
-    let count = 0,
-      mass = 0;
-    for (const token of this.slots[depth]) {
-      const [n, w] = this.partition(
-        depth + 1,
-        left - token.text.length,
-        syllables - token.syllables,
-      );
-      count += n;
-      mass += token.weight * w;
-    }
-    const result: [number, number] = [count, mass];
-    this.memo.set(key, result);
-    return result;
-  }
-}
 export class MoodSpace {
   shapes: Shape[] = [];
   /** Distinct spellings the grammar can propose; selection keeps a fraction. */
@@ -248,7 +209,8 @@ export class MoodSpace {
   private reading: [number, number][];
   private signatures: [string[], number][];
   constructor(public settings: Settings = {}) {
-    const moodMix = moodMixOf(settings), weights = moodWeights(moodMix);
+    const moodMix = moodMixOf(settings),
+      weights = moodWeights(moodMix);
     const {
       length = 7,
       seed = 42,
@@ -268,13 +230,17 @@ export class MoodSpace {
     this.above = Math.min(1, Math.max(0.35, 0.35 + 0.325 * (length - 6)));
     this.lengthOffset = lengthOffset(length);
     // Moods without teacher judgments have no reading term.
-    this.reading = weights.map(([m, share]) => [TEACHER.indexOf(m), share] as [number, number])
+    this.reading = weights
+      .map(([m, share]) => [TEACHER.indexOf(m), share] as [number, number])
       .filter(([k]) => k >= 0);
     this.length = length;
     this.seed = seed;
     this.opening = opening;
     const c = (this.character = resolveCharacter(weights));
-    this.signatures = weights.map(([m, share]) => [characters[m].signature, share]);
+    this.signatures = weights.map(([m, share]) => [
+      characters[m].signature,
+      share,
+    ]);
     const target = (this.target = [
       this.profile.energy,
       this.profile.weight,
@@ -286,7 +252,7 @@ export class MoodSpace {
     ].map((v) => (v - 5) / 5));
     // A dial moved away from the mood's own recipe is an explicit request, so
     // the offset gets its own, stronger gain than the recipe itself.
-    const recipe = resolveProfile({moodMix}),
+    const recipe = resolveProfile({ moodMix }),
       offset = [
         this.profile.energy - recipe.energy,
         this.profile.weight - recipe.weight,
@@ -394,6 +360,30 @@ export class MoodSpace {
         `no words fit opening=${opening}, syllables=${syllables || "auto"}, ending=${ending}, length=${length}; relax a structural or length constraint`,
       );
   }
+  dispose() {
+    /* The reference engine owns no external resources. */
+  }
+  logProbability(parts: string[]): number {
+    const length = sum(parts.map((p) => p.length));
+    if (length !== this.length)
+      throw new Error("reading does not match the supplied structure");
+    for (const shape of this.shapes) {
+      if (shape.slots.length !== parts.length) continue;
+      let result = -Math.log(shape.mass),
+        syllables = 0,
+        fits = true;
+      for (let i = 0; i < parts.length && fits; i++) {
+        const token = shape.slots[i].find((t) => t.text === parts[i]);
+        if (!token) fits = false;
+        else {
+          result += Math.log(token.weight);
+          syllables += token.syllables;
+        }
+      }
+      if (fits && syllables === shape.syllables) return result;
+    }
+    throw new Error("reading does not fit the supplied structure");
+  }
   /** Every spelling once, in seeded weighted order (before selection). */
   *proposals(): Generator<Token[]> {
     const rng = new PythonRandom(this.seed);
@@ -472,7 +462,7 @@ export class MoodSpace {
           const list: Option[] = [],
             slot = shape.slots[depth];
           for (let index = 0; index < slot.length; index++) {
-            const token = slot[index],
+            const token = slot[index] as Token,
               [count, mass] = shape.partition(
                 depth + 1,
                 left - token.text.length,
@@ -595,7 +585,8 @@ export class MoodSpace {
     const rare = rareLetters(text);
     // Signature: the mood has to be audible, not merely not contradicted.
     const signaturePenalty = (sounds: string[]) => {
-      let carried = 0, opens = false;
+      let carried = 0,
+        opens = false;
       for (let i = 0, first = true; i < parts.length; i++) {
         const p = parts[i];
         // "=text" entries name a whole token (a cluster, or y as a vowel).
@@ -613,7 +604,10 @@ export class MoodSpace {
       }
       return carried ? (opens ? 0 : -0.7) : -2;
     };
-    const signature = this.signatures.reduce((sum, [sounds, share]) => sum + share * signaturePenalty(sounds), 0);
+    const signature = this.signatures.reduce(
+      (sum, [sounds, share]) => sum + share * signaturePenalty(sounds),
+      0,
+    );
     // Reading clarity: y is only a clean vowel right after the opening
     // consonant, before the final consonant (-ys, -yn) or at the very end; i/e/u openings and -er endings blur stress.
     let unclear = 0;

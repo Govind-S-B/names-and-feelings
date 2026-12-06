@@ -37,14 +37,14 @@ for (const file of precache.sort())
 const version = hash.digest("hex").slice(0, 12);
 await writeFile(
   new URL("sw.js", root),
-  `/* Generated content-addressed shell; dictionary enters cache only on use. */
+  `/* Content-addressed same-origin assets have identical bytes regardless of CORS Vary headers. Dictionary caches on use. */
 const VERSION='bne-shell-${version}',RUNTIME='bne-dictionary-${version}',SCOPE=self.registration.scope;
 const ASSETS=${JSON.stringify(precache)}.map(p=>new URL(p,SCOPE).href);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(VERSION).then(c=>c.addAll(ASSETS)));});
 self.addEventListener('activate',event=>{event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('bne-')&&k!==VERSION&&k!==RUNTIME).map(k=>caches.delete(k)))),self.clients.claim()]));});
 self.addEventListener('fetch',event=>{const r=event.request,url=new URL(r.url);if(r.method!=='GET'||url.origin!==location.origin||!url.href.startsWith(SCOPE))return;
  if(r.mode==='navigate'){event.respondWith(fetch(r).catch(()=>caches.open(VERSION).then(c=>c.match(new URL('index.html',SCOPE))).then(r=>r||Response.error())));return;}
- if(ASSETS.includes(url.href)){event.respondWith(caches.open(VERSION).then(async c=>(await c.match(r))||fetch(r)));return;}
+ if(ASSETS.includes(url.href)){event.respondWith(caches.open(VERSION).then(async c=>(await c.match(r,{ignoreVary:true}))||fetch(r)));return;}
  if(/\\/assets\\/cmudict-[^/]+\\.bin$/.test(url.pathname)){event.respondWith(caches.open(RUNTIME).then(async c=>{const hit=await c.match(r);if(hit)return hit;const response=await fetch(r);if(response.ok){try{await c.put(r,response.clone());}catch{/* Analysis can still use this response if storage is full. */}}return response;}));}
 });
 `,

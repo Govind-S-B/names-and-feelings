@@ -79,39 +79,23 @@ export function parseSpelling(reading: string): Parsed {
 }
 /** Log probability of a spelling among proposals with its exact structure. */
 export function logProbability(space: MoodSpace, parts: string[]): number {
-  const length = sum(parts.map((p) => p.length));
-  if (length !== space.length)
-    throw new Error("reading does not match the supplied structure");
-  for (const shape of space.shapes) {
-    if (shape.slots.length !== parts.length) continue;
-    let result = -Math.log(shape.mass),
-      syllables = 0,
-      fits = true;
-    for (let i = 0; i < parts.length && fits; i++) {
-      const token = shape.slots[i].find((t) => t.text === parts[i]);
-      if (!token) fits = false;
-      else {
-        result += Math.log(token.weight);
-        syllables += token.syllables;
-      }
-    }
-    if (fits && syllables === shape.syllables) return result;
-  }
-  throw new Error("reading does not fit the supplied structure");
+  return space.logProbability(parts);
 }
+
 export type Dials = Pick<Profile, "energy" | "weight" | "novelty">;
 /** A dial fit: score, dials, and the base mood they were fitted within. */
 export type Fit = [number, Dials, string];
 /** Moods ranked by how probable the spelling is under each recipe. */
 export function rankMoods(parsed: Parsed): [number, string][] {
   return Object.keys(MOODS)
-    .map((mood): [number, string] => [
-      logProbability(
-        new MoodSpace({ ...parsed.structure, mood }),
-        parsed.parts,
-      ),
-      mood,
-    ])
+    .map((mood): [number, string] => {
+      const space = new MoodSpace({ ...parsed.structure, mood });
+      try {
+        return [logProbability(space, parsed.parts), mood];
+      } finally {
+        space.dispose();
+      }
+    })
     .sort((a, b) => b[0] - a[0]);
 }
 export function fitProfiles(
@@ -127,7 +111,15 @@ export function fitProfiles(
           space = new MoodSpace({ ...parsed.structure, mood, ...dials }),
           penalty =
             0.5 * sum(DIALS.map((d) => ((dials[d] - recipe[d]) / 5) ** 2));
-        fits.push([logProbability(space, parsed.parts) - penalty, dials, mood]);
+        try {
+          fits.push([
+            logProbability(space, parsed.parts) - penalty,
+            dials,
+            mood,
+          ]);
+        } finally {
+          space.dispose();
+        }
       }
   return fits.sort((a, b) => b[0] - a[0]);
 }

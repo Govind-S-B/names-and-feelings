@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite web --config web/vite.config.ts --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build web --config web/vite.config.ts && node scripts/build-cli.mjs && node web/scripts/build-sw.mjs",
+    "build": "node scripts/build-wasm.mjs --check && tsc --noEmit && vite build web --config web/vite.config.ts && node scripts/build-cli.mjs && node web/scripts/build-sw.mjs",
     "test": "node --import tsx --test tests/*.test.ts",
     "cli": "node dist/cli.mjs",
     "preview": "vite preview web --config web/vite.config.ts --host 127.0.0.1",
@@ -22,7 +22,11 @@
     "test:ui": "node web/scripts/verify-paired-qa.mjs",
     "test:reset": "node web/scripts/verify-reset.mjs",
     "test:storage": "node web/scripts/verify-storage.mjs",
-    "test:board": "node web/scripts/verify-board-search.mjs"
+    "test:board": "node web/scripts/verify-board-search.mjs",
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "test:wasm": "node --import tsx --test tests/wasm.test.ts",
+    "benchmark:wasm": "node --import tsx web/scripts/benchmark-wasm.mjs",
+    "test:wasm:browser": "node --import tsx web/scripts/verify-wasm.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

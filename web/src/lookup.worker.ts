@@ -1,4 +1,9 @@
-import { generate } from "../../core/generator";
+import { loadRuntime } from "./runtime";
+import { NameStream } from "../../core/wasm-engine";
+let stream: NameStream | undefined;
+async function nameStream() {
+  return (stream ??= new NameStream(await loadRuntime()));
+}
 import { LookupEngine, type LookupOptions } from "../../lookup/engine";
 import { CacheStore } from "./lookup/store";
 import { searchNames, type Search } from "../../lookup/search";
@@ -145,19 +150,10 @@ self.onmessage = (event: MessageEvent) => {
     return;
   }
   if (msg.type === "generate") {
-    try {
-      self.postMessage({
-        type: "generated",
-        id: msg.id,
-        names: generate(msg.settings, msg.count, msg.page),
-      });
-    } catch (error) {
-      self.postMessage({
-        type: "generated",
-        id: msg.id,
-        error: (error as Error).message,
-      });
-    }
+    msg.epoch = ++epoch;
+    queuedSearch = 0;
+    void current?.close();
+    tail = tail.then(() => generatePage(msg)).finally(queueChecks);
     return;
   }
   if (msg.type === "pause") {
@@ -211,8 +207,17 @@ async function search(
     engine = new LookupEngine(store, msg.options);
     current = engine;
     startChecks();
-    await searchNames(msg, store, engine, (type, data) =>
-      self.postMessage({ id: msg.id, type, ...data, stats: engine!.stats }),
+    const names = await nameStream();
+    if (msg.epoch !== epoch) throw new DOMException("Paused", "AbortError");
+    const { capacity } = names.configure(msg.settings);
+    await searchNames(
+      msg,
+      store,
+      engine,
+      (type, data) =>
+        self.postMessage({ id: msg.id, type, ...data, stats: engine!.stats }),
+      undefined,
+      { capacity, read: (index) => names.read(index) },
     );
     engine.cancelBackground();
     await finishChecks(engine);
@@ -227,5 +232,41 @@ async function search(
     await engine?.close();
     current = undefined;
     store?.close();
+  }
+}
+
+async function generatePage(msg: Search & { id: number; epoch: number }) {
+  try {
+    if (
+      !Number.isSafeInteger(msg.count) ||
+      msg.count < 1 ||
+      msg.count > 4000 ||
+      !Number.isSafeInteger(msg.page) ||
+      msg.page < 1 ||
+      !Number.isSafeInteger(msg.count * msg.page)
+    )
+      throw Error("Choose 1–4,000 names and a positive page number");
+    const names = await nameStream();
+    if (msg.epoch !== epoch) throw new DOMException("Paused", "AbortError");
+    const { capacity } = names.configure(msg.settings),
+      start = (msg.page - 1) * msg.count;
+    if (start >= capacity) throw Error("Page is outside this name space");
+    const result: string[] = [];
+    while (result.length < msg.count) {
+      if (msg.epoch !== epoch) throw new DOMException("Paused", "AbortError");
+      const next = names.read(start + result.length);
+      if (next.done) break;
+      if (next.value !== undefined) result.push(next.value);
+      if (next.pending || result.length % 32 === 0)
+        await new Promise((r) => setTimeout(r, 0));
+    }
+    if (!result.length) throw Error("Page is past the last selected name");
+    self.postMessage({ type: "generated", id: msg.id, names: result });
+  } catch (error) {
+    self.postMessage({
+      type: "generated",
+      id: msg.id,
+      error: (error as Error).message,
+    });
   }
 }

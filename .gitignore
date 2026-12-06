@@ -34,3 +34,6 @@ dist/
 web/docs/
 *.heapsnapshot
 *.cpuprofile
+
+# Rust build products; the verified browser artifact is checked in.
+engine/target/

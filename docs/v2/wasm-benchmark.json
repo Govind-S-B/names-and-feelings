@@ -1,0 +1,38 @@
+{
+  "browser": "156.0.8078.48",
+  "environment": "Headless desktop Chrome; not a physical-phone measurement",
+  "binary": {
+    "bytes": 422881,
+    "gzipBytes": 162180,
+    "brotliBytes": 131820
+  },
+  "loadMs": 11.099999994039536,
+  "results": [
+    {
+      "count": 24,
+      "referenceMedianMs": 26.799999997019768,
+      "wasmMedianMs": 11.299999997019768,
+      "speedup": 2.371681416290967
+    },
+    {
+      "count": 200,
+      "referenceMedianMs": 205.70000000298023,
+      "wasmMedianMs": 79,
+      "speedup": 2.603797468392155
+    },
+    {
+      "count": 1000,
+      "referenceMedianMs": 1187.5999999940395,
+      "wasmMedianMs": 448.19999998807907,
+      "speedup": 2.6497099509719466
+    }
+  ],
+  "pagination": {
+    "pages": 10,
+    "count": 24,
+    "replayMs": 1356.2000000029802,
+    "continuationMs": 99.6000000089407,
+    "speedup": 13.61646586226144
+  },
+  "memoryBytes": 16515072
+}

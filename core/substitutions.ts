@@ -1,9 +1,4 @@
-import {
-  MoodSpace,
-  capitalize,
-  spellingBits,
-  unitPhones,
-} from "./generator";
+import { MoodSpace, capitalize, spellingBits, unitPhones } from "./generator";
 import { base, isVowel, type Pronunciation } from "./pronunciation";
 import { parseSpelling, spellingPhoneSequence } from "./inverter";
 const manner: Record<string, number> = {};
@@ -119,39 +114,43 @@ export function suggest(
       } catch {
         continue;
       }
-      for (const shape of space.shapes) {
-        let beam: [string, number[], number, number][] = [
-          [
-            "",
-            Array.from({ length: source.length + 1 }, (_, i) => 2 * i),
-            length,
-            shape.syllables,
-          ],
-        ];
-        for (let depth = 0; depth < shape.slots.length; depth++) {
-          const expanded: [string, number[], number, number][] = [];
-          for (const [prefix, row, left, syllablesLeft] of beam)
-            for (const token of shape.slots[depth]) {
-              const rest = left - token.text.length,
-                after = syllablesLeft - token.syllables;
-              if (!shape.partition(depth + 1, rest, after)[0]) continue;
-              let updated = row;
-              for (const p of unitPhones(token))
-                updated = advance(updated, source, p);
-              expanded.push([prefix + token.text, updated, rest, after]);
-            }
-          const final = depth === shape.slots.length - 1;
-          expanded.sort(
-            (a, b) =>
-              (final ? a[1].at(-1)! : Math.min(...a[1])) -
-                (final ? b[1].at(-1)! : Math.min(...b[1])) ||
-              a[1].at(-1)! - b[1].at(-1)! ||
-              (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0),
-          );
-          beam = expanded.slice(0, 48);
+      try {
+        for (const shape of space.shapes) {
+          let beam: [string, number[], number, number][] = [
+            [
+              "",
+              Array.from({ length: source.length + 1 }, (_, i) => 2 * i),
+              length,
+              shape.syllables,
+            ],
+          ];
+          for (let depth = 0; depth < shape.slots.length; depth++) {
+            const expanded: [string, number[], number, number][] = [];
+            for (const [prefix, row, left, syllablesLeft] of beam)
+              for (const token of shape.slots[depth]) {
+                const rest = left - token.text.length,
+                  after = syllablesLeft - token.syllables;
+                if (!shape.partition(depth + 1, rest, after)[0]) continue;
+                let updated = row;
+                for (const p of unitPhones(token))
+                  updated = advance(updated, source, p);
+                expanded.push([prefix + token.text, updated, rest, after]);
+              }
+            const final = depth === shape.slots.length - 1;
+            expanded.sort(
+              (a, b) =>
+                (final ? a[1].at(-1)! : Math.min(...a[1])) -
+                  (final ? b[1].at(-1)! : Math.min(...b[1])) ||
+                a[1].at(-1)! - b[1].at(-1)! ||
+                (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0),
+            );
+            beam = expanded.slice(0, 48);
+          }
+          for (const [word, row] of beam)
+            if (word !== reference) candidates.set(word, row.at(-1)!);
         }
-        for (const [word, row] of beam)
-          if (word !== reference) candidates.set(word, row.at(-1)!);
+      } finally {
+        space.dispose();
       }
     }
   // Among equally close sounds, prefer few letter changes and familiar spellings.
