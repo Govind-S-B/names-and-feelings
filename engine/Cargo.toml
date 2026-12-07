@@ -6,10 +6,6 @@ edition = "2024"
 [lib]
 crate-type = ["cdylib"]
 
-[dependencies]
-serde = { version = "1", features = ["derive"] }
-serde_json = { version = "1", features = ["preserve_order"] }
-
 [build-dependencies]
 serde_json = { version = "1", features = ["preserve_order"] }
 base64 = "0.22"

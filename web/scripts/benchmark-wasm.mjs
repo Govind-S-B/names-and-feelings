@@ -17,6 +17,10 @@ const git = (...args) =>
   execFileSync("git", args, { maxBuffer: 16 * 1024 * 1024 });
 const baseline = git("show", `${baselineRef}:engine/runtime.wasm`);
 const candidate = await readFile("engine/runtime.wasm");
+const baselineSource = git(
+  "show",
+  `${baselineRef}:core/wasm-engine.ts`,
+).toString();
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const sizes = (bytes) => ({
   sha256: hash(bytes),
@@ -28,17 +32,87 @@ const sizes = (bytes) => ({
 });
 const directory = await mkdtemp(join(tmpdir(), "bne-wasm-bench-"));
 process.env.BNE_DB_PATH = join(directory, "profiles.sqlite");
+const baselinePlugin = [
+  {
+    name: "baseline-wrapper",
+    setup(build) {
+      build.onResolve({ filter: /^baseline-wrapper$/ }, () => ({
+        path: "baseline-wrapper",
+        namespace: "baseline",
+      }));
+      build.onLoad({ filter: /.*/, namespace: "baseline" }, () => ({
+        contents: baselineSource,
+        loader: "ts",
+        resolveDir: resolve("core"),
+      }));
+    },
+  },
+];
 const bundle = await build({
   stdin: {
-    contents: `import {generate,MoodSpace} from ${JSON.stringify(resolve("core/generator.ts"))};globalThis.reference={generate,MoodSpace};`,
+    contents: `import {WasmEngine as BaselineEngine,NameStream as BaselineStream} from "baseline-wrapper";globalThis.BaselineEngine=BaselineEngine;globalThis.BaselineStream=BaselineStream;import {generate,MoodSpace} from ${JSON.stringify(resolve("core/generator.ts"))};globalThis.reference={generate,MoodSpace};`,
     resolveDir: process.cwd(),
   },
+  plugins: baselinePlugin,
   bundle: true,
   write: false,
   minify: true,
   format: "iife",
   platform: "browser",
 });
+// Account for the complete minified JS adapter and its public validation data too.
+const publicData = JSON.parse(await readFile("core/constants.json", "utf8"));
+const publicKeys = [
+  "moods",
+  "feel",
+  "front",
+  "sound",
+  "consonants",
+  "vowels",
+  "consonant_phones",
+  "vowel_phones",
+];
+const publicConstants = {
+  name: "public-engine-data",
+  setup(build) {
+    build.onLoad({ filter: /\/core\/constants\.json$/ }, () => ({
+      contents: JSON.stringify(
+        Object.fromEntries(publicKeys.map((k) => [k, publicData[k]])),
+      ),
+      loader: "json",
+    }));
+  },
+};
+const adapters = {};
+for (const key of ["baseline", "candidate"]) {
+  const output = await build({
+    stdin: {
+      contents:
+        key === "baseline"
+          ? 'export * from "baseline-wrapper";'
+          : `export * from ${JSON.stringify(resolve("core/wasm-engine.ts"))};`,
+      resolveDir: process.cwd(),
+    },
+    plugins: [...baselinePlugin, publicConstants],
+    bundle: true,
+    write: false,
+    minify: true,
+    format: "esm",
+    platform: "browser",
+  });
+  adapters[key] = sizes(output.outputFiles[0].contents);
+}
+const enginePackage = Object.fromEntries(
+  ["baseline", "candidate"].map((key) => [
+    key,
+    Object.fromEntries(
+      ["rawBytes", "gzipBytes", "brotliBytes"].map((k) => [
+        k,
+        sizes(key === "baseline" ? baseline : candidate)[k] + adapters[key][k],
+      ]),
+    ),
+  ]),
+);
 const benchmarkPlugin = {
   name: "benchmark-data",
   configureServer(server) {
@@ -139,7 +213,9 @@ try {
       };
       for (const [i, key] of ["baseline", "candidate"].entries()) {
         const t = performance.now();
-        engines[key] = await WasmEngine.load(bytes[i]);
+        engines[key] = await (
+          key === "baseline" ? BaselineEngine : WasmEngine
+        ).load(bytes[i]);
         take(engines[key], {}, 24);
         firstUse[key] = performance.now() - t;
       }
@@ -183,7 +259,9 @@ try {
             s.dispose();
           }
         } else {
-          const s = new NameStream(engines[key]);
+          const s = new (key === "baseline" ? BaselineStream : NameStream)(
+            engines[key],
+          );
           try {
             s.configure(w.settings);
             for (let i = 0; i < w.count; i++) {
@@ -267,6 +345,7 @@ try {
   const report = {
     measuredAt: new Date().toISOString(),
     baselineCommit: git("rev-parse", baselineRef).toString().trim(),
+    baselineAdapterHash: hash(baselineSource),
     candidateBuild: JSON.parse(await readFile("engine/artifact.json", "utf8")),
     candidateSourceHash: JSON.parse(
       await readFile("engine/artifact.json", "utf8"),
@@ -297,12 +376,17 @@ try {
         "every timed result checked against JavaScript outside timed region",
       confidence:
         "4000 paired bootstrap resamples; 95% interval for ratio of medians; single-machine run",
+      packageSize:
+        "WASM plus separately compressed minified adapter/validation bundle; public constants match the Vite projection; excludes UI, dictionary, fonts and worker orchestration",
+      abi: "Each binary uses its own version of the wrapper; baseline JSON versus candidate binary protocol",
       compression:
         "gzip level 9, Brotli quality 11; same settings for both binaries",
       startup:
         "single first-use observation from resident bytes, includes compilation, instantiation, data init and 24 names; excludes network; not a cold-download benchmark",
     },
     binary,
+    adapters,
+    enginePackage,
     reduction,
     firstUseFromResidentBytesMs: result.firstUseFromResidentBytesMs,
     results: result.results.map(({ samples, ...w }) => ({
@@ -318,7 +402,7 @@ try {
   console.log(JSON.stringify(report, null, 2));
   if (process.argv.includes("--record"))
     await writeFile(
-      "docs/v2/wasm-benchmark.json",
+      arg("--output", "docs/v2/wasm-benchmark.json"),
       JSON.stringify(report, null, 2) + "\n",
     );
 } finally {

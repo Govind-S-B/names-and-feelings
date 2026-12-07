@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite web --config web/vite.config.ts --host 127.0.0.1",
     "build": "node scripts/build-wasm.mjs --check && tsc --noEmit && vite build web --config web/vite.config.ts && node scripts/build-cli.mjs && node web/scripts/build-sw.mjs",
-    "test": "node --import tsx --test tests/*.test.ts",
+    "test": "node scripts/build-wasm.mjs --check && node --import tsx --test tests/*.test.ts",
     "cli": "node dist/cli.mjs",
     "preview": "vite preview web --config web/vite.config.ts --host 127.0.0.1",
     "test:profiles": "node --import tsx web/scripts/verify-profiles.mjs",
@@ -24,7 +24,7 @@
     "test:storage": "node web/scripts/verify-storage.mjs",
     "test:board": "node web/scripts/verify-board-search.mjs",
     "build:wasm": "node scripts/build-wasm.mjs",
-    "test:wasm": "node --import tsx --test tests/wasm.test.ts",
+    "test:wasm": "node scripts/build-wasm.mjs --check && node --import tsx --test tests/wasm.test.ts tests/engine-wire.test.ts",
     "benchmark:wasm": "node scripts/build-wasm.mjs --check && node --import tsx web/scripts/benchmark-wasm.mjs",
     "test:wasm:browser": "node --import tsx web/scripts/verify-wasm.mjs"
   },

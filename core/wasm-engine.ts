@@ -1,3 +1,4 @@
+import { encodeCommand, decodeReply } from "./engine-wire";
 import {
   moodMixOf,
   resolveProfile,
@@ -17,7 +18,7 @@ type Exports = {
   memory: WebAssembly.Memory;
   a: (size: number) => number;
   f: (ptr: number, size: number) => void;
-  q: (ptr: number, size: number) => number;
+  b: (ptr: number, size: number) => number;
   z: () => number;
 };
 type Created = {
@@ -53,13 +54,17 @@ export function validateSettings(settings: Settings) {
 }
 export class WasmEngine {
   private readonly exports: Exports;
-  private readonly encoder = new TextEncoder();
-  private readonly decoder = new TextDecoder();
   constructor(instance: WebAssembly.Instance) {
     this.exports = instance.exports as unknown as Exports;
   }
   static async load(source: BufferSource | Response | Promise<Response>) {
-    const imports = { m: { e: Math.exp, l: Math.log } };
+    const imports = {
+      m: {
+        e: Math.exp,
+        l: Math.log,
+        r: (value: number) => Number(value.toFixed(8)),
+      },
+    };
     const resolved = await source;
     if (
       resolved instanceof Response &&
@@ -76,15 +81,13 @@ export class WasmEngine {
     );
   }
   call<T>(command: Record<string, unknown>): T {
-    const bytes = this.encoder.encode(JSON.stringify(command)),
+    const bytes = encodeCommand(command),
       w = this.exports;
     const ptr = w.a(bytes.length);
     try {
       new Uint8Array(w.memory.buffer, ptr, bytes.length).set(bytes);
-      const out = w.q(ptr, bytes.length);
-      const result = JSON.parse(
-        this.decoder.decode(new Uint8Array(w.memory.buffer, out, w.z())),
-      );
+      const out = w.b(ptr, bytes.length);
+      const result = decodeReply(new Uint8Array(w.memory.buffer, out, w.z()));
       if (result.error) throw Error(result.error);
       return result.value as T;
     } finally {

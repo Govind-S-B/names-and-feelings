@@ -1,11 +1,15 @@
-use serde::{Deserialize, Serialize};
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Clone)]
 pub struct Unit {
     pub text: String,
     pub sounds: Vec<String>,
     pub syllables: i32,
     pub vowel: bool,
     pub tags: Vec<String>,
+    pub sound_ids: Vec<usize>,
+    pub vowel_id: usize,
+    pub manners: u8,
+    pub sibilants: usize,
+    pub place: i32,
 }
 impl Unit {
     pub fn tag(&self, s: &str) -> bool {
@@ -85,19 +89,26 @@ pub struct Traits {
     pub digraphs: f64,
     pub syllables: f64,
 }
-fn count<'a>(counts: &mut Vec<(&'a str, usize)>, key: &'a str) {
-    if let Some((_, n)) = counts.iter_mut().find(|(s, _)| *s == key) {
-        *n += 1;
-    } else {
-        counts.push((key, 1));
-    }
+pub fn sound_id(sound: &str) -> usize {
+    [
+        "l", "m", "n", "r", "s", "t", "k", "d", "z", "b", "f", "g", "p", "v", "j", "sh", "ch", "h",
+        "w", "th",
+    ]
+    .iter()
+    .position(|s| *s == sound)
+    .expect("unknown consonant sound")
+}
+pub fn sound_traits(sounds: &[String]) -> (u8, usize, i32) {
+    let mask = sounds.iter().fold(0, |mask, s| mask | (1 << manner(s)));
+    let sibilants = sounds
+        .iter()
+        .filter(|s| ["s", "z", "sh", "ch", "j"].contains(&s.as_str()))
+        .count();
+    (mask, sibilants, place(&sounds[0]))
 }
 pub fn traits(parts: &[&Unit]) -> Traits {
     let mut t = Traits::default();
-    let (mut cons, mut vows): (Vec<(&str, usize)>, Vec<(&str, usize)>) = (
-        Vec::with_capacity(parts.len() * 3),
-        Vec::with_capacity(parts.len()),
-    );
+    let (mut cons, mut vows) = ([0u8; 20], [0u8; 32]);
     let mut manners = 0u8;
     let (mut sounds, mut inward, mut last_place) = (0, 0i32, -1);
     for (i, p) in parts.iter().enumerate() {
@@ -105,7 +116,12 @@ pub fn traits(parts: &[&Unit]) -> Traits {
         let prev = i.checked_sub(1).and_then(|j| parts.get(j));
         if p.vowel {
             t.syllables += p.syllables as f64;
-            count(&mut vows, &p.text);
+            let n = &mut vows[p.vowel_id];
+            if *n > 0 {
+                t.echo_v += 1.0;
+            }
+            *n += 1;
+            t.max_v = t.max_v.max(*n as usize);
             if p.text.len() > 1 {
                 t.digraphs += 1.0;
                 t.complexity += if p.tag("hi") && next.is_none() {
@@ -139,15 +155,18 @@ pub fn traits(parts: &[&Unit]) -> Traits {
             if dbl && prev.is_none_or(|p| p.text.len() != 1 || p.text == "y") {
                 t.double_after_long = true;
             }
-            for s in &p.sounds {
-                count(&mut cons, s);
-                manners |= 1 << manner(s);
-                sounds += 1;
-                if ["s", "z", "sh", "ch", "j"].contains(&s.as_str()) {
-                    t.sibilants += 1;
+            for id in &p.sound_ids {
+                let n = &mut cons[*id];
+                if *n > 0 {
+                    t.echo_c += 1.0;
                 }
+                *n += 1;
+                t.max_c = t.max_c.max(*n as usize);
             }
-            let here = place(&p.sounds[0]);
+            manners |= p.manners;
+            sounds += p.sounds.len();
+            t.sibilants += p.sibilants;
+            let here = p.place;
             if last_place >= 0 {
                 inward += (here - last_place).signum();
             }
@@ -161,14 +180,6 @@ pub fn traits(parts: &[&Unit]) -> Traits {
                 t.redup += 1.0;
             }
         }
-    }
-    for (_, n) in &cons {
-        t.echo_c += (*n - 1) as f64;
-        t.max_c = t.max_c.max(*n);
-    }
-    for (_, n) in &vows {
-        t.echo_v += (*n - 1) as f64;
-        t.max_v = t.max_v.max(*n);
     }
     t.manners = if sounds >= 3 {
         (manners.count_ones() as usize).min(3)

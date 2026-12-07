@@ -26,7 +26,7 @@ try {
     WebAssembly.Module.exports(module)
       .map((x) => x.name)
       .sort(),
-    ["a", "f", "memory", "q", "z"],
+    ["a", "b", "f", "memory", "z"],
   );
   assert.equal(
     WebAssembly.Module.customSections(module, "name").length,

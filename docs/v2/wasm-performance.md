@@ -1,66 +1,86 @@
-# WASM performance against the shipped WASM engine
+# WASM performance against the fixed original WASM baseline
 
-**The 100x faster / 100x smaller target was not reached.** This change preserves the generator and measures a 1.60–2.06x speedup, 25.9% fewer raw bytes, and 13.8% fewer Brotli bytes.
+**The 100x faster / 100x smaller target is still unmet.** The complete exact-output implementation is 1.89–2.56x faster than the original WASM across the tested workloads. The module has 53.7% fewer raw bytes and 42.2% fewer Brotli bytes. Counting the JS adapter as well, the Brotli reduction is 40.6%.
 
-Measured 2026-12-06T23:22:25.204Z on Apple M3 Pro, headless Chrome 156.0.8078.48. The baseline is commit `32c3f94d88db004675402819acb0d62d3cdf674c`. Both binaries were measured together; the earlier JavaScript comparison is not the baseline.
+Measured 2026-12-07T04:51:58.303Z on Apple M3 Pro, headless Chrome 156.0.8078.48. The fixed original baseline is `32c3f94d88db004675402819acb0d62d3cdf674c`. A second, separate run compares against the immediately preceding optimization commit `7c0653b2dde282e63c381552d08444ac7aaf02a9`; its incremental gains are 1.17–1.33x. No baseline has been reset to claim the 100x target.
 
-## Execution time
+## Total gain from the original WASM
 
-Medians across 18 paired trials per workload, in milliseconds. Each trial creates a new search, generates real results, transfers them through the same ABI, and disposes of the search. No result cache is used.
+Medians over 18 paired trials per workload. Times include creating/configuring a new search, generating actual names, returning them through that version's ABI, and disposal. No result cache is used.
 
-| Workload | Shipped WASM | Optimized WASM | Speedup | 95% paired interval |
+| Workload | Original WASM | Current WASM | Speedup | 95% paired interval |
 | --- | ---: | ---: | ---: | ---: |
-| 24 names | 7.60 ms | 4.00 ms | 1.90x | 1.88–1.98x |
-| 200 names | 55.85 ms | 29.70 ms | 1.88x | 1.86–1.90x |
-| 1000 names | 304.60 ms | 170.50 ms | 1.79x | 1.74–1.80x |
-| mixed moods, 200 names | 59.90 ms | 29.10 ms | 2.06x | 2.02–2.11x |
-| long names, 200 names | 110.45 ms | 68.95 ms | 1.60x | 1.56–1.65x |
-| 10 retained pages of 24 | 72.80 ms | 39.55 ms | 1.84x | 1.81–1.88x |
+| 24 names | 7.50 ms | 3.20 ms | 2.34x | 2.34–2.48x |
+| 200 names | 53.40 ms | 21.45 ms | 2.49x | 2.48–2.52x |
+| 1000 names | 303.00 ms | 131.25 ms | 2.31x | 2.23–2.42x |
+| mixed moods, 200 names | 58.55 ms | 22.90 ms | 2.56x | 2.53–2.59x |
+| long names, 200 names | 109.55 ms | 57.85 ms | 1.89x | 1.83–1.98x |
+| 10 retained pages of 24 | 76.95 ms | 31.40 ms | 2.45x | 2.37–2.56x |
 
-Both paging paths retain their generator. Setup and disposal are timed in both. These results do not mix the benefit of avoiding old-page replay with the benefit of optimizing this WASM engine.
+Both paging paths retain their generator, and both include setup/disposal. The original wrapper is loaded from its Git commit, so the old JSON interface is measured against the new binary interface. Generation is not replaced by cached outputs.
 
-## Module size
+## Incremental gain from the preceding optimization pass
 
-The complete binary still contains its generation rules and learned weights. They have not been moved into an uncounted side file. Wrapper/UI code is outside this module-size metric and was not optimized in this change.
+This is a separate paired run. Absolute times differ with machine load and execution conditions; compare engines within each run.
 
-| Encoding | Shipped WASM | Optimized WASM | Reduction |
+| Workload | Previous pass | Current | Incremental speedup |
 | --- | ---: | ---: | ---: |
-| Raw | 422,881 bytes | 313,488 bytes | 25.9% |
-| gzip level 9 | 161,905 bytes | 134,020 bytes | 17.2% |
-| Brotli quality 11 | 131,888 bytes | 113,733 bytes | 13.8% |
+| 24 names | 4.25 ms | 3.45 ms | 1.23x |
+| 200 names | 29.40 ms | 22.15 ms | 1.33x |
+| 1000 names | 160.15 ms | 123.90 ms | 1.29x |
+| mixed moods, 200 names | 27.85 ms | 22.15 ms | 1.26x |
+| long names, 200 names | 61.05 ms | 52.30 ms | 1.17x |
+| 10 retained pages of 24 | 53.60 ms | 40.90 ms | 1.31x |
 
-Both files were compressed with the same Node/zlib version and settings. These are exact artifact sizes, not measured network transfer times. The host must serve the corresponding encoding to realize the compressed transfer size.
+## Artifact size
 
-WASM linear-memory high-water was 16,515,072 bytes in both engines after the complete workload suite; neither retained any live search sessions. This is WASM linear memory, not total browser-process memory.
+All generation rules and learned data remain in WASM. The JS adapter contains loading, buffer handling, public settings validation and numeric helpers. Measurements include exact binary and minified adapter byte counts; gzip level 9 and Brotli quality 11 use the same Node/zlib implementation for both versions.
 
-## What changed
+| Artifact / encoding | Original | Current | Reduction |
+| --- | ---: | ---: | ---: |
+| WASM, raw | 422,881 bytes | 195,999 bytes | 53.7% |
+| WASM, Brotli | 131,888 bytes | 76,281 bytes | 42.2% |
+| JS adapter, raw | 8,811 bytes | 10,537 bytes | -19.6% |
+| JS adapter, Brotli | 3,399 bytes | 4,015 bytes | -18.1% |
+| WASM + adapter, raw | 431,692 bytes | 206,536 bytes | 52.2% |
+| WASM + adapter, Brotli | 135,287 bytes | 80,296 bytes | 40.6% |
 
-- Direct indexing replaces hash maps for bounded sampler states and blocklist edges.
-- Scoring coefficients and per-token signatures are resolved once per search.
-- Proposal buffers are reused; temporary trigram arrays, short-lived hash tables and redundant name strings were removed.
-- A compact reader for generated tables replaces the general MessagePack decoder. UI-only constants and unused decoder dependencies were removed.
-- Rust release builds use size-oriented `s` optimization with LTO. Faster `3` and smaller `z` builds were explored; `s` was chosen as the speed/size compromise. Binaryen provided little compressed-size benefit and was not added as a dependency.
+Package sizes sum separately compressed WASM and a minified adapter/validation bundle. This accounts for the larger JS binary codec instead of hiding it. It excludes UI, worker orchestration, the optional dictionary and fonts; it is not a full-app transfer measurement. Network transfer savings require the host to serve compression.
 
-## Measurement and validation
+WASM linear-memory high-water after the complete primary workload suite was **16,515,072 bytes in both versions**. Both had zero live search sessions after disposal. This does not measure total browser-process memory or the peak during arbitrary long searches.
 
-The harness cycles five seeds, rotates all six engine execution orders, and checks every timed result against JavaScript outside the timed region. It records individual samples, medians, p95, and a 95% interval from 4,000 paired bootstrap resamples. The interval describes variation within this run, not all devices or operating conditions. Other machine load and thermals were not controlled; load averages are recorded in the JSON. No other build/test job from this task ran during the final timing run.
+## Structural changes
 
-All 216 tests pass, including the frozen 30,000-name sequences, all moods/structural controls, exact score and reverse-probability comparisons, exhaustion and retained paging. The production build and browser checks pass, including stripped packaging, offline reload/generation/analysis and download retry.
+- Runtime JSON parsing/serialization and third-party runtime Rust dependencies were removed. A bounded binary codec transfers commands and replies.
+- Decimal dial rounding uses the same JavaScript operation as the reference, removing Rust float-formatting code from the module.
+- Compiled tables intern repeated strings. Numbers use smaller scaled integers only when they round-trip to the exact original double; other values remain full precision. No learned data was discarded.
+- A priority queue starts from a mathematically valid score ceiling. Full classifier vectors and softmax are evaluated only when a candidate could be next. Exact scores and original proposal indexes retain the old ranking and tie order.
+- Cached shallow sampler weights update as proposals are removed, preserving operation order and random draws.
+- Numeric sound IDs and fixed-size counters remove string work and temporary allocations from pronunciation traits.
 
-The initial-use observations in the JSON include compilation, instantiation, static data initialization and 24 names from already-resident bytes. Each is a single observation, so no reliable cold-start or network-speedup claim is made. Physical phones, battery usage, network latency and full UI responsiveness were not benchmarked.
+The generator still evaluates proposal batches and keeps a small fraction. Eliminating that selection process would change the generator. A direct conditional sampler is an unimplemented next experiment, not a measured speed or quality claim.
 
-## The 100x target
+## Correctness and measurement limits
 
-For the 1,000-name workload, 100x faster than the measured baseline means **3.046 ms**; the candidate measures **170.50 ms**. For module size, 100x smaller means **4,228.81 raw bytes** or **1,318.88 Brotli bytes**; the candidate is **313,488 raw bytes / 113,733 Brotli bytes**.
+All **219 tests** pass, including the frozen **30,000-name** sequences, all moods and structural controls, exact scores and reverse probabilities, replay, exhaustion, and malformed binary messages. The production build and offline browser checks pass. Output preservation is verified by tests, not assumed from speed measurements.
 
-For context, the existing trigram scoring table alone is 21,952 bytes and compresses to roughly 13 KB with Brotli. This is an empirical observation with this codec, not a mathematical lower bound. The measurements do not establish that a 100x reduction is achievable while preserving the exact generator. Reducing candidate quality, dropping learned data, returning cached answers, or counting only a loader would change what is being compared.
+Each timing run uses five seeds, three explicit warmup rounds in addition to correctness checks, and all six engine execution orders. Every timed result is compared to JavaScript outside the timed region. Each report contains 324 raw timing samples, p95 values and 95% paired bootstrap intervals from 4,000 resamples. The intervals describe variation within one run; they do not imply equally precise results on other devices or days. Machine load and thermals were not controlled; load averages are recorded. No other build/test job from this task ran during either final timing run.
+
+Cold-download time, physical-phone speed, battery use and complete UI latency were not measured. The single first-use observations in the JSON start with resident bytes and include compilation/instantiation and the first 24 names; they are not reliable cold-start speedup estimates.
+
+## Remaining distance to 100x
+
+At the primary run's measured 1,000-name baseline, 100x faster means **3.030 ms**; current time is **131.25 ms**. For module size, the targets remain **4,228.81 raw bytes / 1,318.88 Brotli bytes**; the artifact is **195,999 raw bytes / 76,281 Brotli bytes**.
+
+One original trigram table alone contains 21,952 bytes and compresses to roughly 13 KB with Brotli. That is an empirical codec result, not a mathematical impossibility proof. These experiments have not established a way to meet 100x while preserving the full generator. Changing names, training an approximate sampler, or removing scoring data requires a different correctness/quality evaluation. A smaller loader, a cache hit, or a reduced feature set must not be counted as meeting this target.
 
 ## Reproduce
 
 ```sh
 npm run benchmark:wasm -- --baseline=32c3f94 --trials=18 --record
+npm run benchmark:wasm -- --baseline=7c0653b --trials=18 --record --output=docs/v2/wasm-benchmark-previous.json
 ```
 
-The baseline commit must exist locally. Ordinary builds/tests use the checked-in artifact and need no Rust installation. Engine rebuilds use `npm run build:wasm`; the manifest records the Rust version, source/binary hashes and build settings.
+Both baseline commits must exist locally. Builds/tests use the checked-in artifact and require no Rust installation. `npm run build:wasm` rebuilds it; tests and benchmarks check its source/binary fingerprint first.
 
-See [all samples and environment metadata](wasm-benchmark.json) and [engine architecture/build notes](client-wasm.md).
+[Primary raw measurements](wasm-benchmark.json) · [Incremental measurements](wasm-benchmark-previous.json) · [Engine architecture](client-wasm.md)

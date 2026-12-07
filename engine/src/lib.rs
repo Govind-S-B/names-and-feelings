@@ -1,9 +1,10 @@
 mod grammar;
 mod model;
 mod random;
+mod value;
 use model::{Data, Space};
-use serde_json::{Value, json};
 use std::{cell::RefCell, collections::HashMap, rc::Rc};
+use value::{Value, value as json};
 thread_local! {
     static DATA:Rc<Data>=Rc::new(Data::new());
     static SESSIONS:RefCell<HashMap<u32,Space>>=RefCell::new(HashMap::new());
@@ -26,17 +27,16 @@ pub extern "C" fn z() -> usize {
     OUTPUT.with(|o| o.borrow().len())
 }
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn q(ptr: *const u8, size: usize) -> *const u8 {
-    let result = serde_json::from_slice::<Value>(unsafe { std::slice::from_raw_parts(ptr, size) })
-        .map_err(|e| e.to_string())
-        .and_then(dispatch);
+pub unsafe extern "C" fn b(ptr: *const u8, size: usize) -> *const u8 {
+    let result = value::decode(unsafe { std::slice::from_raw_parts(ptr, size) }).and_then(dispatch);
     let value = match result {
         Ok(v) => json!({"value":v}),
         Err(e) => json!({"error":e}),
     };
     OUTPUT.with(|o| {
         let mut o = o.borrow_mut();
-        *o = serde_json::to_vec(&value).unwrap();
+        o.clear();
+        value::encode(&value, &mut o);
         o.as_ptr()
     })
 }
@@ -88,10 +88,10 @@ fn dispatch(v: Value) -> Result<Value, String> {
                 }
                 Some("judge") => Ok(space
                     .judge(v["word"].as_str().unwrap_or(""))
-                    .map_or(Value::Null, |s| serde_json::to_value(s).unwrap())),
+                    .map_or(Value::Null, |s| json!({"name":s.name,"score":s.score,"mood":s.mood,"prior":s.prior,"quality":s.quality,"taken":s.taken}))),
                 Some("probability") => {
                     let parts: Vec<String> =
-                        serde_json::from_value(v["parts"].clone()).map_err(|e| e.to_string())?;
+                        v["parts"].as_array().ok_or("Expected reading parts")?.iter().map(|x| x.as_str().map(str::to_owned).ok_or("Expected reading text")).collect::<Result<_,_>>()?;
                     Ok(json!(space.probability(&parts)?))
                 }
                 Some("shapes") => Ok(space.shapes()),
