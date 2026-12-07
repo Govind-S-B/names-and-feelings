@@ -1,0 +1,152 @@
+{
+  "baselineCommit": "a5c1c1c",
+  "node": "v25.6.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "cpu": "Apple M3 Pro",
+  "cardsPerBlock": 128,
+  "trials": 3,
+  "methodology": "Deterministic generated identities; exact deep equality checked. Entire SQLite files after equal VACUUM and WAL TRUNCATE; allocatedBytes is before VACUUM. No WAL bytes omitted. Latencies include validation and SQL; medians across three trials, interactive insertion one 1000-card run. Generation excluded.",
+  "results": [
+    {
+      "scenario": "4 cards",
+      "cards": 4,
+      "baseline": {
+        "bytes": 36864,
+        "allocatedBytes": 36864,
+        "importMs": 0.5150000000001,
+        "readMs": 0.05166699999995217,
+        "reactionMedianMs": 0.07912499999997635,
+        "reactionP95Ms": 0.11779200000000856
+      },
+      "compact": {
+        "bytes": 32768,
+        "allocatedBytes": 32768,
+        "importMs": 1.0989999999999327,
+        "readMs": 0.0783329999999296,
+        "reactionMedianMs": 0.11604199999987941,
+        "reactionP95Ms": 0.15037500000016735
+      },
+      "storageRatio": 1.125
+    },
+    {
+      "scenario": "100 cards",
+      "cards": 100,
+      "baseline": {
+        "bytes": 249856,
+        "allocatedBytes": 253952,
+        "importMs": 6.401042000000189,
+        "readMs": 0.6116660000000138,
+        "reactionMedianMs": 0.14162499999997635,
+        "reactionP95Ms": 0.26812500000005457
+      },
+      "compact": {
+        "bytes": 40960,
+        "allocatedBytes": 40960,
+        "importMs": 9.243332999999893,
+        "readMs": 0.6742080000001351,
+        "reactionMedianMs": 0.6501670000002377,
+        "reactionP95Ms": 0.7702910000000429
+      },
+      "storageRatio": 6.1
+    },
+    {
+      "scenario": "1000 cards, search order",
+      "cards": 1000,
+      "baseline": {
+        "bytes": 2236416,
+        "allocatedBytes": 2248704,
+        "importMs": 62.91604099999995,
+        "readMs": 6.748999999999796,
+        "reactionMedianMs": 0.14624999999978172,
+        "reactionP95Ms": 0.30691699999988487
+      },
+      "compact": {
+        "bytes": 184320,
+        "allocatedBytes": 184320,
+        "importMs": 91.63237500000014,
+        "readMs": 7.359999999999673,
+        "reactionMedianMs": 0.811916999999994,
+        "reactionP95Ms": 1.0097920000002887
+      },
+      "storageRatio": 12.133333333333333
+    },
+    {
+      "scenario": "1000 cards, interleaved searches",
+      "cards": 1000,
+      "baseline": {
+        "bytes": 2236416,
+        "allocatedBytes": 2248704,
+        "importMs": 66.665708,
+        "readMs": 7.084959000000254,
+        "reactionMedianMs": 0.14174999999977445,
+        "reactionP95Ms": 0.2516249999998763
+      },
+      "compact": {
+        "bytes": 212992,
+        "allocatedBytes": 217088,
+        "importMs": 90.82516700000042,
+        "readMs": 7.7765840000001845,
+        "reactionMedianMs": 0.8620839999994132,
+        "reactionP95Ms": 1.1664580000001479
+      },
+      "storageRatio": 10.5
+    },
+    {
+      "scenario": "1000 cards, interleaved variants",
+      "cards": 1000,
+      "baseline": {
+        "bytes": 2236416,
+        "allocatedBytes": 2252800,
+        "importMs": 65.99062500000036,
+        "readMs": 7.1776669999999285,
+        "reactionMedianMs": 0.14516599999933533,
+        "reactionP95Ms": 0.2600000000002183
+      },
+      "compact": {
+        "bytes": 221184,
+        "allocatedBytes": 225280,
+        "importMs": 94.30191599999944,
+        "readMs": 7.728833000000122,
+        "reactionMedianMs": 0.867207999999664,
+        "reactionP95Ms": 1.0446660000006887
+      },
+      "storageRatio": 10.11111111111111
+    },
+    {
+      "scenario": "10 shortlists of 100 cards",
+      "cards": 1000,
+      "baseline": {
+        "bytes": 2236416,
+        "allocatedBytes": 2285568,
+        "importMs": 62.879249999999956,
+        "readMs": 7.518916999999419,
+        "reactionMedianMs": 0.14337499999965075,
+        "reactionP95Ms": 0.20762500000000728
+      },
+      "compact": {
+        "bytes": 229376,
+        "allocatedBytes": 233472,
+        "importMs": 95.45387500000015,
+        "readMs": 7.8469169999998485,
+        "reactionMedianMs": 0.7465840000004391,
+        "reactionP95Ms": 0.8911660000003394
+      },
+      "storageRatio": 9.75
+    }
+  ],
+  "interactive": {
+    "baseline": {
+      "count": 1000,
+      "medianMs": 0.14116699999976845,
+      "p95Ms": 0.33191700000043056,
+      "totalMs": 178.15958799999862
+    },
+    "compact": {
+      "count": 1000,
+      "medianMs": 1.5899170000002414,
+      "p95Ms": 2.8482500000000073,
+      "totalMs": 1629.0499969999864
+    }
+  }
+}
