@@ -58,7 +58,7 @@ WASM linear-memory high-water after the complete primary workload suite was **16
 - Cached shallow sampler weights update as proposals are removed, preserving operation order and random draws.
 - Numeric sound IDs and fixed-size counters remove string work and temporary allocations from pronunciation traits.
 
-The generator still evaluates proposal batches and keeps a small fraction. Eliminating that selection process would change the generator. A direct conditional sampler is an unimplemented next experiment, not a measured speed or quality claim.
+The generator still evaluates proposal batches and keeps a small fraction. Eliminating that selection process would change the generator. Direct conditional sampling was considered but is outside the current requirement to preserve exact names, order, scores and replay.
 
 ## Correctness and measurement limits
 

@@ -26,7 +26,8 @@
     "build:wasm": "node scripts/build-wasm.mjs",
     "test:wasm": "node scripts/build-wasm.mjs --check && node --import tsx --test tests/wasm.test.ts tests/engine-wire.test.ts",
     "benchmark:wasm": "node scripts/build-wasm.mjs --check && node --import tsx web/scripts/benchmark-wasm.mjs",
-    "test:wasm:browser": "node --import tsx web/scripts/verify-wasm.mjs"
+    "test:wasm:browser": "node --import tsx web/scripts/verify-wasm.mjs",
+    "audit:wasm:compression": "node scripts/build-wasm.mjs --check && node --expose-gc --import tsx web/scripts/audit-wasm-compression.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
