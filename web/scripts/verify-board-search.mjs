@@ -5,8 +5,10 @@ import {mkdir,writeFile} from 'node:fs/promises';
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
 const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
 const errors=[];
+let externalRequests=0;
 try {
   await context.route('https://**/*',route=>{
+    externalRequests++;
     const url=new URL(route.request().url());
     if(url.hostname==='rdap.verisign.com')return route.fulfill({status:404,contentType:'application/rdap+json',headers:{'access-control-allow-origin':'*'},body:'{"errorCode":404}'});
     if(['dns.google','cloudflare-dns.com'].includes(url.hostname))return route.fulfill({status:200,contentType:'application/dns-json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({Status:3,Question:[{name:url.searchParams.get('name'),type:2}]})});
@@ -24,10 +26,33 @@ try {
     if(!await page.locator('#composer-wrap').evaluate(el=>el.open))await page.locator('.composer-summary').click();
     if(section&&!await page.locator('#tune-'+section).evaluate(el=>el.open))await page.locator('#tune-'+section+' > summary').click();
   };
+  // The example from Docs and a partial search cannot opt the visitor in.
+  await page.evaluate(()=>bne.configure({settings:{moodMix:{calm:.8,regal:.4},length:7,seed:42},count:24}));
+  assert.equal(await page.evaluate(()=>bne.config().checked), false);
+  await page.evaluate(()=>bne.explore({settings:{mood:'calm',length:7,seed:42}}));
+  await settled();
+  assert.equal(await page.evaluate(()=>bne.history()[0].checked), false);
+  assert.equal(externalRequests,0);
   await page.evaluate(()=>bne.configure({settings:{mood:'calm',length:7,seed:1234},checked:true}));
+  await page.evaluate(()=>bne.configure({settings:{mood:'calm',length:7,seed:1234}}));
+  assert.equal(await page.evaluate(()=>bne.config().checked), true);
+  // Discover requests a fresh random seed. Pin only that draw so the
+  // expected history record is deterministic across browser sessions.
+  await page.evaluate(()=>{
+    const getRandomValues=crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues=array=>{
+      if(array instanceof Uint32Array && array.length===1){
+        crypto.getRandomValues=getRandomValues;
+        array[0]=5678;
+        return array;
+      }
+      return getRandomValues(array);
+    };
+  });
   await submit('');await settled();
   const plain=await page.evaluate(()=>bne.history()[0]);
-  assert.equal(plain.reference,undefined);assert.equal(plain.settings.seed,1234);
+  assert.equal(plain.reference,undefined);assert.equal(plain.settings.seed,5678);
+  assert.ok(externalRequests>0, "the fixture sees explicit domain checks");
   await submit('Lumora');
   await page.waitForFunction(()=>bne.history()[0].reference==='Lumora');await settled();
   const exact=await page.evaluate(()=>bne.history()[0]);
@@ -73,7 +98,8 @@ try {
   assert.equal(await page.evaluate(()=>bne.history().length),before);
   assert.equal(await page.locator('#board-reference').inputValue(),'');
   await page.locator('.topbar [data-tab=settings]').click();await page.locator('#config-seed').evaluate(el=>el.closest('details').open=true);await page.locator('#config-seed').fill('not-a-seed');await page.locator('#config-seed').press('Tab');
-  assert.match(await page.locator('#settings-status').innerText(),/integer/);
+  assert.equal(await page.locator('#config-seed').getAttribute('aria-invalid'),'true');
+  assert.match(await page.locator('label:has(#config-seed) .field-error').innerText(),/integer/);
   await page.locator('#config-seed').fill('988');await page.locator('#config-seed').press('Tab');
   assert.equal(await page.locator('#tune-error').innerText(),'');
   // Import collisions preserve original queries even when the reference/config is the same.
@@ -82,10 +108,11 @@ try {
   assert.ok(await page.evaluate(()=>bne.history().some(c=>c.referenceInput==='Claude')));
   await page.locator('.topbar [data-tab=settings]').click();
   await page.locator('#history-query').fill('Claude');
-  assert.match(await page.locator('#history-list').innerText(),/Name-based/);
+  assert.equal(await page.locator(`[data-history-open="${corrected.id}"]`).count(),1);
   assert.match(await page.locator('#history-list').innerText(),/Claude →/);
-  await page.locator('#history-query').fill('1234');
-  assert.match(await page.locator('#history-list').innerText(),/Configuration/);
+  await page.locator('#history-query').fill('5678');
+  assert.equal(await page.locator(`[data-history-open="${plain.id}"]`).count(),1);
+  assert.match(await page.locator('#history-list').innerText(),/seed 5678/);
   await page.locator('.brand').click();await settled();
   assert.equal(await page.locator('#board-reference').inputValue(),'');
   assert.equal(await page.evaluate(()=>bne.history()[0].reference),undefined);

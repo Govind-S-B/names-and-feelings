@@ -1,6 +1,18 @@
 import { settingsShell, docsShell } from "./studio-settings-shell";
 import { DIALS, DIAL_LABELS, FEEL, MOOD_NAMES } from "../../core/profile";
-export const studioShell = () => `
+export const studioPanels = () => `
+<section id="read" class="page reverse-page" hidden><div class="page-heading"><h1>Discover names like…</h1></div>
+<form id="read-form" class="read-form"><label for="read-word" class="sr-only">Word or name</label><div class="reverse-search"><input id="read-word" placeholder="Enter a name or word" maxlength="80" required autocomplete="off"><button class="primary" type="submit">Read</button></div><details class="settings-fold"><summary>Pronunciation</summary><div class="field-pair fold-content"><label>Source<select id="reading-mode"><option value="dictionary">US English dictionary, then spelling</option><option value="reading">My syllable reading</option><option value="phones">ARPABET sounds</option></select></label><label id="reading-custom" hidden><span id="reading-label">Syllables</span><input id="reading-value" placeholder="kler-fee" maxlength="200" disabled></label></div></details></form>
+<p id="read-status" class="status" role="status"></p><div id="word-reading"></div></section>
+<section id="collections" class="page" hidden><div class="page-heading"><h1>Saved</h1><button id="delete-profile" class="quiet delete-shortlist" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M7 5V3h6v2M5 5l1 12h8l1-12M8 8v6m4-6v6"/></svg>Delete shortlist</button></div>
+
+<div class="library-filters" role="group" aria-label="Profile cards"><button data-library-filter="saved" aria-pressed="true">Saved</button><button data-library-filter="liked" aria-pressed="false">Liked</button><button data-library-filter="disliked" aria-pressed="false">Disliked</button></div>
+<p id="profile-status" class="status" role="status" hidden></p><button id="retry-profiles" class="secondary" hidden>Retry profile storage</button>
+
+<div class="list-tools"><p id="collection-status" role="status"></p></div><div id="collection-results" class="name-grid"></div><button id="collection-more" class="secondary" hidden>Load more</button>
+</section>
+${settingsShell()}${docsShell()}`;
+export const studioShell = (panels = studioPanels()) => `
 <header class="topbar"><a href="./" class="brand">names<span> and </span>feelings</a><nav aria-label="Main navigation"><button data-tab="explore" aria-current="page">Discover</button><button data-tab="read">Reverse</button><button data-tab="collections">Saved <span id="collection-count">0</span></button><button data-tab="settings">Settings</button></nav><div class="profile-switcher"><label class="sr-only" for="active-profile">Save to profile</label><span class="profile-select"><select id="active-profile" aria-label="Active shortlist" disabled><option>Loading…</option></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></span><button id="new-profile" class="icon-button" aria-label="New shortlist" title="New shortlist" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></div></header>
 <main>
 <div id="notice" role="alert" hidden></div>
@@ -17,22 +29,12 @@ export const studioShell = () => `
   <div class="tune-footer"><p id="tune-error" role="status"></p><button id="tune-search" class="primary">Discover ↗</button></div>
   </div></details><button id="swipe-mode" class="quiet" type="button" aria-pressed="false">Swipe mode</button></div></div><div id="board-search-status" class="board-search-status" role="status" aria-live="polite" hidden></div>
   <div class="discovery"><h2 id="results-title" class="sr-only">Names</h2><div id="target-preview"></div>
-  <div id="results-tools" class="list-tools" hidden><p id="results-count"></p></div>
+  <div id="results-tools" class="list-tools" hidden><p id="results-count" role="status"></p></div>
   <div id="results" class="name-grid" aria-label="Name cards"></div><p id="search-status" class="status" role="status" aria-live="polite"></p>
   <div class="load-row"><button id="load-more" class="secondary" hidden>Load more</button><button id="pause" class="quiet" hidden>Pause</button><button id="resume" class="secondary" hidden>Resume</button></div>
   </div></div>
 </section>
-<section id="read" class="page reverse-page" hidden><div class="page-heading"><h1>Discover names like…</h1></div>
-<form id="read-form" class="read-form"><label for="read-word" class="sr-only">Word or name</label><div class="reverse-search"><input id="read-word" placeholder="Enter a name or word" maxlength="80" required autocomplete="off"><button class="primary" type="submit">Read</button></div><details class="settings-fold"><summary>Pronunciation</summary><div class="field-pair fold-content"><label>Source<select id="reading-mode"><option value="dictionary">US English dictionary, then spelling</option><option value="reading">My syllable reading</option><option value="phones">ARPABET sounds</option></select></label><label id="reading-custom" hidden><span id="reading-label">Syllables</span><input id="reading-value" placeholder="kler-fee" maxlength="200" disabled></label></div></details></form>
-<p id="read-status" class="status" role="status"></p><div id="word-reading"></div></section>
-<section id="collections" class="page" hidden><div class="page-heading"><h1>Saved</h1><button id="delete-profile" class="quiet delete-shortlist" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M7 5V3h6v2M5 5l1 12h8l1-12M8 8v6m4-6v6"/></svg>Delete shortlist</button></div>
-
-<div class="library-filters" role="group" aria-label="Profile cards"><button data-library-filter="saved" aria-pressed="true">Saved</button><button data-library-filter="liked" aria-pressed="false">Liked</button><button data-library-filter="disliked" aria-pressed="false">Disliked</button></div>
-<p id="profile-status" class="status" role="status" hidden></p><button id="retry-profiles" class="secondary" hidden>Retry profile storage</button>
-
-<div class="list-tools"><p id="collection-status" role="status"></p></div><div id="collection-results" class="name-grid"></div><button id="collection-more" class="secondary" hidden>Load more</button>
-</section>
-${settingsShell()}${docsShell()}
+${panels}
 </main>
 <dialog id="profile-dialog" class="shortlist-dialog" aria-labelledby="profile-dialog-title"><div class="shortlist-dialog-heading"><h2 id="profile-dialog-title">New shortlist</h2><button class="icon-button" data-close aria-label="Close new shortlist"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div><form id="profile-form"><label for="profile-name">Name</label><input id="profile-name" maxlength="80" required placeholder="Brand or project" autocomplete="off" autofocus><p id="profile-form-status" class="status" role="status"></p><div class="shortlist-dialog-actions"><button type="button" class="quiet" data-close>Cancel</button><button class="primary" type="submit">Create shortlist</button></div></form></dialog>
 <dialog id="delete-profile-dialog" class="shortlist-dialog" aria-labelledby="delete-profile-title" aria-describedby="delete-profile-description"><div class="shortlist-dialog-heading"><h2 id="delete-profile-title">Delete shortlist?</h2><button class="icon-button" data-close aria-label="Close delete shortlist"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div><p id="delete-profile-description"></p><p id="delete-profile-status" class="status" role="alert"></p><div class="shortlist-dialog-actions"><button class="secondary" data-close autofocus>Cancel</button><button id="confirm-delete-profile" class="danger-button">Delete shortlist</button></div></dialog>

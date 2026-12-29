@@ -107,7 +107,10 @@ try {
   await context.setOffline(true);
   await page.locator('.topbar [data-tab=read]').click();await page.locator('#reading-mode').selectOption('dictionary');await page.locator('#read-word').fill('Lumora');await page.locator('#read-form button[type=submit]').click();
   await page.locator('#search-from-name').waitFor();assert.match(await page.locator('#detail-fit').textContent(),/Exact spelling fit/);
-  await page.locator('#search-from-name').click();assert.equal(await page.evaluate(()=>bne.status().paused),true);
+  const offlineChecks=checks;
+  await page.locator('#search-from-name').click();await settled();
+  assert.deepEqual(await page.evaluate(()=>[bne.status().paused,bne.history()[0].checked,bne.history()[0].reference]),[false,false,'Lumora']);
+  assert.equal(checks,offlineChecks,'Offline discovery stays local');
   assert.deepEqual(errors,[]);assert.deepEqual(violations,[]);
   const report={checkedAt:new Date().toISOString(),exactFit:true,automaticNearbyFallback:true,carouselSelection:true,keyboardSelection:true,racingSelection:true,noSettingsDetour:true,searchHandoff:true,sharedDiscoverAction:true,lexiconBreakdown:true,stackedExpansion:true,comDefault:true,offlineFit:true,fixtureRegistryChecks:checks,mobileOverflow:false,pageErrors:errors,axeViolations:violations};
   await writeFile('docs/v2/detail-verification.json',JSON.stringify(report,null,2)+'\n');console.log(report);

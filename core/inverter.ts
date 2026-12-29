@@ -98,10 +98,14 @@ export function rankMoods(parsed: Parsed): [number, string][] {
     })
     .sort((a, b) => b[0] - a[0]);
 }
-export function fitProfiles(
-  parsed: Parsed,
-  mood = rankMoods(parsed)[0][1],
-): Fit[] {
+let solve: ((parsed: Parsed, mood?: string) => Fit[] | undefined) | undefined;
+export function installGridSolver(solver: typeof solve) {
+  solve = solver;
+}
+export function fitProfiles(parsed: Parsed, mood?: string): Fit[] {
+  const grid = solve?.(parsed, mood);
+  if (grid) return grid;
+  mood ??= rankMoods(parsed)[0][1];
   const fits: Fit[] = [],
     recipe = MOODS[mood as keyof typeof MOODS];
   for (let energy = 0; energy <= 10; energy++)

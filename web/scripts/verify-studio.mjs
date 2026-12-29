@@ -45,6 +45,16 @@ async function fixtureRegistry(context) {
   });
   return stats;
 }
+// Both contexts use local DNS and registry fixtures. Exercise the same
+// explicit opt-in visitors use before expecting filtered domains.
+async function enableChecks(page) {
+  const toggle = page.locator("#config-checked");
+  assert.equal(await toggle.isChecked(), false);
+  await page.locator(".topbar [data-tab=settings]").click();
+  await toggle.check();
+  assert.equal(await page.evaluate(() => bne.config().checked), true);
+  await page.locator(".topbar [data-tab=explore]").click();
+}
 const primaryFixture = await fixtureRegistry(context);
 const page = await context.newPage(),
   errors = [];
@@ -60,7 +70,7 @@ try {
     path: "docs/v2/screenshots/explore-desktop.png",
     fullPage: true,
   });
-  assert.ok(await page.locator("#config-checked").isChecked());
+  await enableChecks(page);
   assert.equal(await page.locator("#composer-wrap").getAttribute("open"), null);
   await page.locator(".composer-summary").click();
   await page.locator("#tune-sound > summary").click();
@@ -158,6 +168,7 @@ try {
     () => bne.library().cards.filter(row=>row.saved).map(row=>row.card),
   );
   assert.equal(identityExport.id, savedSnapshots[0].id);
+  assert.deepEqual(identityExport.palette, savedSnapshots[0].palette);
   assert.equal(identityExport.checks.length,5);
   assert.ok(identityExport.checks.every(check=>check.pass));
   assert.deepEqual(
@@ -237,7 +248,7 @@ try {
   assert.equal(backup.collections.find(c=>c.id===originalCollectionId).items.length, 48);
   assert.equal('feedback' in backup, false);
   assert.equal('interpretations' in backup, false);
-  assert.equal(backup.savedIdentities, undefined, "Browser state does not duplicate SQLite profile cards");
+  assert.equal(backup.savedIdentities, undefined, "Browser state does not duplicate IndexedDB profile cards");
   assert.equal(await page.evaluate(()=>bne.flush()),true);
   await page.reload();await page.waitForFunction(()=>!!window.bne);
   await page.locator('[data-tab="collections"]').click();
@@ -256,9 +267,6 @@ try {
       "ink",
       "accent",
       "support",
-      "accentText",
-      "onAccent",
-      "onSupport",
     ].map((k) => savedSnapshots[0].palette[k]),
   );
   await page.locator("#name-dialog [data-close]").click();
@@ -269,9 +277,16 @@ try {
   await page.reload();await page.waitForFunction(()=>!!window.bne);
   await page.locator('[data-tab="collections"]').click();
   assert.equal(await page.locator('#collection-results .pin').count(),1);
-  // Restore the same snapshot through the current backup format.
+  // Search backups omit profile cards. Importing history must not undo
+  // the separate decision to unsave one of the two identities.
+  const savedCards = () => page.evaluate(() =>
+    bne.library().cards.filter(row => row.saved).map(row => row.card));
+  const remaining = await savedCards();
+  assert.equal(remaining.length, 1);
+  assert.ok(savedSnapshots.some(card => card.id === remaining[0].id));
   await page.evaluate(backup=>bne.importBackup(backup),backup);
-  assert.equal(await page.locator('#collection-results .pin').count(),2);
+  assert.equal(await page.locator('#collection-results .pin').count(), 1);
+  assert.deepEqual(await savedCards(), remaining);
   await page.evaluate(id=>bne.open(id),originalCollectionId);
   await page.locator("#load-more").click();
   await page.waitForFunction(
@@ -384,6 +399,7 @@ try {
   await checkedPage.goto(base);
   await checkedPage.waitForFunction(()=>!!window.bne);
   await isolatedProfile(checkedPage);
+  await enableChecks(checkedPage);
   await checkedPage.locator(".generate-button").click();
   await checkedPage.waitForFunction(
     () =>
@@ -430,9 +446,12 @@ try {
   const snapshot = currentSnapshots[0];
   await checkedPage.evaluate(async({collection, snapshot}) => {
     const state = bne.backup();
+    // A reading can take on each brief. A saved design keeps the user's
+    // exact font and palette even when displayed beside a different brief.
+    const reading = {name:"Sularon",phones:"S UW L AA R OW N".split(" "),source:"Generator reading assumption"};
     state.collections = ['calm', 'future'].map(mood => ({...collection, id:`climate-${mood}`,title:mood,
-      settings:{length:collection.settings.length,seed:collection.settings.seed,moodMix:{[mood]:1}},
-      items:[{name:snapshot.name,phones:snapshot.phones,source:snapshot.readingSource,identity:snapshot}]}));
+      settings:{length:7,seed:collection.settings.seed,moodMix:{[mood]:1}},
+      items:[reading,{name:snapshot.name,phones:snapshot.phones,source:snapshot.readingSource,identity:snapshot}]}));
     await bne.importBackup(state);
   },{collection:collectionBefore,snapshot});
   assert.equal(await checkedPage.evaluate(()=>bne.flush()),true);
@@ -442,10 +461,14 @@ try {
   const calmLook=await appearance(checkedPage.locator('#results .pin').first());
   await checkedPage.evaluate(()=>bne.open('climate-future'));
   const futureLook=await appearance(checkedPage.locator('#results .pin').first());
+  assert.deepEqual(await appearance(checkedPage.locator('#results .pin').last()), newAppearance);
   assert.notEqual(calmLook.font,futureLook.font);
   assert.notDeepEqual(calmLook.colors,futureLook.colors);
   await checkedPage.evaluate(()=>bne.open('climate-calm'));
+  assert.deepEqual(await appearance(checkedPage.locator('#results .pin').last()), newAppearance);
   await checkedPage.locator(".composer-summary").click();
+  if (!await checkedPage.locator("#tune-moods").evaluate(el => el.open))
+    await checkedPage.locator("#tune-moods > summary").click();
   await checkedPage.locator('[data-mood="future"]').click();
   assert.ok(await checkedPage.evaluate(()=>bne.config().settings.moodMix.future>0));
   assert.deepEqual(await appearance(checkedPage.locator('#results .pin').first()),calmLook);

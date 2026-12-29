@@ -49,11 +49,16 @@ try{
  await page.locator('#name-dialog [data-close]').click();await page.setViewportSize({width:1280,height:900});
  await page.locator('.topbar [data-tab=read]').click();await page.locator('#read-word').fill('Lumora');
  const first=registry;await page.locator('#read-form button[type=submit]').click();await page.locator('#search-from-name').waitFor();
+ assert.equal(await page.evaluate(()=>bne.config().checked),false);
+ assert.equal(registry,first,'Reverse stays local with domain checks off');
+ assert.equal(await page.locator('#check-domain').textContent(),'Check .com');
+ await page.evaluate(()=>bne.configure({...bne.config(),checked:true}));
+ await page.locator('#read-form button[type=submit]').click();
  await page.waitForFunction(()=>document.querySelector('#detail-domain').textContent.includes('possibly available'));
  assert.equal(registry,first+1);assert.ok(checked.at(-1).toLowerCase().includes('lumora.com'));
  await page.screenshot({path:out+'/reverse-desktop.png'});
  await page.locator('#read-form button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('#detail-domain').textContent.includes('possibly available'));
- assert.equal(registry,first+2,'Reverse submission performs a fresh check even when the draft disables generation checks');
+ assert.equal(registry,first+2,'Reverse submission performs a fresh check when enabled');
  await page.locator('#check-domain').click();await page.waitForFunction(()=>!document.querySelector('#check-domain').disabled);assert.equal(registry,first+3);
  await context.setOffline(true);await page.locator('#read-form button[type=submit]').click();await page.locator('#search-from-name').waitFor();assert.equal(await page.locator('#check-domain').textContent(),'Check when online');await context.setOffline(false);
  await page.evaluate(()=>bne.explore({settings:{moodMix:{calm:1},length:7,seed:9},count:3,checked:true}));
@@ -65,6 +70,6 @@ try{
  assert.equal(await page.evaluate(()=>('feedback' in bne.backup())||('interpretations' in bne.backup())),false);
  violations.push(...(await new AxeBuilder({page}).analyze()).violations.map(v=>({screen:'settings-data',id:v.id,nodes:v.nodes.map(n=>n.target)})));
  assert.deepEqual(errors,[]);assert.deepEqual(violations,[]);
- const result={visiblePaletteAndTypography:true,independentSavedChoices:true,exportedContrastChecks:true,fullWidthDetailsJump:true,separateConfigurationAndAnalysis:true,automaticFreshReverseCom:true,completeLookupCacheClear:true,offlineReverse:true,noPersonalRankingOrInterpretation:true,currentSchema:4,widths:[1280,390,320],pageErrors:errors,axeViolations:violations};
+ const result={visiblePaletteAndTypography:true,independentSavedChoices:true,exportedContrastChecks:true,fullWidthDetailsJump:true,separateConfigurationAndAnalysis:true,optInFreshReverseCom:true,completeLookupCacheClear:true,offlineReverse:true,noPersonalRankingOrInterpretation:true,currentSchema:4,widths:[1280,390,320],pageErrors:errors,axeViolations:violations};
  await writeFile(out+'/report.json',JSON.stringify(result,null,2)+'\n');console.log(result);
 }finally{await browser.close()}

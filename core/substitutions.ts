@@ -78,6 +78,18 @@ export function editDescription(source: string[], target: string[]): string[] {
   }
   return changes.reverse();
 }
+type SearchKernel = {
+  expand(
+    length: number,
+    syllables: number,
+    candidates: Map<string, number>,
+  ): void;
+  rank(reference: string, words: string[]): Map<string, number> | undefined;
+};
+let prepare: ((source: string[]) => SearchKernel | undefined) | undefined;
+export function installSearchKernel(kernel: typeof prepare) {
+  prepare = kernel;
+}
 export function suggest(
   pronunciation: Pronunciation,
   reference: string,
@@ -86,6 +98,7 @@ export function suggest(
   if (!Number.isInteger(count) || count < 1 || count > 20)
     throw new Error("substitutions must be from 1 to 20");
   const source = pronunciation.phones.map(base);
+  const kernel = prepare?.(source);
   reference = reference.trim().toLowerCase();
   const center = Math.min(14, Math.max(3, reference.length)),
     syllables = Math.min(5, Math.max(1, pronunciation.structure.syllables));
@@ -100,6 +113,10 @@ export function suggest(
     candidates = new Map<string, number>();
   for (const length of sizes)
     for (const size of syllableRange) {
+      if (kernel) {
+        kernel.expand(length, size, candidates);
+        continue;
+      }
       let space: MoodSpace;
       try {
         space = new MoodSpace({
@@ -154,12 +171,15 @@ export function suggest(
       }
     }
   // Among equally close sounds, prefer few letter changes and familiar spellings.
-  const rank = new Map(
-    [...candidates.keys()].map((word) => [
-      word,
-      spellingDistance(reference, word) + spellingBits(word),
-    ]),
-  );
+  candidates.delete(reference);
+  const rank =
+    kernel?.rank(reference, [...candidates.keys()]) ??
+    new Map(
+      [...candidates.keys()].map((word) => [
+        word,
+        spellingDistance(reference, word) + spellingBits(word),
+      ]),
+    );
   const ordered = [...candidates.keys()].sort(
     (a, b) =>
       candidates.get(a)! - candidates.get(b)! ||

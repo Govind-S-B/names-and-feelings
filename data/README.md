@@ -41,11 +41,14 @@ node scripts/pack-dictionary.mjs /path/to/cmudict.dict
 npm test
 ```
 
-The format is `BNE1`, a little-endian JSON-header length, the UTF-8 header, pairs
-of 32-bit word/reading offsets per 32-word block (plus end offsets), then separate
-word and reading byte streams. Words use prefix/suffix lengths and ASCII suffix
-bytes. Readings use a count, length and byte phoneme IDs. Binary search decodes
-only block heads and at most 32 entries. No whole-dictionary object graph is built.
+The format starts with `BNE2`, a 32-bit little-endian JSON header length and
+the UTF-8 header. Each block of 32 words has two 16-bit little-endian lengths
+in the index, one for each of the separate word and pronunciation streams.
+Each record begins with a five-bit shared prefix length. The first record
+in each block has a zero prefix. Word suffixes are printable ASCII.
+Pronunciation suffixes use phone IDs offset by 64, with bit five of the
+prefix byte marking alternate readings. Binary search compares the block
+heads and expands only the matching block.
 
 `tests/dictionary-golden.json` freezes a SHA-256 of every expanded word/reading
 from the independent Python reference. Updating upstream data requires explicitly

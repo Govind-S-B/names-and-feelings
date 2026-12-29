@@ -25,10 +25,15 @@ try {
   }
   await page.evaluate(async()=>{for(const x of bne.history()[0].items.slice(0,2))await bne.save(x.name);await bne.flush()});
   assert.equal(await page.locator('#results .domain-status').count(),0);
-  const unsaved=page.locator('#results .save-identity[aria-pressed=false]').first(), saved=page.locator('#results .save-identity[aria-pressed=true]').first();
-  await page.mouse.move(0,0);assert.equal(await unsaved.evaluate(e=>getComputedStyle(e).opacity),'0');assert.equal(await saved.evaluate(e=>getComputedStyle(e).opacity),'1');
-  await unsaved.locator('..').hover();assert.equal(await unsaved.evaluate(e=>getComputedStyle(e).opacity),'1');
-  await page.mouse.move(0,0);await unsaved.locator('..').locator('.pin-open').focus();assert.equal(await unsaved.evaluate(e=>getComputedStyle(e).opacity),'1');
+  const unsaved=page.locator('#results .pin:has([data-save-identity][aria-pressed=false])').first();
+  const saved=page.locator('#results .pin:has([data-save-identity][aria-pressed=true])').first();
+  const opacity=pin=>pin.locator('.card-actions').evaluate(e=>getComputedStyle(e).opacity);
+  await page.mouse.move(0,0);
+  assert.equal(await opacity(unsaved),'0');
+  assert.equal(await opacity(saved),'0');
+  await saved.hover();assert.equal(await opacity(saved),'1');
+  await unsaved.hover();assert.equal(await opacity(unsaved),'1');
+  await page.mouse.move(0,0);await unsaved.locator('.pin-open').focus();assert.equal(await opacity(unsaved),'1');
   await page.locator('.brand').focus();await shot('01-board');await axe('board');
   await page.locator('.composer-summary').click();await shot('02-tune');
   await tab('settings');await shot('03-settings-top');
@@ -93,7 +98,7 @@ try {
   await touch.addInitScript(()=>localStorage.setItem('names-and-feelings.studio.v4',JSON.stringify({version:4,collections:[],savedIdentities:[],preferences:{autoLoad:false,randomOnStart:false}})));
   await touch.route('https://**/*',r=>r.abort());const mobile=await touch.newPage();await mobile.goto(process.env.BASE_URL || 'http://127.0.0.1:5194/');await mobile.waitForFunction(()=>!!window.bne);
   await mobile.evaluate(()=>bne.explore({settings:{moodMix:{calm:1},length:7,seed:42},count:3,checked:false}));await mobile.waitForFunction(()=>!bne.status().busy&&bne.history()[0].items.length===3);
-  assert.equal(await mobile.locator('.save-identity').first().evaluate(e=>getComputedStyle(e).opacity),'1');await mobile.screenshot({path:`${out}/13-touch-board.png`});
+  assert.equal(await mobile.locator('#results .card-actions').first().evaluate(e=>getComputedStyle(e).opacity),'1');await mobile.screenshot({path:`${out}/13-touch-board.png`});
   assert.deepEqual(errors,[]);assert.deepEqual(violations,[]);
   const report={historyNoReflow:true,nativeMenuDismissalAndFocus:true,historyOpenNoDuplicate:true,historyLoadAndReplay:true,presetUndo:true,inlineValidation:true,invalidPresetBlocked:true,invalidLaunchBlocked:true,moodScaleConsistent:true,domainDependencies:true,reverseModeSpecificInput:true,desktopHoverAndKeyboard:true,touchActionsVisible:true,widths:[1280,390,320],pageErrors:errors,axeViolations:violations};
   await writeFile(`${out}/report.json`,JSON.stringify(report,null,2)+'\n');console.log(report);

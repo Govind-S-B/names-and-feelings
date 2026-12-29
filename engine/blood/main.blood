@@ -1,0 +1,248 @@
+namespace rank
+
+/// One 16-byte record per candidate. One byte of length followed by lowercase ASCII.
+/// Return edit distance in the high 16 bits and summed trigram costs in the low 16.
+@export("score")
+@overflow(wrap)
+pub fn score(reference: [u8], words: [u8], costs: [u8], mut output: [u32]) -> u32 {
+    if reference.len == 0 || reference.len > 31 || costs.len != 21952 || words.len != output.len * 16 { return 1 }
+    let masks: [u32; 26] = [0u32; 26]
+    for i: u64 in 0..reference.len {
+        let k = reference[i].to_u32() - 97
+        if k >= 26 { return 2 }
+        masks[k] = masks[k] | (1u32 << i.to_u32())
+    }
+    let high = 1u32 << (reference.len.to_u32() - 1)
+    for r: u64 in 0..output.len {
+        let start = r * 16
+        let n = words[start].to_u64()
+        if n > 15 { return 3 }
+        let pos = 0xffffffffu32
+        let neg = 0u32
+        let dist = reference.len.to_u32()
+        let prefix = 0u32
+        let sum = 0u32
+        for j: u64 in 0..n {
+            let k = words[start + 1 + j].to_u32() - 97
+            if k >= 26 { return 4 }
+            let eq = masks[k]
+            let xv = eq | neg
+            let xh = (((eq & pos) + pos) ^ pos) | eq
+            let ph = neg | ~(xh | pos)
+            let mh = pos & xh
+            if (ph & high) != 0 { dist += 1 }
+            if (mh & high) != 0 { dist -= 1 }
+            let shifted = (ph << 1) | 1
+            pos = (mh << 1) | ~(xv | shifted)
+            neg = shifted & xv
+            let index = prefix * 28 + k + 1
+            sum += costs[index].to_u32()
+            prefix = index % 784
+        }
+        output[r] = (dist << 16) | (sum + costs[prefix * 28 + 27].to_u32())
+    }
+    0
+}
+
+/// Search one spelling shape. Two alternating banks, 48 records of 64 u32s.
+/// Record: priority, final cost, letters, syllables, 14 ASCII, edit row at 20.
+@export("beam")
+@overflow(wrap)
+pub fn beam(data: [u32], costs: [u32], mut bank: [u32], length: u32, syllables: u32, n: u32) -> u32 {
+    if n > 40 || length > 14 || syllables > 7 || bank.len < 6192 { return 9999 }
+    let src = 0u32
+    let count = 1u32
+    bank[2] = 0
+    bank[3] = 0
+    for i: u32 in 0..(n+1) { bank[20+i] = i*2 }
+    let at = 0u32
+    let row: [u32; 41] = [0u32; 41]
+    let order: [u32; 48] = [0u32; 48]
+    let text: [u32; 14] = [0u32; 14]
+    while at.to_u64() < data.len {
+        let dest = 3072u32 - src
+        let size = data[at]
+        let flags = at + 1
+        let first = flags + 128
+        at = first + size * 24
+        let last = at.to_u64() == data.len
+        let used = 0u32
+        for parent: u32 in 0..count {
+            let p = src + parent*64
+            let prefix = bank[p+2]
+            for i: u32 in 0..prefix { text[i] = bank[p+4+i] }
+            for t: u32 in 0..size {
+                let tok = first + t*24
+                let letters = prefix + data[tok]
+                let syl = bank[p+3] + data[tok+1]
+                if letters > length || syl > syllables { continue }
+                if data[flags+(length-letters)*8+(syllables-syl)] == 0 { continue }
+                for i: u32 in 0..(n+1) { row[i] = bank[p+20+i] }
+                for j: u32 in 0..data[tok+2] {
+                    let base = data[tok+17+j] * n
+                    let diag = row[0]
+                    row[0] += 2
+                    for i: u32 in 0..n {
+                        let above = row[i+1]
+                        let gap = if row[i] < above { row[i]+2 } else { above+2 }
+                        let sub = diag + costs[base+i]
+                        row[i+1] = if gap < sub { gap } else { sub }
+                        diag = above
+                    }
+                }
+                let low = row[n]
+                if !last { for i: u32 in 0..n { if row[i] < low { low = row[i] } } }
+                if used == 48 && low > bank[order[47]] { continue }
+                for i: u32 in prefix..letters { text[i] = data[tok+3+i-prefix] }
+                let l = 0u32
+                let h = used
+                while l < h {
+                    let mid = (l+h)/2
+                    let q = order[mid]
+                    let before = low < bank[q]
+                    if low == bank[q] {
+                        before = row[n] < bank[q+1]
+                        if row[n] == bank[q+1] {
+                            let m = bank[q+2]
+                            before = letters < m
+                            let k = 0u32
+                            while k < letters && k < m {
+                                if text[k] != bank[q+4+k] {
+                                    before = text[k] < bank[q+4+k]
+                                    break
+                                }
+                                k += 1
+                            }
+                        }
+                    }
+                    if before { h = mid } else { l = mid+1 }
+                }
+                if l == 48 { continue }
+                let q = if used == 48 { order[47] } else { dest + used*64 }
+                if used < 48 { used += 1 }
+                let k = used-1
+                while k > l { order[k] = order[k-1]; k -= 1 }
+                order[l] = q
+                bank[q] = low
+                bank[q+1] = row[n]
+                bank[q+2] = letters
+                bank[q+3] = syl
+                for i: u32 in 0..letters { bank[q+4+i] = text[i] }
+                for i: u32 in 0..(n+1) { bank[q+20+i] = row[i] }
+            }
+        }
+        count = used
+        src = dest
+    }
+    // Output the sorted record offsets after both banks.
+    for i: u32 in 0..count { bank[6144+i] = order[i] }
+    count
+}
+
+@export("root")
+pub fn root(flag: u32) -> u32 {
+    if flag == 123 {
+        let b: [u8; 1] = [0u8]
+        let a: [u32; 1] = [0u32]
+        let out: [u32; 1] = [0u32]
+        let w: [f64; 1] = [0.0]
+        let m: [f64; 1] = [0.0]
+        let _ = partition(a,w,mut m,1)
+        let _ = log_weights(w,w,mut m,0)
+        return score(b,b,b,mut out) + beam(a,a,mut out,1,1,1)
+    }
+    flag
+}
+test "rejects missing table" {
+    let b: [u8; 1] = [0u8]
+    let out: [u32; 1] = [0u32]
+    assert score(b,b,b,mut out) == 1
+}
+
+/// Postorder program for the spelling partition. A node is a count
+/// followed by (token, child) pairs. Node zero is the empty suffix.
+@export("partition")
+@overflow(wrap)
+pub fn partition(program: [u32], weights: [f64], mut masses: [f64], width: u32) -> u32 {
+    if width == 0 || masses.len < width.to_u64() { return 1 }
+    for i: u32 in 0..width { masses[i] = 1.0 }
+    let at = 0u32
+    let out = width
+    while at.to_u64() < program.len {
+        let count = program[at]
+        at += 1
+        for i: u32 in 0..width { masses[out+i] = 0.0 }
+        for j: u32 in 0..count {
+            let token = program[at]*width
+            let child = program[at+1]*width
+            at += 2
+            for i: u32 in 0..width {
+                masses[out+i] += weights[token+i] * masses[child+i]
+            }
+        }
+        out += width
+    }
+    out-width
+}
+
+test "distance and trigram end marker" {
+    let reference: [u8; 3] = [99u8, 97u8, 116u8]
+    let words: [u8; 16] = [0u8; 16]
+    words[0] = 3
+    words[1] = 99
+    words[2] = 97
+    words[3] = 98
+    let costs: [u8; 21952] = [1u8; 21952]
+    let out: [u32; 1] = [0u32]
+    assert score(reference, words, costs, mut out) == 0
+    assert out[0] == 65540
+}
+
+test "two columns share a suffix program" {
+    let p: [u32; 5] = [2u32,0u32,0u32,1u32,0u32]
+    let weights: [f64; 4] = [1.0,2.0,3.0,4.0]
+    let masses: [f64; 4] = [0.0; 4]
+    assert partition(p, weights, mut masses, 2) == 2
+    assert masses[2] == 4.0 && masses[3] == 6.0
+}
+
+/// Compute log weights for every active token and 64 settings per tile.
+/// Keep the sums in model order for exact ties across implementations.
+@export("log_weights")
+@overflow(wrap)
+pub fn log_weights(features: [f64], dials: [f64], mut out: [f64], count: u32) -> u32 {
+    if count > 256 || features.len < (3 + 24*count).to_u64() || dials.len != 960 { return 1 }
+    let beta = features[0]
+    let focus = features[1]
+    let gain = features[2]
+    for t: u32 in 0..count {
+        let p = 3 + 24*t
+        let off = features[p].to_u32()*64
+        let extra = features[p+1].to_u32()
+        let base = features[p+2]
+        let rare = features[p+3] > 0.0
+        for i: u32 in 0..64 {
+            let fit = 0.0
+            let style = 0.0
+            for d: u32 in 0..7 {
+                let mean = features[p+4+d]
+                fit += dials[d*64+i]*mean
+                style += gain*dials[(7+d)*64+i]*mean
+            }
+            if rare { style += gain*0.5*dials[9*64+i] }
+            for j: u32 in 0..extra { style += features[p+11+j] }
+            out[off+i] = dials[14*64+i]*base + focus*(beta*fit+style)
+        }
+    }
+    0
+}
+
+test "log weights apply the base dial independently per setting" {
+    let features: [f64; 27] = [0.0; 27]
+    features[5] = 2.0
+    let dials: [f64; 960] = [0.0; 960]
+    dials[896] = 0.5
+    let out: [f64; 64] = [0.0; 64]
+    assert log_weights(features, dials, mut out, 1) == 0
+    assert out[0] == 1.0 && out[1] == 0.0
+}

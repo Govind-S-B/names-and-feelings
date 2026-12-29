@@ -57,12 +57,14 @@ export function validateSettings(value: unknown): asserts value is Settings {
   if (s.syllables!==undefined && s.syllables!==null) integer(s.syllables,1,5,'Vowel groups');
   if (s.opening!==undefined && !['any','vowel','consonant','cluster'].includes(s.opening)) throw new Error('Choose a supported opening.');
 }
-export function readConfig(value: unknown = {}): SearchConfig {
+// The browser passes the active opt-in when reading a partial config.
+// Explicit choices always take precedence. Keep the CLI default unchanged.
+export function readConfig(value: unknown = {}, defaultChecked = true): SearchConfig {
   const v=object(value); keys(v,['settings','count','page','checked','filtered','refresh','lookup']);
   const supplied=object(v.settings ?? {});
   const settings: Settings = {...(supplied.moodMix === undefined && supplied.mood === undefined ? {moodMix:{calm:1}} : {}),length:7,seed:42,...supplied};
   validateSettings(settings);
-  const config={settings,count:24,page:1,checked:true,filtered:true,refresh:false,...v,
+  const config={settings,count:24,page:1,checked:defaultChecked,filtered:true,refresh:false,...v,
     lookup:{...DEFAULT_LOOKUP,...object(v.lookup ?? {})}} as SearchConfig;
   config.settings=settings;
   integer(config.count,1,100,'Batch size'); integer(config.page,1,100000,'Start page');

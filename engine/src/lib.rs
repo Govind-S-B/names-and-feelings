@@ -60,6 +60,7 @@ fn dispatch(v: Value) -> Result<Value, String> {
             });
             Ok(Value::Null)
         }
+        "fit-model" => DATA.with(|data| Ok(data.fit_model())),
         "bits" => {
             let text = v["word"].as_str().ok_or("Expected a spelling")?;
             if !text.bytes().all(|c| c.is_ascii_lowercase()) {

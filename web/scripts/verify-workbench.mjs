@@ -21,7 +21,9 @@ try {
   await page.waitForFunction(()=>!!window.bne);
   await isolatedProfile(page);
   await page.evaluate(()=>bne.configure({settings:{moodMix:{calm:.8,playful:.35},length:7,seed:1234},checked:false}));
-  await page.locator('.generate-button').click();
+  // Tune keeps the configured seed. Submitting the main form draws a new one.
+  await page.locator('.composer-summary').click();
+  await page.locator('#tune-search').click();
   const settled=async n=>page.waitForFunction(n=>document.querySelector('#results').dataset.count===String(n)&&!document.querySelector('#load-more').hidden,n);
   await settled(24);
   const initial=await page.evaluate(()=>bne.history()[0]);
@@ -89,6 +91,9 @@ try {
   await page.locator('.topbar [data-tab=read]').click();
   await page.locator('#read-word').fill('Figma');await page.locator('#read-form button[type=submit]').click();
   await page.locator('#word-reading #search-from-name').waitFor();
+  const check = page.locator('#word-reading #check-domain');
+  assert.equal(await check.textContent(), 'Check .com');
+  await check.click();
   await page.waitForFunction(()=>document.querySelector('#word-reading #detail-domain').textContent.includes('possibly available'));
   const reverse=JSON.parse(await page.locator('#reverse-config').textContent());
   assert.equal(reverse.settings.length,5);assert.ok(reverse.settings.mood);assert.equal(reverse.checked,false);
@@ -145,19 +150,22 @@ try {
   axe.push(...(await new AxeBuilder({page}).analyze()).violations.map(v=>({page:'mobile detail',id:v.id,nodes:v.nodes.map(n=>n.target)})));
   await page.locator('#name-dialog [data-close]').click();
   await context.setOffline(true);
+  await page.waitForFunction(() => !navigator.onLine);
   await page.evaluate(()=>bne.explore({...bne.config(),checked:true}));
-  assert.deepEqual(await page.evaluate(()=>({paused:bne.status().paused,busy:bne.status().busy})),{paused:true,busy:false});
+  await settled(24);
+  assert.equal(await page.evaluate(() => bne.history()[0].checked), false);
+  assert.equal(await page.locator('#results .domain-status.available').count(), 0);
   await context.setOffline(false);
   await page.waitForFunction(()=>navigator.onLine);
-  await page.evaluate(()=>{bne.resume();bne.pause();});
-  assert.equal(await page.evaluate(()=>bne.status().paused),true);
+  await page.evaluate(()=>{bne.explore({...bne.config(),checked:true});bne.pause();});
+  assert.deepEqual(await page.evaluate(()=>({paused:bne.status().paused,busy:bne.status().busy})),{paused:true,busy:false});
   await page.evaluate(()=>bne.resume());
   await page.evaluate(()=>window.dispatchEvent(new Event('offline')));
   assert.equal(await page.evaluate(()=>bne.status().paused),false);
   try { await settled(24); } catch(error) { console.error(await page.evaluate(()=>({status:bne.status(),text:document.querySelector('#search-status').textContent,notice:document.querySelector('#notice').textContent})));throw error; }
   assert.equal(await page.locator('#results .domain-status.available').count(),24);
   assert.deepEqual(errors,[]);assert.deepEqual(axe,[]);
-  const report={checkedAt:new Date().toISOString(),settings:true,customPresets:true,historyReplay:true,reverseTransfer:true,randomReloadAndTitle:true,domainPreferencesRespected:true,autoLoadToggle:true,terseDetailContext:true,immediatePauseResume:true,offlineStartupPauses:true,staleOfflineEventIgnored:true,mobileOverflow:false,axeViolations:axe,pageErrors:errors};
+  const report={checkedAt:new Date().toISOString(),settings:true,customPresets:true,historyReplay:true,reverseTransfer:true,randomReloadAndTitle:true,domainPreferencesRespected:true,autoLoadToggle:true,terseDetailContext:true,immediatePauseResume:true,offlineStartupSkipsDomainChecks:true,staleOfflineEventIgnored:true,mobileOverflow:false,axeViolations:axe,pageErrors:errors};
   await writeFile('docs/v2/workbench-verification.json',JSON.stringify(report,null,2)+'\n');
   console.log(report);
 }finally{await browser.close();}

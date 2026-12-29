@@ -9,21 +9,9 @@ test("All 126052 encoded dictionary words/readings equal the Python dictionary",
   );
   const bytes = readFileSync(new URL("../data/cmudict.bin", import.meta.url));
   const dictionary = new Dictionary(bytes);
-  const size = bytes.readUInt32LE(4),
-    header = JSON.parse(bytes.subarray(8, 8 + size).toString()),
-    blocks = Math.ceil(header.count / header.blockSize);
-  const start = 8 + size + (blocks + 1) * 8,
-    words: string[] = [];
-  let at = start,
-    word = "";
-  for (let i = 0; i < header.count; i++) {
-    if (i % 32 === 0) word = "";
-    const prefix = bytes[at++],
-      length = bytes[at++];
-    word = word.slice(0, prefix) + bytes.subarray(at, at + length).toString();
-    at += length;
-    words.push(word);
-  }
+  const words = [...dictionary.words()];
+  assert.equal(words.length, expected.count);
+  assert.deepEqual(words, [...new Set(words)].sort());
   assert.equal(dictionary.count, expected.count);
   const rows = words.map((word: string) => [word, dictionary.get(word)]);
   assert.equal(
@@ -32,4 +20,17 @@ test("All 126052 encoded dictionary words/readings equal the Python dictionary",
   );
   assert.equal(dictionary.get("zzzz-not-a-word"), undefined);
   assert.throws(() => new Dictionary(new Uint8Array([0, 1, 2, 3])));
+});
+
+test("Dictionary detects missing headwords, even between entries sharing a prefix", () => {
+  const bytes = readFileSync(new URL("../data/cmudict.bin", import.meta.url));
+  const dictionary = new Dictionary(bytes);
+  const words = new Set(dictionary.words());
+  for (const word of words) {
+    const prefix = word.slice(0, -1);
+    if (!words.has(prefix))
+      assert.equal(dictionary.get(prefix), undefined, prefix);
+    assert.equal(dictionary.get(word + "!"), undefined);
+  }
+  assert.throws(() => new Dictionary(bytes.subarray(0, -1)), /Truncated/);
 });

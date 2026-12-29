@@ -31,6 +31,7 @@ import { wordDesign } from '../../core/word-design';
 import { wordmarkFor } from "../../core/climate-treatment";
 import { paletteChecks, paletteRecommendations, paletteFromLibrary, type Palette } from "../../core/palette";
 import { readWord } from "../../core/reading";
+import { runs, unit } from "../../core/grammar";
 import {
   installDictionary,
   setDictionaryLoader,
@@ -67,15 +68,34 @@ function notice(message: string) {
   $("#notice").hidden = !message;
   $("#notice").textContent = message;
 }
-try {
-  const loaded = await loadStudioState();
-  state = loaded.state;
-  if (trimHistory(state)) await saveStudioState(state);
-  if (loaded.warning) { storageNotice = loaded.warning; notice(storageNotice); }
-} catch {
-  storageNotice = isDataResetPending() ? "A data reset is unfinished. Retry Reset browser data in Settings → Data." : "Browser history is unavailable. New searches are kept for this session.";
-  notice(storageNotice);
+async function loadPanels() {
+  // Development serves these sections directly in the document.
+  const link = document.querySelector<HTMLLinkElement>("#panels");
+  if (!link) return "";
+  try {
+    const response = await fetch(link.href);
+    if (!response.ok) throw Error("Missing panels");
+    return await response.text();
+  } catch (error) {
+    notice("The other tabs could not load. Reload the page to try again.");
+    throw error;
+  }
 }
+async function restoreStudio() {
+  try {
+    const loaded = await loadStudioState();
+    state = loaded.state;
+    if (trimHistory(state)) await saveStudioState(state);
+    if (loaded.warning) { storageNotice = loaded.warning; notice(storageNotice); }
+  } catch {
+    storageNotice = isDataResetPending() ? "A data reset is unfinished. Retry Reset browser data in Settings → Data." : "Browser history is unavailable. New searches are kept for this session.";
+    notice(storageNotice);
+  }
+}
+// Fetch the static fragment while IndexedDB opens. Attach its hidden
+// sections only once both operations finish, before binding controls.
+const [panels] = await Promise.all([loadPanels(), restoreStudio()]);
+if (panels) $("main").insertAdjacentHTML("beforeend", panels);
 async function persist() {
   stateRevision++;
   try {
@@ -160,15 +180,18 @@ function refreshLibraryUI() {
   $('#retry-profiles').hidden = !libraryError;
   $<HTMLButtonElement>('#delete-profile').disabled = !libraryReady || !activeProfileId || libraryBusy;
   document.querySelectorAll<HTMLButtonElement>('[data-card-action]').forEach(button => {
+    const disabled = !libraryReady || !activeProfileId || libraryBusy;
+    if (button.disabled !== disabled) button.disabled = disabled;
+    if (libraryBusy) return;
     const row = profileRow(button.dataset.cardId!);
     const action = button.dataset.cardAction!;
     const pressed = action === 'saved' ? !!row?.saved : row?.preference === action;
     const label = action === 'saved' ? (pressed ? 'Saved' : 'Save') : action === 'liked' ? 'Like' : 'Dislike';
+    if (button.getAttribute('aria-pressed') === String(pressed)) return;
     button.setAttribute('aria-pressed', String(pressed));
     button.setAttribute('aria-label', `${label} ${button.dataset.cardName}`);
     button.title = `${label} ${button.dataset.cardName}`;
     button.querySelector('.action-label')!.textContent = label;
-    button.disabled = !libraryReady || !activeProfileId || libraryBusy;
   });
   updateLibrary();
 }
@@ -293,14 +316,14 @@ async function resolveEntry(entry: Entry) {
   }
   return p;
 }
-function generatedEntry(name: string, domain?: DomainRow): Entry {
+function generatedEntry(name: string, domain?: DomainRow, brief = activeCollection?.settings ? visualMixForSettings(activeCollection.settings) : undefined): Entry {
   const p = generatedImpression(name),
     entry = {
       name,
       phones: p.phones,
       source: p.source,
       domain,
-      identity: identityFor(p, 0, p.feelings, undefined, activeCollection?.settings ? visualMixForSettings(activeCollection.settings) : undefined),
+      identity: identityFor(p, 0, p.feelings, undefined, brief),
     };
   profiles.set(key(entry), p);
   return entry;
@@ -441,16 +464,29 @@ function card(entry: Entry, scope = "results") {
     result = entry.domain;
   return `<article class="name-card pin" tabindex="${scope==='results' && swipeMode?0:-1}" data-name="${h(entry.name)}" data-identity="${h(identity?.id ?? '')}" data-preview-scope="${h(scope)}"><div class="pin-art"><button class="pin-open" data-open="${h(entry.name)}" aria-label="Open ${h(entry.name)}">${identity ? paletteCard(identity, "pin-preview") : `<div class="unread-card"><strong class="name-open">${h(entry.name)}</strong></div>`}</button></div>${cardActions(identity)}<div class="pin-meta"><span class="domain-line">${h(domain ?? "Reference word")}</span>${result?`<span class="domain-status ${result?.status === "possibly available" ? "available" : ""}" title="${h(result?.status ?? "not checked")}">${result?.status === "possibly available" ? "Available*" : h(result?.status ?? "")}</span>`:''}</div></article>`;
 }
-function renderResults() {
+// Only append during paging. Edits, imported state and domain rechecks
+// still trigger a complete refresh, even if the number of items is unchanged.
+let displayedItems: Entry[] | undefined;
+function renderResults(append = false) {
   document.body.classList.toggle("has-results", !!activeCollection);
   $("#target-preview").hidden = !!activeCollection;
   const items = activeCollection?.items ?? [];
-  const scrollTop = $('#results').scrollTop;
-  $("#results").innerHTML = items.map((e) => card(e)).join("");
-  if (swipeMode) $('#results').scrollTop = scrollTop;
-  $("#results").dataset.count = String(items.length);
-  $("#results-tools").hidden = !items.length;
-  $("#results-count").textContent =
+  const board = $("#results");
+  const existing = board.childElementCount;
+  if (append && items === displayedItems && existing <= items.length) {
+    if (existing < items.length) {
+      board.insertAdjacentHTML("beforeend", items.slice(existing).map(e => card(e)).join(""));
+    }
+  } else {
+    const scrollTop = swipeMode ? board.scrollTop : 0;
+    board.innerHTML = items.map(e => card(e)).join("");
+    if (swipeMode) board.scrollTop = scrollTop;
+    displayedItems = items;
+  }
+  board.dataset.count = String(items.length);
+  const starting = busy && !activeCollection?.checked && !items.length;
+  $("#results-tools").hidden = !items.length && !starting;
+  $("#results-count").textContent = starting ? "Finding names…" :
     `${items.length} names${activeCollection?` · ${activeCollection.title}`:""}`;
   $("#load-more").hidden =
     busy || paused || !activeCollection || !!activeCollection.exhausted;
@@ -518,14 +554,15 @@ function workerForSearch() {
       $("#search-status").textContent =
         `${activeCollection.items.length} names collected. Still checking…`;
       persist();
-      renderResults();
+      renderResults(true);
     } else if (msg.type === "generated") {
+      const brief = activeCollection.settings ? visualMixForSettings(activeCollection.settings) : undefined;
       const known = new Set(activeCollection.items.map(e => e.name));
       for (const name of msg.names) {
         if (activeCollection.items.length >= 10000) break;
         if (!known.has(name)) {
           known.add(name);
-          activeCollection.items.push(generatedEntry(name));
+          activeCollection.items.push(generatedEntry(name, undefined, brief));
         }
       }
       finishPage(msg.names.length);
@@ -568,7 +605,7 @@ function finishPage(emitted: number) {
     activeCollection!.checked ? "* No registry record found. Confirm with a registrar." : "Domains not checked.";
   persist();
   updateLibrary();
-  renderResults();
+  renderResults(true);
 }
 function runPage() {
   if (!activeCollection?.settings || busy) return;
@@ -578,10 +615,16 @@ function runPage() {
   busy = true;
   paused = false;
   activeRequest = ++request;
-  renderResults();
-  $("#search-status").textContent = activeCollection.checked
-    ? "Finding names and checking .com registrations…"
-    : "Finding names…";
+  renderResults(true);
+  if (!activeCollection.checked && !activeCollection.items.length) {
+    // The first page has no cards yet. Keep progress in the reserved
+    // count row so the status line never jumps past a full grid.
+    $("#search-status").textContent = "";
+  } else {
+    $("#search-status").textContent = activeCollection.checked
+      ? "Finding names and checking .com registrations…"
+      : "Finding names…";
+  }
   workerForSearch().postMessage({
     type: activeCollection.checked ? "search" : "generate",
     id: activeRequest,
@@ -602,7 +645,7 @@ function stopSearch(reuseIdle = false) {
   busy=false; paused=false; activeRequest=++request;
 }
 function startSearch(value: unknown = draft, reference?: string, originalReference = reference) {
-  const config=readConfig(value);
+  const config=readConfig(value, draft.checked);
   if (!navigator.onLine) config.checked = false;
   boardSearchVersion++; setBoardBusy(false);
   stopSearch(true);
@@ -641,9 +684,21 @@ async function quickSearch(raw: string) {
   setBoardBusy(true);status.hidden=false;status.textContent=`Finding a fit for ${raw}…`;
   if(busy) pauseSearch();
   try {
-    const reading=await readName(raw);
+    const name = nameFrom(raw).name;
+    // An unsupported group always needs pronunciation. Start its dictionary
+    // read alongside worker startup. The worker still decides the exact fit.
+    const missing = runs(name.toLowerCase()).some(p => !unit(p.position, p.text));
+    const [exact, earlyReading] = await Promise.all([
+      analyze('exact-fit', name),
+      missing ? readWord(name) : undefined,
+    ]);
     if(version!==boardSearchVersion) return;
-    const result=await analyze('quick-fit',reading.name,{phones:reading.reading.phones});
+    let result = exact;
+    if (!result) {
+      const reading = earlyReading ?? await readWord(name);
+      if(version!==boardSearchVersion) return;
+      result=await analyze('quick-fit',name,{phones:reading.phones});
+    }
     if(version!==boardSearchVersion) return;
     return startSearch(searchFromFit(result.fit,readConfig({...draft,settings:{...draft.settings,seed:nextSeed()}})),result.reference,raw);
   } catch(error) { if(version===boardSearchVersion) {status.textContent=(error as Error).message;status.hidden=false;} }
@@ -1194,7 +1249,7 @@ function applyMood() {
   state.draft=structuredClone(draft); persist();
 }
 function applyConfiguration(value: unknown, preserveErrors=false, save=true) {
-  draft=readConfig(value); if(!preserveErrors) clearFieldErrors(); mix=mixForSettings(draft.settings);
+  draft=readConfig(value, draft.checked); if(!preserveErrors) clearFieldErrors(); mix=mixForSettings(draft.settings);
   referenceName=undefined;referenceInput=undefined;boardSearchVersion++;setBoardBusy(false);syncBoardReference();
   $('#tune-error').textContent='';
   state.draft=structuredClone(draft); if (save) persist(); renderMix();

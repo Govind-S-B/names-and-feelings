@@ -25,38 +25,32 @@ const encoder = new TextEncoder(),
   offsets = [],
   bytes = [],
   readingsBytes = [];
-let previous = new Uint8Array();
+function append(out, previous, current, flag = 0) {
+  let prefix = 0;
+  while (prefix < previous.length && previous[prefix] === current[prefix])
+    prefix++;
+  if (prefix > 31) throw new Error("Dictionary prefix exceeds five bits");
+  out.push(prefix | flag, ...current.slice(prefix));
+}
+if (phones.length > 192) throw new Error("Too many distinct phones");
+let previousWord = [],
+  previousPhones = [];
 for (let i = 0; i < sorted.length; i++) {
-  const [word, readings] = sorted[i],
-    encoded = encoder.encode(word);
-  if (/[^\x00-\x7F]/.test(word))
-    throw new Error("Dictionary words must be ASCII");
+  const [word, readings] = sorted[i];
+  if (!/^[\x20-\x7E]+$/.test(word) || !readings.length)
+    throw new Error("Expected printable ASCII and at least one reading");
   if (i % blockSize === 0) {
     offsets.push(bytes.length, readingsBytes.length);
-    previous = new Uint8Array();
+    previousWord = previousPhones = [];
   }
-  let prefix = 0;
-  while (
-    prefix < previous.length &&
-    prefix < encoded.length &&
-    previous[prefix] === encoded[prefix]
-  )
-    prefix++;
-  const suffix = encoded.slice(prefix);
-  if (
-    prefix > 255 ||
-    suffix.length > 255 ||
-    readings.length > 255 ||
-    phones.length > 255
-  )
-    throw new Error("Dictionary exceeds byte format");
-  bytes.push(prefix, suffix.length, ...suffix);
-  readingsBytes.push(readings.length);
-  for (const r of readings) {
-    if (r.length > 255) throw new Error("Reading too long");
-    readingsBytes.push(r.length, ...r.map((p) => indexes.get(p)));
+  const encoded = encoder.encode(word);
+  append(bytes, previousWord, encoded);
+  previousWord = encoded;
+  for (const [index, reading] of readings.entries()) {
+    const ids = reading.map((p) => 64 + indexes.get(p));
+    append(readingsBytes, previousPhones, ids, index ? 32 : 0);
+    previousPhones = ids;
   }
-  previous = encoded;
 }
 offsets.push(bytes.length, readingsBytes.length);
 const header = Buffer.from(
@@ -67,11 +61,14 @@ const header = Buffer.from(
     sourceSha256: createHash("sha256").update(source).digest("hex"),
   }),
 );
-const head = Buffer.alloc(8 + header.length + offsets.length * 4);
-head.write("BNE1");
+const head = Buffer.alloc(8 + header.length + (offsets.length - 2) * 2);
+head.write("BNE2");
 head.writeUInt32LE(header.length, 4);
 header.copy(head, 8);
-offsets.forEach((o, i) => head.writeUInt32LE(o, 8 + header.length + i * 4));
+// A pair of block lengths fits in four bytes. Accumulate offsets once
+// on load so that lookups still jump straight to the requested block.
+for (let i = 0; i < offsets.length - 2; i++)
+  head.writeUInt16LE(offsets[i + 2] - offsets[i], 8 + header.length + i * 2);
 await mkdir("data", { recursive: true });
 await writeFile(
   "data/cmudict.bin",

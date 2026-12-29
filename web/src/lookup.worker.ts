@@ -258,7 +258,7 @@ async function generatePage(msg: Search & { id: number; epoch: number }) {
     const result: string[] = [];
     while (result.length < msg.count) {
       if (msg.epoch !== epoch) throw new DOMException("Paused", "AbortError");
-      const next = names.read(start + result.length);
+      const next = names.read(start + result.length, start + msg.count);
       if (next.done) break;
       if (next.value !== undefined) result.push(next.value);
       if (next.pending || result.length % 32 === 0)

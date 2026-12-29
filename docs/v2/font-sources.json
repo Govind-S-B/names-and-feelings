@@ -2,49 +2,49 @@
   {
     "family": "DM Serif Display",
     "weight": "400",
-    "filename": "dm-serif-display-400.woff",
+    "filename": "dm-serif-display-400.woff2",
     "source": "https://fonts.gstatic.com/s/dmserifdisplay/v17/-nFnOHM81r4j6k0gjAW3mujVU2B2K_c.ttf",
     "sourceBytes": 70348,
-    "bytes": 38100
+    "bytes": 29596
   },
   {
     "family": "Fraunces",
     "weight": "600",
-    "filename": "fraunces-600.woff",
+    "filename": "fraunces-600.woff2",
     "source": "https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7hzFUPJH58nib1603gg7S2nfgRYIcaRyjDg.ttf",
     "sourceBytes": 71632,
-    "bytes": 40860
+    "bytes": 30760
   },
   {
     "family": "Manrope",
     "weight": "400",
-    "filename": "manrope-400.woff",
+    "filename": "manrope-400.woff2",
     "source": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk79FO_F.ttf",
     "sourceBytes": 96200,
-    "bytes": 41768
+    "bytes": 30640
   },
   {
     "family": "Manrope",
     "weight": "600",
-    "filename": "manrope-600.woff",
+    "filename": "manrope-600.woff2",
     "source": "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk4jE-_F.ttf",
     "sourceBytes": 96348,
-    "bytes": 41804
+    "bytes": 30728
   },
   {
     "family": "Nunito Sans",
     "weight": "700",
-    "filename": "nunito-sans-700.woff",
+    "filename": "nunito-sans-700.woff2",
     "source": "https://fonts.gstatic.com/s/nunitosans/v19/pe1mMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV51Q42ptCp5F5bxqqtQ1yiU4GMS5ntA.ttf",
     "sourceBytes": 106792,
-    "bytes": 48608
+    "bytes": 35372
   },
   {
     "family": "Space Grotesk",
     "weight": "600",
-    "filename": "space-grotesk-600.woff",
+    "filename": "space-grotesk-600.woff2",
     "source": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj42Vksj.ttf",
     "sourceBytes": 69356,
-    "bytes": 35560
+    "bytes": 26552
   }
 ]

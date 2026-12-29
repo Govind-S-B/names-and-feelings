@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# The analysis kernels have no recursion or dynamic allocation. Their stack
+# fits in one WASM page. A separate scratch area is reserved by the worker.
+set -eu
+args=()
+for arg in "$@"; do
+  case "$arg" in
+    stack-size=*) args+=("stack-size=32768");;
+    *) args+=("$arg");;
+  esac
+done
+exec "${WASM_LD:-wasm-ld}" "${args[@]}"

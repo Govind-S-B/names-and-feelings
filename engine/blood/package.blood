@@ -1,0 +1,7 @@
+Package {
+    name: "rank"
+    entry: "rank.root"
+    caps: []
+    test_caps: []
+    ffi: Ffi { symbols: ["score", "beam", "root", "partition", "log_weights"] }
+}

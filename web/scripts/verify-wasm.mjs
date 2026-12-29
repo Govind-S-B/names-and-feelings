@@ -16,7 +16,10 @@ const server = await preview({
 let browser;
 try {
   const assets = await readdir("web/dist/assets");
-  const wasm = assets.filter((f) => f.endsWith(".wasm"));
+  const wasm = assets.filter(
+    (f) => f.startsWith("runtime-") && f.endsWith(".wasm"),
+  );
+  assert.equal(assets.filter((f) => /^rank-.*\.wasm$/.test(f)).length, 1);
   assert.equal(wasm.length, 1);
   assert.match(wasm[0], /^runtime-[\w-]+\.wasm$/);
   const module = new WebAssembly.Module(
@@ -155,8 +158,34 @@ try {
     await page.evaluate(() => bne.judge("Lumora")),
     "offline analysis instantiates cached WASM",
   );
+  const offlineFit = await page.evaluate(
+    async () => (await bne.fit("Figma")).fits,
+  );
+  assert.equal(offlineFit.length, 10);
+  // A supported spelling works before the optional dictionary has been fetched.
+  assert.ok(await page.evaluate(() => bne.quickSearch("Figma")));
+  await page.waitForFunction(() => !bne.status().busy);
+  assert.equal(await page.locator("#results .pin").count(), 24);
   assert.deepEqual(errors, []);
   await context.close();
+
+  // Simulate a missing analysis accelerator on the first query, then allow retry.
+  const fallback = await browser.newContext({ serviceWorkers: "block" });
+  let attempts = 0;
+  await fallback.route("**/rank-*.wasm", (route) =>
+    ++attempts === 1 ? route.abort() : route.continue(),
+  );
+  const backup = await fallback.newPage();
+  await backup.goto(base);
+  await backup.waitForFunction(() => window.bne && !bne.status().busy);
+  for (const trial of [1, 2, 3]) {
+    const fits = await backup.evaluate(
+      async () => (await bne.fit("Figma")).fits,
+    );
+    assert.deepEqual(fits, offlineFit);
+    assert.equal(attempts, Math.min(trial, 2));
+  }
+  await fallback.close();
   const failure = await browser.newContext({ serviceWorkers: "block" });
   await failure.addInitScript(() =>
     localStorage.setItem(
@@ -189,7 +218,7 @@ try {
   );
   await failure.close();
   console.log(
-    "WASM browser checks passed: stripped artifact, exact generation and paging, mobile render, cached offline reload/generation/analysis, download failure and retry.",
+    "WASM browser checks passed: stripped artifact, exact generation and paging, mobile render, offline generation and exact search, analysis fallback, download failure and retry.",
   );
 } finally {
   await browser?.close();

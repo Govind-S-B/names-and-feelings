@@ -8,6 +8,7 @@ import {
 import {
   report,
   fitProfiles,
+  installGridSolver,
   parseSpelling,
   spellingPhoneSequence,
 } from "../../core/inverter";
@@ -16,7 +17,8 @@ import {
   setDictionaryLoader,
   installDictionary,
 } from "../../core/pronunciation";
-import { suggest } from "../../core/substitutions";
+import { accelerator } from "./blood-rank";
+import { suggest, installSearchKernel } from "../../core/substitutions";
 setDictionaryLoader(async () => {
   const response = await fetch(
     new URL("../../data/cmudict.bin", import.meta.url),
@@ -27,13 +29,46 @@ setDictionaryLoader(async () => {
     );
   installDictionary(new Uint8Array(await response.arrayBuffer()));
 });
+// Start both downloads together. A blocked or unsupported secondary module
+// leaves the original algorithms active and can be retried on the next query.
+let ready: Promise<void> | undefined;
+function loadAnalysis() {
+  return (ready ??= Promise.all([
+    loadRuntime(),
+    fetch(new URL("../../engine/rank.wasm", import.meta.url)).then(
+      async (response) => {
+        if (!response.ok) throw Error("Analysis module unavailable");
+        return WebAssembly.instantiate(await response.arrayBuffer());
+      },
+    ),
+  ])
+    .then(([runtime, module]) => {
+      const { solve, search } = accelerator(module.instance, runtime);
+      installGridSolver(solve);
+      installSearchKernel(search);
+    })
+    .catch(() => {
+      ready = undefined;
+    }));
+}
 self.onmessage = async (event: MessageEvent) => {
   const { id, mode, word, reading, phones, seed, count, boundaries } =
     event.data;
   try {
-    await loadRuntime();
+    if (mode === "judge") await loadRuntime();
+    else await Promise.all([loadRuntime(), loadAnalysis()]);
     let result;
-    if (mode === "quick-fit") {
+    if (mode === "exact-fit") {
+      // Fitting an engine spelling has no pronunciation dependency.
+      // Only parsing failures may fall back to the pronunciation path.
+      let parsed;
+      try {
+        parsed = parseSpelling(word);
+      } catch {
+        parsed = undefined;
+      }
+      result = parsed ? { fit: fitSpelling(parsed), reference: word } : null;
+    } else if (mode === "quick-fit") {
       result = await firstSearchFit(word, event.data.phones);
     } else if (mode === "discovery") {
       result = await nameSearch(word, event.data.phones);

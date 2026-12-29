@@ -113,11 +113,17 @@ export class WasmEngine {
       sessions: number;
     }>({ op: "stats" }).sessions;
   }
+  // The caller must copy the view before a runtime allocation can grow memory.
+  spellingTable() {
+    if (typeof __SPELLING_TABLE__ === "undefined" || __SPELLING_TABLE__ < 0)
+      throw Error("Embedded spelling table unavailable");
+    return new Uint8Array(this.exports.memory.buffer, __SPELLING_TABLE__, 28 ** 3);
+  }
   spellingBits(word: string) {
     if (typeof __SPELLING_TABLE__ === "undefined" || __SPELLING_TABLE__ < 0)
       return this.call<number>({ op: "bits", word });
     // A fresh view stays valid after memory.grow. 0 and 27 are start/end markers.
-    const costs = new Uint8Array(this.exports.memory.buffer, __SPELLING_TABLE__, 28 ** 3);
+    const costs = this.spellingTable();
     let a = 0, b = 0, total = 0;
     for (let i = 0; i <= word.length; i++) {
       const c = i === word.length ? 27 : word.charCodeAt(i) - 96;
@@ -210,7 +216,7 @@ export class NameStream {
     }
     return this.search;
   }
-  read(index: number): {
+  read(index: number, end = Infinity): {
     value?: string;
     done: boolean;
     pending?: boolean;
@@ -224,7 +230,8 @@ export class NameStream {
       this.configure(settings);
     }
     if (index >= this.base + this.values.length && !this.done) {
-      const next = this.search!.next(32);
+      const remaining = end - this.base - this.values.length;
+      const next = this.search!.next(Math.max(1, Math.min(32, remaining)));
       this.values.push(...next.names);
       this.done = next.done;
       if (this.values.length > 512) {

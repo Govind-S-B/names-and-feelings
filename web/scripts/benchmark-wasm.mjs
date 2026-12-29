@@ -378,7 +378,7 @@ try {
         "4000 paired bootstrap resamples; 95% interval for ratio of medians; single-machine run",
       packageSize:
         "WASM plus separately compressed minified adapter/validation bundle; public constants match the Vite projection; excludes UI, dictionary, fonts and worker orchestration",
-      abi: "Each binary uses its own version of the wrapper; baseline JSON versus candidate binary protocol",
+      abi: "Each binary uses the matching wrapper from its source revision",
       compression:
         "gzip level 9, Brotli quality 11; same settings for both binaries",
       startup:

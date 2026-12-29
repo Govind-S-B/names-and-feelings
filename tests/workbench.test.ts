@@ -71,3 +71,13 @@ test('history preserves original input and corrected reference independently',()
   assert.throws(()=>readState({...state,collections:[{...state.collections[0],reference:undefined}]}));
   assert.throws(()=>readState({...state,collections:[{...state.collections[0],referenceInput:123}]}));
 });
+
+test('partial configurations preserve the domain preference unless explicitly overridden',()=>{
+  const sample = {settings:{mood:'calm',seed:42}};
+  assert.equal(readConfig(sample, false).checked, false);
+  assert.equal(readConfig(sample, true).checked, true);
+  assert.equal(readConfig({...sample,checked:true}, false).checked, true);
+  assert.equal(readConfig({...sample,checked:false}, true).checked, false);
+  assert.throws(() => readConfig({...sample,checked:'yes'}, false));
+  assert.equal(readConfig(sample).checked, true, 'preserve CLI behavior');
+});

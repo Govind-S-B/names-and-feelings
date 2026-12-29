@@ -1,12 +1,8 @@
-# Web adapter
+# Web app
 
-Run commands from the repository root: `npm ci`, `npm run dev`, `npm run build`.
-Production output is `web/dist/`. `npm run preview:pages` serves it under the same
-`/brand-name-explorer/` subpath as GitHub Pages.
+Run `npm ci` and `npm run dev` from the repo root.
 
-Studio starts at `src/studio.ts`; `src/studio-shell.ts` supplies the static HTML
-shell. Its views, analysis and lookup workers, IndexedDB adapter and fonts live
-here. Algorithms and lookup scheduling are shared with the CLI.
+`npm run build` writes the static site to `web/dist/`. Run `npm run preview:pages`
+to try it at [the Pages path](http://127.0.0.1:4173/names-and-feelings/).
 
-See [the main README](../README.md), [architecture](../docs/v2/architecture.md),
-[workbench](../docs/v2/workbench.md), and [verification](../docs/v2/verification.md).
+[How the browser engine works](../docs/v2/client-wasm.md) · [Benchmarks](../docs/v2/browser-performance.md)

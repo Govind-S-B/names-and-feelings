@@ -4,6 +4,7 @@ import { emptyState, readState, trimHistory, type StudioState } from './studio-s
 export const CURRENT_STORAGE_KEY = 'names-and-feelings.studio.v4';
 const DATABASE = 'names-and-feelings-studio';
 let database: Promise<IDBDatabase> | undefined;
+let connected: IDBDatabase | undefined;
 function openDatabase(): Promise<IDBDatabase> {
   if (!database) database = new Promise<IDBDatabase>((resolve, reject) => {
     const request = indexedDB.open(DATABASE, 1);
@@ -14,7 +15,8 @@ function openDatabase(): Promise<IDBDatabase> {
     request.onsuccess = () => {
       const db = request.result;
       if (blocked) { db.close(); return; }
-      db.onversionchange = () => { db.close(); database = undefined; };
+      connected = db;
+      db.onversionchange = () => { db.close(); connected = undefined; database = undefined; };
       resolve(db);
     };
   }).catch(error => { database = undefined; throw error; });
@@ -32,7 +34,7 @@ async function readRecord(): Promise<unknown> {
 }
 async function commit(state: StudioState, recovery?: unknown): Promise<void> {
   assertDataWritable();
-  const db = await openDatabase();
+  const db = connected ?? await openDatabase();
   assertDataWritable();
   return new Promise((resolve, reject) => {
     const transaction = db.transaction('state', 'readwrite');
@@ -87,7 +89,10 @@ let latestSave: Promise<void> = Promise.resolve();
 export function saveStudioState(state: StudioState): Promise<void> {
   try { assertDataWritable(); } catch(error) { latestSave=Promise.reject(error); return latestSave; }
   trimHistory(state);
-  const snapshot = structuredClone(state);
+  // On an idle, open connection drain() reaches IDBObjectStore.put before
+  // returning to the caller. IndexedDB takes a synchronous clone there.
+  // Only work that must wait needs its own copy of the current snapshot.
+  const snapshot = connected && !draining ? state : structuredClone(state);
   latestSave = new Promise<void>((resolve, reject) => {
     if (pending) { pending.state = snapshot; pending.resolve.push(resolve); pending.reject.push(reject); }
     else pending = { state: snapshot, resolve: [resolve], reject: [reject] };
@@ -112,7 +117,7 @@ export const flushStudioState = () => latestSave;
 export async function closeStudioStorage() {
   // Let queued transactions settle before deletion, even if the last save failed.
   await latestSave.catch(()=>{});
-  const open=database;database=undefined;
+  const open=database;database=undefined;connected=undefined;
   if(open) (await open.catch(()=>undefined))?.close();
 }
 onDataReset(()=>void closeStudioStorage());

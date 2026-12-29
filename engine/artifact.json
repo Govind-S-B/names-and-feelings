@@ -1,9 +1,9 @@
 {
-  "source": "aaad4e3be963ae8f86a2af8f58cd4f22bb0a6bbab604ebbb0bd2cb18b33031f2",
+  "source": "f537bd7b8ef4cab0d2f852dfcfa11a8b655ec03c135550fd6b7ab3c7b8527b32",
   "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
   "target": "wasm32-unknown-unknown",
   "profile": "release",
   "rustflags": "",
   "optLevelOverride": null,
-  "binary": "0f3f57df7bf72d2992533ee34a8e114221b210280a5d287c6ac44d5f35777c15"
+  "binary": "823f8895d0d4e2b1ddd931f30a4b45cbf622796ca0b7ecc6f6bcee8bfa535770"
 }

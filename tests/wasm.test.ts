@@ -159,3 +159,34 @@ test("WASM matches the frozen 30,000-name reference sequences", () => {
     );
   assert.equal(engine.sessions, 0);
 });
+
+test("bounded pages preserve the frozen names without a growing contiguous prefix table", async () => {
+  // Use a fresh instance. A previous test may already have generated 10,000
+  // names and WebAssembly memory keeps its high-water allocation.
+  const isolated = await WasmEngine.load(
+    readFileSync(new URL("../engine/runtime.wasm", import.meta.url)),
+  );
+  const reference = JSON.parse(
+    readFileSync(new URL("./parity.json", import.meta.url), "utf8"),
+  ).longGenerators[0];
+  const stream = new NameStream(isolated);
+  stream.configure(reference.settings);
+  let index = 0;
+  for (const size of [1, 23, 24, 31, 32, 33, 56, ...Array(8).fill(100)]) {
+    const end = index + size;
+    while (index < end) {
+      const next = stream.read(index, end);
+      if (next.pending) continue;
+      assert.equal(next.value, reference.names[index]);
+      index++;
+    }
+  }
+  assert.equal(index, 1_000);
+  stream.dispose();
+  assert.equal(isolated.sessions, 0);
+  // 15.75 MiB was the peak of the reference 1,000-name benchmark.
+  assert.ok(
+    isolated.memoryBytes < 16_515_072 * 1.05,
+    String(isolated.memoryBytes),
+  );
+});

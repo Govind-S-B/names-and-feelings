@@ -78,8 +78,7 @@ struct Block {
 pub struct Data {
     c: Value,
     p: Value,
-    units: Vec<Vec<Unit>>,
-    lessons: HashMap<String, Vec<f64>>,
+    units: Vec<Vec<Rc<Unit>>>,
     teacher: Vec<String>,
     blocked: Vec<Block>,
     global: [f64; 14],
@@ -95,6 +94,7 @@ impl Data {
         let c = values.next().unwrap();
         let p = values.next().unwrap();
         let mut units = vec![vec![]; 6];
+        let mut spellings = HashMap::new();
         let mut vowel_ids = HashMap::new();
         for (field, vowel) in [("consonants", false), ("vowels", true)] {
             for row in c[field].as_array().unwrap() {
@@ -120,16 +120,29 @@ impl Data {
                     } else {
                         sound_traits(&sounds)
                     };
-                    let sound_ids = if vowel {
-                        vec![]
+                    // Use disjoint bits for consonant sounds and written vowels.
+                    let sounds_mask = if vowel {
+                        1u64 << (32 + vowel_id)
                     } else {
-                        sounds.iter().map(|s| sound_id(s)).collect::<Vec<_>>()
+                        let mask = sounds.iter().fold(0u64, |bits, s| bits | 1 << sound_id(s));
+                        assert_eq!(
+                            mask.count_ones() as usize,
+                            sounds.len(),
+                            "duplicate sound in token"
+                        );
+                        mask
                     };
                     for pos in positions.chars() {
                         let i = POS.iter().position(|p| p.starts_with(pos)).unwrap();
+                        let id = u8::try_from(spellings.len() + 1).unwrap();
+                        assert!(id < 255);
                         units[i].push(Unit {
-                            sound_ids: sound_ids.clone(),
-                            vowel_id,
+                            spelling: *spellings.entry(text.to_owned()).or_insert(id),
+                            means: [0.; 7],
+                            taught: Vec::new(),
+                            literal: format!("={text}"),
+                            base: p["tokens"][POS[i]][text].as_f64().unwrap_or(-1.0),
+                            sounds_mask,
                             manners,
                             sibilants,
                             place,
@@ -199,23 +212,68 @@ impl Data {
                     .unwrap_or_else(|| vec![0.0; sources.len()])
             })
             .collect();
+        // Everything independent of the requested profile is shared across sessions.
+        let add = |feature: &str, into: &mut [f64]| {
+            if let Some(values) = lessons.get(feature) {
+                for (dest, v) in into.iter_mut().zip(values) {
+                    *dest += v;
+                }
+            }
+        };
+        let units = units
+            .into_iter()
+            .enumerate()
+            .map(|(pos, units)| {
+                units
+                    .into_iter()
+                    .map(|mut u| {
+                        for (d, mean) in u.means.iter_mut().enumerate() {
+                            for sound in &u.sounds {
+                                *mean += number(&c["sound"][sound][d]);
+                            }
+                            *mean /= u.sounds.len() as f64;
+                        }
+                        let mut taught = vec![0.0; teacher.len() + 1];
+                        for (i, s) in u.sounds.iter().enumerate() {
+                            if !u.sounds[..i].contains(s) {
+                                add(&format!("s:{s}"), &mut taught);
+                            }
+                        }
+                        if pos == 0 || pos == 3 {
+                            for s in &u.sounds {
+                                add(&format!("first:{s}"), &mut taught);
+                            }
+                        }
+                        if pos == 2 || pos == 5 {
+                            add(&format!("end:{}", u.text), &mut taught);
+                        }
+                        for tag in &u.tags {
+                            add(&format!("tag:{tag}"), &mut taught);
+                        }
+                        if !u.vowel && u.sounds.len() > 1 {
+                            add("cluster", &mut taught);
+                        }
+                        u.taught = taught;
+                        Rc::new(u)
+                    })
+                    .collect()
+            })
+            .collect();
         Self {
             global,
             features,
             c,
             p,
             units,
-            lessons,
             teacher,
             blocked,
         }
     }
-    fn taught(&self, feature: &str, amount: f64, into: &mut [f64]) {
-        if let Some(values) = self.lessons.get(feature) {
-            for (dest, v) in into.iter_mut().zip(values) {
-                *dest += v * amount;
-            }
-        }
+    // This immutable subset is already shipped in the runtime. Expose it
+    // once on the analysis worker instead of bundling a second JS copy.
+    pub fn fit_model(&self) -> Value {
+        json!({"character":self.c["character"],"beta":self.c["beta"],
+            "dialGain":self.c["dialGain"],"sound":self.c["sound"],"base":self.p["tokens"]})
     }
     fn feature(&self, index: usize, amount: f64, into: &mut [f64]) {
         for (dest, value) in into.iter_mut().zip(&self.features[index]) {
@@ -247,17 +305,15 @@ impl Data {
 }
 #[derive(Clone)]
 pub struct Token {
-    pub unit: Unit,
+    pub unit: Rc<Unit>,
     pub weight: f64,
     base: f64,
     mood: f64,
-    taught: Vec<f64>,
-    signature: Vec<i32>,
+    signature: u32,
 }
 #[derive(Clone)]
 struct OptionStep {
     token: usize,
-    index: usize,
     count: f64,
     mass: f64,
 }
@@ -353,12 +409,7 @@ impl Shape {
                 if count != 0.0 {
                     running += t.weight * mass;
                     cumulative.push(running);
-                    list.push(OptionStep {
-                        token,
-                        index,
-                        count,
-                        mass,
-                    });
+                    list.push(OptionStep { token, count, mass });
                 }
             }
             self.transitions[key] = Some(Box::new(Options { list, cumulative }));
@@ -366,52 +417,64 @@ impl Shape {
         self.transitions[key].as_ref().unwrap()
     }
 }
-#[derive(Default)]
-enum Children {
-    #[default]
-    None,
-    Dense(Box<[u32]>),
-    Sparse(Vec<(u16, u32)>),
-}
-#[derive(Default)]
-struct Removed {
-    cache: u32,
+// A node represents one used prefix. Near the root we cache the weights
+// and child offsets densely. Deeper prefixes usually have just one child,
+// so those siblings share a single arena with no per-prefix allocations.
+#[derive(Default, Clone, Copy)]
+struct Prefix {
     mass: f64,
-    count: f64,
-    children: Children,
+    count: u32,
+    // Dense table ID near the root, first sparse child elsewhere,
+    // or a bit set for each already used terminal choice.
+    first: u32,
+    sibling: u32,
+    slot: u32,
 }
-impl Removed {
-    fn child(&self, index: usize) -> Option<u32> {
-        match &self.children {
-            Children::None => None,
-            Children::Dense(links) => {
-                if links[index] == 0 {
-                    None
-                } else {
-                    Some(links[index])
-                }
-            }
-            Children::Sparse(links) => links
-                .iter()
-                .find(|(key, _)| *key as usize == index)
-                .map(|(_, child)| *child),
-        }
-    }
-    fn link(&mut self, index: usize, child: u32, width: usize, depth: usize) {
-        if matches!(self.children, Children::None) {
-            self.children = if depth < 3 {
-                Children::Dense(vec![0; width].into_boxed_slice())
-            } else {
-                Children::Sparse(Vec::new())
-            };
-        }
-        match &mut self.children {
-            Children::Dense(links) => links[index] = child,
-            Children::Sparse(links) => links.push((index as u16, child)),
-            Children::None => unreachable!(),
+
+impl Prefix {
+    fn remaining(&self, mass: f64, count: f64) -> f64 {
+        if self.count as f64 == count {
+            0.0
+        } else {
+            (mass - self.mass).max(mass * 1e-14)
         }
     }
 }
+// Linear memory never shrinks. Growing one large Vec would reserve its
+// old and new capacities at once, raising the high-water mark for the tab.
+const CHUNK: usize = 1024;
+#[derive(Default)]
+struct Prefixes {
+    chunks: Vec<Box<[Prefix; CHUNK]>>,
+    len: usize,
+}
+impl Prefixes {
+    fn push(&mut self, value: Prefix) {
+        if self.len.is_multiple_of(CHUNK) {
+            self.chunks.push(Box::new([Prefix::default(); CHUNK]));
+        }
+        self.chunks[self.len / CHUNK][self.len % CHUNK] = value;
+        self.len += 1;
+    }
+}
+impl std::ops::Index<usize> for Prefixes {
+    type Output = Prefix;
+    #[inline(always)]
+    fn index(&self, id: usize) -> &Prefix {
+        &self.chunks[id / CHUNK][id % CHUNK]
+    }
+}
+impl std::ops::IndexMut<usize> for Prefixes {
+    #[inline(always)]
+    fn index_mut(&mut self, id: usize) -> &mut Prefix {
+        &mut self.chunks[id / CHUNK][id % CHUNK]
+    }
+}
+struct Table {
+    weights: Vec<f64>,
+    children: Vec<u32>,
+}
+
 #[derive(Clone)]
 pub struct Scored {
     pub name: String,
@@ -425,27 +488,41 @@ struct Candidate {
     rating: Scored,
     base_mood: f64,
     prior_effect: f64,
-    features: Vec<(usize, f64)>,
+    features: [f64; 16],
     exact: bool,
-    parts: Vec<usize>,
+}
+// A shape has at most five vowels separated and bounded by consonants.
+const SLOTS: usize = 11;
+#[derive(Default)]
+struct Draw {
+    ids: [usize; SLOTS],
+    len: usize,
+}
+impl Draw {
+    fn parts(&self) -> &[usize] {
+        &self.ids[..self.len]
+    }
+}
+// Heap moves must not copy the name, features or phoneme data.
+struct Rank {
+    score: f64,
     index: usize,
 }
-impl PartialEq for Candidate {
+impl PartialEq for Rank {
     fn eq(&self, other: &Self) -> bool {
         self.cmp(other) == std::cmp::Ordering::Equal
     }
 }
-impl Eq for Candidate {}
-impl PartialOrd for Candidate {
+impl Eq for Rank {}
+impl PartialOrd for Rank {
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
         Some(self.cmp(other))
     }
 }
-impl Ord for Candidate {
+impl Ord for Rank {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.rating
-            .score
-            .total_cmp(&other.rating.score)
+        self.score
+            .total_cmp(&other.score)
             .then(other.index.cmp(&self.index))
     }
 }
@@ -457,8 +534,8 @@ pub struct Space {
     tokens: Vec<Token>,
     positions: Vec<Vec<usize>>,
     shapes: Vec<Shape>,
-    character: Value,
-    target: Vec<f64>,
+    rimes: Vec<(String, f64)>,
+    familiarity: f64,
     above: f64,
     length_offset: f64,
     reading: Vec<(usize, f64)>,
@@ -466,14 +543,14 @@ pub struct Space {
     scoring: [f64; 9],
     reading_ceiling: f64,
     rng: Random,
-    nodes: Vec<Removed>,
-    roots: Vec<usize>,
+    nodes: Prefixes,
+    tables: Vec<Table>,
     proposed: f64,
     proposal_weights: Vec<f64>,
-    weight_caches: Vec<Box<[f64]>>,
-    recent: HashSet<String>,
-    older: HashSet<String>,
-    last_use: HashMap<String, usize>,
+    sparse_children: Vec<u32>,
+    recent: HashSet<[u8; SLOTS]>,
+    older: HashSet<[u8; SLOTS]>,
+    last_use: [usize; 256],
     kept: usize,
     pending: VecDeque<String>,
 }
@@ -491,31 +568,18 @@ fn sum(values: impl IntoIterator<Item = f64>) -> f64 {
     total + correction
 }
 fn choose(weights: &[f64], rng: &mut Random) -> usize {
-    let (mut total, mut last) = (0.0, 0);
-    for (i, w) in weights.iter().enumerate() {
-        if *w != 0.0 {
-            total += w;
-            last = i;
-        }
-    }
+    // Preserve the left-to-right rounding of both passes. Zero weights
+    // cannot cross the threshold, so the hot loops need no zero checks.
+    let total = weights.iter().fold(0.0, |sum, w| sum + w);
     let mut threshold = rng.next() * total;
     for (i, w) in weights.iter().enumerate() {
-        if *w == 0.0 {
-            continue;
-        }
         threshold -= w;
         if threshold < 0.0 {
             return i;
         }
     }
-    last
-}
-fn available(used: Option<&Removed>, mass: f64, count: f64) -> f64 {
-    if used.is_some_and(|u| u.count == count) {
-        0.0
-    } else {
-        (mass - used.map_or(0.0, |u| u.mass)).max(mass * 1e-14)
-    }
+    // Rounding at the upper edge can leave a zero remainder.
+    weights.iter().rposition(|w| *w != 0.0).unwrap_or(0)
 }
 impl Space {
     pub fn new(data: Rc<Data>, settings: &Value) -> Result<Self, String> {
@@ -640,22 +704,20 @@ impl Space {
             0.0,
         ];
         let familiarity = 1.0 - 0.5 * target[2].max(0.0);
-        let mut tokens = vec![];
+        let gain = get(c, "dialGain");
+        let beta = get(c, "beta");
+        let focus = get(&character, "focus");
+        let mut tokens = Vec::with_capacity(data.units.iter().map(Vec::len).sum());
         let mut positions = vec![vec![]; 6];
         for (pos, units) in data.units.iter().enumerate() {
             for u in units {
                 let (mut fit, mut style) = (0.0, 0.0);
                 for d in 0..target.len() {
-                    let mut mean = 0.0;
-                    for s in &u.sounds {
-                        mean += number(&c["sound"][s][d]);
-                    }
-                    mean /= u.sounds.len() as f64;
-                    fit += target[d] * mean;
-                    style += get(c, "dialGain") * shift[d] * mean;
+                    fit += target[d] * u.means[d];
+                    style += gain * shift[d] * u.means[d];
                 }
                 if rare(&u.text) > 0.0 {
-                    style += get(c, "dialGain") * 0.5 * offset[2];
+                    style += gain * 0.5 * offset[2];
                 }
                 for tag in &u.tags {
                     style += get(&character["tags"], tag);
@@ -669,47 +731,24 @@ impl Space {
                 if ["th", "ph", "w"].contains(&u.text.as_str()) {
                     style += character["tags"]["soft"].as_f64().unwrap_or(-0.8);
                 }
-                let mut seen = HashSet::new();
-                for s in &u.sounds {
-                    if seen.insert(s) {
+                for (i, s) in u.sounds.iter().enumerate() {
+                    if !u.sounds[..i].contains(s) {
                         style += get(&character["accent"], s);
                     }
                 }
-                style += get(&character["accent"], &format!("={}", u.text));
+                style += get(&character["accent"], &u.literal);
                 if pos == 2 || pos == 5 {
                     style += get(&character["endings"], &u.text);
                 }
-                let base = p["tokens"][POS[pos]][&u.text].as_f64().unwrap_or(-1.0);
-                let mood = get(&character, "focus") * (get(c, "beta") * fit + style);
-                let mut taught = vec![0.0; data.teacher.len() + 1];
-                let mut seen = HashSet::new();
-                for s in &u.sounds {
-                    if seen.insert(s) {
-                        data.taught(&format!("s:{s}"), 1.0, &mut taught);
-                    }
-                }
-                if pos == 0 || pos == 3 {
-                    for s in &u.sounds {
-                        data.taught(&format!("first:{s}"), 1.0, &mut taught);
-                    }
-                }
-                if pos == 2 || pos == 5 {
-                    data.taught(&format!("end:{}", u.text), 1.0, &mut taught);
-                }
-                for tag in &u.tags {
-                    data.taught(&format!("tag:{tag}"), 1.0, &mut taught);
-                }
-                if !u.vowel && u.sounds.len() > 1 {
-                    data.taught("cluster", 1.0, &mut taught);
-                }
+                let base = u.base;
+                let mood = focus * (beta * fit + style);
                 positions[pos].push(tokens.len());
                 tokens.push(Token {
                     unit: u.clone(),
                     weight: exp(familiarity * base + mood),
                     base,
                     mood,
-                    taught,
-                    signature: vec![],
+                    signature: 0,
                 });
             }
         }
@@ -819,24 +858,17 @@ impl Space {
             .iter()
             .map(|(m, w)| (strings(&c["character"][m]["signature"]), *w))
             .collect();
+        // The scorer only asks whether a signature is present anywhere
+        // and whether it occurs in the first consonant.
+        assert!(signatures.len() <= u32::BITS as usize);
         for token in &mut tokens {
-            token.signature = signatures
-                .iter()
-                .map(|(sounds, _)| {
-                    let literal = sounds.contains(&format!("={}", token.unit.text)) as i32;
-                    literal
-                        + if token.unit.vowel {
-                            0
-                        } else {
-                            token
-                                .unit
-                                .sounds
-                                .iter()
-                                .filter(|s| sounds.contains(s))
-                                .count() as i32
-                        }
-                })
-                .collect();
+            for (i, (sounds, _)) in signatures.iter().enumerate() {
+                if sounds.contains(&token.unit.literal)
+                    || (!token.unit.vowel && token.unit.sounds.iter().any(|s| sounds.contains(s)))
+                {
+                    token.signature |= 1 << i;
+                }
+            }
         }
         let scoring = [
             get(&character, "focus"),
@@ -863,8 +895,12 @@ impl Space {
             _ => "42".into(),
         };
         let rng = Random::new(&seed)?;
-        let nodes = shapes.iter().map(|_| Removed::default()).collect();
-        let roots = (0..shapes.len()).collect();
+        // Roots occupy the first slots. No child has index zero.
+        let mut nodes = Prefixes::default();
+        for _ in &shapes {
+            nodes.push(Prefix::default());
+        }
+        let max_choices = data.units.iter().map(Vec::len).max().unwrap();
         Ok(Self {
             data,
             length,
@@ -873,8 +909,16 @@ impl Space {
             tokens,
             positions,
             shapes,
-            character,
-            target,
+            rimes: character["endings"]
+                .as_object()
+                .unwrap()
+                .iter()
+                .filter_map(|(k, v)| {
+                    k.strip_prefix('$')
+                        .map(|suffix| (suffix.to_owned(), number(v)))
+                })
+                .collect(),
+            familiarity: 1.0 - 0.25 * target[2].max(0.0),
             above: (0.35 + 0.325 * (length - 6) as f64).clamp(0.35, 1.0),
             length_offset,
             reading,
@@ -883,136 +927,166 @@ impl Space {
             reading_ceiling,
             rng,
             nodes,
-            roots,
+            tables: Vec::new(),
             proposed: 0.0,
             proposal_weights: Vec::new(),
-            weight_caches: Vec::new(),
+            sparse_children: vec![0; max_choices],
             recent: HashSet::new(),
             older: HashSet::new(),
-            last_use: HashMap::new(),
+            last_use: [0; 256],
             kept: 0,
             pending: VecDeque::new(),
         })
     }
-    fn proposal(&mut self) -> Option<Vec<usize>> {
+    fn proposal(&mut self) -> Option<Draw> {
         if self.proposed >= self.capacity {
             return None;
         }
-        self.proposal_weights.clear();
-        self.proposal_weights.extend(
+        let weights = &mut self.proposal_weights;
+        weights.clear();
+        weights.extend(
             self.shapes
                 .iter()
                 .enumerate()
-                .map(|(i, s)| available(Some(&self.nodes[self.roots[i]]), s.prior, s.count)),
+                .map(|(i, s)| self.nodes[i].remaining(s.prior, s.count)),
         );
-        let route = choose(&self.proposal_weights, &mut self.rng);
+        let route = choose(weights, &mut self.rng);
         let shape = &mut self.shapes[route];
-        let mut current = self.roots[route];
+        let mut current = route;
         let (mut left, mut syllables, mut prefix) =
             (self.length, shape.syllables, shape.prior / shape.mass);
-        let mut path = vec![current];
-        let mut cache_updates = vec![];
-        let mut parts = vec![];
-        for depth in 0..shape.slots.len() {
-            let width = shape.slots[depth].len();
-            let terminal = depth + 1 == shape.slots.len();
+        let depth_count = shape.slots.len();
+        let mut parts = Draw {
+            len: depth_count,
+            ..Default::default()
+        };
+        // A maximum of five vowel groups with alternating consonants.
+        let mut path = [0usize; SLOTS];
+        let mut path_len = depth_count;
+        let mut updates = [(0usize, 0usize, 0.0, 0.0); 2];
+        for depth in 0..depth_count {
             let options = shape.options(depth, left, syllables, &self.tokens);
-            if depth < 2
-                && self.nodes[current].cache == 0
-                && !matches!(self.nodes[current].children, Children::None)
-            {
-                let weights = options
-                    .list
-                    .iter()
-                    .map(|o| match self.nodes[current].child(o.index) {
-                        Some(u32::MAX) => 0.0,
-                        child => available(
-                            child.map(|i| &self.nodes[(i - 1) as usize]),
-                            prefix * self.tokens[o.token].weight * o.mass,
-                            o.count,
-                        ),
-                    })
-                    .collect::<Vec<_>>()
-                    .into_boxed_slice();
-                self.weight_caches.push(weights);
-                self.nodes[current].cache = self.weight_caches.len() as u32;
-            }
-            let node = &self.nodes[current];
-            let pick = if node.cache != 0 {
-                choose(&self.weight_caches[node.cache as usize - 1], &mut self.rng)
-            } else if matches!(node.children, Children::None) {
+            let first = self.nodes[current].first as usize;
+            let dense = depth < updates.len();
+            // A terminal choice has exactly one completion. If the slot
+            // fits in a word, used choices need only one bit each rather
+            // than a whole child node with a mass and a count.
+            let leaf =
+                !dense && depth + 1 == depth_count && options.list.len() <= u32::BITS as usize;
+            let (pick, child) = if dense {
+                let table = if first == 0 {
+                    self.tables.push(Table {
+                        weights: options
+                            .list
+                            .iter()
+                            .map(|o| prefix * self.tokens[o.token].weight * o.mass)
+                            .collect(),
+                        children: vec![0; options.list.len()],
+                    });
+                    self.nodes[current].first = self.tables.len() as u32;
+                    self.tables.len() - 1
+                } else {
+                    first - 1
+                };
+                let entries = &self.tables[table];
+                let pick = choose(&entries.weights, &mut self.rng);
+                let o = &options.list[pick];
+                updates[depth] = (
+                    table,
+                    pick,
+                    prefix * self.tokens[o.token].weight * o.mass,
+                    o.count,
+                );
+                (pick, entries.children[pick])
+            } else if first == 0 {
                 let threshold = self.rng.next() * options.cumulative.last().unwrap();
-                let (mut low, mut high) = (0, options.cumulative.len() - 1);
+                let mut low = 0;
+                let mut high = options.list.len() - 1;
                 while low < high {
-                    let middle = (low + high) >> 1;
-                    if options.cumulative[middle] > threshold {
-                        high = middle;
+                    let mid = (low + high) >> 1;
+                    if options.cumulative[mid] > threshold {
+                        high = mid;
                     } else {
-                        low = middle + 1;
+                        low = mid + 1;
                     }
                 }
-                low
+                (low, 0)
             } else {
-                self.proposal_weights.clear();
-                self.proposal_weights.extend(options.list.iter().map(
-                    |o| match node.child(o.index) {
-                        Some(u32::MAX) => 0.0,
-                        child => available(
-                            child.map(|i| &self.nodes[(i - 1) as usize]),
-                            prefix * self.tokens[o.token].weight * o.mass,
-                            o.count,
-                        ),
-                    },
-                ));
-                choose(&self.proposal_weights, &mut self.rng)
-            };
-            let o = &options.list[pick];
-            let token = o.token;
-            let index = o.index;
-            let child = if let Some(i) = self.nodes[current].child(index) {
-                i
-            } else {
-                let i = if terminal {
-                    u32::MAX
+                weights.clear();
+                weights.extend(
+                    options
+                        .list
+                        .iter()
+                        .map(|o| prefix * self.tokens[o.token].weight * o.mass),
+                );
+                if leaf {
+                    let mut used = first;
+                    while used != 0 {
+                        weights[used.trailing_zeros() as usize] = 0.0;
+                        used &= used - 1;
+                    }
+                    (choose(weights, &mut self.rng), 0)
                 } else {
-                    let i = self.nodes.len() as u32 + 1;
-                    self.nodes.push(Removed::default());
-                    i
-                };
-                self.nodes[current].link(index, i, width, depth);
-                i
+                    // Remember the child offset while applying each mass.
+                    // This avoids traversing the same siblings twice.
+                    let children = &mut self.sparse_children[..weights.len()];
+                    children.fill(0);
+                    let mut link = first;
+                    while link != 0 {
+                        let node = &self.nodes[link];
+                        let slot = node.slot as usize;
+                        weights[slot] = node.remaining(weights[slot], options.list[slot].count);
+                        children[slot] = link as u32;
+                        link = node.sibling as usize;
+                    }
+                    let pick = choose(weights, &mut self.rng);
+                    (pick, children[pick])
+                }
             };
-            if self.nodes[current].cache != 0 {
-                cache_updates.push((
-                    self.nodes[current].cache as usize - 1,
-                    pick,
-                    child,
-                    prefix * self.tokens[token].weight * o.mass,
-                    o.count,
-                ));
+            if leaf {
+                self.nodes[current].first |= 1 << pick;
+                let token = options.list[pick].token;
+                parts.ids[depth] = token;
+                prefix *= self.tokens[token].weight;
+                path_len -= 1;
+                break;
             }
-            if !terminal {
-                current = (child - 1) as usize;
-                path.push(current);
-            }
-            parts.push(token);
+            current = if child != 0 {
+                child as usize
+            } else {
+                let id = self.nodes.len;
+                if dense {
+                    self.tables[updates[depth].0].children[pick] = id as u32;
+                } else {
+                    self.nodes[current].first = id as u32;
+                }
+                self.nodes.push(Prefix {
+                    sibling: first as u32,
+                    slot: pick as u32,
+                    ..Default::default()
+                });
+                id
+            };
+            path[depth] = current;
+            let token = options.list[pick].token;
+            parts.ids[depth] = token;
             let t = &self.tokens[token];
             left -= t.unit.text.len() as i32;
             syllables -= t.unit.syllables;
             prefix *= t.weight;
         }
-        for i in path {
-            self.nodes[i].mass += prefix;
-            self.nodes[i].count += 1.0;
+        self.nodes[route].mass += prefix;
+        self.nodes[route].count += 1;
+        for (depth, &id) in path[..path_len].iter().enumerate() {
+            let node = &mut self.nodes[id];
+            node.mass += prefix;
+            node.count += 1;
+            if depth < updates.len() {
+                let (table, index, mass, count) = updates[depth];
+                self.tables[table].weights[index] = node.remaining(mass, count);
+            }
         }
-        for (cache, index, child, mass, count) in cache_updates {
-            self.weight_caches[cache][index] = if child == u32::MAX {
-                0.0
-            } else {
-                available(Some(&self.nodes[(child - 1) as usize]), mass, count)
-            };
-        }
-        self.proposed += 1.0;
+        self.proposed += 1.;
         Some(parts)
     }
     pub fn judge(&self, word: &str) -> Option<Scored> {
@@ -1031,53 +1105,73 @@ impl Space {
         }
     }
     fn score(&self, ids: &[usize]) -> Scored {
-        let mut candidate = self.candidate(ids);
-        self.finish(&mut candidate);
+        let mut text = String::new();
+        let mut candidate = self.candidate(ids, &mut text);
+        self.finish(&mut candidate, ids);
+        candidate.rating.name = capitalized(text);
         candidate.rating
     }
-    fn candidate(&self, ids: &[usize]) -> Candidate {
-        let parts: Vec<&Token> = ids.iter().map(|i| &self.tokens[*i]).collect();
-        let text: String = parts.iter().map(|p| p.unit.text.as_str()).collect();
+    fn candidate(&self, ids: &[usize], text: &mut String) -> Candidate {
+        text.clear();
+        // Generated words have at most eleven slots. Judge can also receive
+        // arbitrary spellings, so let longer inputs use the general path.
+        let mut slots = [&self.tokens[0]; SLOTS];
+        let mut units = [self.tokens[0].unit.as_ref(); SLOTS];
+
+        if ids.len() > slots.len() {
+            let parts: Vec<_> = ids.iter().map(|&id| &self.tokens[id]).collect();
+            let units: Vec<_> = parts.iter().map(|p| p.unit.as_ref()).collect();
+            for unit in &units {
+                text.push_str(&unit.text);
+            }
+            return self.evaluate(&parts, &units, text);
+        }
+        let len = ids.len();
+        for (k, &id) in ids.iter().enumerate() {
+            slots[k] = &self.tokens[id];
+            units[k] = &slots[k].unit;
+            text.push_str(&units[k].text);
+        }
+        self.evaluate(&slots[..len], &units[..len], text)
+    }
+    fn evaluate(&self, parts: &[&Token], units: &[&Unit], text: &str) -> Candidate {
         let bytes = text.as_bytes();
         if bytes
             .windows(2)
-            .any(|p| b"cg".contains(&p[0]) && b"eiy".contains(&p[1]))
-            || text.contains("quu")
-            || text.contains("quy")
+            .any(|p| matches!(p[0], b'c' | b'g') && matches!(p[1], b'e' | b'i' | b'y'))
+            || bytes.windows(3).any(|p| matches!(p, b"quu" | b"quy"))
             || bytes.iter().filter(|c| **c == b'y').count() > 1
-            || self.data.blocked(&text)
+            || self.data.blocked(text)
         {
             return Candidate {
-                rating: rejected(text),
+                rating: rejected(),
                 base_mood: 0.0,
                 prior_effect: 0.0,
-                features: vec![],
+                features: [0.; 16],
                 exact: true,
-                parts: vec![],
-                index: 0,
             };
         }
-        let t = traits(&parts.iter().map(|p| &p.unit).collect::<Vec<_>>());
-        if t.double_after_long || t.max_v >= 3 || t.max_c >= 3 {
+        let Some(t) = traits(units) else {
             return Candidate {
-                rating: rejected(text),
+                rating: rejected(),
                 base_mood: 0.0,
                 prior_effect: 0.0,
-                features: vec![],
+                features: [0.; 16],
                 exact: true,
-                parts: vec![],
-                index: 0,
             };
-        }
+        };
         let (mut total, mut weight, mut worst, mut desirability) = (0.0, 0.0, 0.0f64, 0.0);
         let (mut seen_vowel, mut seen_consonant) = (false, false);
+        let (mut carried, mut opens) = (0, 0);
         for (i, p) in parts.iter().enumerate() {
+            carried |= p.signature;
             let mut w: f64 = 1.0;
             if p.unit.vowel && !seen_vowel {
                 w = 1.4;
                 seen_vowel = true;
             } else if !p.unit.vowel && !seen_consonant {
                 w = 1.6;
+                opens = p.signature;
                 seen_consonant = true;
             }
             if i == parts.len() - 1 {
@@ -1088,25 +1182,17 @@ impl Space {
             worst = worst.min(p.mood);
             desirability += p.base;
         }
-        let rare = rare(&text);
+        let rare = rare(text);
         let mut signature = 0.0;
         for (index, share) in self.signatures.iter().enumerate() {
-            let (mut carried, mut opens, mut first) = (0, false, true);
-            for p in &parts {
-                let n = p.signature[index];
-                carried += n;
-                if !p.unit.vowel {
-                    if first && n != 0 {
-                        opens = true;
-                    }
-                    first = false;
-                }
-            }
+            let bit = 1 << index;
             signature += share
-                * if carried != 0 {
-                    if opens { 0.0 } else { -0.7 }
-                } else {
+                * if carried & bit == 0 {
                     -2.0
+                } else if opens & bit == 0 {
+                    -0.7
+                } else {
+                    0.0
                 };
         }
         let mut unclear = 0.0;
@@ -1128,7 +1214,6 @@ impl Space {
         {
             unclear += 0.7;
         }
-        let c = &self.character;
         let echo = 0.7 * t.echo_c + 1.0 * t.echo_v + 1.5 * t.redup;
         let manner = if t.manners == 1 {
             -0.9
@@ -1139,10 +1224,11 @@ impl Space {
         };
         let last = parts.len() - 1;
         let rime = if last > 0 {
-            get(
-                &c["endings"],
-                &format!("${}{}", parts[last - 1].unit.text, parts[last].unit.text),
-            )
+            let suffix = &text[text.len() - units[last].text.len() - units[last - 1].text.len()..];
+            self.rimes
+                .iter()
+                .find(|(key, _)| key == suffix)
+                .map_or(0.0, |(_, v)| *v)
         } else {
             0.0
         };
@@ -1160,7 +1246,7 @@ impl Space {
             - 0.9 * (rare - 2.0).max(0.0)
             - if t.sibilants >= 3 { 1.2 } else { 0.0 };
         let bits = include_bytes!(concat!(env!("OUT_DIR"), "/bits.bin"));
-        let indexes = trigram(&text);
+        let indexes = trigram(text);
         let (mut sum_bits, mut worst_bits) = (0.0, 0.0f64);
         for i in indexes {
             let bit = bits[i] as f64;
@@ -1184,48 +1270,45 @@ impl Space {
             + g[11] * t.uh
             + g[12] * (sum_bits / 16.0 / (text.len() + 1) as f64 - 4.0)
             + (g[13] * (worst_bits / 16.0 - 7.0)) / 3.0;
-        let familiarity = 1.0 - 0.25 * self.target[2].max(0.0);
-        let mut features = Vec::with_capacity(16);
-        if parts[0].unit.vowel {
-            features.push((0, 1.0));
-        }
-        if parts[last].unit.vowel {
-            features.push((1, 1.0));
-        }
-        features.extend([
-            (2, t.complexity),
-            (3, t.echo_c),
-            (4, t.echo_v),
-            (5, t.redup),
-        ]);
+        // Feature positions match FEATURES. Accumulate in the same order as
+        // the reference to preserve floating-point ties.
+        let mut features = [
+            units[0].vowel as u8 as f64,
+            units[last].vowel as u8 as f64,
+            t.complexity,
+            t.echo_c,
+            t.echo_v,
+            t.redup,
+            0.,
+            0.,
+            0.,
+            rare,
+            t.uh,
+            t.syllables - 2.5,
+            t.digraphs,
+            sum_bits / 16.0 / (text.len() + 1) as f64 - 4.0,
+            text.len() as f64 - 6.0,
+            1.,
+        ];
         if t.manners != 0 {
-            features.push((5 + t.manners, 1.0));
+            features[5 + t.manners] = 1.;
         }
-        features.extend([
-            (9, rare),
-            (10, t.uh),
-            (11, t.syllables - 2.5),
-            (12, t.digraphs),
-            (13, sum_bits / 16.0 / (text.len() + 1) as f64 - 4.0),
-            (14, text.len() as f64 - 6.0),
-            (15, 1.0),
-        ]);
         let teacher_count = self.data.teacher.len();
         let mut quality = 0.0;
-        for p in &parts {
-            quality += p.taught[teacher_count];
+        for p in parts {
+            quality += p.unit.taught[teacher_count];
         }
-        for (key, amount) in &features {
-            quality += self.data.features[*key][teacher_count] * amount;
+        for (values, amount) in self.data.features.iter().zip(features) {
+            quality += values[teacher_count] * amount;
         }
         let quality = self.scoring[5] * quality;
         let prior_effect = self.scoring[6]
-            * familiarity
+            * self.familiarity
             * ((desirability - self.scoring[8]).min(0.0)
                 + self.above * (desirability - self.scoring[8]).max(0.0));
         Candidate {
             rating: Scored {
-                name: capitalized(text),
+                name: String::new(),
                 mood: mood + self.reading_ceiling,
                 quality,
                 taken: 0.0,
@@ -1236,23 +1319,32 @@ impl Space {
             prior_effect,
             features,
             exact: false,
-            parts: ids.to_vec(),
-            index: 0,
         }
     }
-    fn finish(&self, candidate: &mut Candidate) {
+    fn finish(&self, candidate: &mut Candidate, ids: &[usize]) {
         if candidate.exact {
             return;
         }
         let teacher_count = self.data.teacher.len();
-        let mut lesson = vec![0.0; teacher_count];
-        for id in &candidate.parts {
+        // The shipped model has 15 teachers. Avoid allocating for every
+        // finalist, but let larger future models keep their exact weights.
+        let mut stack = [0.; 16];
+        let mut extra;
+        let lesson = if teacher_count <= stack.len() {
+            &mut stack[..teacher_count]
+        } else {
+            extra = vec![0.; teacher_count];
+            extra.as_mut_slice()
+        };
+        for id in ids {
             for (k, v) in lesson.iter_mut().enumerate() {
-                *v += self.tokens[*id].taught[k];
+                *v += self.tokens[*id].unit.taught[k];
             }
         }
-        for (key, amount) in &candidate.features {
-            self.data.feature(*key, *amount, &mut lesson);
+        for (key, amount) in candidate.features.iter().enumerate() {
+            if *amount != 0. {
+                self.data.feature(key, *amount, lesson);
+            }
         }
         let top = lesson[..teacher_count]
             .iter()
@@ -1281,70 +1373,89 @@ impl Space {
         candidate.exact = true;
     }
     fn round(&mut self) {
-        let mut batch = vec![];
-        for index in 0..256 {
-            let Some(parts) = self.proposal() else { break };
-            let mut candidate = self.candidate(&parts);
-            candidate.parts = parts;
-            candidate.index = index;
-            batch.push(candidate);
+        let mut text = String::with_capacity(self.length as usize);
+        let mut batch = Vec::with_capacity(256);
+        let mut queue = Vec::with_capacity(256);
+        for _ in 0..256 {
+            let Some(draw) = self.proposal() else { break };
+            let candidate = self.candidate(draw.parts(), &mut text);
+            let score = candidate.rating.score;
+            if score != f64::NEG_INFINITY {
+                queue.push(Rank {
+                    score,
+                    index: batch.len(),
+                });
+                batch.push((draw, candidate));
+            }
         }
         // A score ceiling preserves exact ranking while postponing softmax work.
-        let mut batch = BinaryHeap::from(batch);
-        let mut kept = vec![];
+        let mut queue = BinaryHeap::from(queue);
+        let mut kept = Vec::with_capacity(16);
         let mut free = 0.0;
-        while let Some(mut item) = batch.pop() {
-            if item.rating.score == f64::NEG_INFINITY
-                || kept.len() == 16
-                || (free >= 1.5 && kept.len() >= 2)
-            {
+        while let Some(Rank { index, .. }) = queue.pop() {
+            if kept.len() == 16 || (free >= 1.5 && kept.len() >= 2) {
                 break;
             }
+            let (draw, item) = &mut batch[index];
+            let ids = draw.parts();
             if !item.exact {
-                self.finish(&mut item);
-                batch.push(item);
+                self.finish(item, ids);
+                queue.push(Rank {
+                    score: item.rating.score,
+                    index,
+                });
                 continue;
             }
-            let parts: Vec<&Unit> = item.parts.iter().map(|i| &self.tokens[*i].unit).collect();
-            let keys: Vec<String> = (0..parts.len())
-                .map(|hole| {
-                    parts
-                        .iter()
-                        .enumerate()
-                        .map(|(i, p)| if i == hole { "*" } else { p.text.as_str() })
-                        .collect::<Vec<_>>()
-                        .join(" ")
-                })
-                .collect();
-            let groups: Vec<&str> = parts
+            // Compare exact spelling IDs across slot types. Zero pads unused
+            // slots and 255 marks the one spelling allowed to differ.
+            let mut word = [0; SLOTS];
+            let mut groups = [0; SLOTS];
+            let mut count = 0;
+            for (k, &id) in ids.iter().enumerate() {
+                let unit = &self.tokens[id].unit;
+                word[k] = unit.spelling;
+                if !unit.vowel && unit.text.len() > 1 {
+                    groups[count] = unit.spelling;
+                    count += 1;
+                }
+            }
+            let groups = &groups[..count];
+            if groups
                 .iter()
-                .filter(|p| !p.vowel && p.text.len() > 1)
-                .map(|p| p.text.as_str())
-                .collect();
-            if keys
-                .iter()
-                .any(|k| self.recent.contains(k) || self.older.contains(k))
-                || groups
-                    .iter()
-                    .any(|g| self.last_use.get(*g).is_some_and(|n| self.kept - *n < 12))
+                .any(|&g| self.last_use[g as usize] > self.kept)
             {
                 continue;
             }
-            for key in keys {
-                self.recent.insert(key);
+            let keys = (0..ids.len()).map(|i| {
+                let mut key = word;
+                key[i] = 255;
+                key
+            });
+            if keys
+                .clone()
+                .any(|k| self.recent.contains(&k) || self.older.contains(&k))
+            {
+                continue;
             }
-            for g in groups {
-                self.last_use.insert(g.to_owned(), self.kept);
+            self.recent.extend(keys);
+            for &g in groups {
+                self.last_use[g as usize] = self.kept + 12;
             }
             self.kept += 1;
             free += 1.0 - item.rating.taken;
-            kept.push(item);
+            kept.push(index);
         }
         if self.recent.len() > 8192 {
             self.older = std::mem::take(&mut self.recent);
         }
-        kept.sort_by_key(|i| i.index);
-        self.pending.extend(kept.into_iter().map(|i| i.rating.name));
+        kept.sort_unstable();
+        for i in kept {
+            let mut name = String::with_capacity(self.length as usize);
+            for &id in batch[i].0.parts() {
+                name.push_str(&self.tokens[id].unit.text);
+            }
+            self.pending.push_back(capitalized(name));
+        }
     }
     pub fn next(&mut self, count: usize) -> (Vec<String>, bool) {
         let mut names = vec![];
@@ -1401,9 +1512,9 @@ fn capitalized(mut text: String) -> String {
     text[..1].make_ascii_uppercase();
     text
 }
-fn rejected(text: String) -> Scored {
+fn rejected() -> Scored {
     Scored {
-        name: capitalized(text),
+        name: String::new(),
         score: f64::NEG_INFINITY,
         mood: 0.0,
         prior: 0.0,

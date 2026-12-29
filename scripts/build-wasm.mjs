@@ -52,6 +52,9 @@ if (process.argv.includes("--check")) {
       env: {
         ...process.env,
         RUSTFLAGS: [
+          // Bound the generator stack. Decoding is capped at depth 32,
+          // and the spelling grammar has at most eleven slots.
+          "-C link-arg=-zstack-size=262144",
           process.env.RUSTFLAGS,
           `--remap-path-prefix=${process.cwd()}=/app`,
           process.env.CARGO_HOME
