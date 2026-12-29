@@ -4,10 +4,11 @@ import { readFile, stat } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import { resolve, extname } from "node:path";
 const root = resolve(new URL("../dist", import.meta.url).pathname),
-  prefix = "/brand-name-explorer/";
+  prefix = "/names-and-feelings/";
 const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".wasm": "application/wasm",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json",
   ".svg": "image/svg+xml",
@@ -63,5 +64,5 @@ const server = createServer(async (req, res) => {
 });
 const port = Number(process.env.PREVIEW_PORT || 4173);
 server.listen(port, "127.0.0.1", () =>
-  console.log(`Preview http://127.0.0.1:${port}/brand-name-explorer/`),
+  console.log(`Preview http://127.0.0.1:${port}/names-and-feelings/`),
 );

@@ -1,7 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { resolve } from 'node:path';
 import { createServer } from 'vite';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
@@ -10,8 +8,6 @@ import { generatedImpression } from '../../core/feelings.ts';
 import { generate } from '../../core/generator.ts';
 import { readConfig, visualMixForSettings } from '../../core/workbench.ts';
 
-const directory = await mkdtemp(join(tmpdir(), 'bne-profile-browser-'));
-process.env.BNE_DB_PATH = join(directory, 'profiles.sqlite');
 const server = await createServer({root:resolve('web'),configFile:resolve('web/vite.config.ts'),server:{host:'127.0.0.1',port:0},logLevel:'error'});
 let browser;
 try {
@@ -36,7 +32,9 @@ try {
   await context.route('https://**/*',route=>route.abort());
   const page=await context.newPage();const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
-  const cards=async(id='default')=>(await (await fetch(`${base}/api/profiles/${id}/cards`)).json());
+  const cards=(id='default',target=page)=>target.evaluate(async id=>
+    (await import('/src/profile-library.ts')).loadProfileCards(id),id);
+  page.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api/')) errors.push(r.url());});
   const first=()=>page.locator('#results .pin').first();
   const action=(card,name)=>({click:async()=>{await card.hover();await card.locator(`[data-card-action=${name}]`).click();},getAttribute:attribute=>card.locator(`[data-card-action=${name}]`).getAttribute(attribute)});
   const idle=()=>page.waitForFunction(()=>!document.querySelector('#active-profile').disabled);
@@ -96,12 +94,18 @@ try {
 
   // Failed writes never pretend to have succeeded, and leave the existing snapshot intact.
   const beforeFailure=await cards(secondId);
-  await context.route('**/api/profiles/*/cards',route=>route.request().method()==='PATCH'
-    ?route.fulfill({status:500,contentType:'application/json',body:JSON.stringify({error:'Test storage failure'})}):route.continue());
+  await page.evaluate(()=>{
+    window.originalAdd=IDBObjectStore.prototype.add;
+    IDBObjectStore.prototype.add=function(...args){
+      if(this.name==='cards')throw Error('Test storage failure');
+      return window.originalAdd.apply(this,args);
+    };
+  });
+
   await action(page.locator('#results .pin').nth(1),'liked').click();
   await page.getByRole('alert').filter({hasText:'Test storage failure'}).waitFor();await idle();
   assert.deepEqual(await cards(secondId),beforeFailure);
-  await context.unroute('**/api/profiles/*/cards');
+  await page.evaluate(()=>{IDBObjectStore.prototype.add=window.originalAdd;});
 
   await page.locator('#active-profile').selectOption('default');await idle();
   await page.locator('#swipe-mode').click();assert.equal(await page.locator('#settings-swipe').isChecked(),true);
@@ -155,10 +159,10 @@ try {
   const kept=await cards();
   await page.locator('#delete-profile').click();await page.locator('#confirm-delete-profile').click();
   await page.locator('#delete-profile-dialog').waitFor({state:'hidden'});await idle();
-  assert.equal((await fetch(`${base}/api/profiles/${secondId}/cards`)).status,404);
+  await assert.rejects(cards(secondId), /Shortlist not found/);
   assert.deepEqual(await cards(),kept,'deleting another shortlist preserves its neighbors');
   const mobileContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'});
-  const mobileProfile=await (await fetch(`${base}/api/profiles`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'Touch test'})})).json();
+  const mobileProfile={id:'default'};
   await mobileContext.addInitScript(({state,id})=>{
     localStorage.setItem('names-and-feelings.studio.v4',JSON.stringify({...state,savedIdentities:[]}));
     localStorage.setItem('names-and-feelings.active-profile',id);
@@ -178,7 +182,7 @@ try {
   // Cross the snap midpoint; a short drag can legitimately settle back on the first card.
   await gesture(touchArt.x+touchArt.width/2,touchArt.y+touchArt.height*.85,0,-380);
   await mobile.waitForFunction(()=>window.touchScrollEnded&&document.querySelector('#results').scrollTop>0);
-  assert.deepEqual(await cards(mobileProfile.id),[],'native vertical touch scrolling stores nothing');
+  assert.deepEqual(await cards(mobileProfile.id,mobile),[],'native vertical touch scrolling stores nothing');
   await mobile.locator('#results').evaluate(el=>el.scrollTo({top:0,behavior:'instant'}));
   await mobile.waitForFunction(()=>document.querySelector('#results').scrollTop<1);
   touchArt=await mobile.locator('#results .pin-art').first().boundingBox();
@@ -188,11 +192,11 @@ try {
   const secondTouchArt=await mobile.locator('#results .pin-art').nth(1).boundingBox();
   await gesture(secondTouchArt.x+secondTouchArt.width*.75,secondTouchArt.y+secondTouchArt.height/2,-130,0);
   await mobile.waitForFunction(()=>bne.library().cards.some(r=>r.preference==='disliked'));
-  assert.equal((await cards(mobileProfile.id)).length,2);
+  assert.equal((await cards(mobileProfile.id,mobile)).length,2);
   assert.equal(await mobile.locator('#name-dialog').isVisible(),false);
   await mobileContext.close();
   // A one-time transfer is automatic; no compatibility controls remain in the app.
-  const migrationProfile=await (await fetch(`${base}/api/profiles`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'Existing saves'})})).json();
+  const migrationProfile={id:'default'};
   const migration=await browser.newContext({serviceWorkers:'block'});
   await migration.addInitScript(({state,id,legacy})=>{
     if(sessionStorage.getItem('cleanup-seeded'))return;
@@ -201,7 +205,7 @@ try {
     localStorage.setItem('names-and-feelings.studio.v4',JSON.stringify({...state,savedIdentities:[legacy],collections:Array.from({length:121},(_,i)=>({...state.collections[0],id:'history-'+i,createdAt:121-i}))}));
   },{state:initial,id:migrationProfile.id,legacy});
   const migrated=await migration.newPage();await migrated.goto(base);await migrated.waitForFunction(()=>!!window.bne);
-  assert.equal((await cards(migrationProfile.id)).length,1);
+  assert.equal((await cards(migrationProfile.id,migrated)).length,1);
   assert.equal(await migrated.evaluate(()=>bne.backup().savedIdentities),undefined);
   assert.equal(await migrated.evaluate(()=>bne.history().length),100);
   assert.equal(await migrated.evaluate(()=>bne.history().at(-1).id),'history-99');
@@ -211,11 +215,9 @@ try {
   assert.equal(await migrated.evaluate(()=>bne.history().at(-1).id),'history-98');
   await migrated.evaluate(()=>bne.flush());await migrated.reload();await migrated.waitForFunction(()=>!!window.bne);
   assert.equal(await migrated.evaluate(()=>bne.history().length),100);
-  assert.equal((await cards(migrationProfile.id)).length,1,'pruning local history never deletes shortlist cards');
+  assert.equal((await cards(migrationProfile.id,migrated)).length,1,'pruning local history never deletes shortlist cards');
   await migration.close();
   // The final shortlist can be removed without leaving the user unable to create another.
-  for(const profile of (await (await fetch(`${base}/api/profiles`)).json()).profiles)
-    if(profile.id!=='default')await fetch(`${base}/api/profiles/${profile.id}`,{method:'DELETE'});
   await page.reload();await page.waitForFunction(()=>!!window.bne);
   await page.locator('[data-tab=collections]').click();
   await page.locator('#delete-profile').click();await page.locator('#confirm-delete-profile').click();
@@ -229,5 +231,5 @@ try {
   console.log('Profile checks passed: browse-only storage, independent actions, exact variants, profile isolation, automatic transfer, deletion, 100-search retention, hover overlays, reload, failures, swipe and responsive accessibility.');
   await context.close();
 } finally {
-  await browser?.close();await server.close();await rm(directory,{recursive:true,force:true});
+  await browser?.close();await server.close();
 }

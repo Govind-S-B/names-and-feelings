@@ -15,40 +15,56 @@ async function walk(dir, prefix = "") {
   return files;
 }
 const files = await walk(root);
+const wasm = files.find(p => p.endsWith(".wasm"));
 const worker = files.find((p) => /lookup\.worker-.*\.js$/.test(p));
-if (worker) {
+if (worker && wasm && !(await readFile(new URL("index.html", root), "utf8")).includes(worker)) {
   const path = new URL("index.html", root);
   await writeFile(
     path,
     (await readFile(path, "utf8")).replace(
       "</head>",
-      `<link rel="modulepreload" href="./${worker}"></head>`,
+      `<link rel="preload" as="fetch" crossorigin href="./${wasm}"><link rel="modulepreload" href="./${worker}"></head>`,
     ),
   );
 }
-const all = await walk(root),
-  precache = all.filter(
-    (p) =>
-      !p.endsWith(".bin") && !p.endsWith(".map"),
-  );
+const all = await walk(root);
+const precache = all.filter(p => /\.(js|html|css|svg|wasm)$/.test(p) && p !== 'sw.js');
+const optional = all.filter(p => /\.(bin|woff2?)$/.test(p));
 const hash = createHash("sha256");
-for (const file of precache.sort())
+for (const file of [...precache, ...optional].sort())
   hash.update(file).update(await readFile(new URL(file, root)));
 const version = hash.digest("hex").slice(0, 12);
-await writeFile(
-  new URL("sw.js", root),
-  `/* Content-addressed same-origin assets have identical bytes regardless of CORS Vary headers. Dictionary caches on use. */
-const VERSION='bne-shell-${version}',RUNTIME='bne-dictionary-${version}',SCOPE=self.registration.scope;
-const ASSETS=${JSON.stringify(precache)}.map(p=>new URL(p,SCOPE).href);
-self.addEventListener('install',event=>{event.waitUntil(caches.open(VERSION).then(c=>c.addAll(ASSETS)));});
-self.addEventListener('activate',event=>{event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('bne-')&&k!==VERSION&&k!==RUNTIME).map(k=>caches.delete(k)))),self.clients.claim()]));});
-self.addEventListener('fetch',event=>{const r=event.request,url=new URL(r.url);if(r.method!=='GET'||url.origin!==location.origin||!url.href.startsWith(SCOPE))return;
- if(r.mode==='navigate'){event.respondWith(fetch(r).catch(()=>caches.open(VERSION).then(c=>c.match(new URL('index.html',SCOPE))).then(r=>r||Response.error())));return;}
- if(ASSETS.includes(url.href)){event.respondWith(caches.open(VERSION).then(async c=>(await c.match(r,{ignoreVary:true}))||fetch(r)));return;}
- if(/\\/assets\\/cmudict-[^/]+\\.bin$/.test(url.pathname)){event.respondWith(caches.open(RUNTIME).then(async c=>{const hit=await c.match(r);if(hit)return hit;const response=await fetch(r);if(response.ok){try{await c.put(r,response.clone());}catch{/* Analysis can still use this response if storage is full. */}}return response;}));}
-});
-`,
-);
+await writeFile(new URL("sw.js", root), `
+const SHELL='naf-shell-${version}', EXTRA='naf-assets-${version}', SCOPE=self.registration.scope;
+const urls=paths=>paths.map(p=>new URL(p,SCOPE).href);
+const core=urls(${JSON.stringify(precache)}), extras=urls(${JSON.stringify(optional)});
+self.oninstall=e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(core)));
+self.onactivate=e=>e.waitUntil(Promise.all([
+  self.clients.claim(),
+  caches.keys().then(keys=>Promise.all(keys.filter(k=>
+    (k.startsWith('naf-shell-') || k.startsWith('naf-assets-')) && k!==SHELL && k!==EXTRA
+  ).map(k=>caches.delete(k))))
+]));
+async function asset(request, cacheName) {
+  const cache=await caches.open(cacheName);
+  const hit=await cache.match(request,{ignoreVary:true});
+  if(hit)return hit;
+  const response=await fetch(request);
+  if(response.ok)try{await cache.put(request,response.clone())}catch{}
+  return response;
+}
+self.onmessage=e=>{
+  if(e.data!=='offline-pack')return;
+  e.waitUntil(caches.open(EXTRA).then(c=>c.addAll(extras)).then(()=>e.ports[0].postMessage(true),()=>e.ports[0].postMessage(false)));
+};
+self.onfetch=e=>{
+  const r=e.request;
+  if(r.method!=='GET'||!r.url.startsWith(SCOPE))return;
+  if(r.mode==='navigate')e.respondWith(fetch(r).catch(()=>caches.open(SHELL).then(c=>c.match(new URL('index.html',SCOPE).href))));
+  else if(core.includes(r.url))e.respondWith(asset(r,SHELL));
+  else if(extras.includes(r.url))e.respondWith(asset(r,EXTRA));
+};
+`);
 const html = await readFile(new URL("index.html", root), "utf8");
 const initial = [...html.matchAll(/<(?:script|link)\b[^>]*>/g)]
   .map((m) => m[0])
@@ -84,3 +100,7 @@ await writeFile(
   JSON.stringify(summary, null, 2) + "\n",
 );
 console.log(JSON.stringify(summary, null, 2));
+// Include both workers and the engine in the offline shell budget.
+const shellGzip = sizes.filter(x => precache.includes(x.path)).reduce((n,x) => n + x.gzip, 0);
+if (summary.initialJsGzip + summary.initialCssGzip > 68000 || shellGzip > 200000)
+  throw Error(`Review bundle growth before publishing (shell ${shellGzip} bytes gzip).`);

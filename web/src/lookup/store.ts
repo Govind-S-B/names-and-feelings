@@ -10,7 +10,7 @@ export class CacheStore implements SearchStore {
   constructor(private db: IDBDatabase) {}
   static async open() {
     return new Promise<CacheStore>((resolve, reject) => {
-      const request = indexedDB.open("brand-name-explorer", 1);
+      const request = indexedDB.open("names-and-feelings-domains", 1);
       request.onupgradeneeded = () => {
         const db = request.result;
         db.createObjectStore("domains", { keyPath: "domain" });

@@ -25,7 +25,7 @@ let checksQueued = false;
 async function locked(work: () => Promise<void>) {
   if (!navigator.locks) return work();
   await navigator.locks.request(
-    "bne-domain-search",
+    "naf-domain-search",
     { ifAvailable: true },
     async (lock) => {
       if (!lock)
@@ -120,6 +120,10 @@ async function cached(id: number, domain: string) {
 }
 self.onmessage = (event: MessageEvent) => {
   const msg = event.data;
+  if (msg.type === "warm") {
+    void loadRuntime().catch(() => {}); // Generation reports any persistent load error.
+    return;
+  }
   if (msg.type === "offline") {
     epoch++;
     queuedSearch = 0;

@@ -52,6 +52,7 @@ export function validateSettings(settings: Settings) {
     throw Error("Seed must be an integer");
   }
 }
+declare const __SPELLING_TABLE__: number;
 export class WasmEngine {
   private readonly exports: Exports;
   constructor(instance: WebAssembly.Instance) {
@@ -113,7 +114,19 @@ export class WasmEngine {
     }>({ op: "stats" }).sessions;
   }
   spellingBits(word: string) {
-    return this.call<number>({ op: "bits", word });
+    if (typeof __SPELLING_TABLE__ === "undefined" || __SPELLING_TABLE__ < 0)
+      return this.call<number>({ op: "bits", word });
+    // A fresh view stays valid after memory.grow. 0 and 27 are start/end markers.
+    const costs = new Uint8Array(this.exports.memory.buffer, __SPELLING_TABLE__, 28 ** 3);
+    let a = 0, b = 0, total = 0;
+    for (let i = 0; i <= word.length; i++) {
+      const c = i === word.length ? 27 : word.charCodeAt(i) - 96;
+      if (i < word.length && (c < 1 || c > 26)) throw Error("Expected lowercase ASCII letters");
+      total += costs[(a * 28 + b) * 28 + c];
+      a = b;
+      b = c;
+    }
+    return total / 16 / (word.length + 1);
   }
 }
 export class WasmSearch {

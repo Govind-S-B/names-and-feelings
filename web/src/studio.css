@@ -546,3 +546,6 @@ pre {font-size:11px;line-height:1.7;background:#f5f5f1;padding:16px;border-radiu
   .shortlist-dialog {padding:22px}
   .name-grid:not(.swipe-grid) .card-actions {top:6px;right:6px;gap:4px}
 }
+
+/* Reserve the square art box without shaping offscreen wordmarks. */
+.name-grid:not(.swipe-grid) .pin-art { aspect-ratio: 1; content-visibility: auto; }

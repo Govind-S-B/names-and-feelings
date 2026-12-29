@@ -1,6 +1,6 @@
 const RESET_KEY = 'names-and-feelings.reset';
 const RESET_CHANNEL = 'names-and-feelings-reset';
-const APP_DATABASES = ['names-and-feelings-studio', 'brand-name-explorer'];
+const APP_DATABASES = ['names-and-feelings-studio', 'names-and-feelings-domains'];
 type ResetStamp = { id: string; pending: boolean };
 const stamp = (): ResetStamp | undefined => {
   try { const value=localStorage.getItem(RESET_KEY); return value?JSON.parse(value):undefined; }
@@ -45,7 +45,7 @@ export async function resetAppData(closeStorage:()=>Promise<void>) {
   for(const name of APP_DATABASES) await deleteDatabase(name);
   for(const storage of [localStorage,sessionStorage]) {
     for(const key of Object.keys(storage))
-      if(key!==RESET_KEY && (key.startsWith('names-and-feelings.') || key.startsWith('bne.'))) storage.removeItem(key);
+      if(key!==RESET_KEY && (key.startsWith('names-and-feelings.'))) storage.removeItem(key);
   }
   if('serviceWorker' in navigator) {
     const appScope=new URL('./',location.href).href;
@@ -56,7 +56,7 @@ export async function resetAppData(closeStorage:()=>Promise<void>) {
     }
   }
   if('caches' in window) for(const name of await caches.keys())
-    if(name.startsWith('bne-shell-') || name.startsWith('bne-dictionary-')) await caches.delete(name);
+    if(name.startsWith('naf-shell-') || name.startsWith('naf-assets-')) await caches.delete(name);
   localStorage.setItem(RESET_KEY,JSON.stringify({id,pending:false}));
   sessionStorage.setItem('names-and-feelings.just-reset','1');
 }

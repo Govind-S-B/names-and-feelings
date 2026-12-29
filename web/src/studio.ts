@@ -100,7 +100,7 @@ setDictionaryLoader(async () => {
     throw new Error("The pronunciation dictionary is unavailable.");
   installDictionary(new Uint8Array(await response.arrayBuffer()));
 });
-let draft = state.draft ?? readConfig({settings:{moodMix:{calm:.8,playful:.35}}});
+let draft = state.draft ?? readConfig({checked:false,settings:{moodMix:{calm:.8,playful:.35}}});
 const preferences = () => (state.preferences ??= {autoLoad:false,randomOnStart:true});
 let mix: MoodMix = mixForSettings(draft.settings);
 let detailCollection: Collection | undefined;
@@ -136,7 +136,8 @@ let libraryFilter: 'saved' | 'liked' | 'disliked' = 'saved';
 let swipeMode = false;
 try { swipeMode = localStorage.getItem('names-and-feelings.swipe-mode') === 'true'; } catch { /* Session-only settings remain usable. */ }
 const savedIdentities = () => libraryCards.filter(row => row.saved).map(row => row.card);
-const profileRow = (id: string) => libraryCards.find(row => row.card.id === id);
+const decisions = new Map<string, ProfileCard>();
+const profileRow = (id: string) => decisions.get(id);
 function cardActions(identity?: Identity) {
   if (!identity) return '';
   const row = profileRow(identity.id);
@@ -189,7 +190,9 @@ async function selectLibraryProfile(id?: string) {
     const cards = state.savedIdentities?.length
       ? await importSavedCards(selected, state.savedIdentities)
       : selected ? await loadProfileCards(selected) : [];
-    if (state.savedIdentities !== undefined) { delete state.savedIdentities; await persist(); }
+    if (state.savedIdentities !== undefined) { const migrated = state.savedIdentities.length; delete state.savedIdentities; if (migrated) await persist(); }
+    decisions.clear();
+    for (const row of cards) decisions.set(row.card.id, row);
     activeProfileId = selected; libraryCards = cards; libraryReady = true; libraryError = '';
     try { localStorage.setItem('names-and-feelings.active-profile', selected); } catch { /* Session-only selection. */ }
     collectionLimit = 60;
@@ -237,7 +240,7 @@ $('#confirm-delete-profile').onclick = async () => {
   libraryBusy = true; button.disabled = true; refreshLibraryUI();
   try {
     await deleteProfile(id);
-    if (activeProfileId === id) { activeProfileId = ''; libraryCards = []; }
+    if (activeProfileId === id) { activeProfileId = ''; libraryCards = []; decisions.clear(); }
     dialog.close();
     libraryBusy = false;
     await selectLibraryProfile();
@@ -422,11 +425,11 @@ function entryIdentity(entry: Entry, p?: Impression, brief?: FeelingMix) {
   return (entry.identity = identityFor(p, 0, p.feelings, undefined, brief));
 }
 function cardIdentity(entry: Entry, scope: string) {
-  if (scope === "saved") return entry.identity;
+  if (entry.identity || scope === "saved") return entry.identity;
   const p = getProfile(entry);
   if (!p) return undefined;
   const collection = scope === "results" ? activeCollection : state.collections.find(c => c.id === scope);
-  const brief = collection?.settings ? visualMixForSettings(collection.settings) : entry.identity?.brief;
+  const brief = collection?.settings ? visualMixForSettings(collection.settings) : undefined;
   const feelings = p.feelings;
   const cacheKey = `${key(entry)}|${JSON.stringify(brief)}|${JSON.stringify(feelings)}`;
   if (!identityCache.has(cacheKey)) identityCache.set(cacheKey, identityFor(p,0,feelings,undefined,brief));
@@ -517,9 +520,14 @@ function workerForSearch() {
       persist();
       renderResults();
     } else if (msg.type === "generated") {
-      for (const name of msg.names)
-        if (activeCollection.items.length < 10000 && !activeCollection.items.some((e) => e.name === name))
+      const known = new Set(activeCollection.items.map(e => e.name));
+      for (const name of msg.names) {
+        if (activeCollection.items.length >= 10000) break;
+        if (!known.has(name)) {
+          known.add(name);
           activeCollection.items.push(generatedEntry(name));
+        }
+      }
       finishPage(msg.names.length);
     } else if (msg.type === "done") finishPage(msg.emitted);
     else if (msg.type === "progress")
@@ -585,17 +593,20 @@ function runPage() {
     options: activeCollection.lookup,
   });
 }
-function stopSearch() {
-  worker?.terminate(); worker=undefined;
+function stopSearch(reuseIdle = false) {
+  if (!reuseIdle || busy || paused || pendingChecks.size || workerRequests.size) {
+    worker?.terminate(); worker=undefined;
+  }
   for(const pending of workerRequests.values()) pending.reject(new Error('Discovery replaced.'));
   workerRequests.clear(); pendingChecks.clear();
   busy=false; paused=false; activeRequest=++request;
 }
 function startSearch(value: unknown = draft, reference?: string, originalReference = reference) {
   const config=readConfig(value);
+  if (!navigator.onLine) config.checked = false;
   boardSearchVersion++; setBoardBusy(false);
-  stopSearch();
-  applyConfiguration(config);
+  stopSearch(true);
+  applyConfiguration(config, false, false);
   referenceName=reference; referenceInput=originalReference;
   syncBoardReference();
   pageSize=config.count; currentPage=config.page; userScrolled=false;
@@ -692,12 +703,18 @@ window.addEventListener("offline", () => {
 });
 
 function collectionItems(all = false): Entry[] {
+  if (!libraryCards.length) return [];
+  const domains = new Map<string, DomainRow | undefined>();
+  for (const board of state.collections) for (const item of board.items) {
+    const key = item.name.toLowerCase();
+    if (!domains.has(key)) domains.set(key, item.domain);
+  }
   return libraryCards.filter(row=>all || (libraryFilter==='saved'?row.saved:row.preference===libraryFilter)).map(({card: identity}) => ({
     name: identity.name,
     phones: identity.phones,
     source: identity.readingSource,
     identity,
-    domain: state.collections.flatMap(c => c.items).find(e => e.name.toLowerCase() === identity.name.toLowerCase())?.domain,
+    domain: domains.get(identity.name.toLowerCase()),
   }));
 }
 function renderCollections() {
@@ -808,7 +825,7 @@ $("#read-form").onsubmit = async (event) => {
     profiles.set(key(entry), p);
     detailCollection=undefined;
     showReading(entry, p, $("#word-reading"), cardIdentity(entry, "read"));
-    checkDetailDomain();
+    if (draft.checked) checkDetailDomain();
     $("#read-status").textContent = "";
   } catch (error) {
     if (epoch === detailEpoch)
@@ -923,7 +940,8 @@ async function performCardChange(entry: Entry, action: 'liked' | 'disliked' | 's
     const change = action === 'saved' ? { saved: !existing?.saved } : { preference: explicit !== undefined ? explicit : existing?.preference === action ? null : action };
     const result = await updateProfileCard(profileId, { card: identity, ...change });
     libraryCards = libraryCards.filter(row=>row.card.id!==identity.id);
-    if (result) libraryCards.unshift(result);
+    if (result) { libraryCards.unshift(result); decisions.set(identity.id, result); }
+    else decisions.delete(identity.id);
     libraryError = '';
     if (!$('#collections').hidden) renderCollections();
     return true;
@@ -1175,11 +1193,11 @@ function applyMood() {
   $('#tune-error').textContent='';
   state.draft=structuredClone(draft); persist();
 }
-function applyConfiguration(value: unknown, preserveErrors=false) {
+function applyConfiguration(value: unknown, preserveErrors=false, save=true) {
   draft=readConfig(value); if(!preserveErrors) clearFieldErrors(); mix=mixForSettings(draft.settings);
   referenceName=undefined;referenceInput=undefined;boardSearchVersion++;setBoardBusy(false);syncBoardReference();
   $('#tune-error').textContent='';
-  state.draft=structuredClone(draft); persist(); renderMix();
+  state.draft=structuredClone(draft); if (save) persist(); renderMix();
   return structuredClone(draft);
 }
 function revealInvalidField() {
@@ -1210,7 +1228,7 @@ function renderConfiguration() {
   for(const [key] of LOOKUP_FIELDS) {const input=$<HTMLInputElement>(`[data-lookup="${key}"]`);if(!input.hasAttribute('aria-invalid')) input.value=String(draft.lookup[key]);}
   $<HTMLFieldSetElement>('#domain-options').disabled=!draft.checked;
   set('config-json',JSON.stringify(draft,null,2));
-  renderGeneratorSettings($('#generator-settings'),draft.settings);
+  if (!$('#settings').hidden) renderGeneratorSettings($('#generator-settings'),draft.settings);
   markCurrentPresets();
   $<HTMLInputElement>('#settings-auto-load').checked=preferences().autoLoad;
   $<HTMLInputElement>('#settings-random').checked=preferences().randomOnStart;
@@ -1361,7 +1379,7 @@ function analyze(mode:string,word:string,options:Record<string,unknown>={}) {
 }
 async function readName(word:string,options:{reading?:string;phones?:string}={}) {
   const name=nameFrom(word).name, reading=await readWord(name,options.reading,options.phones), p=impression(name,reading);
-  return {name,reading,impression:p,config:similarConfig(p,crypto.getRandomValues(new Uint32Array(1))[0])};
+  return {name,reading,impression:p,config:{...similarConfig(p,crypto.getRandomValues(new Uint32Array(1))[0]),checked:draft.checked}};
 }
 function visibleEntry(name:string) {
   const scope=!$('#collections').hidden?"saved":'results';
@@ -1404,17 +1422,34 @@ const consoleApi={
   cache:{stats:()=>cacheCommand('stats'),clear:()=>cacheCommand('clear')},
 };
 setSwipeMode(swipeMode);
+// Start compilation alongside the first library read.
+if (preferences().randomOnStart && !isDataResetPending()) workerForSearch().postMessage({type:'warm'});
 await selectLibraryProfile();
 Object.defineProperty(window,'bne',{value:consoleApi,configurable:true});
 
-renderMix();
-renderResults();
-renderCollections();
-updateLibrary();
 if(preferences().randomOnStart && !consumeResetStart() && !isDataResetPending()) { try { randomSearch(); } catch(error) { notice((error as Error).message); } }
 else {
+  renderMix(); renderResults();
   activeCollection=state.collections.find(c=>c.settings);
   if(activeCollection){pageSize=activeCollection.count ?? 24;currentPage=activeCollection.page || activeCollection.startPage || 1;renderResults();}
 }
-if ("serviceWorker" in navigator && import.meta.env.PROD)
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+if ("serviceWorker" in navigator && import.meta.env.PROD) {
+  const pack = $<HTMLButtonElement>('#offline-pack');
+  pack.hidden = false;
+  const registration = navigator.serviceWorker.register("./sw.js").then(() => navigator.serviceWorker.ready);
+  registration.catch(() => { pack.hidden = true; });
+  pack.onclick = async () => {
+    pack.disabled = true;
+    pack.textContent = 'Downloading…';
+    try {
+      const channel = new MessageChannel();
+      const worker = (await registration).active!;
+      await new Promise<void>((resolve, reject) => {
+        const timer = setTimeout(reject, 90000);
+        channel.port1.onmessage = e => { clearTimeout(timer); e.data ? resolve() : reject(); };
+        worker.postMessage('offline-pack', [channel.port2]);
+      });
+      pack.textContent = 'Ready offline';
+    } catch { pack.textContent = 'Download failed. Retry'; pack.disabled = false; }
+  };
+}

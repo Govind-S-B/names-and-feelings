@@ -25,9 +25,9 @@ try {
     bne.savePreset('Keep before confirmation');await bne.flush();
     localStorage.setItem('bne.settings.v1','obsolete');sessionStorage.setItem('bne.old','obsolete');
     localStorage.setItem('names-and-feelings.studio.v3','obsolete');localStorage.setItem('unrelated.preference','keep');
-    await new Promise((resolve,reject)=>{const request=indexedDB.open('brand-name-explorer',1);request.onupgradeneeded=()=>request.result.createObjectStore('fixture');request.onsuccess=()=>{request.result.close();resolve();};request.onerror=()=>reject(request.error);});
+    await new Promise((resolve,reject)=>{const request=indexedDB.open('names-and-feelings-domains',1);request.onupgradeneeded=()=>request.result.createObjectStore('fixture');request.onsuccess=()=>{request.result.close();resolve();};request.onerror=()=>reject(request.error);});
     await new Promise((resolve,reject)=>{const request=indexedDB.open('unrelated-app',1);request.onupgradeneeded=()=>request.result.createObjectStore('fixture');request.onsuccess=()=>{request.result.close();resolve();};request.onerror=()=>reject(request.error);});
-    for(const name of ['bne-shell-fixture','bne-dictionary-fixture','unrelated-cache'])await caches.open(name);
+    for(const name of ['naf-shell-fixture','naf-assets-fixture','bne-shell-fixture','unrelated-cache'])await caches.open(name);
   });
   await settings(page);page.once('dialog',dialog=>dialog.dismiss());await page.locator('#reset-data').click();
   assert.equal(await page.evaluate(()=>bne.presets().length),1,'cancel leaves data intact');
@@ -36,8 +36,8 @@ try {
   assert.equal(await page.evaluate(()=>bne.presets().length),0);assert.equal(await page.evaluate(()=>bne.history().length),0);
   const remaining=await page.evaluate(async()=>({keys:Object.keys(localStorage),session:Object.keys(sessionStorage),dbs:(await indexedDB.databases()).map(x=>x.name),cache:await caches.keys()}));
   assert.ok(remaining.keys.includes('unrelated.preference'));assert.ok(remaining.dbs.includes('unrelated-app'));assert.ok(remaining.cache.includes('unrelated-cache'));
-  assert.equal(remaining.keys.some(k=>k.startsWith('bne.') || /studio\.v[34]$/.test(k)),false);assert.equal(remaining.session.some(k=>k.startsWith('bne.')),false);
-  assert.equal(remaining.dbs.includes('brand-name-explorer'),false);assert.equal(remaining.cache.some(k=>k.startsWith('bne-')),false);
+  assert.equal(remaining.keys.some(k=>/studio\.v[34]$/.test(k)),false);assert.equal(remaining.session.includes('bne.old'),true);
+  assert.equal(remaining.dbs.includes('names-and-feelings-domains'),false);assert.equal(remaining.cache.some(k=>k.startsWith('naf-')),false);assert.ok(remaining.cache.includes('bne-shell-fixture'));
   await second.locator('.storage-reset-banner').waitFor();
   const stale=await second.evaluate(async()=>{
     try {bne.savePreset('Stale must not return');await bne.flush();return false;}catch{return true;}
@@ -55,7 +55,7 @@ try {
 
   const blocked=await open();
   await blocked.page.evaluate(async()=>{
-    window.blocker=await new Promise((resolve,reject)=>{const request=indexedDB.open('brand-name-explorer',1);request.onupgradeneeded=()=>request.result.createObjectStore('fixture');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+    window.blocker=await new Promise((resolve,reject)=>{const request=indexedDB.open('names-and-feelings-domains',1);request.onupgradeneeded=()=>request.result.createObjectStore('fixture');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
   });
   await settings(blocked.page);await confirmReset(blocked.page);
   await blocked.page.waitForFunction(()=>document.querySelector('#reset-status').textContent.includes('Close other'));

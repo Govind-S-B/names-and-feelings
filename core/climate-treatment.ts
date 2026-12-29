@@ -88,30 +88,45 @@ export function wordmarkFor(p:Impression, fontId:string, brief:FeelingMix):Wordm
   const size=round(Math.max(1,Math.min(30,capHeight/geometry.cap,availableWidth/(geometry.width+tracking*p.word.length))));
   return {casing,tracking,size};
 }
+// All names on a board share the same brief. Keep just its most recent ranking.
+function candidates(mix: FeelingMix) {
+  const key = JSON.stringify(mix);
+  if (lastPool?.key === key) return lastPool;
+  const threshold = Math.min(.2, Math.max(...Object.values(mix)));
+  const fonts = library.map(font => ({font, weight: affinity(font.id, 'fonts', mix)}))
+    .filter(item => item.weight >= threshold);
+  const palettes = PALETTE_LIBRARY.map(source => ({source, weight: affinity(source.name, 'palettes', mix)}))
+    .filter(item => item.weight >= threshold)
+    .sort((a,b) => colorCharacter(a.source.colors[1]).warmth - colorCharacter(b.source.colors[1]).warmth);
+  const total = palettes.reduce((sum,item) => sum + item.weight, 0);
+  return lastPool = {key, fonts, palettes, total};
+}
+let lastPool: {
+  key: string; total: number;
+  fonts: {font: typeof library[number]; weight: number}[];
+  palettes: {source: typeof PALETTE_LIBRARY[number]; weight: number}[];
+} | undefined;
 export function climateTreatment(p:Impression, brief:FeelingMix, variant=0, fontOverride?:string) {
   const w=wordWeather(p), c=climate(brief);
   const target=Object.fromEntries(typeKeys.map(k=>[k,clamp(.2*c.type[k]+.8*(.5+1.7*(w.type[k]-.5)))])) as TypeTraits;
-  const threshold=Math.min(.2,Math.max(...Object.values(c.mix)));
-  const fonts=library.filter(f=>affinity(f.id,'fonts',c.mix)>=threshold || f.id===fontOverride);
-  const fontScore=(f:typeof library[number])=> {
-    const geometry=fontGeometry(f.id,p.word);
-    const width=geometry.width/p.word.length;
-    return typeKeys.reduce((s,k)=>s+(target[k]-f.visual[k])**2,0)/6+
-      .9*(width-(.43+.3*w.width))**2 + .035*(1-affinity(f.id,'fonts',c.mix));
-  };
-  const font=fontOverride?library.find(f=>f.id===fontOverride):fonts.reduce((a,b)=>fontScore(b)<fontScore(a)?b:a);
+  const {fonts, palettes, total} = candidates(c.mix);
+  let font = fontOverride ? library.find(f => f.id === fontOverride) : undefined;
+  if (!fontOverride) {
+    let best = Infinity;
+    for (const {font: f, weight} of fonts) {
+      const width = fontGeometry(f.id,p.word).width / p.word.length;
+      const score = typeKeys.reduce((s,k)=>s+(target[k]-f.visual[k])**2,0)/6+
+        .9*(width-(.43+.3*w.width))**2 + .035*(1-weight);
+      if (score < best) { best = score; font = f; }
+    }
+  }
   if(!font)throw new Error('Choose a supported font pairing.');
   // A climate is a range of compatible palettes, ordered by their accent's
   // temperature. Traverse that range with the word's vowel contour instead of
   // letting one average-distance winner swallow the entire pool.
-  const pool=PALETTE_LIBRARY.filter(s=>affinity(s.name,'palettes',c.mix)>=threshold)
-    .sort((a,b)=>colorCharacter(a.colors[1]).warmth-colorCharacter(b.colors[1]).warmth);
-  const total=pool.reduce((sum,s)=>sum+affinity(s.name,'palettes',c.mix),0);
-  let cursor=w.warmth*total;
-  let source=pool.at(-1)!;
-  for(const s of pool) {cursor-=affinity(s.name,'palettes',c.mix);if(cursor<0){source=s;break;}}
-  // Palette variation remains an explicit detail-editor action.
-  if(variant) source=pool[(pool.indexOf(source)+variant)%pool.length];
+  let cursor = w.warmth * total, index = 0;
+  while (index < palettes.length - 1 && (cursor -= palettes[index].weight) >= 0) index++;
+  const source = palettes[(index + variant) % palettes.length].source;
   // Keep the curated roles and their pale/deep structure. Word-level tone
   // changes are bounded so a pale canvas cannot become muddy mid-grey.
   const [baseCanvas,accent,support,preferredInk]=source.colors;
