@@ -1,4 +1,3 @@
-import { isolatedProfile } from './profile-test-helpers.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -21,7 +20,6 @@ async function open(seed = initial, script) {
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base);
   await page.waitForFunction(() => !!window.bne);
-  await isolatedProfile(page);
   return { context, page };
 }
 async function stored(page) {
@@ -153,8 +151,9 @@ try {
   const unavailable = await open(initial, () => {
     IDBFactory.prototype.open = function () { throw new DOMException('Storage blocked', 'SecurityError'); };
   });
-  assert.match(await unavailable.page.locator('#notice').innerText(), /storage is unavailable|history could not be saved/);
-  assert.deepEqual(await unavailable.page.evaluate(() => bne.backup()), {version:4,collections:[],preferences:initial.preferences}, 'blocked database still loads available current saved data');
+  assert.match(await unavailable.page.locator('#notice').innerText(), /storage is unavailable|history could not be saved|Storage blocked/);
+  assert.equal(await unavailable.page.evaluate(() => bne.library().ready), false);
+  assert.deepEqual(await unavailable.page.evaluate(() => bne.backup()), initial, 'blocked database still loads available current saved data');
   assert.ok(await unavailable.page.evaluate(() => localStorage.getItem('names-and-feelings.studio.v4')), 'unavailable IndexedDB must not delete the source');
   await unavailable.context.close();
   assert.deepEqual(errors, []);

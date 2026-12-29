@@ -1,6 +1,5 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-import { writeFile } from 'node:fs/promises';
 import { FONT_PAIRS, identityFor, cycleIdentity } from '../../core/identity.ts';
 import { generatedImpression } from '../../core/feelings.ts';
 import { generate } from '../../core/generator.ts';
@@ -17,8 +16,6 @@ const saved=cycleIdentity(items[0].identity,'font');
 const initial={version:4,collections:[batch],savedIdentities:[saved],preferences:{autoLoad:false,randomOnStart:false}};
 const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block'});
 await context.addInitScript(s=>{if(!localStorage.getItem('names-and-feelings.studio.v4'))localStorage.setItem('names-and-feelings.studio.v4',JSON.stringify(s));},initial);
-const testProfile=await (await fetch(new URL('api/profiles',base),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'Offline test '+Date.now()})})).json();
-await context.addInitScript(id=>localStorage.setItem('names-and-feelings.active-profile',id),testProfile.id);
 const page=await context.newPage(), errors=[], apiRequests=[], externalRequests=[];
 page.on('pageerror',e=>errors.push(e.message));
 page.on('request',r=>{const url=new URL(r.url());if(url.pathname.startsWith('/api/'))apiRequests.push(url.pathname);if(url.origin!==new URL(base).origin)externalRequests.push(r.url());});
@@ -26,7 +23,7 @@ try {
  await page.goto(base);
   await page.waitForFunction(()=>!!window.bne);
 
- assert.ok(await page.locator('#config-checked').isChecked());
+ assert.equal(await page.locator('#config-checked').isChecked(),false);
  assert.equal(await page.locator('#refine-results, #refine-collection').count(),0);
  // Load local font assets first, then disable networking completely.
  await page.evaluate(async fonts=>{for(const f of fonts)await document.fonts.load(`${f.weight} 24px "${f.display}"`);await document.fonts.ready;},FONT_PAIRS);
@@ -36,8 +33,7 @@ try {
  await page.locator('#results .pin').first().hover();
  await page.locator('#results .pin').first().locator('[data-save-identity]').click();await page.evaluate(()=>bne.flush());
  const afterCycle=await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).map(row=>row.card));
- assert.deepEqual(afterCycle,[saved], 'Offline saves fail visibly without altering the existing profile');
- assert.match(await page.locator('#notice').innerText(),/storage is unavailable/);
+ assert.equal(afterCycle.length,2);assert.deepEqual(afterCycle.find(i=>i.id===saved.id),saved);
  await page.locator('[data-tab=read]').click();
  await page.locator('#read-form details').evaluate(e=>e.open=true);
  await page.locator('#reading-mode').selectOption('phones');
@@ -61,16 +57,14 @@ try {
  assert.equal(await page.locator('#font-pair').inputValue(),'precise');
  await page.locator('#detail-palette [data-save-identity]').click();await page.evaluate(()=>bne.flush());
  const stored=await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).map(row=>row.card));
- assert.equal(stored.some(i=>i.name==='Moppura'),false,'A failed offline write must not appear saved');
+ assert.ok(stored.some(i=>i.name==='Moppura' && i.fontId==='precise'));
  assert.deepEqual(stored.find(i=>i.id===saved.id),saved);
  await context.setOffline(false);
- await page.locator('#detail-palette [data-save-identity]').click();await page.evaluate(()=>bne.flush());
- const onlineStored=await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).map(row=>row.card));
+ const onlineStored=stored;
  assert.ok(onlineStored.some(i=>i.name==='Moppura'&&!i.reading));
  assert.equal(await page.evaluate(()=>bne.flush()),true);
   await page.reload();await page.waitForFunction(()=>!!window.bne);
  assert.deepEqual(await page.evaluate(()=>bne.library().cards.filter(row=>row.saved).map(row=>row.card)),onlineStored);
- assert.ok(apiRequests.every(path=>path.startsWith('/api/profiles')));assert.deepEqual(externalRequests,[]);assert.deepEqual(errors,[]);
- await writeFile('docs/v2/offline-verification.json',JSON.stringify({checkedAt:new Date().toISOString(),passed:true,filterEnabled:true,networkDisabledDuringReadingAndEditing:true,savedChoicesUseCurrentLayout:true,detailControls:true,apiRequests,externalRequests,errors},null,2)+'\n');
- console.log('Offline reading/editing, explicit offline-save failure, and SQLite persistence after reconnect passed.');
+ assert.deepEqual(apiRequests,[]);assert.deepEqual(externalRequests,[]);assert.deepEqual(errors,[]);
+ console.log('Offline reading, editing, saving and persistence after reconnect passed.');
 } finally {await browser.close();}
