@@ -7,7 +7,9 @@ import {
   unlink,
 } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { gzipSync } from "node:zlib";
+// Node ships different zlib versions across platforms. Use the same
+// build-only compressor for the per-file estimates and the reference sizes.
+import { gzip } from "pako";
 const root = new URL("../dist/", import.meta.url);
 async function walk(dir, prefix = "") {
   const files = [];
@@ -53,7 +55,7 @@ if (link) {
     "url(./assets/",
   );
   if (/<\/style/i.test(css)) throw Error("Unexpected markup in stylesheet");
-  inlineCssGzip = gzipSync(css).length;
+  inlineCssGzip = gzip(Buffer.from(css)).length;
   await writeFile(
     index,
     document
@@ -138,7 +140,7 @@ for (const path of all) {
   sizes.push({
     path,
     bytes: bytes.length,
-    gzip: gzipSync(bytes).length,
+    gzip: gzip(bytes).length,
     initial: initial.includes(path),
   });
 }
@@ -165,9 +167,12 @@ console.log(JSON.stringify(summary, null, 2));
 const compressed = (list) => list.reduce((sum, x) => sum + x.gzip, 0);
 const shell = sizes.filter((x) => precache.includes(x.path));
 const entry = summary.initialJsGzip + summary.initialCssGzip;
+const js = compressed(shell.filter((x) => x.path.endsWith(".js")));
+const installer = gzip(await readFile(new URL("sw.js", root))).length;
 const budgets = [
   ["entry JS + CSS", entry, 65668],
-  ["all JS", compressed(shell.filter((x) => x.path.endsWith(".js"))), 77085],
+  ["all app JS", js, 77085],
+  ["all JS including the installer", js + installer, 78939],
   [
     "both WASM modules",
     compressed(shell.filter((x) => x.path.endsWith(".wasm"))),

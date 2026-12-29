@@ -102,7 +102,7 @@ Lighthouse simulated first paint at 756 → 626 ms and largest paint at 2,255 �
 
 ## Download budgets
 
-Gzipped bytes from the same build process, with overlapping rows. The shell includes the document, both workers, scripts, styles, icon and all WebAssembly. The complete pack adds the fonts and dictionary. These totals exclude headers and the service worker installer except where marked. The board row includes the interface, icon, generation worker and generator. It excludes the analysis worker and its separate module.
+Gzipped bytes measured with the same compressor on each build. Some rows overlap. The shell includes the document, both workers, scripts, styles, icon and all WebAssembly. The complete pack adds the fonts and dictionary. These totals exclude headers and the service worker installer except where marked. The board row includes the interface, icon, generation worker and generator. It excludes the analysis worker and its separate module.
 
 | Payload | Before | Release | Change |
 | --- | ---: | ---: | ---: |
@@ -117,6 +117,8 @@ Gzipped bytes from the same build process, with overlapping rows. The shell incl
 | Complete offline pack | 2,253,549 | 2,006,871 | −10.9% |
 
 The analysis worker went from 9,907 to 12,520 bytes gzip, plus a 4,239-byte Blood module. The service worker installer grew from 1,854 to 2,359 bytes. The size limit applies to the aggregate payloads above. Only the generator executes on initial load. The service worker caches both modules for offline use. A spelling the generator understands skips the dictionary. For unsupported groups, the worker and pronunciation lookup can start together. Inlining the stylesheet removes one blocking request. Reverse, Saved, Settings and Docs preload in a separate fragment alongside the app. This cut the initial HTML from 17.4 to 12.4 kB gzip compared with putting everything in one document. In a first trial the larger document slowed repeat first paint under CPU throttling by 5.6%.
+
+The build pins pako 2.1.0 for these estimates. It reproduces the original measurements and stays out of the website. Native gzip on the Node 24.24.0 runner gave different sizes from local Node 25.6.1. Cross-checking both builds with Node 24 gave 78,337 → 81,513 bytes for app JavaScript (+4.05%) and 187,716 → 195,406 bytes for the offline shell (+4.10%). Comparing one compressor’s baseline with the other’s output had incorrectly triggered the 5% guard. The public server chooses its own compression.
 
 ## How much did Blood help?
 
