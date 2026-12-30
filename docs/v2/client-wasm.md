@@ -18,7 +18,11 @@ Vite emits content-hashed filenames for `engine/runtime.wasm` and `engine/rank.w
 
 The production build inlines the stylesheet in the document and preloads Reverse, Saved, Settings and Docs as a separate static file while the browser opens IndexedDB. Development builds include these sections directly.
 
-The service worker caches the app shell, the extra markup and both modules. It can reuse a fresh document for up to ten minutes. New installations revalidate the HTML. Offline reloads, generation, paging, exact fits and profile writes work after installation. Download the optional fonts and dictionary in Settings to make every reading available offline. The original analysis path handles a missing Blood module and retries on the next query. Resume retries a failed generator download.
+The service worker caches the app shell, the extra markup and both modules. It can reuse a fresh document for up to ten minutes. The installer starts alongside the first storage read. It reuses the page from the HTTP cache only when the browser verifies the exact build digest. Otherwise it requests and verifies a fresh copy. Offline reloads, generation, paging, exact fits and profile writes work after installation. Download the optional fonts and dictionary in Settings to make every reading available offline.
+
+The [service worker](../../web/scripts/offline-worker.js) copies unchanged optional files from the previous cache. A complete pack with the same asset count and a dictionary gets replacement files during installation. A partial pack gets no extra downloads. The previous worker stays active if an update fails. Opening the offline pack again requests only files still missing.
+
+The original analysis path handles a missing Blood module and retries on the next query. Resume retries a failed generator download.
 
 A search releases its native allocations when replaced or disposed. WASM linear memory keeps its high-water allocation for reuse between searches. Very long sessions need more memory than a short board.
 

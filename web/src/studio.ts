@@ -92,6 +92,10 @@ async function restoreStudio() {
     notice(storageNotice);
   }
 }
+// Start installation alongside the tab markup and the first storage read.
+const registration = import.meta.env.PROD && "serviceWorker" in navigator
+  ? navigator.serviceWorker.register("./sw.js").then(() => navigator.serviceWorker.ready, () => null)
+  : undefined;
 // Fetch the static fragment while IndexedDB opens. Attach its hidden
 // sections only once both operations finish, before binding controls.
 const [panels] = await Promise.all([loadPanels(), restoreStudio()]);
@@ -1488,17 +1492,17 @@ else {
   activeCollection=state.collections.find(c=>c.settings);
   if(activeCollection){pageSize=activeCollection.count ?? 24;currentPage=activeCollection.page || activeCollection.startPage || 1;renderResults();}
 }
-if ("serviceWorker" in navigator && import.meta.env.PROD) {
+if (registration) {
   const pack = $<HTMLButtonElement>('#offline-pack');
   pack.hidden = false;
-  const registration = navigator.serviceWorker.register("./sw.js").then(() => navigator.serviceWorker.ready);
-  registration.catch(() => { pack.hidden = true; });
+  registration.then(service => { if (!service) pack.hidden = true; });
   pack.onclick = async () => {
     pack.disabled = true;
     pack.textContent = 'Downloading…';
     try {
       const channel = new MessageChannel();
-      const worker = (await registration).active!;
+      const worker = (await registration)?.active;
+      if (!worker) throw Error();
       await new Promise<void>((resolve, reject) => {
         const timer = setTimeout(reject, 90000);
         channel.port1.onmessage = e => { clearTimeout(timer); e.data ? resolve() : reject(); };

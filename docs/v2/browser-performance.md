@@ -4,7 +4,9 @@
 
 The baseline is [`976c59b`](https://github.com/Govind-S-B/names-and-feelings/tree/976c59b). Its built page matched the public version before rollout. Model weights, seeded sequences and rankings stayed the same. A change had to keep the results exact and stay below 5% regression on every tested median workload, Lighthouse category, peak generator memory and aggregate download budget. The percentages use the unrounded values.
 
-All 185 comparisons passed. Some cover overlapping work, such as code already counted in the offline pack. The largest increase was 4.72% for all JavaScript including the service worker. The full offline pack shrank by 246,678 bytes.
+All 188 comparisons passed. Some cover overlapping work, such as code already counted in the offline pack. All JavaScript including the service worker grew by 4.81%. The full offline pack shrank by 246,634 bytes.
+
+The [first rollout](https://github.com/Govind-S-B/names-and-feelings/tree/49636aa) exposed an offline upgrade issue. This release fixes it and starts installation earlier. The navigation, Lighthouse, search, paging and browser memory tests were repeated on the final build. Both computation modules are unchanged from the first rollout.
 
 ## What people wait for
 
@@ -12,13 +14,13 @@ All times are medians in milliseconds. Search ends after the new board is ready 
 
 | Operation | Pairs | Before | Release | Time change |
 | --- | ---: | ---: | ---: | ---: |
-| First exact search | 9 | 1,280.8 | 169.3 | −86.8% |
-| First search needing correction | 6 | 1,341.4 | 600.5 | −55.2% |
-| Warm search | 27 | 539.2 | 30.3 | −94.4% |
+| First exact search | 9 | 1,267.4 | 165 | −87.0% |
+| First search needing correction | 6 | 1,309.9 | 588.2 | −55.1% |
+| Warm search | 27 | 480.5 | 30.7 | −93.6% |
 | 20 spelling suggestions | 45 | 70.3 | 5.2 | −92.6% |
-| Compute the ten best fits | 115 | 473.6 | 3.5 | −99.3% |
-| Append 24 cards to the DOM | 19 | 32.7 | 8.8 | −73.1% |
-| Append through next frame | 19 | 47.3 | 28.7 | −39.3% |
+| Compute the ten best fits | 115 | 444.6 | 3.1 | −99.3% |
+| Append 24 cards to the DOM | 19 | 28.7 | 8 | −72.1% |
+| Append through next frame | 19 | 39.5 | 28.3 | −28.4% |
 
 The paging test grows the board from 24 to 480 cards. It checks the names, identity IDs, saved state and preservation of the first card element. The parity run covers 15 moods, page sizes from 1 to 100, 2,328 cards and 1,150 ranked fit scores.
 
@@ -45,10 +47,10 @@ Ten paired desktop runs with garbage collection at each checkpoint. The totals i
 
 | Checkpoint | Before, MiB | Release, MiB | Change |
 | --- | ---: | ---: | ---: |
-| Initial board | 5.45 | 5.51 | +1.0% |
-| After exact search | 7.9 | 6.38 | −19.2% |
-| After corrected search | 8.17 | 7.89 | −3.5% |
-| After growing a new board to 480 cards | 21.84 | 21.42 | −1.9% |
+| Initial board | 5.46 | 5.51 | +1.0% |
+| After exact search | 7.91 | 6.39 | −19.3% |
+| After corrected search | 8.18 | 7.89 | −3.6% |
+| After growing a new board to 480 cards | 21.85 | 21.42 | −2.0% |
 
 ## Page loads
 
@@ -56,40 +58,40 @@ Both servers use gzip and ten minutes of HTTP caching. Each online test uses a s
 
 | Load | First contentful paint | Largest contentful paint | First board frame | Fonts ready |
 | --- | ---: | ---: | ---: | ---: |
-| Cold | 176 → 94 | 304 → 296 | 304.8 → 301.1 | 465.1 → 457 |
-| Repeat | 40 → 40 | 92 → 92 | 92.3 → 88.8 | 92.3 → 88.8 |
-| Offline | 44 → 40 | 84 → 80 | 82.7 → 78.5 | 82.7 → 78.5 |
-| Cold (4× CPU slowdown) | 228 → 152 | 388 → 384 | 385.9 → 381.8 | 546 → 537.6 |
-| Repeat (4× CPU slowdown) | 68 → 60 | 164 → 160 | 161.3 → 154.8 | 167.7 → 161.9 |
-| Offline (4× CPU slowdown) | 66 → 52 | 144 → 140 | 142.7 → 136.1 | 151.8 → 144.6 |
+| Cold | 180 → 96 | 304 → 300 | 306.7 → 301.9 | 467.7 → 457.2 |
+| Repeat | 28 → 24 | 76 → 72 | 75.7 → 72.4 | 76 → 72.8 |
+| Offline | 32 → 28 | 68 → 68 | 71.6 → 68 | 71.7 → 68 |
+| Cold (4× CPU slowdown) | 232 → 164 | 420 → 416 | 415.9 → 413.9 | 550.6 → 424.8 |
+| Repeat (4× CPU slowdown) | 76 → 74 | 188 → 180 | 183.3 → 177.6 | 192.1 → 185.6 |
+| Offline (4× CPU slowdown) | 72 → 64 | 168 → 160 | 163.8 → 156.3 | 173.2 → 166.9 |
 
 <details>
 <summary>Desktop and mobile separately</summary>
 
 | Viewport and CPU | Load | First paint | Largest paint | Board frame | Fonts ready |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Desktop 1× | cold | 176 → 92 | 304 → 296 | 303.6 → 300.2 | 470.1 → 464 |
-| Desktop 1× | repeat | 40 → 40 | 92 → 88 | 90.4 → 87.1 | 90.4 → 87.1 |
-| Desktop 1× | offline | 40 → 40 | 80 → 76 | 79.7 → 74.5 | 79.7 → 74.6 |
-| Mobile 1× | cold | 176 → 96 | 304 → 296 | 306 → 301.2 | 461 → 451.8 |
-| Mobile 1× | repeat | 40 → 40 | 96 → 92 | 95.4 → 89.5 | 95.5 → 89.5 |
-| Mobile 1× | offline | 44 → 44 | 84 → 84 | 86.1 → 82.8 | 86.2 → 82.8 |
-| Desktop 4× | cold | 220 → 148 | 388 → 382 | 384.5 → 379.2 | 548.4 → 544.7 |
-| Desktop 4× | repeat | 70 → 60 | 160 → 156 | 158.7 → 152.2 | 165.8 → 159.2 |
-| Desktop 4× | offline | 60 → 52 | 144 → 140 | 140.4 → 134.2 | 150.2 → 144.8 |
-| Mobile 4× | cold | 232 → 152 | 390 → 388 | 388.6 → 387.2 | 542.7 → 527.5 |
-| Mobile 4× | repeat | 64 → 60 | 168 → 160 | 166 → 157.9 | 171.9 → 163.8 |
-| Mobile 4× | offline | 72 → 58 | 148 → 140 | 145.7 → 137.3 | 155 → 144.5 |
+| Desktop 1× | cold | 176 → 96 | 304 → 300 | 306.7 → 301.9 | 472.2 → 462.5 |
+| Desktop 1× | repeat | 24 → 24 | 76 → 72 | 74.3 → 71.1 | 74.6 → 71.2 |
+| Desktop 1× | offline | 28 → 28 | 68 → 68 | 70.9 → 67.4 | 71 → 67.5 |
+| Mobile 1× | cold | 180 → 96 | 304 → 296 | 306.9 → 301.8 | 463.4 → 452.4 |
+| Mobile 1× | repeat | 28 → 24 | 76 → 72 | 76.5 → 73.2 | 76.6 → 73.3 |
+| Mobile 1× | offline | 32 → 28 | 70 → 68 | 71.9 → 68.9 | 71.9 → 68.9 |
+| Desktop 4× | cold | 232 → 160 | 418 → 416 | 413.1 → 410.2 | 546.4 → 422.2 |
+| Desktop 4× | repeat | 80 → 76 | 188 → 180 | 182 → 177.6 | 190.8 → 186.3 |
+| Desktop 4× | offline | 68 → 60 | 164 → 160 | 161.1 → 154.3 | 169.3 → 166.2 |
+| Mobile 4× | cold | 236 → 170 | 420 → 420 | 416.4 → 418.2 | 555.5 → 429.4 |
+| Mobile 4× | repeat | 76 → 72 | 188 → 180 | 184.4 → 177 | 192.5 → 184.8 |
+| Mobile 4× | offline | 76 → 74 | 168 → 162 | 164.7 → 159.4 | 173.8 → 167.8 |
 
 </details>
 
 One early layout slowed mobile offline first paint from 38 to 40 ms (+5.3%). Preloading the interface fonts helped offline but delayed repeat online first paint from 36 to 60 ms. We dropped that preload. The release opens browser storage while the hidden tabs load. Earlier trials showed that a 4 ms timing step could move a short median by over 5%. The final comparison therefore balances which board loads first on each screen and reports both viewports.
 
-Cold cumulative layout shift went from 0.03230 to 0.00046 at normal CPU speed. These are lab medians on a single machine. Individual frames and network conditions vary.
+Cold cumulative layout shift went from 0.03231 to 0.00034 at normal CPU speed. These are lab medians on a single machine. Individual frames and network conditions vary.
 
 ### Lighthouse
 
-Median mobile category scores across 7 paired Lighthouse 13.9.1 runs with default simulated throttling on local production previews.
+Median mobile category scores across 14 paired Lighthouse 13.9.1 runs with default simulated throttling on local production previews.
 
 | Category | Before | Release |
 | --- | ---: | ---: |
@@ -98,7 +100,7 @@ Median mobile category scores across 7 paired Lighthouse 13.9.1 runs with defaul
 | Best practices | 100 | 100 |
 | SEO | 100 | 100 |
 
-Lighthouse simulated first paint at 756 → 626 ms and largest paint at 2,255 → 2,265 ms. The page-load table above uses direct browser measurements. The simulations include a different mix of network and CPU throttling. Largest paint and interactive time both rose by 0.42% in the simulation. Two of the seven individual largest paints were more than 5% slower than their paired baselines. The 5% limit applies to medians, so the table cannot guarantee every single load stays within it.
+Lighthouse simulated first paint at 757 → 629 ms and largest paint at 2,257 → 2,264 ms. The page-load table above uses direct browser measurements. The simulations include a different mix of network and CPU throttling. The median change in simulated largest paint was +0.29%. In 3 of 14 runs it was at least 5% slower than the paired baseline. The 5% limit applies to medians, so the table cannot guarantee every single load stays within it.
 
 ## Download budgets
 
@@ -106,19 +108,40 @@ Gzipped bytes measured with the same compressor on each build. Some rows overlap
 
 | Payload | Before | Release | Change |
 | --- | ---: | ---: | ---: |
-| Entry JS and CSS | 65,668 | 66,260 | +0.9% |
-| Board UI and generator | 175,161 | 176,045 | +0.5% |
-| All app JS including workers | 77,085 | 80,304 | +4.2% |
-| All JS including the installer | 78,939 | 82,663 | +4.7% |
+| Entry JS and CSS | 65,668 | 66,305 | +1.0% |
+| Board UI and generator | 175,161 | 176,089 | +0.5% |
+| All app JS including workers | 77,085 | 80,349 | +4.2% |
+| All JS including the installer | 78,939 | 82,737 | +4.8% |
 | All WebAssembly | 90,223 | 93,993 | +4.2% |
-| Offline shell | 185,068 | 192,804 | +4.2% |
+| Offline shell | 185,068 | 192,848 | +4.2% |
 | Pronunciation dictionary | 781,317 | 587,517 | −24.8% |
 | Fonts | 1,287,164 | 1,226,550 | −4.7% |
-| Complete offline pack | 2,253,549 | 2,006,871 | −10.9% |
+| Complete offline pack | 2,253,549 | 2,006,915 | −10.9% |
 
-The analysis worker went from 9,907 to 12,520 bytes gzip, plus a 4,239-byte Blood module. The service worker installer grew from 1,854 to 2,359 bytes. The size limit applies to the aggregate payloads above. Only the generator executes on initial load. The service worker caches both modules for offline use. A spelling the generator understands skips the dictionary. For unsupported groups, the worker and pronunciation lookup can start together. Inlining the stylesheet removes one blocking request. Reverse, Saved, Settings and Docs preload in a separate fragment alongside the app. This cut the initial HTML from 17.4 to 12.4 kB gzip compared with putting everything in one document. In a first trial the larger document slowed repeat first paint under CPU throttling by 5.6%.
+The analysis worker went from 9,907 to 12,520 bytes gzip, plus a 4,239-byte Blood module. The service worker installer grew from 1,854 to 2,388 bytes. The size limit applies to the aggregate payloads above. Only the generator executes on initial load. The service worker caches both modules for offline use. A spelling the generator understands skips the dictionary. For unsupported groups, the worker and pronunciation lookup can start together. Inlining the stylesheet removes one blocking request. Reverse, Saved, Settings and Docs preload in a separate fragment alongside the app. This cut the initial HTML from 17.4 to 12.4 kB gzip compared with putting everything in one document. In a first trial the larger document slowed repeat first paint under CPU throttling by 5.6%.
 
-The build pins pako 2.1.0 for these estimates. It reproduces the original measurements and stays out of the website. Native gzip on the Node 24.24.0 runner gave different sizes from local Node 25.6.1. Cross-checking both builds with Node 24 gave 78,337 → 81,513 bytes for app JavaScript (+4.05%) and 187,716 → 195,406 bytes for the offline shell (+4.10%). Comparing one compressor’s baseline with the other’s output had incorrectly triggered the 5% guard. The public server chooses its own compression.
+The build pins pako 2.1.0 for these estimates. It reproduces the original measurements and stays out of the website. Native gzip on the Node 24.24.0 runner gave different sizes from local Node 25.6.1. Cross-checking both builds with Node 24 gave 78,337 → 81,556 bytes for app JavaScript (+4.11%) and 187,716 → 195,449 bytes for the offline shell (+4.12%). Comparing one compressor’s baseline with the other’s output had incorrectly triggered the 5% guard. The public server chooses its own compression.
+
+### Bytes transferred on a fresh board
+
+An earlier installer failed the Lighthouse check. Median transfer weight rose from 191,202 to 285,332 bytes and simulated largest paint rose by 19.9%. The trace gave some card fonts zero transfer bytes when the service worker handled their requests. The server still sent them. We now record both the browser estimate and the server response bodies during each run.
+
+| Median bytes | Before | Release | Change |
+| --- | ---: | ---: | ---: |
+| Lighthouse transfer weight | 191,202 | 192,131 | +0.5% |
+| Server during the same Lighthouse runs | 351,123 | 337,121 | −4.0% |
+| Server with 10 Mbit/s and 50 ms latency | 328,953 | 318,454 | −3.2% |
+
+The last row uses a separate set of 14 cold mobile loads per build with the same seven boards twice in opposite order. The local server counted compressed response bodies including fonts and service worker requests. The earlier installer averaged 326,060 bytes against 324,277 for the baseline. The release averaged 313,794. It starts the installer while browser storage opens and reuses the cached page if its integrity check passes. That removed a duplicate HTML response of about 12.4 kB in this test. When the cached document is absent or stale the installer fetches a fresh copy and verifies it.
+
+The Pages host can choose a different compression level. The build budgets and local measurements above compare like with like. The [asset verifier](../../web/scripts/verify-live-assets.mjs) compares delivered files with the build after decompression.
+
+
+### Updating an existing offline pack
+
+The old worker discarded the optional pack on version changes. The new installer checks for a complete previous pack and reuses 64 content-hashed files. Only six replacement fonts and the dictionary need fetching. Under a cold HTTP cache this moves **771,056 bytes instead of 1,814,067**, a 57.5% reduction in the optional download. These are gzip estimates for the fonts and dictionary alone. With a partial cache, the installer downloads zero optional files.
+
+Chrome, Firefox and WebKit each ran four upgrades on one local origin. The [test](../../web/scripts/verify-offline-upgrade.mjs) checks partial and complete packs, then interrupts both dictionary and HTML downloads in separate trials. Failed installs keep the old pack usable. The retry results count downloads on the successful attempt only. After the upgrade the test disconnects the server and the browser, opens the board, checks a saved card and runs a fit. With a complete pack it also checks dictionary access and an offline refresh.
 
 ## How much did Blood help?
 
@@ -145,13 +168,14 @@ For fitting, step 1 computes token weights and step 2 combines them across match
 
 Run `node scripts/experiments/check-results.mjs` to check the archived measurements against the 5% limit without installing any dependencies. This checks the individual desktop and mobile medians as well as the combined ones. Earlier experiments and rejected prototypes are excluded. Repeating the measurements on different hardware can give different results.
 
-Use Node 24.12 or newer and Chrome. Build a clean checkout of each revision with `npm ci` and `npm run build`. Run `PREVIEW_PORT=4320 npm run preview:pages` on the old revision and `PREVIEW_PORT=4321 npm run preview:pages` on the release. Run these commands on the release, one at a time.
+Use Node 24.12 or newer and Chrome. Place the baseline checkout at `../old` or adjust its path below. Build a clean checkout of each revision with `npm ci` and `npm run build`. Run `PREVIEW_PORT=4320 npm run preview:pages` on the old revision and `PREVIEW_PORT=4321 npm run preview:pages` on the release. Run these commands on the release, one at a time.
 
 ```sh
 npm test
 npm run test:wasm:browser
 node --import tsx scripts/experiments/verify-analysis.mjs
 node scripts/experiments/compare-blood.mjs
+node web/scripts/verify-offline-upgrade.mjs ../old/web/dist
 npm run benchmark:wasm -- --baseline=976c59b --trials=18
 npm run benchmark:wasm -- --baseline=32c3f94 --trials=18
 MAX_REGRESSION=5 TRIALS=192 npm run benchmark:pages -- http://127.0.0.1:4320/names-and-feelings/ http://127.0.0.1:4321/names-and-feelings/
@@ -159,13 +183,13 @@ RAW=1 MAX_REGRESSION=5 TRIALS=10 node web/scripts/benchmark-memory.mjs http://12
 PHASE=startup CPU=4 MAX_REGRESSION=5 TRIALS=96 npm run benchmark:pages -- http://127.0.0.1:4320/names-and-feelings/ http://127.0.0.1:4321/names-and-feelings/
 ```
 
-To reproduce the isolated spelling test, run `node --import tsx scripts/experiments/spelling.mjs` with WABT on the path. The Lighthouse driver uses a temporary directory for its dependencies.
+With the Playwright browser binaries installed, set `BROWSER=firefox` or `BROWSER=webkit` to repeat the offline upgrade there. To reproduce the isolated spelling test, run `node --import tsx scripts/experiments/spelling.mjs` with WABT on the path. The Lighthouse driver uses a temporary directory for its dependencies. Run it with both preview servers idle so unrelated visits do not affect the transfer counters.
 
 ```sh
 lab=$(mktemp -d)
 cp scripts/experiments/mobile-lighthouse.mjs "$lab/"
 npm install --prefix "$lab" lighthouse@13.9.1 chrome-launcher@1.2.3 puppeteer-core@26.3.0
-TRIALS=7 node "$lab/mobile-lighthouse.mjs" http://127.0.0.1:4320/names-and-feelings/ http://127.0.0.1:4321/names-and-feelings/
+COUNT_BYTES=1 TRIALS=14 node "$lab/mobile-lighthouse.mjs" http://127.0.0.1:4320/names-and-feelings/ http://127.0.0.1:4321/names-and-feelings/
 ```
 
 Set `RAW=1` on the memory and page benchmarks to include the paired samples. The page and memory benchmarks can enforce the `MAX_REGRESSION` limit. Tests ran on 29 December 2026 on an Apple M3 Pro, Node 25.6.1 and Chrome 156.0.8078.48. The production build needs neither the Rust nor the Blood compiler. [Build notes](client-wasm.md) cover rebuilding the modules.

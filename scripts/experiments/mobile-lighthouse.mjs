@@ -6,7 +6,21 @@ import assert from "node:assert/strict";
 // versions. Each line on stdout is one fresh Chrome run.
 const endpoints = process.argv.slice(2);
 assert.equal(endpoints.length, 2, "Supply baseline and release URLs");
-const trials = Number(process.env.TRIALS || 7);
+// Lighthouse reports zero transfer size for resources handed to a service
+// worker. Count what the local preview actually served as a separate metric.
+const countBytes = process.env.COUNT_BYTES === "1";
+async function transfers(url) {
+  const stats = new URL("__stats?reset", url);
+  assert.equal(
+    stats.hostname,
+    "127.0.0.1",
+    "Use the local Pages preview for byte counters",
+  );
+  const res = await fetch(stats);
+  assert.ok(res.ok);
+  return res.json();
+}
+const trials = Number(process.env.TRIALS || 14);
 assert.ok(Number.isSafeInteger(trials) && trials > 0);
 for (let i = 0; i < trials; i++) {
   for (const url of i % 2 ? [...endpoints].reverse() : endpoints) {
@@ -37,6 +51,7 @@ for (let i = 0; i < trials; i++) {
         },
         [42, 7, 91, 2025, 1346, 11, 13][i % 7],
       );
+      if (countBytes) await transfers(url);
       const { lhr } = await lighthouse(
         url,
         {
@@ -80,6 +95,19 @@ for (let i = 0; i < trials; i++) {
           )
           .map(([k]) => k),
       };
+      if (countBytes) {
+        const rows = await transfers(url);
+        assert.ok(
+          rows.length > 0 &&
+            rows.every((row) => Number.isFinite(row.encodedBytes)),
+        );
+        const sum = (rows) => rows.reduce((n, row) => n + row.encodedBytes, 0);
+        details.metrics["preview-transfer-bytes"] = sum(rows);
+        details.transfers = rows.map((row) => [
+          row.path.split("/").at(-1) || "/",
+          row.encodedBytes,
+        ]);
+      }
       console.log(JSON.stringify(details));
       await browser.disconnect();
     } finally {

@@ -55,6 +55,31 @@ check(
 assert.equal(candidate.liveSessions, 0);
 for (const name of Object.keys(r.gzipBytes[0]))
   check(name, r.gzipBytes[0][name], r.gzipBytes[1][name]);
+if (r.coldResponseBytes) {
+  const [previous, , release] = r.coldResponseBytes.data;
+  assert.deepEqual(previous.seed, release.seed);
+  assert.equal(previous.total.length, 14);
+  assert.equal(release.total.length, 14);
+  check("Fresh server bytes", median(previous.total), median(release.total));
+  for (const group of r.lighthouse) {
+    assert.equal(group.length, 14);
+    for (const test of group) {
+      assert.equal(
+        test.transfers.reduce((n, [, bytes]) => n + bytes, 0),
+        test.metrics["preview-transfer-bytes"],
+      );
+    }
+  }
+  const { full } = r.offlineUpgrades.chrome;
+  for (const engine of ["chrome", "firefox", "webkit"]) {
+    const upgrade = r.offlineUpgrades[engine];
+    assert.equal(upgrade.partial.downloaded, 0);
+    assert.deepEqual(upgrade.full, full);
+    assert.deepEqual(upgrade.failedHtmlRetry, full);
+    assert.deepEqual(upgrade.failedDictionaryRetry, full);
+  }
+  check("Optional pack upgrade", full.wholePack, full.gzip);
+}
 for (const [name, rows] of Object.entries(r.actions)) paired(name, rows);
 for (const [cpu, n] of [
   ["1x", 192],

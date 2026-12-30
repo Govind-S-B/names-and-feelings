@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 // Node ships different zlib versions across platforms. Use the same
 // build-only compressor for the per-file estimates and the reference sizes.
 import { gzip } from "pako";
+import { minify } from "terser";
 const root = new URL("../dist/", import.meta.url);
 async function walk(dir, prefix = "") {
   const files = [];
@@ -73,58 +74,28 @@ const hash = createHash("sha256");
 for (const file of [...precache, ...optional].sort())
   hash.update(file).update(await readFile(new URL(file, root)));
 const version = hash.digest("hex").slice(0, 12);
-await writeFile(
-  new URL("sw.js", root),
-  `
-const SHELL='naf-shell-${version}', EXTRA='naf-assets-${version}', SCOPE=self.registration.scope;
-const urls=paths=>paths.map(p=>new URL(p,SCOPE).href);
-const core=urls(${JSON.stringify(precache)}), extras=urls(${JSON.stringify(optional)});
-const indexURL=new URL('index.html',SCOPE).href;
-// The HTML has a stable URL across releases. Revalidate it when installing
-// a new shell so its script and stylesheet always match the cached assets.
-self.oninstall=e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(
-  core.map(url=>url===indexURL?new Request(url,{cache:'reload'}):url)
-)));
-self.onactivate=e=>e.waitUntil(Promise.all([
-  self.clients.claim(),
-  caches.keys().then(keys=>Promise.all(keys.filter(k=>
-    (k.startsWith('naf-shell-') || k.startsWith('naf-assets-')) && k!==SHELL && k!==EXTRA
-  ).map(k=>caches.delete(k))))
-]));
-async function asset(request, cacheName) {
-  const hit=await caches.match(request,{cacheName,ignoreVary:true});
-  if(hit)return hit;
-  const response=await fetch(request);
-  if(response.ok)try{await (await caches.open(cacheName)).put(request,response.clone())}catch{}
-  return response;
-}
-self.onmessage=e=>{
-  if(e.data!=='offline-pack')return;
-  e.waitUntil(caches.open(EXTRA).then(c=>c.addAll(extras)).then(()=>e.ports[0].postMessage(true),()=>e.ports[0].postMessage(false)));
-};
-async function navigate(request) {
-  const cached=await caches.match(indexURL,{cacheName:SHELL,ignoreVary:true});
-  if(cached && self.navigator.onLine===false)return cached;
-  // Only reuse the matching shell within its advertised freshness window.
-  // A query string, an update waiting to activate or an expired copy goes online.
-  if(cached && (request.url===SCOPE || request.url===indexURL) && !self.registration.waiting) {
-    const policy=cached.headers.get('cache-control')||'';
-    const lifetime=Number(/(?:^|,\\s*)max-age=(\\d+)/i.exec(policy)?.[1]);
-    const age=Date.now()-Date.parse(cached.headers.get('date'));
-    if(!/no-cache|no-store/i.test(policy) && age>=0 && age<Math.min(lifetime,600)*1000)return cached;
-  }
-  try { return await fetch(request); }
-  catch(error) { if(cached)return cached; throw error; }
-}
-self.onfetch=e=>{
-  const r=e.request;
-  if(r.method!=='GET'||!r.url.startsWith(SCOPE))return;
-  if(r.mode==='navigate')e.respondWith(navigate(r));
-  else if(core.includes(r.url))e.respondWith(asset(r,SHELL));
-  else if(extras.includes(r.url))e.respondWith(asset(r,EXTRA));
-};
-`,
+const source = await readFile(
+  new URL("./offline-worker.js", import.meta.url),
+  "utf8",
 );
+const { code } = await minify(source, {
+  toplevel: true,
+  compress: {
+    passes: 2,
+    global_defs: {
+      BUILD_ID: version,
+      DOCUMENT_HASH:
+        "sha256-" +
+        createHash("sha256")
+          .update(await readFile(index))
+          .digest("base64"),
+      CORE_PATHS: precache,
+      OPTIONAL_PATHS: optional,
+    },
+  },
+});
+if (!code) throw Error("Missing service worker");
+await writeFile(new URL("sw.js", root), code);
 const html = await readFile(new URL("index.html", root), "utf8");
 const initial = [...html.matchAll(/<(?:script|link)\b[^>]*>/g)]
   .map((m) => m[0])
